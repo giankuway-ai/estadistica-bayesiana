@@ -20,3 +20,11 @@ material/*/*
 
 # Página de inicio local, se genera con scripts/hacer_inicio.py
 inicio.html
+
+# Excepción: PDF, teoría, práctica, código y las fotos usadas en los apuntes revisados
+!material/*/*.pdf
+!material/*/teoria.md
+!material/*/practica.md
+!material/*/codigo.R
+!material/00-curso/*.md
+!material/*/fotos-revisados/
