@@ -22,5 +22,5 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 ## Qué abre en GitHub y qué solo en tu PC
 
-- **Abre en GitHub:** los apuntes (`apuntes-clase.md`, `apuntes-revisados.md`), las transcripciones y los scripts. Las fórmulas se ven, pero las fotos no.
-- **Solo en tu PC:** PDF, teoría, prácticas, código R y las páginas `.html` con fotos. Están en `material/` y no se suben a propósito.
+- **Abre en GitHub:** apuntes (con las fotos de los revisados), teoría y práctica en PDF y texto, código R, transcripciones y scripts.
+- **Solo en tu PC:** las páginas `.html` con fotos y la página `inicio.html` (GitHub las muestra como código), y las fotos originales, que no se suben porque tienen nombres y notas de alumnos.
