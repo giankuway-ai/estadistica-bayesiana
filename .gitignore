@@ -9,3 +9,11 @@ Bayes Material/
 .env
 __pycache__/
 .ipynb_checkpoints/
+
+# Excepción: los apuntes en texto sí se respaldan
+!material/
+material/*
+!material/*/
+material/*/*
+!material/*/apuntes-clase.md
+!material/*/apuntes-revisados.md
