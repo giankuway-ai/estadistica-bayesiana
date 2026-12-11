@@ -12,21 +12,33 @@ TIPO: <teoria | ejercicio | examen | codigo | otro>
 TITULO: <tema en pocas palabras, incluyendo número de ejemplo o pregunta si se ve>
 ---
 <transcripción completa en Markdown con fórmulas en LaTeX, en el mismo orden. No completes ni corrijas nada; si algo no se lee, escribe [ilegible]. No transcribas nombres de personas.>"""
-fallos = 0
-for i, n in enumerate(lista):
+# Trabaja en paralelo: HILOS fotos a la vez (una por clave). Uso: HILOS=3 GEMINI_MODELO=... python transcribir.py
+import threading
+from concurrent.futures import ThreadPoolExecutor
+HILOS = int(os.environ.get('HILOS', '1'))
+cerrojo = threading.Lock()
+estado = {'fallos': 0, 'hechas': 0}
+pendientes = [n for n in lista if not os.path.exists(f'transcripciones/{n[:-4]}.md')]
+
+def hacer(args):
+    j, n = args
+    if estado['fallos'] >= 6: return
     out = f'transcripciones/{n[:-4]}.md'
-    if os.path.exists(out): continue
     try:
         r = subprocess.run(['uv','run',os.path.expanduser('~/.claude/skills/delegar/scripts/delegar.py'),
-            'imagen','-a',f'fotos-mejoradas/{n}','-i',PROMPT], capture_output=True, text=True, timeout=300)
-        ok, err = r.returncode == 0 and 'CAPITULO' in r.stdout, r.stderr[-600:] or r.stdout[:300]
+            'imagen','-a',f'fotos-mejoradas/{n}','-i',PROMPT], capture_output=True, text=True, timeout=300,
+            env={**os.environ, 'GEMINI_CLAVE_INICIO': str(j % HILOS)})
+        ok, err = r.returncode == 0 and 'CAPITULO' in r.stdout, r.stderr[-300:] or r.stdout[:300]
     except subprocess.TimeoutExpired:
         ok, err = False, 'timeout'
-    if ok:
-        open(out,'w').write(r.stdout); fallos = 0; print(i+1, len(lista), n, 'ok', flush=True)
-    else:
-        fallos += 1; print(i+1, n, 'FALLO', err.replace('\n',' | '), flush=True)
-        if fallos >= 6: print('DETENIDO: 6 fallos seguidos'); sys.exit(1)
-        time.sleep(20 * fallos)
-    time.sleep(4)
-print('TERMINADO')
+    with cerrojo:
+        if ok:
+            open(out,'w').write(r.stdout); estado['fallos'] = 0; estado['hechas'] += 1
+            print(len(lista) - len(pendientes) + estado['hechas'], len(lista), n, 'ok', flush=True)
+        else:
+            estado['fallos'] += 1; print(n, 'FALLO', err.replace('\n',' | ')[-160:], flush=True)
+    time.sleep(2)
+
+with ThreadPoolExecutor(HILOS) as ex:
+    list(ex.map(hacer, enumerate(pendientes)))
+print('DETENIDO: 6 fallos seguidos' if estado['fallos'] >= 6 else 'TERMINADO')
