@@ -1,0 +1,2792 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Foto vs transcripción</title>
+<style>body{font-family:sans-serif;margin:16px;background:#f4f4f4}section{background:#fff;padding:12px;margin-bottom:20px;border-radius:8px}
+h2{font-size:15px;margin:0}.cab{white-space:pre-line;color:#555;font-size:13px}.par{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+img{width:100%}.txt{white-space:pre-wrap;overflow-x:auto;line-height:1.5}</style>
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<h1>104 transcripciones</h1><p>Clic en una foto para verla en grande. Para ver las nuevas hay que regenerar la página.</p><section><h2>1. IMG-20260611-WA0030</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejemplo 23: modelo exponencial para el tiempo de respuesta de un servidor</p>
+<div class="par"><a href="fotos/IMG-20260611-WA0030.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260611-WA0030.jpg"></a>
+<div class="txt">Ejemplo 23
+
+$y = \text{tiempo de respuesta (segundos) de un servidor}$
+
+Dist. fnd: $y \mid \theta \sim \text{E}(\theta)$
+
+$f(y \mid \theta) = \theta \exp\{-\theta y\}$
+
+$\llcorner \quad \underline{y} = (y_1, y_2, \dots, y_n)$
+
+F.V.: $L(\theta \mid \underline{y}) = \theta^n \exp\left\{-\theta \sum_{i=1}^n y_i\right\}$
+
+Dist. a priori: $f(\theta) = \frac{2}{\pi(1+\theta^2)}, \quad \theta \ge 0$
+
+Dist. posterior:
+
+$f(\theta \mid \underline{y}) \propto L(\theta \mid \underline{y}) f(\theta)$
+
+$f(\theta \mid \underline{y}) = k \frac{\theta^n \exp\left\{-\theta \sum_{i=1}^n y_i\right\}}{1+\theta^2}$
+
+$f(\theta \mid \underline{y}) = k \frac{\theta^5 \exp\{-9.29\theta\}}{1+\theta^2}, \quad \theta &gt; 0$
+
+$k \int_0^\infty \frac{\theta^5 \exp\{-9.29\theta\}}{1+\theta^2} d\theta = 1$
+
+$f(\theta \mid \underline{y}) = 7527.968 \frac{\theta^5 \exp\{-9.29\theta\}}{1+\theta^2}, \quad \theta &gt; 0$</div></div></section><section><h2>2. IMG-20260611-WA0031</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: Cálculo de esperanza y varianza posterior (Pregunta 2)</p>
+<div class="par"><a href="fotos/IMG-20260611-WA0031.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260611-WA0031.jpg"></a>
+<div class="txt">2. $E[\theta|\underline{y}] = \int_{\theta=0}^{\infty} \theta \cdot f(\theta|\underline{y}) d\theta = 0.5905763 \text{ segundos}$
+
+$V[\theta|\underline{y}] = E[\theta^2|\underline{y}] - (E[\theta|\underline{y}])^2$
+
+$= \int_{\theta=0}^{\infty} \theta^2 \cdot f(\theta|\underline{y}) d\theta - (0.5905763)^2 = 0.05650573 \text{ (segundos})^2$
+
+3. [ilegible]</div></div></section><section><h2>3. IMG-20260615-WA0054</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: Intervalos de credibilidad y función de pérdida posterior (Ejemplo 23)</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0054.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0054.jpg"></a>
+<div class="txt">Ejemplo 23 :
+
+4. $\Pr(q_4 \le \theta \le q_{96} \mid \underline{y}) = 0.92$
+
+$\Pr(0.2469338 \le \theta \le 1.064617 \mid \underline{y}) = 0.92$
+
+5. 
+
+$\rho(a, \underline{y}) = \int_{\theta=0}^{\infty} l(\theta, a) f(\theta \mid \underline{y}) d\theta \quad\quad a = \hat{\theta} = 0.495 \text{ segundos}$
+
+$\rho(a, \underline{y}) = \int_{\theta=0}^{\infty} \left[ \frac{(\theta - a)^2}{\theta} \cdot \frac{(7527.968) \theta^5 \exp\{-9.29\theta\}}{1 + \theta^2} \right] d\theta$
+
+$= 7527.968 \int_{\theta=0}^{\infty} \frac{(\theta - a)^2}{\theta} \cdot \frac{\theta^5 \exp\{-9.29\theta\}}{1 + \theta^2} d\theta = 7527.968 \int_{\theta=0}^{\infty} \frac{(\theta - a)^2 \theta^4 \exp\{-9.29\theta\}}{1 + \theta^2} d\theta$</div></div></section><section><h2>4. IMG-20260615-WA0059</h2><p class="cab">CAPITULO: 5
+TIPO: ejercicio
+TITULO: Práctica Dirigida 5, Pregunta 1: Regresión lineal Bayesiana</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0059.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0059.jpg"></a>
+<div class="txt">P.D.5:
+P.1
+
+a. $\hat{y} = -1610.3 + 120.9x_1 - 163.0x_2$
+
+b. El modelo de regresión lineal Bayesiano:
+$\hat{y} = -1603.1038 + 120.6177x_1 - 165.4259x_2$
+
+c. 36 semanas y niño: $\hat{y}_A = 2743.448$ gramos
+40 semanas y niña: $\hat{y}_B = 3063.292$ gramos
+
+d. 35 semanas y niño: $\tilde{y}_A = 2615.231$ gramos
+39 semanas y niña: $\tilde{y}_B = 2942.815$ gramos
+
+e. La máx. prob. post. corresponde a la observación 4:
+
+| $x_1$ | $x_2$ |
+| :---: | :---: |
+| 35 | 0 |</div></div></section><section><h2>5. IMG-20260615-WA0060</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejemplo 23: Modelo exponencial para tiempo de respuesta de un servidor con distribución a priori</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0060.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0060.jpg"></a>
+<div class="txt">Ejemplo 23 :
+$y = \text{tiempo de respuesta (segundos) de un servidor}$
+
+Dist. fnd: $y \mid \theta \sim E(\theta)$
+$f(y \mid \theta) = \theta \exp\{-\theta y\}$
+$\underline{y} = (y_1, y_2, \dots, y_n)$
+
+F.V: $L(\theta \mid \underline{y}) = \theta^n \exp\left\{-\theta \sum_{i=1}^n y_i\right\}$
+
+Dist. a priori: $f(\theta) = \frac{2}{\pi(1+\theta^2)} \quad, \quad \theta \ge 0$
+
+Dist. posterior:
+
+$f(\theta \mid \underline{y}) \propto L(\theta \mid \underline{y}) f(\theta)$
+
+$\propto \frac{\theta^n \exp\left\{-\theta \sum_{i=1}^n y_i\right\}}{1+\theta^2}$
+
+$f(\theta \mid \underline{y}) = k \frac{\theta^n \exp\left\{-\theta \sum_{i=1}^n y_i\right\}}{1+\theta^2}$
+
+$f(\theta \mid \underline{y}) = k \frac{\theta^5 \exp\{-9.29\theta\}}{1+\theta^2} \quad, \quad \theta \ge 0$
+
+$k \int_{\theta=0}^{\infty} \frac{\theta^5 \exp\{-9.29\theta\}}{1+\theta^2} d\theta = 1$
+
+$f(\theta \mid \underline{y}) = 7527.968 \cdot \frac{\theta^5 \exp\{-9.29\theta\}}{1+\theta^2} \quad, \quad \theta \ge 0$</div></div></section><section><h2>6. IMG-20260615-WA0061</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: Cálculo de estimadores a posteriori (esperanza, varianza, mediana y moda, ejercicios 2 y 3)</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0061.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0061.jpg"></a>
+<div class="txt">2. $E[\theta|\underline{y}] = \int_{\theta=0}^{\infty} \theta \cdot f(\theta|\underline{y}) d\theta = 0.5905763 \text{ segundos}$
+
+$V[\theta|\underline{y}] = E[\theta^2|\underline{y}] - \left(E[\theta|\underline{y}]\right)^2$
+
+$= \int_{\theta=0}^{\infty} \theta^2 \cdot f(\theta|\underline{y}) d\theta - (0.5905763)^2 = 0.05650573 \text{ (segundos)}^2$
+
+3. $\int_{\theta=0}^{\theta_0} 7527.968 \frac{\theta^5 \exp\{-9.29\theta\}}{[ilegible] + \theta^2} d\theta - 0.5 = 0$
+
+$f(x) = 0$
+
+$\text{Mediana}[\theta|\underline{y}] = 0.5590202 \text{ segundos}$
+
+$\text{Moda}[\theta|\underline{y}] = 0.4957732 \text{ segundos}$</div></div></section><section><h2>7. IMG-20260615-WA0062</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: Ejemplo 23: Intervalos de credibilidad y función de pérdida posterior esperada</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0062.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0062.jpg"></a>
+<div class="txt">Ejemplo 23:
+
+4. 
+$$\Pr(q_4 \le \theta \le q_{96} \mid \underline{y}) = 0.92$$
+$$\Pr(0.2469338 \le \theta \le 1.064617 \mid \underline{y}) = 0.92$$
+
+5. 
+$$\rho(a, \underline{y}) = \int_{\theta=0}^{\infty} l(\theta, a) f(\theta \mid \underline{y}) \, d\theta$$
+
+$$\rho(a, \underline{y}) = \int_{\theta=0}^{\infty} \left( \frac{(\theta - a)^2}{\theta} \cdot \frac{(7527.968) \, \theta^5 \exp\{-9.29\theta\}}{1 + \theta^2} \right) d\theta$$
+
+$$= 7527.968 \int_{\theta=0}^{\infty} \frac{(\theta - a)^2}{\theta} \cdot \frac{\theta^5 \exp\{-9.29\theta\}}{1 + \theta^2} \, d\theta = 7527.968 \int_{\theta=0}^{\infty} \frac{(\theta - a)^2 \, \theta^4 \exp\{-9.29\theta\}}{1 + \theta^2} \, d\theta$$
+
+*(Nota al margen derecho: $a = \hat{\theta} = 0.495 \text{ segundos}$)*</div></div></section><section><h2>8. IMG-20260615-WA0098</h2><p class="cab">CAPITULO: 4
+TIPO: examen
+TITULO: Examen - Estimación y funciones de pérdida (gamma inversa)</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0098.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0098.jpg"></a>
+<div class="txt">Universidad Nacional Agraria La Molina
+Departamento de Estadística Informática
+Ciclo 2025 - 1
+Grupo H
+
+1. Para obtener una medida de calidad particular se toman 5 observaciones independientes desde la distribución:
+$$f(y|\theta) = \frac{y}{\theta}\exp\left\{-\frac{y^2}{2\theta}\right\} \propto \theta^{-1}\exp\left\{-\frac{y^2}{2\theta}\right\}$$
+
+De experiencias pasadas se sabe que la distribución de $\theta$ es sesgada hacia la derecha cuya media y varianza son tres y nueve respectivamente. Suponga que se decide utilizar una distribución gamma inversa $(\alpha, \beta)$ para $\theta$.
+
+a. Obtener la distribución posterior si las observaciones obtenidas en la muestra fueron: $1.31, 2.16, 1.82, 3.21$ y $2.81$. [3.0 ptos.]
+- $L(\theta|y) \propto \theta^{-n}\exp\left\{-\frac{\sum y_i^2}{2\theta}\right\}$
+- $f(\theta) \propto \theta^{-(\alpha+1)}\exp\left\{-\frac{\beta}{\theta}\right\}$
+- $f(\theta|y) \propto \theta^{-n}\exp\left\{-\frac{\sum y_i^2}{2\theta}\right\} \cdot \theta^{-(\alpha+1)}\exp\left\{-\frac{\beta}{\theta}\right\}$
+- $f(\theta|y) \propto \theta^{-(n+\alpha+1)}\exp\left\{-\frac{\sum y_i^2 / 2 + \beta}{\theta}\right\}$
+- $\theta|y \sim \text{GI}(\alpha_n = \alpha + n; \beta_n = \frac{\sum y_i^2}{2} + \beta)$
+- $\frac{\beta}{\alpha-1} = 3$
+- $\frac{\beta^2}{(\alpha-1)^2(\alpha-2)} = 9 \rightarrow \alpha = 3 \,;\, \beta = 6$
+- $n = 5, \quad \sum y_i^2 = 27.8943$
+- $\theta|y \sim \text{GI}(\alpha_5 = 8 \,;\,\, \beta_5 = 19.94715)$
+
+b. Hallar el estimador de $\theta$ para las funciones pérdida valor absoluto y $0-1$. Presentar los códigos usados en R. [1.0 pto.]
+- Valor absoluto: $\text{mediana} = \text{qinvgamma}(0.5, 8, 19.94715) = 2.600926$
+- $0-1$: $\text{moda} = \frac{\beta_5}{\alpha_5+1} = \frac{19.94715}{8+1} = 2.21635$</div></div></section><section><h2>9. IMG-20260615-WA0099</h2><p class="cab">CAPITULO: 4
+TIPO: examen
+TITULO: Pregunta 2 de examen sobre clasificación de pacientes y teoría de decisión</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0099.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0099.jpg"></a>
+<div class="txt">c. Obtener un intervalo de de máxima densidad posterior del $90\%$ para $\theta$. Presentar los códigos utilizados en la obtención de su respuesta. Sugerencia: Usar la función `qinvgamma(q = , alpha = , beta = )` dentro de la librería `extraDistr`. 1.0 pto.
+
+$\text{library (Teaching Demos)}$
+$\text{hpd(qinvgamma, alfa = } n\text{, beta = } n\text{, conf = 0.90)}$
+$P(0.03585067 \le \theta \le 0.07369119) = 0.90$
+
+2. Se desea clasificar a un paciente con insuficiencia renal en una de las tres etapas de la enfermedad según la tasa de filtración glomerular (TFG), medida por un dispositivo que introduce error en la medición. El valor observado del dispositivo tiene distribución $\text{normal}(\theta, \sigma^2 = 25)$, siendo $\theta$ la verdadera TFG cuya distribución es $\text{normal}(\mu_0 = 60, \tau_0^2 = 100)$. Cada etapa de la enfermedad se clasifica de la siguiente manera: etapa crítica: si $\theta &lt; 40$, etapa moderada: si $40 \le \theta &lt; 50$ y etapa inicial: si $\theta \ge 50$. La pérdida asociada a una clasificación incorrecta está dada en la siguiente tabla: 4.0 ptos.
+
+| Verdadera Etapa | Etapa clasificada como | | |
+| :--- | :---: | :---: | :---: |
+| | Critica | Moderada | Inicial |
+| Critica ($\theta &lt; 40$) | 0 | 2 | 3 |
+| Moderada ($40 \le \theta &lt; 50$) | 1 | 0 | 1 |
+| Inicial ($\theta \ge 50$) | 3 | 2 | 0 |
+
+Se ha obtenido una lectura del dispositivo en un paciente obteniéndose $y = 40$. ¿Cómo clasificaría la etapa de la enfermedad del paciente?
+
+$y \mid \theta \sim \text{Normal}(\theta, \sigma^2 = 25) \quad ; \quad \theta \sim \text{Normal}(\mu_0 = 60, \tau_0^2 = 100)$
+
+$\theta \mid y \sim \text{Normal}(\mu_1 = 44, \tau_1^2 = 20)$
+
+$p(a_1, y = 40) = 0 \cdot \int_{-\infty}^{40} f(\theta \mid y) d\theta + 1 \cdot \int_{40}^{50} f(\theta \mid y) d\theta + 3 \cdot \int_{50}^{+\infty} f(\theta \mid y) d\theta = 0.9941658$
+
+$p(a_2, y = 40) = 2 \cdot \int_{-\infty}^{40} f(\theta \mid y) d\theta + 0 \cdot \int_{40}^{50} f(\theta \mid y) d\theta + 2 \cdot \int_{50}^{+\infty} f(\theta \mid y) d\theta = 0.5508059$
+
+$p(a_3, y = 40) = 3 \cdot \int_{-\infty}^{40} f(\theta \mid y) d\theta + 1 \cdot \int_{40}^{50} f(\theta \mid y) d\theta + 0 \cdot \int_{50}^{+\infty} f(\theta \mid y) d\theta = 1.281237$
+
+$\hat{c} = 0.7245971\ ?$
+
+$\therefore \text{Se clasificaría al paciente como etapa moderada.}$</div></div></section><section><h2>10. IMG-20260615-WA0100</h2><p class="cab">CAPITULO: 4
+TIPO: examen
+TITULO: Examen final - Regresión lineal bayesiana y estimador por función de pérdida lineal (Preguntas 4 y 5)</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0100.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0100.jpg"></a>
+<div class="txt">a. Presentar el modelo de regresión lineal usando una muestra de tamaño 8000 a partir de la distribución posterior conjunta de $(\beta, \sigma^2)$ considerando una distribución a priori no informativa. Usar `set.seed(7543)`. <b>1.5 ptos.</b>
+
+Por muestra de tamaño 8000
+
+$$\text{Resistencia } y = -37.2975931 + 0.2087827 X_1 + 0.4967260 X_2 + 0.1284838 X_3 + 0.2576800 X_4$$
+*(Fuerza, Potencia, Temperatura, Tiempo)*
+
+b. Estimar la resistencia de un cable que fue sometido a 32 g de fuerza, 70 mW de potencia, $200^\circ\text{C}$ de temperatura y un tiempo 18 años. Usar `set.seed(8291)`. <b>1.5 ptos.</b>
+
+---
+
+5. Hallar el estimador para $\theta$ considerando la función pérdida definida por: <b>3.0 ptos.</b>
+
+$$L(\theta, a) = \begin{cases} k_0(\theta - a) &amp; \text{si } \theta \ge a \\ k_1(a - \theta) &amp; \text{si } \theta &lt; a \end{cases}$$
+
+donde $k_0 &gt; 0$ y $k_1 &gt; 0$.
+
+* $P(a, y) = \int_{-\infty}^{a} k_1(a - \theta) f(\theta|y) d\theta + \int_{a}^{+\infty} k_0(\theta - a) f(\theta|y) d\theta$
+
+* $\frac{dP(a, y)}{da} = k_1 \int_{-\infty}^{a} f(\theta|y) d\theta - k_0 \int_{a}^{+\infty} f(\theta|y) d\theta = 0$
+
+* $\to k_1 \int_{-\infty}^{a} f(\theta|y) d\theta = k_0 \int_{a}^{+\infty} f(\theta|y) d\theta$
+
+* $k_1 \cdot F_{\theta|y}(a) = k_0 (1 - F_{\theta|y}(a))$
+
+* $k_1 F_{\theta|y}(a) = k_0 - k_0 F_{\theta|y}(a)$
+
+* $F_{\theta|y}(a) = \frac{k_0}{k_0 + k_1}$
+
+* $a = \hat{\theta} = F_{\theta|y}^{-1}\left(\frac{k_0}{k_0 + k_1}\right)$
+
+---
+
+La Molina, 3 de julio del 2025  
+4</div></div></section><section><h2>11. IMG-20260615-WA0101</h2><p class="cab">CAPITULO: 4
+TIPO: examen
+TITULO: Ejercicio 3: Prueba de hipótesis, factor de Bayes y función de pérdida (modelo Beta-Binomial) y Ejercicio 4</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0101.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0101.jpg"></a>
+<div class="txt">$$\frac{\alpha-1}{3\alpha-2} = \frac{4}{13}$$
+$$3\alpha - 1 = 12\alpha - 8 \implies \alpha = 5$$
+$$\frac{\alpha}{\alpha+\beta} = \frac{1}{3} \implies \beta = 2\alpha \implies \beta = 10$$
+
+3. Se desea evaluar el efecto de un lubricante sobre el rendimiento de los automóviles. En una muestra aleatoria de veinte vehículos que usaron el lubricante, doce tuvieron un rendimiento por encima del promedio. Sea $\theta$ la proporción de vehículos que tienen un rendimiento por encima del promedio luego de usar el lubricante. Se asume que $\theta$ tiene distribución a priori conjugada con media $\frac{1}{3}$ y moda $\frac{4}{13}$. $n = 20$ ; $\sum y_i = 12$. $\theta \sim \text{Beta}(\alpha = 5, \beta = 10)$
+
+a. El fabricante afirma que la proporción de vehículos que usaron su lubricante y tienen un rendimiento por encima del promedio es superior al 45%. Presentar las hipótesis, calcular el odds a priori, el odds posterior y el factor de Bayes. Interpretar el valor obtenido. <b>3.0 ptos.</b>
+
+* $\theta|y \sim \text{Beta}(\alpha_n = \alpha + \sum y_i, \beta_n = \beta + n - \sum y_i)$
+* $\theta|y \sim \text{Beta}(\alpha_{20} = 17, \beta_{20} = 18)$
+* $H_0: \theta &lt; 0.45$
+* $H_1: \theta &gt; 0.45$
+* $\pi_0 = \text{pbeta}(0.45, 5, 10) = 0.004192455$ , $\pi_1 = 1 - \pi_0 = 0.9958075$
+* $\text{odds a priori} = \frac{\alpha_1}{\alpha_0} = \frac{0.5321036}{0.4678964} = 1.1372225$
+* $\text{odds posterior} = \frac{\pi_1}{\pi_0} = 255.5233$
+* $\text{Factor de Bayes} = \frac{255.5233}{1.137225} = 208.8025$
+
+Existe una fuerte evidencia para afirmar que la proporción de vehículos [ilegible] tienen un rendimiento superior al $45\%$ (Evidencia extrema).
+
+b. Calcule el estimador para $\theta$ usando la función pérdida: <b>2.0 ptos.</b>
+$$L(\theta, a) = \theta^{-4} + a(a - 2\theta)\theta^{-6}$$
+$$p(a, y) = \int (\theta^{-4} + a(a - 2\theta) \theta^{-6}) \cdot \theta^{16}(1-\theta)^{17} d\theta$$
+$$\frac{d p(a, y)}{da} = \int (2a - 2\theta) \theta^{16} (1-\theta)^{17} d\theta = 0 \implies 2a \int \theta^{16}(1-\theta)^{17} d\theta = 2 \int \theta^{17} (1-\theta)^{17} d\theta$$
+$$\implies a \cdot \frac{\Gamma(17)\Gamma(18)}{\Gamma(29)} = \frac{\Gamma(18)\Gamma(18)}{\Gamma(30)} \implies a = \frac{11}{29} = 0.37931034$$
+
+4. Se realizó un experimento para evaluar el impacto de las variables: fuerza (g), potencia (mW), temperatura (°C) y tiempo (años) sobre la resistencia de un cable (gm). Los datos se encuentran en el archivo ResistenciaCable. Presentar sus resultados usando todos los decimales obtenidos en su resolución.</div></div></section><section><h2>12. IMG-20260615-WA0106</h2><p class="cab">CAPITULO: 4
+TIPO: examen
+TITULO: Ejercicio sobre riesgo de Bayes y decisión en perforación petrolera</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0106.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0106.jpg"></a>
+<div class="txt">b. Mostrar las operaciones necesarias para calcular el riesgo de Bayes. Presentar la distribución marginal. 2.0 ptos.
+
+$$RB(d) = 3.89189189 (0.2775) + 4.68613139 (0.3425) + 4.65789474 (0.38)$$
+$$RB(d) = 1.635 + 1.605 + 1.77$$
+$$= 5.01$$
+
+4. Un empresario petrolero debe decidir cómo financiar la perforación de un pozo cuyo costo es 100000 dólares. El empresario tiene tres opciones disponibles: financiar la perforación con recursos propios (reteniendo todas las ganancias), aceptar 70000 dólares de inversionistas y pagarles el 50% de todas las utilidades y aceptar 120000 dólares de inversionistas y pagarles el 90% de las ganancias. Las ganancias serán $3\theta$ dólares, donde $\theta$ es el número de barriles de petróleo. De experiencia pasada se sabe que $\thetaCAPITULO: 4
+TIPO: examen
+TITULO: Ejercicio sobre riesgo de Bayes y decisión en perforación petrolera
+---
+b. Mostrar las operaciones necesarias para calcular el riesgo de Bayes. Presentar la distribución marginal. 2.0 ptos.
+
+$$RB(d) = 3.89189189 (0.2775) + 4.68613139 (0.3425) + 4.65789474 (0.38)$$
+
+$$RB(d) = 1.635 + 1.605 + 1.77$$
+
+$$= 5.01$$
+
+4. Un empresario petrolero debe decidir cómo financiar la perforación de un pozo cuyo costo es 100000 dólares. El empresario tiene tres opciones disponibles: financiar la perforación con recursos propios (reteniendo todas las ganancias), aceptar 70000 dólares de inversionistas y pagarles el 50% de todas las utilidades y aceptar 120000 dólares de inversionistas y pagarles el 90% de las ganancias. Las ganancias serán $3\theta$ dólares, donde $\theta$ es el número de barriles de petróleo. De experiencia pasada se sabe que $\theta = 0$ con probabilidad $0.9$, y para $\theta &gt; 0$ se tiene la función de densidad:
+
+$$f(\theta) = \frac{0.1}{300000} \exp\left\{ - \frac{\theta}{30000} \right\}$$
+
+Una prueba geológica es ejecutada para evaluar la presencia de petróleo en el área dada. La prueba indica el tipo de estructura geológica, $y_1, y_2$ o $y_3$, que está presente en el área. Se sabe que:
+
+$$f(y|\theta) = \begin{cases} 0.8 \exp\left\{ - \frac{\theta}{100000} \right\} &amp; y = y_1 \\ 0.2 &amp; y = y_2 \\ 0.8 \left( 1 - \exp\left\{ - \frac{\theta}{100000} \right\} \right) &amp; y = y_3 \end{cases}$$
+
+Hallar la distribución posterior y la función pérdida. 4.0 ptos.</div></div></section><section><h2>13. IMG-20260615-WA0107</h2><p class="cab">CAPITULO: 4
+TIPO: examen
+TITULO: Pregunta de simulación en R y teoría de decisión bayesiana con pérdida</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0107.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0107.jpg"></a>
+<div class="txt">c. Usar un proceso de simulación sobre la distribución posterior con $5000$ números pseudoaleatorios y `set.seed(2763)` para calcular aproximadamente $\Pr\left(\frac{\theta_5}{1-\theta_5} &gt; 0.28\right)$. Presentar los códigos utilizados en R. 1.5 ptos.
+
+```R
+library(LaplacesDemon)
+RNGkind(Sample.Kind = &quot;Rejection&quot;)
+set.seed(2763)
+theta &lt;- rdirichlet(5000, alpha = c(alpha.post.1, alpha.post.2, alpha.post.3, alpha.post.4, alpha.post.5))
+head(theta)
+mean(theta[, 5] / (1 - theta[, 5]) &gt; 0.28)
+= 0.5708
+```
+
+3. Se realizó un estudio sobre el estado de desgaste de máquinas industriales en una planta de manufactura. Las probabilidades asociadas a la antigüedad de la máquina (en años) según su nivel de desgaste se presentan en la siguiente tabla:
+
+| Desgaste | Antigüedad (años) | | |
+|---|---|---|---|
+| | Menos de 5 | De 5 a 10 | Más de 10 |
+| Alto | 0.15 | 0.35 | 0.50 |
+| Medio | 0.30 | 0.40 | 0.30 |
+| Bajo | 0.45 | 0.25 | 0.30 |
+
+Un ingeniero industrial debe decidir si realiza o no un mantenimiento preventivo a una máquina seleccionada al azar. Las pérdidas (en soles) asociadas a la decisión son:
+
+| Desgaste | Realizar mantenimiento preventivo | |
+|---|---|---|
+| | No | Sí |
+| Alto | 15 | 3 |
+| Medio | 7 | 4 |
+| Bajo | 0 | 10 |
+
+Se sabe además que en la planta el $40\%$ de las máquinas tiene alto desgaste, el $35\%$ tiene desgaste medio y el resto tiene bajo desgaste.
+
+a. Hallar la distribución posterior. Mostrar las operaciones necesarias para calcular las pérdidas esperadas posteriores. 3.0 ptos.
+
+$a_1 = \text{No realizar mantenimiento}$
+$a_2 = \text{Sí realizar mantenimiento}$
+
+$\theta_1 = \text{Alto}$
+$\theta_2 = \text{Medio}$
+$\theta_3 = \text{Bajo}$
+
+$$f(\theta) = \begin{cases} 0.4 &amp; \text{si } \theta = \theta_1 \\ 0.35 &amp; \text{si } \theta = \theta_2 \\ 0.25 &amp; \text{si } \theta = \theta_3 \end{cases}$$
+
+Como $\theta$ es discreto.
+
+Para $f(\theta, y)$:
+- $\theta_1: 0.15 \cdot 0.4 = 0.06$
+- $\theta_2: 0.3 \cdot 0.35 = 0.105$
+- $\theta_3: 0.45 \cdot 0.25 = 0.1125$
+
+Tiene que sumar $1$ por lo que normalizamos.
+
+$\theta_1: \frac{0.06}{0.6 + 0.105 + 0.1125} = \frac{0.06}{0.2775} = 0.21621622$
+$\theta_2: \frac{0.105}{0.2775} = 0.37837838$
+$\theta_3: \frac{0.1125}{0.2775} = 0.40540541$
+
+Y así en todos los casos.
+
+$f(\theta | y) \propto f(y | \theta) f(\theta)$
+
+| $f(\theta | y)$ | $y_1$ | $y_2$ | $y_3$ |
+|---|---|---|---|
+| $\theta_1$ | 0.21621622 | 0.40875912 | 0.52631579 |
+| $\theta_2$ | 0.37837838 | 0.40875912 | 0.27631579 |
+| $\theta_3$ | 0.40540541 | 0.18248175 | 0.19736842 |
+
+Sumas $1$ (Normalizado) con Excel.
+
+| $f(y)$ | $y_1$ | $y_2$ | $y_3$ |
+|---|---|---|---|
+| | 0.2775 | 0.3425 | 0.38 |
+
+$$\rho(a, y) = \sum L(\theta, a) \cdot f(\theta | y)$$
+Ejemplo: $\rho(a_1, y_1) = L(\theta_1, a_1) \cdot f(\theta_1 | y_1) + L(\theta_2, a_1) \cdot f(\theta_2 | y_1) + L(\theta_3, a_1) \cdot f(\theta_3 | y_1)$
+
+$\rho(a_1, y_1) = 15 \cdot (0.21621622) + 7 \cdot (0.37837838) + 0 \cdot (0.40540541) = 5.89189189$
+
+De esta manera armamos nuestro cuadro:
+
+| | $y_1$ | $y_2$ | $y_3$ |
+|---|---|---|---|
+| $a_1$ | 5.89189189 | 8.99270873 | 9.62894737 |
+| $a_2$ | 6.21621622 | 4.68613139 | 4.65789474 |
+| | $a_1$ | $a_2$ | $a_2$ |</div></div></section><section><h2>14. IMG-20260615-WA0108</h2><p class="cab">CAPITULO: 3
+TIPO: examen
+TITULO: Examen - Modelo normal multiparamétrico y distribución multinomial</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0108.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0108.jpg"></a>
+<div class="txt">d. Calcular la probabilidad posterior que la desviación estándar del diámetro de uno de los ejes metálicos sea mayor de 0.15 mm. Presentار los códigos en R. 1.0 pto.
+$$\Pr(\sigma &gt; 0.15 \mid Y) = 1 - \Pr(\sigma^2 \le 0.0225 \mid Y)$$
+$$= 0.7551282$$
+`1 - pinvchisq(0.0225, nu = 20, tau = 0.02693636)`
+
+e. ¿Cuál es la probabilidad posterior que el diámetro promedio de los ejes metálicos sea mayor de 12.6 mm? Presentar los códigos en R. 1.0 pto.
+$$\Pr(\mu &gt; 12.6 \mid Y) = 1 - \Pr(\mu \le 12.6 \mid Y)$$
+$$= 0.6954813$$
+`1 - pst(12.6, mu = mu.n, sigma = sqrt(sigma2.n / kn), nu = vn)`
+
+2. Un centro de datos corporativo monitorea de manera continua el desempeño de sus servidores con el objetivo de mejorar la confiabilidad del sistema, reducir tiempos de inactividad y optimizar los planes de mantenimiento preventivo. Durante un período de observación de 6 meses, cada vez que ocurre una falla crítica en un servidor, esta se clasifica de acuerdo con el componente principal involucrado. Durante el período analizado se registraron 3000 fallas críticas en total, con los siguientes resultados:
+
+| Tipo de falla | Disco (1) | Memoria (2) | Red (3) | Energía (4) | Software (5) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Portadores | 520 | 310 | 870 | 640 | 660 |
+
+a. Hallar la distribución posterior considerando una distribución priori conjugada con parámetros $\alpha_1 = 5, \alpha_2 = 3, \alpha_3 = 8, \alpha_4 = 6$ y $\alpha_5 = 7$. 2.0 ptos.
+$y_1$: Falla crítica en el Disco
+$y_2$: &quot; &quot; &quot; Memoria
+$y_3$: &quot; &quot; &quot; Red
+$y_4$: &quot; &quot; &quot; Energía
+$y_5$: &quot; &quot; &quot; Software
+
+Dist. fund. $y \mid \underline{\theta} \sim M(3000, \underline{\theta}) \quad, y_j = 0, 1, 2, \dots, n$
+Dist. a priori: $\underline{\theta} \sim D(\alpha_1 = 5, \alpha_2 = 3, \alpha_3 = 8, \alpha_4 = 6, \alpha_5 = 7)$
+
+Dist. posterior: $\underline{\theta} \mid Y \sim D\left(\alpha_1^{(3000)} = 525, \alpha_2^{(3000)} = 313, \alpha_3^{(3000)} = 878, \alpha_4^{(3000)} = 646, \alpha_5^{(3000)} = 667\right)$
+
+b. Calcular la probabilidad posterior de que la proporción de fallas de red sea mayor del 30%. 1.5 ptos.
+$$\Pr(\theta_3 &gt; 0.3 \mid Y) = 1 - \Pr(\theta_3 \le 0.3 \mid Y)$$
+Sabemos: $\theta_3 \sim \text{Beta}\left(\alpha_3^{(3000)} = 878, \alpha_0^{(3000)} - \alpha_3^{(3000)} = 2151\right)$
+$$\text{Donde } x_0^* = \sum_{i=1}^5 x_i$$
+$$= 0.1099588$$</div></div></section><section><h2>15. IMG-20260615-WA0109</h2><p class="cab">CAPITULO: 3
+TIPO: examen
+TITULO: Tercera Práctica Calificada - Problema 1: Modelo Normal con media y varianza desconocidas</p>
+<div class="par"><a href="fotos/IMG-20260615-WA0109.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260615-WA0109.jpg"></a>
+<div class="txt">Universidad Nacional Agraria La Molina
+Departamento de Estadística e Informática
+Ciclo 2026-0
+Grupo A
+
+<b>Tercera Práctica Calificada de Estadística Bayesiana</b>
+
+1. En un proceso de control de calidad industrial, se evalúa el diámetro (en milímetros) de un tipo de eje metálico producido por una máquina CNC (Computer Numerical Control), ya que desviaciones pequeñas en el diámetro pueden afectar el ensamblaje final del producto. Se seleccionan 14 ejes al azar y se obtienen las siguientes mediciones (en mm):
+
+| | | | | | | |
+|---|---|---|---|---|---|---|
+| $12.45$ | $12.62$ | $12.38$ | $12.71$ | $12.56$ | $12.80$ | $12.67$ |
+| $12.59$ | $12.74$ | $12.41$ | $12.69$ | $12.53$ | $12.77$ | $12.88$ |
+
+Asumir que las mediciones tienen una distribución aproximadamente normal, con media y varianza desconocidas, y que la distribución a priori conjunta es normal chi-cuadrado inversa de escala con parámetros: $\mu_0 = 12.6, k_0 = 8, \nu_0 = 6 \text{ y } \sigma_0^2 = 0.04$.
+
+a. Presentar las distribuciones marginales posteriores indicando los valores correspondientes para sus parámetros. (2.0 ptos.)
+
+<b>Resolución manuscrita:</b>
+- $Y$: Diámetro de un tipo de eje metálico (en milímetros)
+- Dist. fund.: $Y \mid \mu, \sigma^2 \sim \mathcal{N}(\mu, \sigma^2), \, y \in \mathbb{R}$
+  - Muestra: $\mathbf{y} = (y_1, y_2, \dots, y_{14})$
+- Dist. a priori: $\mu, \sigma^2 \sim \chi_{ic}^2 \left( \mu_0 = 12.6, k_0 = 8, \nu_0 = 6, \sigma_0^2 = 0.04 \right); \, \mu, \sigma^2 &gt; 0$
+- Dist. marginales post.:
+  - $\mu \mid \mathbf{y} \sim \mathcal{T}_{20} \left( \mu_{14} = 12.61818, \, \tilde{\sigma}_{14}^2 = \frac{\sigma_{14}^2}{k_{14}} = 0.00122438 \right)$
+  - $\sigma^2 \mid \mathbf{y} \sim \chi_{ic}^2 \left( \nu_{14} = 20, \, \sigma_{14}^2 = 0.02693636 \right)$
+
+b. Hallar el intervalo de credibilidad posterior del $97\%$ para la media. (1.0 pto.)
+
+<b>Resolución manuscrita:</b>
+$$\Pr(12.53643 \le \mu \le 12.69993 \mid \mathbf{y}) = 0.97$$
+
+c. Hallar el intervalo de credibilidad posterior del $93\%$ para la varianza. (1.0 pto.)
+
+<b>Resolución manuscrita:</b>
+$$\Pr(0.01639726 \le \sigma^2 \le 0.05297662 \mid \mathbf{y}) = 0.93$$</div></div></section><section><h2>16. IMG-20260905-WA0003</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Función de verosimilitud para el modelo normal con media desconocida y varianza conocida</p>
+<div class="par"><a href="fotos/IMG-20260905-WA0003.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20260905-WA0003.jpg"></a>
+<div class="txt">$$\sum_{i=1}^n (y_i - \theta)^2 = \sum_{i=1}^n (y_i^2 - 2\theta y_i + \theta^2) = \sum_{i=1}^n y_i^2 - 2\theta \sum_{i=1}^n y_i + n\theta^2$$
+
+$$L(\theta | \underline{y}) \propto \exp\left\{ -\frac{1}{2\sigma^2} \left( \sum_{i=1}^n y_i^2 - 2\theta \sum_{i=1}^n y_i + n\theta^2 \right) \right\}$$
+
+$$\propto \exp\left\{ -\frac{1}{2\sigma^2} \left( n\theta^2 - 2\theta \sum_{i=1}^n y_i \right) \right\} \exp\left\{ -\frac{1}{2\sigma^2} \sum_{i=1}^n y_i^2 \right\}$$
+
+$$L(\theta | \underline{y}) \propto \exp\left\{ -\frac{n}{2\sigma^2} (\theta^2 - 2\theta \bar{y}) \right\}$$</div></div></section><section><h2>17. IMG-20261021-WA0040</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio 30: Modelo normal con mixtura a priori (LearnBayes)</p>
+<div class="par"><a href="fotos/IMG-20261021-WA0040.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261021-WA0040.jpg"></a>
+<div class="txt">30. Suponga que los gastos de las personas en navidad de un distrito tienen distribución normal con una desviación estándar de 300 soles. Se considera a priori que el gasto promedio está definido por una mezcla de distribuciones a priori: normal con media 1500 soles y desviación estándar 200 soles y normal con media 1000 soles y desviación estándar 100 soles. Se sabe que el $60\%$ de los gastos de las personas están relacionadas con la primera distribución. En una muestra de diez personas en ese distrito se obtuvieron los siguientes resultados (en miles de soles):
+
+$$\begin{array}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+1.25 &amp; 1.01 &amp; 0.98 &amp; 1.30 &amp; 1.15 &amp; 0.85 &amp; 1.43 &amp; 1.05 &amp; 1.30 &amp; 0.80 \\
+\hline
+\end{array}$$
+
+a. Hallar la distribución posterior para la media. Sugerencia: La función `normal.normal.mix` de la librería `LearnBayes` considera el vector: $\text{data} \leftarrow c(\bar{y}, \frac{\sigma}{\sqrt{n}})$
+b. Calcular la probabilidad posterior que el gasto promedio de las personas en este distrito sea mayor de 1100 soles. Respuesta: 0.3975602
+
+---
+
+```r
+&gt; normal.normal.mix(probs, normalpar, data)
+$probs
+normal.par1 normal.par2
+  0.2185249   0.7814751
+
+$normalpar
+            post.mean     post.var
+normal.par1  1.183265 0.007346939
+normal.par2  1.058947 0.004736842
+```
+
+a. 
+$y = \text{gastos de las personas en navidad (miles de soles)}$
+
+$\text{Dist. fund:} \quad y \mid \theta \sim N(\theta, \sigma^2 = 0.3^2), \quad n = 10$
+
+$\text{Dist. a priori:} \quad f(\theta) = 0.6 \, N_1(1.5, 0.2^2) + 0.4 \, N_2(1.0, 0.1^2)$
+
+$\text{Dist. posterior:} \quad f(\theta \mid \underline{y}) = 0.2185249 \, N_1(1.183265, 0.007346939) + 0.7814751 \, N_2(1.058947, 0.004736842)$
+
+b. 
+$\Pr(\theta &gt; 1.1 \mid \underline{y}) = 1 - \Pr(\theta \le 1.1 \mid \underline{y}) = 0.3975602$
+
+```r
+&gt; 0.2185249*pnorm(1.1, 1.183265, sqrt(0.007346939), lower.tail = F) +
++ 0.7814751*pnorm(1.1, 1.058947, sqrt(0.004736842), lower.tail = F)
+[1] 0.3975602
+```
+
+c. Supóngase que una persona realizará sus compras la próxima semana. ¿Cuál es la probabilidad que gaste menos de 1008 soles?
+
+$\tilde{y} = \tilde{y}_i$
+
+$\text{Dist. predictiva posterior:}$
+
+$f(\tilde{y} \mid \underline{y}) = 0.2185249 \, N_1\left(1.183265, \, 0.007346939 + 0.3^2\right) + 0.7814751 \, N_2\left(1.058947, \, 0.004736842 + 0.3^2\right)$
+
+$\Pr(\tilde{y} \le 1.008 \mid \underline{y}) = 0.4021169$
+
+```r
+&gt; 0.2185249*pnorm(1.008, 1.183265, sqrt(0.007346939 + 0.3**2)) +
++ 0.7814751*pnorm(1.008, 1.058947, sqrt(0.004736842 + 0.3**2))
+[1] 0.4021169
+```</div></div></section><section><h2>18. IMG-20261021-WA0041</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio 27: Modelo Poisson con priori mixtura Gamma</p>
+<div class="par"><a href="fotos/IMG-20261021-WA0041.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261021-WA0041.jpg"></a>
+<div class="txt">27. El número de vehículos atendidos diariamente en un centro de inspección técnica tiene distribución de Poisson con parámetro $\theta$. Se considera que la distribución a priori es una mixtura de las distribuciones $\text{gamma}(27, 3)$ y $\text{gamma}(16, 2)$ con pesos proporcionales a 2 y 8 respectivamente. Se elige una muestra de 8 días y debido a una complicación con el personal encargado de recoger la información, no se pudo registrar el número de vehículos atendidos los días 4 y 5, pero se sabe que en total fueron 15. Los resultados obtenidos se presentan a continuación:
+
+| Día | 1 | 2 | 3 | 4 y 5 | 6 | 7 | 8 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Vehículos atendidos | 4 | 1 | 5 | 15 | 5 | 5 | 5 |
+
+a. Hallar la distribución posterior para $\theta$.
+b. Calcular la probabilidad posterior que el número promedio de vehículos atendidos diariamente se encuentre entre 3 y 6. Respuesta: 0.6987234
+c. Obtener la probabilidad de atender más de 23 vehículos en una nueva muestra de cinco semanas. Respuesta: 0.754865
+
+$a.$
+$y = \text{Número de vehículos atendidos por día.}$
+
+$\text{Dist. fnd: } y | \theta \sim \mathcal{P}(\theta), \quad n = 8$
+
+$\underline{y} = (y_1, y_2, y_3, y_4-y_5, y_6, y_7, y_8)$
+$\begin{matrix} 4 &amp; 1 &amp; 5 &amp; 15 &amp; 5 &amp; 5 &amp; 5 \end{matrix}$
+
+$\text{Dist. a priori: } f(\theta) = 0.2 \, \mathcal{G}_1(27, 3) + 0.8 \, \mathcal{G}_2(16, 2)$
+
+$\text{Dist. posterior: } f(\theta | \underline{y}) = 0.0638064 \, \mathcal{G}_1(67, 11) + 0.9361936 \, \mathcal{G}_2(56, 10)$
+
+```r
+&gt; poisson.gamma.mix(probs, gammapar, data)
+$probs
+  gamma.par1 gamma.par2
+0.06380634 0.93619366
+
+$gammapar
+          [,1] [,2]
+gamma.par1   67   11
+gamma.par2   56   10
+```
+
+$b.$
+$\Pr(3 \le \theta \le 6 | \underline{y}) = 0.6987234$
+
+```r
+&gt; (0.06380634 * pgamma(6, shape = 67, rate = 11) +
++  0.93619366 * pgamma(6, shape = 56, rate = 10)) -
++ (0.06380634 * pgamma(3, shape = 67, rate = 11) +
++  0.93619366 * pgamma(3, shape = 56, rate = 10))
+[1] 0.6987234
+```
+
+$c.$
+$\tilde{y} = \sum_{i=1}^{5} y_i$
+
+$\text{Dist. pred. post:}$
+$f(\tilde{y} | \underline{y}) = 0.0638064 \, \text{BN}_1\left(67, \frac{11}{5}\right) + 0.9361936 \, \text{BN}_2\left(56, \frac{10}{2}\right)$
+
+$\Pr(\tilde{y} &gt; 23 | \underline{y}) = 1 - \Pr(\tilde{y} \le 23 | \underline{y}) = 0.754865$
+
+```r
+&gt; 1 - (0.06380634 * pnbinom(23, size = 67, prob = (11/5)/(1 + 11/5)) +
++      0.93619366 * pnbinom(23, size = 56, prob = 2/(1 + 2)))
+[1] 0.754865
+```</div></div></section><section><h2>19. IMG-20261021-WA0042</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio 26: Modelo Poisson con priori de mixtura Gamma</p>
+<div class="par"><a href="fotos/IMG-20261021-WA0042.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261021-WA0042.jpg"></a>
+<div class="txt">26. El número de accidentes de tránsito semanales ocurridos en el distrito de La Molina tiene distribución de Poisson con parámetro $\theta$. Se decide utilizar a priori una mezcla de las distribuciones $\text{gamma}(8, 2)$ y $\text{gamma}(9, 3)$ considerando que la segunda distribución tiene la mitad del peso asignado a la primera distribución.
+a. Hallar la distribución posterior considerando que en una muestra de 20 semanas se observaron en total 8 accidentes. Sugerencia: usar $y \leftarrow 8$ y $t \leftarrow 20$.
+b. Calcular la probabilidad posterior que el número promedio de accidentes de tránsito en el distrito sea menor de $0.6$. Respuesta: $0.2373705$
+c. Obtener la probabilidad que en, una nueva semana, el número de accidentes de tránsito sea menor de $2$. Respuesta: $0.8301389$
+
+$y = \text{Número de accidentes de tránsito por semana}$
+
+Dist. fnd.: $y | \theta \sim \mathcal{P}(\theta)$
+$n = 20$, $\sum_{i=1}^{20} y_i = 8$
+
+Dist. a priori: $f(\theta) = \frac{2}{3} G_1(8, 2) + \frac{1}{3} G_2(9, 3)$
+
+Dist. posterior: $f(\theta | \underline{y}) = 0.3785727 \, G_1(16, 22) + 0.6214273 \, G_2(17, 23)$
+
+```R
+&gt; poisson.gamma.mix(probs, gammapar, data)
+$probs
+  gamma.par1 gamma.par2
+   0.3785727  0.6214273
+
+$gammapar
+       [,1] [,2]
+gamma.par1   16   22
+gamma.par2   17   23
+```
+
+b. $Pr(\theta \le 0.6 | \underline{y}) = 0.2373705$
+
+```R
+&gt; 0.3785727*pgamma(0.6, shape = 16, rate = 22) +
++ 0.6214273*pgamma(0.6, shape = 17, rate = 23)
+[1] 0.2373705
+```
+
+c. $\tilde{y} = \tilde{y}_i$
+
+Dist. pred. post:
+$f(\tilde{y} | \underline{y}) = 0.3785727 \, BN_1(16, 22) + 0.6214273 \, BN_2(17, 23)$
+
+$Pr(\tilde{y} &lt; 2 | \underline{y}) = Pr(\tilde{y} \le 1 | \underline{y}) = 0.8301389$
+
+```R
+&gt; 0.3785727*pnbinom(1, size = 16, prob = 22/(1 + 22)) +
++ 0.6214273*pnbinom(1, size = 17, prob = 23/(1 + 23))
+[1] 0.8301389
+```</div></div></section><section><h2>20. IMG-20261203-WA0086</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Modelo con distribución a priori Gamma Inversa y distribución posterior conjugada</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0086.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0086.jpg"></a>
+<div class="txt">b. Dist. a priori: $\theta \sim GI(\alpha, \beta)$
+
+$$f(\theta) = \frac{\beta^\alpha}{\Gamma(\alpha)} \theta^{-(\alpha+1)} \exp\left\{ -\frac{\beta}{\theta} \right\} , \quad \theta &gt; 0$$
+
+$$f(\theta) \propto \theta^{-(\alpha+1)} \exp\left\{ -\frac{\beta}{\theta} \right\}$$
+
+Dist. posterior:
+
+$$f(\theta|\underline{y}) \propto L(\theta|\underline{y}) \cdot f(\theta)$$
+
+$$\propto \theta^{-n} \exp\left\{ -\frac{\sum_{i=1}^n y_i}{\theta} \right\} \cdot \theta^{-(\alpha+1)} \exp\left\{ -\frac{\beta}{\theta} \right\}$$
+
+$$\propto \theta^{-(n+\alpha+1)} \exp\left\{ -\frac{\sum_{i=1}^n y_i + \beta}{\theta} \right\}$$
+
+$$\theta|\underline{y} \sim GI\left(\alpha_n = n+\alpha, \beta_n = \sum_{i=1}^n y_i + \beta\right)$$
+
+*(Pantalla lateral derecha)*:
+
+... y que la distr...
+a. Hallar la...
+b. Obtener...
+c. Hallar la...
+d. Sea $\tilde{w} = \dots$
+e. Sea $\tilde{z} = \dots$
+
+12. Suponga que ...</div></div></section><section><h2>21. IMG-20261203-WA0091</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Derivación de la distribución predictiva y transformación de variable a Pareto</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0091.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0091.jpg"></a>
+<div class="txt">$f(\tilde{y}|\underline{y}) = \tilde{y} \cdot \frac{B_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha_n+1)}{\left(\frac{\tilde{y}^2}{2} + B_n\right)^{\alpha_n+1}}, \quad \tilde{y} &gt; 0$
+
+$\tilde{w} = \frac{\tilde{y}^2}{2} + B_n, \quad \frac{d\tilde{w}}{d\tilde{y}} = \tilde{y}$
+
+$\tilde{w} &gt; B_n$
+
+$\sqrt{2(\tilde{w}-B_n)} = \tilde{y}$
+
+$\frac{d\tilde{y}}{d\tilde{w}} = \frac{1}{\sqrt{2(\tilde{w}-B_n)}}$
+
+$\Gamma(\alpha_n+1) = \alpha_n \Gamma(\alpha_n)$
+
+$f(\tilde{w}|\underline{y}) = \tilde{y} \cdot \frac{B_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha_n+1)}{\left(\frac{\tilde{y}^2}{2} + B_n\right)^{\alpha_n+1}} \cdot \frac{1}{\sqrt{2(\tilde{w}-B_n)}}$
+
+$= \sqrt{2(\tilde{w}-B_n)} \cdot \frac{B_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha_n+1)}{(\tilde{w})^{\alpha_n+1}} \cdot \frac{1}{\sqrt{2(\tilde{w}-B_n)}}$
+
+$\propto \frac{1}{\sqrt{2(\tilde{w}-B_n)}}$
+
+$f(\tilde{w}|\underline{y}) = \frac{B_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha_n+1)}{(\tilde{w})^{\alpha_n+1}}, \quad \tilde{w} &gt; B_n$
+
+$W|y \sim \text{Pare}(\alpha_n, B_n)$</div></div></section><section><h2>22. IMG-20261203-WA0103</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Distribución predictiva a posteriori normal</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0103.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0103.jpg"></a>
+<div class="txt">$$f(\tilde{y}|\underline{y}) \propto \exp\left\{ -\frac{1}{2(\tau_n^2 + \sigma^2)} (\tilde{y}^2 - 2\tilde{y}\mu_n) \right\} ; \quad \tilde{y} \in \mathbb{R}$$
+
+$$\tilde{y}|\underline{y} \sim \mathcal{N}(\mu_n, \tau_n^2 + \sigma^2)$$</div></div></section><section><h2>23. IMG-20261203-WA0115</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo normal con un parámetro: distribución a priori conjugada y distribución posterior</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0115.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0115.jpg"></a>
+<div class="txt">Dist. a priori conjugada: $\theta \sim N(\mu_0, \tau_0^2)$
+
+$$f(\theta) \propto \exp\left\{ -\frac{1}{2\tau_0^2} (\theta - \mu_0)^2 \right\} \quad (\theta - \mu_0)^2 = \theta^2 - 2\theta\mu_0 + \mu_0^2$$
+
+$$f(\theta) \propto \exp\left\{ -\frac{1}{2\tau_0^2} (\theta^2 - 2\theta\mu_0) \right\}$$
+
+Dist. posterior:
+
+$$f(\theta \mid \underline{y}) \propto L(\theta \mid \underline{y}) f(\theta)$$
+
+$$\propto \exp\left\{ -\frac{n}{2\sigma^2} (\theta^2 - 2\theta\bar{y}) \right\} \exp\left\{ -\frac{1}{2\tau_0^2} (\theta^2 - 2\theta\mu_0) \right\}$$</div></div></section><section><h2>24. IMG-20261203-WA0116</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Distribución predictiva a posteriori para el modelo normal</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0116.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0116.jpg"></a>
+<div class="txt">$$f(\tilde{y} | \underline{y}) = \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}\sigma} \exp\left\{-\frac{1}{2\sigma^2}(\tilde{y}-\theta)^2\right\} \frac{1}{\sqrt{2\pi}\tau_n} \exp\left\{-\frac{1}{2\tau_n^2}(\theta-\mu_n)^2\right\} d\theta$$
+
+$$= \int_{-\infty}^{\infty} \exp\left\{-\frac{1}{2\sigma^2}(\tilde{y}^2 - 2\theta\tilde{y} + \theta^2)\right\} \exp\left\{-\frac{1}{2\tau_n^2}(\theta^2 - 2\theta\mu_n + \mu_n^2)\right\} d\theta$$
+
+$$= \exp\left\{-\frac{\tilde{y}^2}{2\sigma^2}\right\} \int_{-\infty}^{\infty} \left\{ \exp\left\{-\frac{1}{2\sigma^2}(\theta^2 - 2\theta\tilde{y})\right\} \exp\left\{-\frac{1}{2\tau_n^2}(\theta^2 - 2\theta\mu_n)\right\} \right\} d\theta$$
+
+$$\exp\left\{-\frac{1}{2\sigma^2}(\theta^2 - 2\theta\tilde{y}) - \frac{1}{2\tau_n^2}(\theta^2 - 2\theta\mu_n)\right\} = \exp\left\{-\left(\frac{\tau_n^2(\theta^2 - 2\theta\tilde{y}) + \sigma^2(\theta^2 - 2\theta\mu_n)}{2\sigma^2\tau_n^2}\right)\right\}$$
+
+$$\exp\left\{-\frac{1}{2\sigma^2\tau_n^2} \left(\tau_n^2\theta^2 - 2\theta\tilde{y}\tau_n^2 + \sigma^2\theta^2 - 2\theta\mu_n\sigma^2\right)\right\} = \exp\left\{-\frac{1}{2\sigma^2\tau_n^2} \left(\theta^2(\tau_n^2+\sigma^2) - 2\theta(\tilde{y}\tau_n^2 + \mu_n\sigma^2)\right)\right\}$$
+
+$$\exp\left\{-\frac{1}{2 \frac{\sigma^2\tau_n^2}{\tau_n^2+\sigma^2}} \left(\theta^2 - 2\theta \left(\frac{\tilde{y}\tau_n^2 + \mu_n\sigma^2}{\tau_n^2+\sigma^2}\right)\right)\right\}$$</div></div></section><section><h2>25. IMG-20261203-WA0121</h2><p class="cab">CAPITULO: 1
+TIPO: ejercicio
+TITULO: Pregunta 4: Distribución predictiva para el modelo exponencial</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0121.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0121.jpg"></a>
+<div class="txt">P.4: $y|\theta \sim E(\theta)$
+
+a. $\tilde{y} = \sum_{i=1}^{m} \tilde{y}_i \quad [\text{asumiendo que son v.a.i.}] \quad \text{entonces: } \tilde{y}|\theta \sim G(m, \theta)$
+
+$f(\tilde{y}|\theta) = \frac{\theta^m}{\Gamma(m)} \tilde{y}^{m-1} \exp\{-\theta \tilde{y}\} \quad , \quad \tilde{y} &gt; 0$
+
+$f(\tilde{y}|y) = \sum_{\theta=1}^{3} f(\tilde{y}|\theta) f(\theta|y) \quad , \quad \tilde{y} &gt; 0$</div></div></section><section><h2>26. IMG-20261203-WA0122</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo normal uniaparamétrico (Caso 1: varianza conocida)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0122.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0122.jpg"></a>
+<div class="txt">Modelo normal
+
+Caso 1: $y \mid \mu \sim N(\theta, \sigma^2)$, $\sigma^2$ es parámetro conocido
+Caso 2: $y \mid \sigma^2 \sim N(\theta, \sigma^2)$, $\theta$ es parámetro conocido
+
+---
+
+Caso 1:
+
+Dist. fund. (muestreo): $y \mid \theta \sim N(\theta, \sigma^2)$
+
+$$f(y \mid \theta) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left\{-\frac{1}{2\sigma^2}(y - \theta)^2\right\}, \quad y \in \mathbb{R}$$
+
+$$\underline{y} = (y_1, y_2, \dots, y_n)$$
+
+F.V.:
+
+$$L(\theta \mid \underline{y}) \propto \exp\left\{-\frac{1}{2\sigma^2}(y_1 - \theta)^2\right\} \cdots \exp\left\{-\frac{1}{2\sigma^2}(y_n - \theta)^2\right\}$$
+
+$$\propto \exp\left\{-\frac{1}{2\sigma^2} \sum_{i=1}^{n} (y_i - \theta)^2\right\}$$</div></div></section><section><h2>27. IMG-20261203-WA0123</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Derivación de la distribución posterior normal con un parámetro</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0123.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0123.jpg"></a>
+<div class="txt">$f(\theta | \underline{y}) \propto \exp\left\{ -\frac{1}{2\sigma^2\tau_0^2} \left( n\tau_0^2\theta^2 - n\tau_0^2(2\theta\bar{y}) + \sigma^2\theta^2 - \sigma^2 2\theta\mu_0 \right) \right\}$
+
+$\propto \exp\left\{ -\frac{1}{2\sigma^2\tau_0^2} \left( \theta^2(n\tau_0^2 + \sigma^2) - 2\theta(n\tau_0^2\bar{y} + \sigma^2\mu_0) \right) \right\}$
+
+$\propto \exp\left\{ -\frac{(n\tau_0^2 + \sigma^2)}{2\sigma^2\tau_0^2} \left( \theta^2 - 2\theta \left( \frac{n\tau_0^2\bar{y} + \sigma^2\mu_0}{n\tau_0^2 + \sigma^2} \right) \right) \right\}$
+
+$\propto \exp\left\{ -\frac{1}{2 \frac{\sigma^2\tau_0^2}{n\tau_0^2 + \sigma^2}} \left( \theta^2 - 2\theta \left( \frac{n\tau_0^2\bar{y} + \sigma^2\mu_0}{n\tau_0^2 + \sigma^2} \right) \right) \right\}$
+
+$\frac{\sigma^2\tau_0^2}{n\tau_0^2 + \sigma^2} \to \tau_n^2$
+
+$\mu_n = \frac{\frac{n\tau_0^2\bar{y} + \sigma^2\mu_0}{\tau_0^2\sigma^2}}{\frac{n\tau_0^2 + \sigma^2}{\tau_0^2\sigma^2}} =$
+
+$\theta | \underline{y} \sim N(\mu_n, \tau_n^2)$</div></div></section><section><h2>28. IMG-20261203-WA0130</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo Binomial con priori Beta y distribución a posteriori</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0130.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0130.jpg"></a>
+<div class="txt">$y_i \mid \theta \sim \text{BI}(N_i, \theta), \quad f(y_i \mid \theta) = \binom{N_i}{y_i} \theta^{y_i} (1-\theta)^{N_i - y_i}$
+
+$L(\theta \mid \underset{\sim}{y}) = \binom{N_1}{y_1} \theta^{y_1} (1-\theta)^{N_1 - y_1} \cdots \binom{N_n}{y_n} \theta^{y_n} (1-\theta)^{N_n - y_n}$
+
+$L(\theta \mid \underset{\sim}{y}) \propto \theta^{\sum_{i=1}^{n} y_i} (1-\theta)^{\sum_{i=1}^{n} N_i - \sum_{i=1}^{n} y_i}$
+
+$f(\theta) \propto \theta^{\alpha - 1} (1-\theta)^{\beta - 1}$
+
+$f(\theta \mid \underset{\sim}{y}) \propto L(\theta \mid \underset{\sim}{y}) f(\theta)$
+
+$\propto \theta^{\sum_{i=1}^{n} y_i + \alpha - 1} (1-\theta)^{\sum_{i=1}^{n} (N_i - y_i) + \beta - 1}$
+
+$\theta \mid \underset{\sim}{y} \sim \text{BE}(\alpha_n, \beta_n)$</div></div></section><section><h2>29. IMG-20261203-WA0131</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejemplo 5: Distribución predictiva posterior para el modelo Poisson-Gamma</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0131.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0131.jpg"></a>
+<div class="txt">Ejemplo 5 (Ejemplo 3)
+
+Dist. muestreo: $f(y|\lambda) = \frac{\exp\{-\lambda\} \lambda^y}{y!} \quad ; \quad y = 0, 1, 2, \dots$
+
+Dist. posterior: $\lambda | \underline{y} \sim G(\alpha_n, \beta_n) \quad ; \quad \lambda &gt; 0$
+
+Dist. predictiva posterior: $\tilde{y} = \sum_{i=1}^m \tilde{y}_i$
+
+$\tilde{y} | \lambda \sim P(m\lambda)$
+
+$f(\tilde{y}|\lambda) = \frac{\exp\{-m\lambda\} (m\lambda)^{\tilde{y}}}{\tilde{y}!} \quad ; \quad \tilde{y} = 0, 1, 2, \dots$
+
+$m$ es un número entero.
+
+$f(\tilde{y} | \underline{y}) = \int_0^\infty f(\tilde{y}|\lambda) f(\lambda | \underline{y}) d\lambda$
+
+$= \int_0^\infty \frac{\exp\{-m\lambda\} (m\lambda)^{\tilde{y}}}{\tilde{y}!} \frac{(\beta_n)^{\alpha_n}}{\Gamma(\alpha_n)} \lambda^{\alpha_n - 1} \exp\{-\beta_n \lambda\} d\lambda$
+
+$= \frac{m^{\tilde{y}} (\beta_n)^{\alpha_n}}{\tilde{y}! \Gamma(\alpha_n)} \int_0^\infty \lambda^{\tilde{y} + \alpha_n - 1} \exp\{-(m + \beta_n)\lambda\} d\lambda$
+
+$f(\tilde{y} | \underline{y}) = \frac{m^{\tilde{y}} (\beta_n)^{\alpha_n}}{\tilde{y}! \Gamma(\alpha_n)} \frac{\Gamma(\tilde{y} + \alpha_n)}{(m + \beta_n)^{\tilde{y} + \alpha_n}} \quad ; \quad \tilde{y} = 0, 1, 2, \dots$
+
+$= \binom{\tilde{y} + \alpha_n - 1}{\alpha_n - 1} \frac{(\beta_n)^{\alpha_n}}{(m + \beta_n)^{\tilde{y} + \alpha_n}} m^{\tilde{y}}$</div></div></section><section><h2>30. IMG-20261203-WA0132</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo Poisson con distribución a priori Gamma (conjugada)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0132.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0132.jpg"></a>
+<div class="txt">$L(\lambda \mid \underline{y}) \propto \exp\{-n\lambda\} \lambda^{\sum_{i=1}^{n} y_i}$
+
+$\lambda \mid \underline{y} \sim G\left(\alpha_n = \sum_{i=1}^{n} y_i + \alpha, \beta_n = n + \beta\right)$
+
+Dist. a priori:
+
+$f(\lambda) = \left[\frac{\beta^{\alpha}}{\Gamma(\alpha)}\right] \lambda^{\alpha-1} \exp\{-\beta\lambda\}$
+
+*(constante)* *(Kernel)*
+
+$f(\lambda) \propto \lambda^{\alpha-1} \exp\{-\beta\lambda\}$
+
+Dist. posterior:
+
+$f(\lambda \mid \underline{y}) \propto L(\lambda \mid \underline{y}) f(\lambda)$
+
+$\propto \exp\{-n\lambda\} \lambda^{\sum_{i=1}^{n} y_i} \lambda^{\alpha-1} \exp\{-\beta\lambda\}$
+
+$f(\lambda \mid \underline{y}) \propto \lambda^{\sum_{i=1}^{n} y_i + \alpha - 1} \exp\{-(n + \beta)\lambda\}$
+
+$\underbrace{\sum_{i=1}^{n} y_i + \alpha}_{\alpha_n}$
+
+$\underbrace{n + \beta}_{\beta_n}$</div></div></section><section><h2>31. IMG-20261203-WA0133</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo Laplace y distribución posterior con priori Gamma Inversa</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0133.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0133.jpg"></a>
+<div class="txt">Dist. muestro: $f(y|\theta) = \frac{1}{2\theta} \exp\left\{-\frac{|y|}{\theta}\right\}, y \in \mathbb{R}$
+
+$$\hookrightarrow y = (y_1, y_2, \dots, y_n)$$
+
+$$L(\theta|y) = \frac{1}{2\theta} \exp\left\{-\frac{|y_1|}{\theta}\right\} \dots \frac{1}{2\theta} \exp\left\{-\frac{|y_n|}{\theta}\right\}$$
+
+$$L(\theta|y) = \frac{1}{2^n} \left(\frac{1}{\theta}\right)^n \exp\left\{-\sum_{i=1}^n \frac{|y_i|}{\theta}\right\}$$
+
+F.V $\quad L(\theta|y) \propto \left(\frac{1}{\theta}\right)^n \exp\left\{-\sum_{i=1}^n \frac{|y_i|}{\theta}\right\}$
+
+Dist. Apriori: $f(\theta) = \frac{\beta^\alpha}{\Gamma(\alpha)} \theta^{-(\alpha+1)} \exp\left\{-\frac{\beta}{\theta}\right\}, \theta &gt; 0$
+
+$$f(\theta) \propto \theta^{-(\alpha+1)} \exp\left\{-\frac{\beta}{\theta}\right\}, \theta &gt; 0$$
+
+Dist. posterior:
+
+$$f(\theta|y) \propto L(\theta|y) f(\theta)$$
+
+$$\underbrace{\theta^{-n} \exp\left\{-\sum_{i=1}^n \frac{|y_i|}{\theta}\right\} \cdot \theta^{-(\alpha+1)} \exp\left\{-\frac{\beta}{\theta}\right\}}_{\text{}}$$
+
+$$f(\theta|y) \propto \theta^{-(n+\alpha+1)} \exp\left\{-\frac{1}{\theta}\left(\sum_{i=1}^n |y_i| + \beta\right)\right\}$$
+
+$$\theta|y \sim GI\left(\alpha_n = n+\alpha, \beta_n = \sum_{i=1}^n |y_i| + \beta\right)$$
+
+$09:20 - 09:40$</div></div></section><section><h2>32. IMG-20261203-WA0134</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Distribución predictiva posterior del modelo Poisson-Gamma (Binomial Negativa)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0134.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0134.jpg"></a>
+<div class="txt">$$f(\tilde{y} | \underline{y}) = \int_{0}^{\infty} f(\tilde{y} | \lambda) f(\lambda | \underline{y}) d\lambda$$
+
+$$= \int_{0}^{\infty} \frac{\exp\{-m\lambda\} (m\lambda)^{\tilde{y}}}{\tilde{y}!} \frac{(\beta_n)^{\alpha_n}}{\Gamma(\alpha_n)} \lambda^{\alpha_n - 1} \exp\{-\beta_n \lambda\} d\lambda$$
+
+$$= \frac{m^{\tilde{y}} (\beta_n)^{\alpha_n}}{\tilde{y}! \Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha^*)}{(\beta^*)^{\alpha^*}} \int_{0}^{\infty} \frac{(\beta^*)^{\alpha^^* / (\beta^*)}}{\Gamma(\alpha^*)} \lambda^{\alpha^* - 1} \exp\{-(m + \beta_n)\lambda\} d\lambda$$
+
+*(donde la integral bajo el término unificador evalúa a 1)*
+
+$$f(\tilde{y} | \underline{y}) = \frac{m^{\tilde{y}} (\beta_n)^{\alpha_n}}{\tilde{y}! \Gamma(\alpha_n)} \cdot \frac{\Gamma(\tilde{y} + \alpha_n)}{(m + \beta_n)^{\tilde{y} + \alpha_n}} ; \quad \tilde{y} = 0, 1, 2, \dots$$
+
+$$= \binom{\tilde{y} + \alpha_n - 1}{\alpha_n - 1} \cdot \frac{(\beta_n)^{\alpha_n}}{(mCAPITULO: 1
+TIPO: teoria
+TITULO: Derivación de la distribución predictiva a posteriori (Poisson-Gamma / Binomial Negativa)
+---
+$$f(\tilde{y} | \underline{y}) = \int_{0}^{\infty} f(\tilde{y} | \lambda) f(\lambda | \underline{y}) d\lambda$$
+
+$$= \int_{0}^{\infty} \frac{\exp\{-m\lambda\} (m\lambda)^{\tilde{y}}}{\tilde{y}!} \frac{(\beta_n)^{\alpha_n}}{\Gamma(\alpha_n)} \lambda^{\alpha_n - 1} \exp\{-\beta_n \lambda\} d\lambda$$
+
+$$= \frac{m^{\tilde{y}} (\beta_n)^{\alpha_n}}{\tilde{y}! \Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha^*)}{(\beta^*)^{\alpha^*}} \int_{0}^{\infty} \frac{(\beta^*)^{\alpha^^*0}}{\Gamma(\alpha^*)} \lambda^{\alpha^* - 1} \exp\{-(m + \beta_n)\lambda\} d\lambda$$
+
+$$f(\tilde{y} | \underline{y}) = \frac{m^{\tilde{y}} (\beta_n)^{\alpha_n}}{\tilde{y}! \Gamma(\alpha_n)} \cdot \frac{\Gamma(\tilde{y} + \alpha_n)}{(m + \beta_n)^{\tilde{y} + \alpha_n}} ; \quad \tilde{y} = 0, 1, 2, \dots$$
+
+$$= \binom{\tilde{y} + \alpha_n - 1}{\alpha_n - 1} \cdot \frac{(\beta_n)^{\alpha_n}}{(m + \beta_n)^{\alpha_n}} \cdot \frac{m^{\tilde{y}}}{(m + \beta_n)^{\tilde{y}}}$$
+
+$$= \binom{\tilde{y} + \alpha_n - 1}{\alpha_n - 1} \left(\frac{\beta_n}{m + \beta_n}\right)^{\alpha_n} \left(\frac{m}{m + \beta_n}\right)^{\tilde{y}} = \binom{\tilde{y} + \alpha_n - 1}{\alpha_n - 1} \left(\frac{\frac{\beta_n}{m}}{1 + \frac{\beta_n}{m}}\right)^{\alpha_n} \left(\frac{1}{1 + \frac{\beta_n}{m}}\right)^{\tilde{y}}$$
+
+Dist. Gelman: $\theta \sim BN(\alpha, \beta)$
+
+$$f(\theta) = \binom{\theta + \alpha - 1}{\alpha - 1} \left(\frac{\beta}{\beta + 1}\right)^\alpha \left(\frac{1}{\beta + 1}\right)^\theta, \quad \theta = 0, 1, 2, \dots$$
+
+$$f(\tilde{y} | \underline{y}) = \binom{\tilde{y} + \alpha - 1}{\alpha - 1} \left(\frac{\beta}{\beta + 1}\right)^\alpha \left(\frac{1}{\beta + 1}\right)^{\tilde{y}}, \quad \tilde{y} = 0, 1, 2, \dots$$
+
+$$\binom{\tilde{y} + \alpha - 1}{\alpha - 1} = \frac{(\tilde{y} + \alpha - 1)!}{(\alpha - 1)! \tilde{y}!} = \frac{\Gamma(\tilde{y} + \alpha)}{\Gamma(\alpha) \tilde{y}!}$$
+
+$$\tilde{y} | \underline{y} \sim BN\left(\alpha_n, \frac{\beta_n}{m}\right)$$</div></div></section><section><h2>33. IMG-20261203-WA0135</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejemplo 3: Modelo de Poisson</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0135.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0135.jpg"></a>
+<div class="txt">$\theta \mid \underline{y} \sim \text{BE}\left(\alpha_n = \sum_{i=1}^n y_i + \alpha, \beta_n = n - \sum_{i=1}^n y_i + \beta\right)$
+
+$f(\theta \mid \underline{y}) = \frac{\Gamma(\alpha_n + \beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)} \theta^{\alpha_n - 1} (1-\theta)^{\beta_n - 1} \quad ; \quad 0 \le \theta \le 1$
+
+Ejemplo 3 : Modelo de Poisson
+
+Dist. muéstrica: $y \mid \lambda \sim \mathcal{P}(\lambda)$
+$\hookrightarrow \underline{y} = (y_1, y_2, \dots, y_n)$
+
+Dist. a priori: $\lambda \sim \mathcal{G}(\alpha, \beta)$
+
+Solución:
+
+Dist. muéstrica: $f(y \mid \lambda) = \frac{e^{-\lambda}\lambda^y}{y!} = \frac{\exp\{-\lambda\}\lambda^y}{y!} \quad ; \quad y = 0, 1, 2, \dots$
+$\hookrightarrow \underline{y} = (y_1, y_2, \dots, y_n)$
+
+F.V. : $L(\lambda \mid \underline{y}) = \frac{\exp\{-\lambda\}\lambda^{y_1}}{y_1!} \cdots \frac{\exp\{-\lambda\}\lambda^{y_n}}{y_n!} = \frac{\exp\{-n\lambda\}\lambda^{\sum_{i=1}^n y_i}}{\prod_{i=1}^n y_i!}$</div></div></section><section><h2>34. IMG-20261203-WA0136</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelos uniparamétricos: Beta-Binomial y Modelo de Poisson (Ejemplo 3)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0136.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0136.jpg"></a>
+<div class="txt">Dist. a priori:
+$$f(\theta) = \left\{ \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)} \right\} \theta^{\alpha-1} (1-\theta)^{\beta-1} \quad ; \quad 0 \le \theta \le 1$$
+$$\lfloor \text{constante} \rfloor \quad \lfloor \text{Estructura de la dist. Beta (Kernel)} \rfloor$$
+
+$$[f(\theta) \propto \theta^{\alpha-1} (1-\theta)^{\beta-1}]$$
+
+Dist. posterior:
+$$f(\theta|\underline{y}) \propto L(\theta|\underline{y}) f(\theta)$$
+$$\propto \theta^{\sum_{i=1}^n y_i} (1-\theta)^{n - \sum_{i=1}^n y_i} \theta^{\alpha-1} (1-\theta)^{\beta-1}$$
+$$[f(\theta|\underline{y}) \propto \theta^{\underbrace{\sum_{i=1}^n y_i + \alpha - 1}_{\alpha_n}} (1-\theta)^{\underbrace{n - \sum_{i=1}^n y_i + \beta - 1}_{\beta_n}}]$$
+
+$$\theta|\underline{y} \sim \text{BE}\left(\alpha_n = \sum_{i=1}^n y_i + \alpha, \, \beta_n = n - \sum_{i=1}^n y_i + \beta\right)$$
+
+$$f(\theta|\underline{y}) = \frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)} \theta^{\alpha_n-1} (1-\theta)^{\beta_n-1} \quad ; \quad 0 \le \theta \le 1$$
+
+Ejemplo 3: Modelo de Poisson
+
+Dist. muestral: $y|\lambda \sim P(\lambda)$
+$$\lfloor \underline{y} = (y_1, y_2, \dots, y_n) \rfloor$$
+
+Dist. a priori: $\lambda \sim G(\alpha, \beta)$
+
+Solución:
+
+Dist. muestral: 
+$$f(y|\lambda) = \frac{e^{-\lambda} \lambda^y}{y!} = \frac{\exp\{-\lambda\} \lambda^y}{y!} \quad ; \quad y = 0, 1, 2, \dots$$
+$$\lfloor \underline{y} = (y_1, y_2, \dots, y_n) \rfloor$$
+
+F.V.: 
+$$L(\lambda|\underline{y}) = \frac{\exp\{-\lambda\} \lambda^{y_1}}{y_1!} \dots \frac{\exp\{-\lambda\} \lambda^{y_n}}{y_n!} = \frac{\exp\{-n\lambda\} \lambda^{\sum_{i=1}^n y_i}}{\prod_{i=1}^n y_i!}$$</div></div></section><section><h2>35. IMG-20261203-WA0137</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo Bernoulli con priori Beta y distribución a posteriori</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0137.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0137.jpg"></a>
+<div class="txt">Dist. a priori:
+$$f(\theta) = \frac{\Gamma(\alpha + \beta)}{\Gamma(\alpha)\Gamma(\beta)} \theta^{\alpha - 1} (1 - \theta)^{\beta - 1}, \quad 0 \le \theta \le 1$$
+
+$$\left[\frac{\Gamma(\alpha + \beta)}{\Gamma(\alpha)\Gamma(\beta)}\right] \longrightarrow \text{constante}$$
+
+$$\theta^{\alpha - 1} (1 - \theta)^{\beta - 1} \longrightarrow \text{Estructura de la dist. Beta (Kernel)}$$
+
+$$f(\theta) \propto \theta^{\alpha - 1} (1 - \theta)^{\beta - 1}$$
+
+Dist. a posteriori:
+$$f(\theta | \underline{y}) \propto f(\underline{y} | \theta) f(\theta)$$
+
+$$\propto \theta^{\sum_{i=1}^n y_i} (1 - \theta)^{n - \sum_{i=1}^n y_i} \theta^{\alpha - 1} (1 - \theta)^{\beta - 1}$$
+
+$$\propto \theta^{\sum_{i=1}^n y_i + \alpha - 1} (1 - \theta)^{n - \sum_{i=1}^n y_i + \beta - 1}$$
+
+$$\theta | \underline{y} \sim Be\left(\alpha_n = \sum_{i=1}^n y_i + \alpha, \; \beta_n = n - \sum_{i=1}^n y_i + \beta\right)$$
+
+$$f(\theta | \underline{y}) = \frac{\Gamma(\alpha_n + \beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)} \theta^{\alpha_n - 1} (1 - \theta)^{\beta_n - 1}, \quad 0 \le \theta \le 1$$</div></div></section><section><h2>36. IMG-20261203-WA0138</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Introducción a la estadística bayesiana y Teorema de Bayes</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0138.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0138.jpg"></a>
+<div class="txt">$$\Pr(A_1 | B_1) = \frac{(0.82)(0.60)}{(0.82)(0.60) + (0.18)(0.40)} = 0.8723$$
+
+representación (dist. de prob) $\quad$ TEOREMA DE BAYES $\quad$ actualización (dist. de prob)
+
+Dist. exponencial:
+$$f(y | \theta) = \theta \exp\{-\theta y\}, \quad y &gt; 0$$
+$$\theta &gt; 0$$
+
+Estadística clásica: $\theta$ es una constante.
+
+Estadística Bayesiana: $\theta$ es una v.a.
+
+$$f(\theta | y) = \frac{f(y | \theta) f(\theta)}{f(y)} \leftarrow \text{cte}$$
+
+TEOREMA DE BAYES
+$$f(\theta | y) \propto f(y | \theta) f(\theta)$$
+
+$$f(\theta) \longrightarrow \text{dist. a priori}$$
+(conocimiento inicial antes de observar los datos)
+
+$+ \text{ datos} \longrightarrow \text{F.V.} \longrightarrow f(\theta | y) \text{ dist. a posteriori}$$
+(conocimiento actualizado luego de observar los datos)</div></div></section><section><h2>37. IMG-20261203-WA0139</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Teorema de Bayes y componentes de la distribución posterior</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0139.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0139.jpg"></a>
+<div class="txt">Teorema de Bayes:
+
+$P(A|B) = \frac{P(B|A) P(A)}{P(B)}$
+
+$f(\theta|y) = \frac{f(y|\theta) f(\theta)}{f(y)}$
+$\underbrace{\text{Distribución posterior}}_{\quad}$
+
+$f(y|\theta)$ Distrib. de muestreo / Distrib. fundamental
+
+$f(\theta)$ Distrib. a priori
+
+$f(y)$ Distrib. marginal. Distrib. predictiva a priori (constante para la dist. posterior)
+
+1. $f(\theta|y) \propto f(y|\theta) f(\theta)$
+$\hookrightarrow$ &quot;es proporcional&quot;
+
+2. $f(y)$
+$\underline{y} = (y_1, \dots, y_n)$
+$L(\theta|y) = \prod f(y_i|\theta)$
+
+$f(\theta|y) = L(\theta|y) f(\theta)$
+$\underbrace{\text{con constante}}_{\quad}$
+$\quad \text{adecuada}$
+
+Ejemplo 1
+Dist. muestreo $y|\theta \sim \text{Ber}(\theta)$
+Dist. a priori $\theta \sim \text{Beta}(\alpha, \beta)$
+Verosimilitud $L(\theta|y) = \theta^{\sum y_i} (1-\theta)^{n - \sum y_i}$</div></div></section><section><h2>38. IMG-20261203-WA0140</h2><p class="cab">CAPITULO: 1
+TIPO: ejercicio
+TITULO: Teorema de Bayes - Ejemplo 1 (transmisión de señales)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0140.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0140.jpg"></a>
+<div class="txt">Ejemplo 1:
+$A_0 = \text{transmisor envía } 0$
+$A_1 = \text{transmisor envía } 1$
+$B_0 = \text{receptor recibe } 0$
+$B_1 = \text{receptor recibe } 1$
+
+$T \xrightarrow{?} R_1 \rightarrow R_2 \xrightarrow{1} R$
+
+$$\begin{aligned}
+\Pr(A_0) = 0.40 &amp;\longrightarrow \Pr(B_0 \mid A_0) = 0.82 \\
+&amp;\longrightarrow \Pr(B_1 \mid A_0) = 0.18 \\
+\Pr(A_1) = 0.60 &amp;\longrightarrow \Pr(B_0 \mid A_1) = 0.18 \\
+&amp;\longrightarrow \Pr(B_1 \mid A_1) = 0.82
+\end{aligned}$$
+
+$$\Pr(A_1 \mid B_1) = \frac{\Pr(B_1 \mid A_1)\Pr(A_1)}{\Pr(B_1)}$$
+
+$I_1 = \text{relevador } 1 \text{ invierte la señal.}$
+$I_2 = \text{relevador } 2 \text{ invierte la señal.}$
+
+$T \xrightarrow{0} R_1 \rightarrow R_2 \xrightarrow{1} R$
+
+$$\begin{aligned}
+\Pr(B_1 \mid A_0) &amp;= \Pr(I_1 \cap I_2^c) + \Pr(I_1^c \cap I_2) \\
+&amp;= \Pr(I_1)\Pr(I_2^c) + \Pr(I_1^c)\Pr(I_2) \\
+&amp;= (0.1)(0.9) + (0.9)(0.1) = 0.18
+\end{aligned}$$</div></div></section><section><h2>39. IMG-20261203-WA0141</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Introducción al Teorema de Bayes y distribución exponencial</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0141.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0141.jpg"></a>
+<div class="txt">$$Pr(A_1 | B_1) = \frac{(0.82)(0.60)}{(0.82)(0.60) + (0.18)(0.40)} = 0.8723$$
+
+representación (dist. de prob.) $\rightarrow$ TEOREMA DE BAYES $\rightarrow$ actualización (dist. de prob.)
+
+Dist. exponencial:
+
+$$f(y | \theta) = \theta \exp\{-\theta y\}, \quad y &gt; 0, \quad \theta &gt; 0$$
+
+Estadística clásica: $\theta$ es una constante.
+
+Estadística Bayesiana: $\theta$ es una v.a.
+
+$$f(\theta) \xrightarrow{\text{dist. a priori (conocimiento inicial antes de observar los datos)}} \text{datos} \xrightarrow{f(\theta | y) \text{ (conocimiento actualizado luego de observar los datos)}} [ilegible]$$
+
+$$f(\theta | y) = \frac{f(y | \theta) f(\theta)}{f(y)}$$
+
+TEOREMA DE BAYES</div></div></section><section><h2>40. IMG-20261203-WA0142</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo Beta-Binomial (P. 15)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0142.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0142.jpg"></a>
+<div class="txt">PD 1
+P. 15
+
+$f(y_i \mid \theta) = C_{y_i}^{N_i} \theta^{y_i} (1-\theta)^{N_i - y_i}, \quad y_i = 0, 1, 2, \dots, N_i$
+
+$L(\theta \mid \underline{y}) = C_{y_1}^{N_1} \theta^{y_1} (1-\theta)^{N_1 - y_1} \cdot \dots \cdot C_{y_n}^{N_n} \theta^{y_n} (1-\theta)^{N_n - y_n}$
+
+$L(\theta \mid \underline{y}) \propto \theta^{\sum_{i=1}^n y_i} (1-\theta)^{\sum_{i=1}^n (N_i - y_i)}$
+
+$\theta \mid \underline{y} \sim \text{Be}\left(\alpha_n = \alpha + \sum_{i=1}^n y_i, \beta_n = \beta + \sum_{i=1}^n (N_i - y_i)\right)$</div></div></section><section><h2>41. IMG-20261203-WA0143</h2><p class="cab">CAPITULO: 1
+TIPO: ejercicio
+TITULO: Ejercicio 14: distribución predictiva posterior para la suma y media en modelo normal</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0143.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0143.jpg"></a>
+<div class="txt">14. Suponga que $y = (y_1, \cdots, y_n)$ es una muestra aleatoria de la distribución $\text{normal}(\theta, \sigma^2)$, [ilegible] es un valor conocido, y que $\theta \sim \mathcal{N}(\mu_0, \tau_0^2)$.
+a. Hallar la distribución predictiva posterior para la suma en una muestra de $m$ observaciones.
+&lt;u&gt;Respuesta&lt;/u&gt;: $\mathcal{N}(m\mu_n, m^2\tau_n^2 + m\sigma^2)$.
+b. Hallar la distribución predictiva posterior para la media en una muestra de $m$ observaciones.
+&lt;u&gt;Respuesta&lt;/u&gt;: $\mathcal{N}\left(\mu_n, \tau_n^2 + \frac{\sigma^2}{m}\right)$.</div></div></section><section><h2>42. IMG-20261203-WA0146</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicios de modelos de un parámetro (Problemas 2 y 3)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0146.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0146.jpg"></a>
+<div class="txt">## P.2
+
+a. <b>Dist. fund:</b> $f(y \mid \sigma) = \sqrt{\frac{\sigma}{2\pi}} \frac{\exp\left\{-\frac{\sigma}{2(y-2)}\right\}}{(y-2)^{3/2}} \; ; y &gt; 2$
+
+<b>F.V.:</b> $f(\sigma \mid \underline{y}) \propto \sigma^{\frac{n}{2}} \exp\left\{ -\frac{\sigma}{2} \sum_{i=1}^n \frac{1}{y_i-2} \right\}$
+
+<b>Dist. a priori:</b> $f(\sigma) \propto \sigma^{\alpha-1} \exp\{-\beta \sigma\}$
+
+<b>Dist. posterior:</b> $\sigma \mid \underline{y} \sim \mathcal{G}\left(\alpha_n = \frac{n}{2}+\alpha, \beta_n = \beta + \frac{1}{2} \sum_{i=1}^n \frac{1}{y_i-2}\right)$
+
+---
+
+## P.3
+
+$y = \text{Condición sobre la muestra de agua}$
+
+$y = \begin{cases} 1 &amp; \text{presenta concentración superior al límite} \\ 0 &amp; \text{caso contrario} \end{cases}$
+
+<b>Dist. fund:</b> $y \mid \theta \sim \mathcal{B}(\theta)$
+
+$n = 60, \quad \sum_{i=1}^{60} y_i = 18$
+
+<b>Dist. a priori:</b> $\theta \sim \mathcal{BE}(\alpha=6, \beta=14)$
+
+<b>Dist. posterior:</b> 
+$\theta \mid \underline{y} \sim \mathcal{BE}(\alpha_{60} = 24, \beta_{60} = 56)$
+
+b. $\tilde{y} = \sum_{i=1}^8 \tilde{y}_i$
+
+<b>Dist. predictiva posterior:</b>
+$\tilde{y} \mid \underline{y} \sim \mathcal{BB}(m=8, \alpha_{60}, \beta_{60})$
+
+$\Pr(\tilde{y}=2 \mid \underline{y}) = 0.2430098612$
+
+---
+
+## Pantalla (Proyección)
+
+14. Suponga que $y = \dots$ es un valor cono...
+    a. Hallar la di... Respuesta: ...
+    b. Hallar la di... Respuesta: ...
+
+15. Suponga que $y = \dots$ es un valor cono...
+    a. Hallar la d... Respuesta: ...
+    b. Hallar la ... Respuesta: ...
+
+16. Hallar las distribuciones...
+    a. $y \mid \theta \sim \mathcal{B}(\theta)$
+    b. $y \mid \theta \sim \mathcal{P}(\theta)$
+    c. $y \mid \mu \sim \mathcal{N}(\mu, \sigma^2)$
+    d. $y \mid \sigma^2 \sim \mathcal{N}(\mu, \sigma^2)$
+    e. $y \mid \lambda \sim \mathcal{E}(\lambda)$</div></div></section><section><h2>43. IMG-20261203-WA0147</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Problema 1 sobre modelo de mezcla y probabilidad a posteriori</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0147.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0147.jpg"></a>
+<div class="txt">P.1.
+
+a. 
+$$f(y) = \frac{0.5}{\sqrt{\pi}} \frac{\exp\left\{-\frac{1}{y-2}\right\}}{(y-2)^{3/2}} + \frac{0.3}{\sqrt{\pi}} \frac{\exp\left\{-\frac{1}{y-4}\right\}}{(y-4)^{3/2}} + \frac{0.2}{\sqrt{\pi}} \frac{\exp\left\{-\frac{1}{y-6}\right\}}{(y-6)^{3/2}}$$
+$$\underbrace{\hspace{4.5cm}}_{f_1(y)} \underbrace{\hspace{4.5cm}}_{f_2(y)} \underbrace{\hspace{4.5cm}}_{f_3(y)}$$
+
+b.
+$$f(\mu|y) = \begin{cases} 
+\frac{f_1(y)}{f(y)} &amp; \mu=2 \\ 
+\frac{f_2(y)}{f(y)} &amp; \mu=4 \\ 
+\frac{f_3(y)}{f(y)} &amp; \mu=6 
+\end{cases}$$
+
+c.
+$$\Pr(\mu=4|y=8) = 0.2894708$$</div></div></section><section><h2>44. IMG-20261203-WA0148</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio 15 y 16: Distribución predictiva posterior y priori de Jeffreys</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0148.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0148.jpg"></a>
+<div class="txt">Respuesta: $\mathcal{N}\left(\mu_n, \tau_n + \frac{\sigma^2}{m}\right)$.
+
+15. Suponga que $y = (y_1, \cdots, y_n)$ es una muestra aleatoria de la distribución $\text{normal}(\theta, \sigma^2)$, donde $\theta$ es un valor conocido, y que $\sigma^2 \sim \chi^2 \text{ inversa escalada}(\nu_0, \sigma_0^2)$.
+   a. Hallar la distribución predictiva posterior para una nueva observación. Respuesta: $\mathcal{T}_{\nu_n}(\theta, \sigma_n^2)$.
+   b. Hallar la distribución predictiva posterior para la suma en una muestra de $m$ nuevas observaciones. Respuesta: $\mathcal{T}_{\nu_n}(m\theta, m\sigma_n^2)$.
+16. Hallar la distribución a priori no informativa de Jeffreys para el parámetro de las siguientes distribuciones:
+[ilegible]</div></div></section><section><h2>45. IMG-20261203-WA0150</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio P4: Modelo normal con varianza conocida, distribución a priori normal y predictiva posterior</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0150.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0150.jpg"></a>
+<div class="txt">P4
+
+a) $y = \text{Peso de las bolsas de arroz (gramos)}$
+
+$\text{Dist. fmd:} \quad y \mid \theta \sim N(\theta, \sigma^2 = 10^2)$  
+$\hookrightarrow n = 10, \quad \underline{y} = (y_1, y_2, \dots, y_{10})$
+
+$\text{Dist. a priori:} \quad \theta \sim N(\mu_0 = 1000, \tau_0^2 = 10^2)$
+
+$\text{Dist. posterior:} \quad \theta \mid \underline{y} \sim N(\mu_{10} = 1006.182, \tau_{10}^2 = 9.090909)$
+
+b) $\Pr(\theta &lt; 1008 \mid \underline{y}) = 0.7267532$
+
+c) $\tilde{y} = \sum_{i=1}^5 \tilde{y}_i \quad \text{Dist. pred. posterior: } \tilde{y} \mid \underline{y} \sim N(5\mu_{10}, 25\tau_{10}^2 + 5(100))$
+
+$\Pr\left(\frac{1}{5} \sum_{i=1}^5 \tilde{y}_i &gt; 1005 \mid \underline{y}\right) = \Pr\left(\sum_{i=1}^5 \tilde{y}_i &gt; 5025 \mid \underline{y}\right) = 1 - \Pr(\tilde{y} \le 5025 \mid \underline{y})$
+
+$= 0.5867197$</div></div></section><section><h2>46. IMG-20261203-WA0165</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Mixtura de distribuciones a priori y distribución predictiva (ejercicio 3)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0165.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0165.jpg"></a>
+<div class="txt">3 $\tilde{y} = \sum_{i=1}^{5} \tilde{y}_i$
+
+Dist. predictiva posterior:
+
+$\tilde{y} \mid \underline{y} \sim BB(m=5, \alpha_{15} = 9.5, \beta_{15} = 6.5)$
+
+$\Pr(\tilde{y} = 2 \mid \underline{y}) = 0.222168$
+
+Mixtura de dist. a priori:
+
+Dist. fund.: $y \mid \theta \sim B(\theta)$
+
+$\theta \sim Be(\alpha, \beta)$
+
+$0 &lt; \theta &lt; 1$
+
+[Gráficos de funciones de densidad a priori]
+
+$f(\theta) = w_1 Be_1(\alpha_1, \beta_1) + w_2 Be_2(\alpha_2, \beta_2)$
+
+$w_1 + w_2 = 1$
+
+$w_1 &gt; 0$
+
+$w_2 &gt; 0$</div></div></section><section><h2>47. IMG-20261203-WA0167</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Mixtura de distribuciones a priori y Ejemplo 11</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0167.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0167.jpg"></a>
+<div class="txt">Dist fnd : $f(y | \theta)$
+$\hookrightarrow \underline{y} = (y_1, y_2, \dots, y_n) \to \text{f.v.}$
+
+Dist a priori
+
+$f_1(\theta) \to \text{f.v.} \longrightarrow f_1(\theta | \underline{y})$
+
+$f_2(\theta) \to \text{f.v.} \longrightarrow f_2(\theta | \underline{y})$
+
+$\vdots$
+
+$f_K(\theta) \to \text{f.v.} \longrightarrow f_K(\theta | \underline{y})$
+
+Mixtura de dist a priori
+
+$$f(\theta) = \omega_1 f_1(\theta) + \omega_2 f_2(\theta) + \dots + \omega_K f_K(\theta)$$
+
+Ejemplo 11
+
+$y = \text{Condición del paciente que recibió el tratamiento}$
+
+$$y = \begin{cases} 1 &amp; \text{sobrevive más de } 6 \text{ meses} \\ 0 &amp; \text{caso contrario} \end{cases}$$
+
+1. Dist a priori N.I.J.
+
+$$f(\theta) \propto \theta^{-\frac{1}{2}} (1-\theta)^{-\frac{1}{2}}, \quad 0 &lt; \theta &lt; 1$$
+
+$$\theta \sim \text{Be}\left(\alpha = \frac{1}{2}, \beta = \frac{1}{2}\right)$$
+
+2. $n = 15, \quad \sum_{i=1}^{15} y_i = 9$
+
+Dist posterior: $\theta | \underline{y} \sim \text{Be}\left(\alpha_{15} = 9.5, \beta_{15} = 6.5\right)$</div></div></section><section><h2>48. IMG-20261203-WA0171</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejemplo 12. Moneda con imperfecciones</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0171.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0171.jpg"></a>
+<div class="txt">Ejemplo 12. Moneda con imperfecciones
+
+- Suponga que una moneda se hace girar sobre una mesa y sea $\theta$ la probabilidad de que aparezca cara.
+- Dadas las posibles imperfecciones en el borde de la moneda, se podría pensar que $\theta$ es aproximadamente 0.3 ó 0.7.
+- Se considera la siguiente distribución a priori:
+  $$f(\theta) = \frac{1}{4} \mathcal{B}e_1(6, 14) + \frac{3}{4} \mathcal{B}e_2(7, 3)$$
+
+1. Hallar la distribución posterior asumiendo que en diez lanzamientos de la moneda se observaron 4 caras y 6 sellos.
+2. Calcular la probabilidad que $\theta$ se encuentre entre 0.3 y 0.7.</div></div></section><section><h2>49. IMG-20261203-WA0177</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Principio de invarianza de Jeffreys y ejercicio de distribución exponencial con priori Gamma</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0177.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0177.jpg"></a>
+<div class="txt">### Principio de invarianza de Jeffreys
+
+- El principio considera que cualquier regla para determinar una distribución a priori debe conducir a un resultado equivalente si se aplica al parámetro transformado.
+- La distribución a priori no informativa de Jeffreys es:
+
+$$f(\theta) \propto [J(\theta)]^{1/2}$$
+
+donde $J(\theta)$ es la información de Fisher.
+
+$$J(\theta) = E\left[ \left( \frac{d}{d\theta} \log f(y|\theta) \right)^2 \middle| \theta \right] = -E\left[ \left( \frac{d^2}{d\theta^2} \log f(y|\theta) \right) \middle| \theta \right]$$
+
+---
+
+### Ejercicio
+
+Suponga que $y|\theta \sim E(\theta)$ y que la dist a priori es $G(\alpha, \beta)$. Se observa que $y \ge 100$. Halle la dist posterior $\theta | y \ge 100$. ¿Cuál es la media y la varianza posterior?
+
+<b>Solución:</b>
+
+$$f(\theta | y \ge 100) \propto f(y \ge 100|\theta) f(\theta)$$
+
+$$\propto \exp\{-\theta 100\} \theta^{\alpha-1} \exp\{-\beta \theta\}$$
+
+$$\propto \theta^{\alpha-1} \exp\{-(100+\beta)\theta\}$$
+
+$$\theta | y \ge 100 \sim G(\alpha, 100+\beta)$$
+
+$$E[\theta | y \ge 100] = \frac{\alpha}{100+\beta}$$
+
+$$Var[\theta | y \ge 100] = \frac{\alpha}{(100+\beta)^2}$$</div></div></section><section><h2>50. IMG-20261203-WA0179</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Modelo exponencial con distribución a priori Gamma y condicionamiento</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0179.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0179.jpg"></a>
+<div class="txt">## Ejercicio: Supuesto de modelo exponencial
+
+Suponga que $y|\theta \sim \text{Exp}(\theta)$ y que la distribución a priori es $\theta \sim \text{G}(\alpha, \beta)$. Se observa que $y^* \ge 100$. Hallar la distribución posterior $\theta | y^* \ge 100$. ¿Cuál es la media y la varianza posterior?
+
+### Solución
+
+$$f(\theta | y^* \ge 100) \propto f(y^* \ge 100 | \theta) f(\theta)$$
+
+$$\propto \exp\{-100\theta\} \cdot \theta^{\alpha-1} \exp\{-\beta\theta\}$$
+
+$$\propto \theta^{\alpha-1} \exp\{-(100CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio de modelo exponencial con distribución a priori Gamma y condicionamiento
+---
+### Ejercicio en pizarra
+
+Suponga que $y|\theta \sim E(\theta)$ y que la distribución a priori es $\theta \sim G(\alpha, \beta)$. Se observa que $y^* \ge 100$. Hallar la distribución posterior $\theta | y^* \ge 100$. ¿Cuál es la media y la varianza posterior?
+
+<b>Solución:</b>
+
+$$f(\theta | y^* \ge 100) \propto f(y^* \ge 100 | \theta) f(\theta)$$
+
+$$\propto \exp\{-100\theta\} \cdot \theta^{\alpha-1} \exp\{-\beta \theta\}$$
+
+$$\propto \theta^{\alpha-1} \exp\{-(100+\beta)\theta\}$$
+
+$$\theta | y^* \geCAPITULO: 2
+TIPO: ejercicio
+TITULO: Modelo exponencial con priori Gamma y condicionamiento
+---
+En la pantalla (proyector) se observa parte de la teoría sobre el principio de invarianza y la priori de Jeffreys:
+$$J(\theta) = E \left[ \left( \frac{d}{d\theta} \dots \right)^2 \right]$$
+
+En la pizarra se desarrollan los siguientes conceptos y ejercicios:
+
+### Distribución exponencial y su acumulada
+$$f(y|\theta) = \theta \exp(-\theta y), \quad y &gt; 0$$
+
+$$F(y|\theta) = 1 - \exp(-\theta y), \quad y &gt; 0$$
+
+$$F^*(y^*|\theta) = f(y \le y^*|\theta) = P(y \le y^*|\theta) = 1 - \exp(-\theta y^*)$$
+
+---
+
+### Ejercicio
+
+Suponga que $y|\theta \sim \text{E}(\theta)$ y que la distribución a priori es $\text{G}(\alpha, \beta)$. Se observa que $y^* \ge 100$. Hallar la distribución posterior $\theta | y^* \ge 100$. ¿Cuál es la media y la varianza posterior?
+
+<b>Solución:</b>
+
+$$f(\theta | y^* \ge 100) \propto f(y^* \ge 100 | \theta) f(\theta)$$
+
+$$\propto \exp(-100\theta) \cdot \theta^{\alpha-1} \exp(-\beta\theta)$$
+
+$$\propto \theta^{\alpha-1} \exp(-(100+\beta)\theta)$$
+
+Por lo tanto:
+$$\theta | y^* \ge 100 \sim \text{G}(\alpha, 100+\beta)$$
+
+La media posterior es:
+$$E[\theta | y^* \ge 100] = \frac{\alpha}{100+\beta}$$
+
+La varianza posterior es:
+$$\text{Var}[\theta | y^* \ge 100] = \frac{\alpha}{(100+\beta)^2}$$</div></div></section><section><h2>51. IMG-20261203-WA0181</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio b: Media y varianza posterior dado $y^* = 100$</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0181.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0181.jpg"></a>
+<div class="txt">b. Suponga que en lugar de $y^* \ge 100$ se observa $y^* = 100$. ¿Cuál es ahora la media y la varianza posterior para $\theta$?
+
+Solución:
+
+$f(\theta | y^* = 100) \propto f(y^* = 100 | \theta) f(\theta)$
+
+$\propto \theta \exp\{-100\theta\} \cdot \theta^{\alpha-1} \exp\{-\beta\theta\}$
+
+$= \theta^{(\alpha+1)-1} \exp\{-(100+\beta)\theta\}$
+
+$\theta | y^* = 100 \sim G(\alpha+1, 100+\beta)$
+
+$E[\theta | y^* = 100] = \frac{\alpha+1}{100+\beta}$
+
+$\operatorname{Var}[\theta | y^* = 100] = \frac{\alpha+1}{(100+\beta)^2}$</div></div></section><section><h2>52. IMG-20261203-WA0183</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelos multiparamétricos: distribución conjunta y marginal a posteriori</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0183.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0183.jpg"></a>
+<div class="txt">Jeffreys
+[ilegible] Hallar la dis[ilegible] a $\theta = (\mu, \sigma^2)$.
+$\pi_1, \pi_2, \pi_3$). Ha[ilegible] e Jeffreys para[ilegible]
+
+Modelos multiparamétricos
+
+$f(\underline{y} | \theta_1, \theta_2, \theta_3)$ objetivo $\theta_1, \theta_2$
+
+Dist. fund. : $y | \theta_1, \theta_2, \theta_3 = y | \underline{\theta}$
+$\hookrightarrow \underline{y} = (y_1, y_2, \dots, y_n)$
+
+Dist. a priori : $\underline{\theta} = (\theta_1, \theta_2, \theta_3) \sim$ vector aleatorio para v.a.c.
+$f(\underline{\theta}) = f(\theta_1, \theta_2, \theta_3)$
+
+Dist. post. conjunta : $f(\underline{\theta} | \underline{y}) = f(\theta_1, \theta_2, \theta_3 | \underline{y})$
+
+Dist. post. marginal : $f(\theta_1 | \underline{y}) = \iint_{\theta_2 \theta_3} f(\theta_1, \theta_2, \theta_3 | \underline{y}) d\theta_3 d\theta_2$
+
+$f(\theta_1, \theta_2 | \underline{y}) = \int_{\theta_3} f(\theta_1, \theta_2, \theta_3 | \underline{y}) d\theta_3$</div></div></section><section><h2>53. IMG-20261203-WA0184</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Ejemplo de cálculo de la matriz de información de Fisher para el modelo normal con media y varianza desconocidas</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0184.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0184.jpg"></a>
+<div class="txt">Ejemplo:
+
+$y \mid \underline{\theta} \sim N(\mu, \sigma^2), \quad \underline{\theta} = (\mu, \sigma^2), \quad \phi = \sigma^2$
+
+$$J(\underline{\theta}) = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix}$$
+
+$$f(y \mid \underline{\theta}) = \frac{1}{\sqrt{2\pi}\phi^{1/2}} \exp\left\{ -\frac{1}{2\phi} (y - \mu)^2 \right\} \; ; \; y \in \mathbb{R}$$
+
+$$\log f(y \mid \underline{\theta}) \propto -\frac{1}{2} \log \phi - \frac{1}{2\phi} (y - \mu)^2$$
+
+$J_{11}:$
+$$\frac{\partial \log f}{\partial \mu} = \frac{y - \mu}{\phi}$$
+
+$$\frac{\partial^2 \log f}{\partial \mu^2} = -\frac{1}{\phi}$$
+
+$$J_{11} = -\mathbb{E}_y \left[ -\frac{1}{\phi} \mid \underline{\theta} \right] = \frac{1}{\phi}$$
+
+$J_{22}:$
+$$\frac{\partial \log f}{\partial \phi} = -\frac{1}{2\phi} + \frac{(y - \mu)^2}{2\phi^2}$$
+
+$$\frac{\partial^2 \log f}{\partial \phi^2} = \frac{1}{2\phi^2} - \frac{(y - \mu)^2}{\phi^3}$$
+
+$$J_{22} = -\mathbb{E}_y \left[ \frac{1}{2\phi^2} - \frac{(y - \mu)^2}{\phi^3} \mid \underline{\theta} \right] = -\frac{1}{2\phi^2} + \mathbb{E}_y \left[ \frac{(y - \mu)^2}{\phi^3} \mid \underline{\theta} \right]$$
+
+$$= -\frac{1}{2\phi^2} + \frac{1}{\phi^3} \operatorname{Var}_y[y \mid \underline{\theta}]$$
+
+$$= -\frac{1}{2\phi^2} + \frac{\phi}{\phi^3} = -\frac{1}{2\phi^2} + \frac{1}{\phi^2} = \frac{1}{2\phi^2}$$</div></div></section><section><h2>54. IMG-20261203-WA0186</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Priori de Jeffreys multiparamétrica para la normal con media y varianza desconocidas</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0186.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0186.jpg"></a>
+<div class="txt">Modelos multiparamétricos
+
+$$J_{12} = \frac{\partial \ln f}{\partial \mu} = \frac{y - \mu}{\phi}$$
+
+$$\frac{\partial^2 \ln f}{\partial \mu \partial \phi} = -\frac{y - \mu}{\phi^2}$$
+
+$$J_{12} = -E_y \left[ -\frac{y - \mu}{\phi^2} \mid \underline{\theta} \right] = \frac{1}{\phi^2} E_y [y - \mu \mid \underline{\theta}] = 0$$
+
+$$J(\underline{\theta}) = \begin{bmatrix} \frac{1}{\phi} &amp; 0 \\ 0 &amp; 2\phi^2 \end{bmatrix}$$
+
+$$\det(J(\underline{\theta})) = \frac{1}{2\phi^3} \quad \text{entonces} \quad f(\underline{\theta}) \propto \left| \frac{1}{2\phi^3} \right|^{\frac{1}{2}}$$
+
+$$f(\underline{\theta}) \propto \phi^{-\frac{3}{2}}$$
+
+$$f(\underline{\theta}) \propto (\sigma^2)^{-\frac{3}{2}}$$
+
+$$\text{Finalmente: } f(\underline{\theta}) = f(\mu, \sigma^2) \propto \sigma^{-3}, \quad \mu \in \mathbb{R}, \sigma &gt; 0$$</div></div></section><section><h2>55. IMG-20261203-WA0187</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Ejemplo 14: Modelo multinomial</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0187.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0187.jpg"></a>
+<div class="txt">Ejemplo 14. Modelo multinomial
+
+$$\underline{y} \mid \underline{\pi} \sim \mathcal{M}(n, \underline{\pi}), \quad \underline{\pi} = (\pi_1, \pi_2, \pi_3), \quad \underline{y} = (y_1, y_2, y_3)$$
+
+$$f(y_1, y_2, y_3 \mid \underline{\pi}) = \frac{n!}{y_1! y_2! y_3!} \pi_1^{y_1} \pi_2^{y_2} \pi_3^{y_3}$$
+
+$$0 \le \pi_i \le 1, \quad i=1, 2, 3$$
+$$\pi_1 + \pi_2 + \pi_3 = 1$$
+$$0 \le y_i \le n, \quad i=1, 2, 3$$
+$$y_1 + y_2 + y_3 = n$$
+
+$$\log f \propto y_1 \log \pi_1 + y_2 \log \pi_2 + y_3 \log \pi_3$$
+
+$$y_i \mid \underline{\pi} \sim \mathcal{BI}(n, \pi_i), \quad i=1, 2, 3$$
+
+---
+
+$$J_{11}: \quad \frac{\partial \log f}{\partial \pi_1} = \frac{y_1}{\pi_1}$$
+
+$$\frac{\partial^2 \log f}{\partial \pi_1^2} = -\frac{y_1}{\pi_1^2}$$
+
+$$J_{11} = -E\left[-\frac{y_1}{\pi_1^2} \mid \underline{\pi}\right] = \frac{1}{\pi_1^2} E[y_1 \mid \underline{\pi}] = \frac{1}{\pi_1^2} \cdot n \pi_1 = \frac{n}{\pi_1}$$
+
+---
+
+$$J_{12}: \quad \frac{\partial \log f}{\partial \pi_1} = \frac{y_1}{\pi_1}$$
+
+$$\frac{\partial^2 \log f}{\partial \pi_1 \partial \pi_2} = 0$$
+
+$$J_{12} = -E[0 \mid \underline{\pi}] = 0$$
+
+---
+
+$$J_{22} = \frac{n}{\pi_2}$$
+
+$$J_{33} = \frac{n}{\pi_3}$$
+
+$$J_{13} = J_{23} = J_{21} = J_{31} = J_{32} = 0$$
+
+---
+
+### Pantalla (PDF: Distribuciones Gelman.pdf)
+
+<b>Density function</b>
+
+$$p(\theta) = \frac{1}{\theta!} \lambda^\theta \exp(-\lambda), \quad \theta = 0, 1, 2, \dots$$
+
+$$p(\theta) = \binom{n}{\theta} p^\theta (1-p)^{n-\theta}, \quad \theta = 0, 1, 2, \dots, n$$
+
+$$p(\theta) = \binom{n}{\theta_1 \theta_2 \dots \theta_k} p_1^{\theta_1} \dots p_k^{\theta_k}, \quad \theta_j = 0, 1, 2, \dots, n; \; \sum_{j=1}^k \theta_j = n$$
+
+$$p(\theta) = \binom{\theta + a - 1}{a - 1} \left(\frac{\beta}{\beta + 1}\right)^\alpha \left(\frac{1}{\beta + 1}\right)^\theta, \quad \theta = 0, 1, 2, \dots$$</div></div></section><section><h2>56. IMG-20261203-WA0190</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelos multiparamétricos: Priori de Jeffreys para la distribución multinomial</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0190.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0190.jpg"></a>
+<div class="txt">eys para el vector de parámetros de las
+
+$\beta^{-1}$
+
+I
+
+ys para el vector de parámetros de las
+
+$- 1)^{\frac{1}{2}} \beta^{-1}$
+
+siendo $y|\mu, \sigma^2 \sim \text{lognormal}(\mu, \sigma^2)$, $\sigma^{-3}$
+
+s sedimentos glaciales. Uno de los
+os involucra la medición del cloro
+taron la cantidad de cloro en varios
+
+---
+
+Modelos multiparamétricos
+
+$$J(\pi) = \begin{pmatrix} \frac{n}{\pi_1} &amp; 0 &amp; 0 \\ 0 &amp; \frac{n}{\pi_2} &amp; 0 \\ 0 &amp; 0 &amp; \frac{n}{\pi_3} \end{pmatrix}$$
+
+$$\det(J(\pi)) = \frac{n^3}{\pi_1 \pi_2 \pi_3}$$
+
+da dist. a priori no inf. de Jeffreys
+
+$$f(\pi) \propto \left| \frac{n^3}{\pi_1 \pi_2 \pi_3} \right|^{\frac{1}{2}}$$
+
+$$f(\pi) \propto \pi_1^{-\frac{1}{2}} \pi_2^{-\frac{1}{2}} \pi_3^{-\frac{1}{2}}, \quad 0 \le \pi_i \le 1, \quad i=1,2,3, \quad \pi_1 + \pi_2 + \pi_3 = 1$$
+
+$$f(\pi) \propto \pi_1^{-\frac{1}{2}} \pi_2^{-\frac{1}{2}} (1 - \pi_1 - \pi_2)^{-\frac{1}{2}}$$</div></div></section><section><h2>57. IMG-20261203-WA0192</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelo normal con media y varianza desconocidas - Caso 1: Priori no informativa y verosimilitud</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0192.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0192.jpg"></a>
+<div class="txt">Modelo normal
+
+Caso 1 · Dist a priori no informativa
+
+Dist fnd: $y \mid \mu, \sigma^2 \sim N(\mu, \sigma^2)$
+$\to \underline{y} = (y_1, y_2, \dots, y_n)$
+
+F. V.
+$$L(\mu, \sigma^2 \mid \underline{y}) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left\{-\frac{1}{2\sigma^2}(y_1-\mu)^2\right\} \dots \frac{1}{\sqrt{2\pi}\sigma} \exp\left\{-\frac{1}{2\sigma^2}(y_n-\mu)^2\right\}$$
+
+$$\propto \sigma^{-n} \exp\left\{-\frac{1}{2\sigma^2} \sum_{i=1}^n (y_i - \mu)^2\right\}$$
+
+$$\sum_{i=1}^n (y_i - \mu)^2 = \sum_{i=1}^n ((y_i - \bar{y}) - (\mu - \bar{y}))^2 = \sum_{i=1}^n \left[(y_i - \bar{y})^2 - 2(y_i - \bar{y})(\mu - \bar{y}) + (\mu - \bar{y})^2\right]$$
+
+$$= \sum_{i=1}^n (y_i - \bar{y})^2 - 2(\mu - \bar{y}) \sum_{i=1}^n (y_i - \bar{y}) + n(\mu - \bar{y})^2$$
+
+$$= (n-1)s^2 + n(\mu - \bar{y})^2$$
+
+entonces $L(\mu, \sigma^2 \mid \underline{y}) \propto \sigma^{-n} \exp\left\{-\frac{1}{2\sigma^2} \left[(n-1)s^2 + n(\mu - \bar{y})^2\right]\right\}$</div></div></section><section><h2>58. IMG-20261203-WA0194</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelo normal con media y varianza desconocidas: distribución posterior y condicionales</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0194.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0194.jpg"></a>
+<div class="txt">$$\text{Dist. a priori} \quad f(\mu, \sigma^2) \propto \sigma^{-2}$$
+
+$$\text{Dist. posterior}$$
+
+$$f(\mu, \sigma^2 | \underline{y}) \propto L(\mu, \sigma^2 | \underline{y}) f(\mu, \sigma^2)$$
+
+$$\propto \sigma^{-n-2} \exp\left\{ -\frac{1}{2\sigma^2} \left[ (n-1)s^2 + n(\mu - \bar{y})^2 \right] \right\}$$
+
+$$\propto \sigma^{-n-2} \exp\left\{ -\frac{(n-1)s^2}{2\sigma^2} \right\} \exp\left\{ -\frac{n(\mu - \bar{y})^2}{2\sigma^2} \right\}$$
+
+$$\text{OBJETIVO: } f(\mu, \sigma^2 | \underline{y}) \searrow \begin{cases} f(\mu | \underline{y}) \\ f(\sigma^2 | \underline{y}) \end{cases}$$
+
+$$-\left(\frac{n-1}{2} + 1\right) = -\left(\frac{n+1}{2}\right) = \sigma^{-(n+1)}$$
+
+$$f(\mu, \sigma^2 | \underline{y}) \propto (\sigma^2)^{-\frac{1}{2}} \exp\left\{ -\frac{n(\mu - \bar{y})^2}{2\sigma^2} \right\} \cdot (\sigma^2)^{-\left(\frac{n-1}{2} + 1\right)} \exp\left\{ -\frac{(n-1)s^2}{2\sigma^2} \right\}$$
+
+$$\underbrace{\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad}_{\displaystyle f(\mu | \sigma^2, \underline{y}) \sim N\left(\bar{y}, \frac{\sigma^2}{n}\right)} \quad \underbrace{\quad\quad\quad\quad\quad\quad\quad\quad\quad\quad}_{\displaystyle f(\sigma^2 | \underline{y}) \sim \chi_{\text{inv}}^2(n-1, s^2)}$$
+
+$$\text{OBSV: } \Pr(A|B) = \frac{\Pr(A \cap B)}{\Pr(B)}$$
+
+$$\Pr(A \cap B) = \Pr(A|B)\Pr(B)$$
+
+$$\Pr(A \cap B | C) = \Pr(A|B \cap C)\Pr(B|C)$$</div></div></section><section><h2>59. IMG-20261203-WA0195</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelo normal: Caso 1, distribución a priori no informativa y distribución posterior marginal para mu</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0195.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0195.jpg"></a>
+<div class="txt">Modelo normal:
+Caso 1: Dist. a priori no informativa
+
+Dist. post. marginal para $\mu$:
+
+$$f(\mu \mid \underline{y}) \propto \int_{\phi = 0}^{\infty} \phi^{-\frac{(n+2)}{2}} \exp\left\{ -\frac{1}{2\phi} \underbrace{[(n-1)s^2 + n(\mu - \bar{y})^2]}_{A} \right\} d\phi$$
+
+$$f(\mu \mid \underline{y}) \propto \sqrt{\frac{A}{n}}^{-n} \underbrace{ \int_{\phi = 0}^{\infty} \frac{(n/2)^{n/2}}{\Gamma(n/2)} \sqrt{\frac{A}{n}}^n \phi^{-\left(\frac{n}{2} + 1\right)} \cdot \exp\left\{ - \frac{n \left(\frac{A}{n}\right)}{2\phi} \right\} d\phi }_{1}$$
+
+$$f(\mu \mid \underline{y}) \propto \left[ \frac{(n-1)s^2 + n(\mu - \bar{y})^2}{n} \right]^{-\frac{n}{2}}$$
+
+$$f(\mu \mid \underline{y}) \propto \left[ (n-1)s^2 + n(\mu - \bar{y})^2 \right]^{-\frac{n}{2}}$$
+
+$$f(\mu \mid \underline{y}) \propto \left[ 1 + \frac{n(\mu - \bar{y})^2}{(n-1)s^2} \right]^{-\frac{((n-1)+1)}{2}}$$</div></div></section><section><h2>60. IMG-20261203-WA0196</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelo normal: Distribución predictiva posterior con priori no informativa (media y varianza desconocidas)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0196.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0196.jpg"></a>
+<div class="txt">Modelo normal:
+
+Caso 1: Dist. a priori no informativa
+
+Dist. predictiva posterior: $\tilde{y} = \tilde{y}_1$, ent. $f(\tilde{y}|\mu, \sigma^2) \sim N(\mu, \sigma^2)$, $\phi = \sigma^2$
+
+$$f(\tilde{y}|\underline{y}) \propto \int_{\phi=0}^{\infty} \int_{\mu=-\infty}^{\infty} \phi^{-\frac{1}{2}} \exp\left\{-\frac{1}{2\phi}(\tilde{y}-\mu)^2\right\} \cdot \phi^{-\frac{n}{2}-1} \exp\left\{-\frac{1}{2\phi}[(n-1)S^2 + n(\mu-\bar{y})^2]\right\} d\mu \, d\phi$$
+
+$$\propto \int_{\mu=-\infty}^{\infty} \frac{1}{\sqrt{A+B}} \left[ \int_{\phi=0}^{\infty} \frac{\left(\frac{n+1}{2}\right) \sqrt{A+B} \, \phi^{-\frac{n+1}{2}-1}}{\Gamma((n+1)/2)} \exp\left\{-\frac{(n+1)(A+B)}{2\phi}\right\} d\phi \right] d\mu$$
+
+$$f(\tilde{y}|\underline{y}) \propto \int_{\mu=-\infty}^{\infty} \left[(\tilde{y}-\mu)^2 + (n-1)S^2 + n(\mu-\bar{y})^2\right]^{-\frac{n+1}{2}} d\mu$$
+
+$$(\tilde{y}-\mu)^2 + n(\mu-\bar{y})^2 = \tilde{y}^2 - 2\tilde{y}\mu + \mu^2 + n\mu^2 - 2n\mu\bar{y} + n\bar{y}^2 = \mu^2(n+1) - 2\mu(\tilde{y} + n\bar{y}) + \tilde{y}^2 + n\bar{y}^2 = (n+1)\left[\mu^2 - 2\mu\left(\frac{\tilde{y}+n\bar{y}}{n+1}\right) + \frac{\tilde{y}^2+n\bar{y}^2}{n+1}\right]$$</div></div></section><section><h2>61. IMG-20261203-WA0199</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Derivación de la distribución predictiva normal con media y varianza desconocidas (completando cuadrados)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0199.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0199.jpg"></a>
+<div class="txt">$$= (n+1) \left[ \mu^2 - 2\mu \left(\frac{\tilde{y} + n\bar{y}}{n+1}\right) + \left(\frac{\tilde{y} + n\bar{y}}{n+1}\right)^2 - \left(\frac{\tilde{y} + n\bar{y}}{n+1}\right)^2 + \frac{\tilde{y}^2 + n\bar{y}^2}{n+1} \right]$$
+
+$$= (n+1) \left[ \left(\mu - \frac{\tilde{y} + n\bar{y}}{n+1}\right)^2 + \frac{n(\tilde{y} - \bar{y})^2}{(n+1)^2} \right]$$
+
+$$\frac{\tilde{y}^2 + n\bar{y}^2}{n+1} - \frac{(\tilde{y} + n\bar{y})^2}{(n+1)^2}$$
+
+$$\frac{n\tilde{y}^2 + n^2\tilde{y}^2 + \dots - (\tilde{y}^2 + 2n\tilde{y}\bar{y} + n^2\bar{y}^2)}{(n+1)^2}$$
+
+$$\frac{n(\tilde{y}^2 + \bar{y}^2 - 2\tilde{y}\bar{y})}{(n+1)^2} = \frac{n(\tilde{y} - \bar{y})^2}{(n+1)^2}$$
+
+$$f(\tilde{y} | \underline{y}) \propto \int_{\mu=-\infty}^{\infty} \left\{ (n+1) \left[ \left(\mu - \frac{\tilde{y} + n\bar{y}}{n+1}\right)^2 + \frac{n(\tilde{y} - \bar{y})^2}{(n+1)^2} \right] + (n-1)S^2 \right\} ^{-\frac{n+1}{2}} d\mu$$
+
+$$\int_{\mu=-\infty}^{\infty} \left\{ (n+1) \left[ \left(\mu - \frac{\tilde{y} + n\bar{y}}{n+1}\right)^2 + \frac{n(\tilde{y} - \bar{y})^2}{(n+1)^2} + \frac{(n-1)S^2}{n+1} \right] \right\} ^{-\frac{n+1}{2}} d\mu$$</div></div></section><section><h2>62. IMG-20261203-WA0202</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: ModeloCAPITULO: 3
+TIPO: teoria
+TITULO: Modelo normal con media y varianza desconocidas: distribución predictiva posterior</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0202.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0202.jpg"></a>
+<div class="txt">Modelo normal
+
+Caso 1: Dist. a priori no informativa
+
+Dist. predictiva posterior:
+
+$$f(\tilde{y}|\underline{y}) \propto d^{-\frac{n+1}{2}} \int_{-\infty}^{\infty} \left[ \frac{\left(\mu - \frac{\tilde{y}+n\bar{y}}{n+1}\right)^2}{d} + 1 \right]^{-\frac{n+1}{2}} d\mu$$
+
+$$= d^{-\frac{n+1}{2}} \cdot c^{\frac{1}{2}} \cdot \int_{-\infty}^{\infty} \frac{\Gamma\left(\frac{n+1}{2}\right)}{\Gamma(n/2) \sqrt{n\pi} \sqrt{c/n}} \left[ 1 + \frac{1}{n} \left( \frac{\mu - \frac{\tilde{y}+n\bar{y}}{n+1}}{\sqrt{c/n}} \right)^2 \right]^{-\frac{n+1}{2}} d\mu$$
+
+$$f(\tilde{y}|\underline{y}) \propto d^{-\frac{n+2}{2}} \propto \left[ \frac{n(\tilde{y}-\bar{y})^2}{(n+1)^2} + \frac{(n-1)S^2}{n+1} \right]^{-\frac{(n+1)+1}{2}}$$
+
+$$\text{ant. } f(\tilde{y}|\underline{y}) \propto \left[ (n-1)S^2 + \frac{n(\tilde{y}-\bar{y})^2}{n+1} \right]^{-\frac{(n+1)+1}{2}}$$</div></div></section><section><h2>63. IMG-20261203-WA0203</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelo normal con media y varianza desconocidas: distribución a priori conjugada</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0203.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0203.jpg"></a>
+<div class="txt">Modelo normal
+
+Caso ? : Dist. a priori conjugada
+
+Dist. fwd: $y | \mu, \sigma^2 \sim N(\mu, \sigma^2)$
+
+$\underline{y} = (y_1, y_2, \dots, y_n)$
+
+F.V.: $L(\mu, \sigma^2 | \underline{y}) \propto \sigma^{-n} \exp\left\{ -\frac{1}{2\sigma^2} \left[ (n-1)s^2 + n(\mu - \bar{y})^2 \right] \right\}$
+
+Dist. a priori: $f(\mu, \sigma^2) = f(\mu | \sigma^2) f(\sigma^2)$
+
+$f(\mu | \sigma^2) = N\left(\mu_0, \frac{\sigma^2}{k_0}\right)$
+
+$\mu, \sigma^2 \sim N\chi^2_{ie}\left(\mu_0, \frac{\sigma_0^2}{k_0}, \nu_0, \sigma_0^2\right)$
+
+$f(\mu, \sigma^2) \propto \sigma^{-1} \exp\left\{ -\frac{k_0}{2\sigma^2} (\mu - \mu_0)^2 \right\} \cdot (\sigma^2)^{-(\nu_0/2 + 1)} \exp\left\{ -\frac{\nu_0 \sigma_0^2}{2\sigma^2} \right\}$</div></div></section><section><h2>64. IMG-20261203-WA0205</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Distribución posterior conjunta y factorización para el modelo normal con media y varianza desconocidas</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0205.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0205.jpg"></a>
+<div class="txt">Dist. posterior:
+
+$f(\mu, \sigma^2 | \underline{y}) \propto L(\mu, \sigma^2 | \underline{y}) f(\mu, \sigma^2)$
+
+$\propto (\sigma^2)^{-\left(\frac{n}{2} + \frac{1}{2} + \frac{\nu_0}{2} + 1\right)} \exp\left\{ -\frac{1}{2\sigma^2} \left[(n-1)s^2 + n(\mu - \bar{y})^2\right] - \frac{k_0}{2\sigma^2}(\mu - \mu_0)^2 - \frac{\nu_0 \sigma_0^2}{2\sigma^2} \right\}$
+
+$f(\mu, \sigma^2 | \underline{y}) = \underbrace{f(\mu | \sigma^2, \underline{y})}_{\text{Normal}} \cdot \underbrace{f(\sigma^2 | \underline{y})}_{\chi^2_{inv}}$
+
+$f(\mu, \sigma^2 | \underline{y}) \propto \exp\left\{ -\frac{n(\mu-\bar{y})^2}{2\sigma^2} - \frac{k_0(\mu-\mu_0)^2}{2\sigma^2} \right\} \cdot (\sigma^2)^{-\left(\frac{n}{2} + \frac{1}{2} + \frac{\nu_0}{2} + 1\right)} \exp\left\{ -\frac{(n-1)s^2 + \nu_0\sigma_0^2}{2\sigma^2} \right\}$
+
+$\propto \exp\left\{ -\frac{1}{2\sigma^2} \left[ n(\mu - \bar{y})^2 + k_0(\mu - \mu_0)^2 \right] \right\} \cdot (\sigma^2)^{-\left(\frac{n}{2} + \frac{1}{2} + \frac{\nu_0}{2} + 1\right)} \exp\left\{ -\frac{(n-1)s^2 + \nu_0\sigma_0^2}{2\sigma^2} \right\}$
+
+$n(\mu - \bar{y})^2 + k_0(\mu - \mu_0)^2 = n(\mu^2 - 2\mu\bar{y} + \bar{y}^2) + k_0(\mu^2 - 2\mu\mu_0 + \mu_0^2) = n\mu^2 - 2n\mu\bar{y} + n\bar{y}^2 + k_0\mu^2 - 2k_0\mu\mu_0 + k_0\mu_0^2$
+
+$= (n+k_0)\mu^2 - 2\mu(n\bar{y} + k_0\mu_0) + n\bar{y}^2 + k_0\mu_0^2 = (n+k_0) \left( \mu^2 - 2\mu \left( \frac{n\bar{y} + k_0\mu_0}{n+k_0} \right) + \frac{n\bar{y}^2 + k_0\mu_0^2}{n+k_0} \right)$</div></div></section><section><h2>65. IMG-20261203-WA0206</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Modelo normal - Caso 2: Distribución a priori conjugada</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0206.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0206.jpg"></a>
+<div class="txt">Modelo normal
+
+Caso 2. Dist. a priori conjugada
+
+$$= (n + k_0) \left( \mu^2 - 2\mu\mu_n + \mu_n^2 - \mu_n^2 + \frac{n\bar{y}^2 + k_0\mu_0^2}{n + k_0} \right)$$
+
+$$= (n + k_0) \left( (\mu - \mu_n)^2 - \mu_n^2 + \frac{n\bar{y}^2 + k_0\mu_0^2}{n + k_0} \right)$$
+
+$$f(\mu, \sigma^2 | \underline{y}) \propto (\sigma^2)^{-\frac{1}{2}} \exp\left\{ -\frac{n + k_0}{2\sigma^2} (\mu - \mu_n)^2 \right\} \cdot (\sigma^2)^{-\left(\frac{n + \nu_0}{2} + 1\right)} \cdot \exp\left\{ -\frac{(n - 1)s^2 + \nu_0\sigma_0^2 - (n + k_0)\mu_n^2 + n\bar{y}^2 + k_0\mu_0^2}{2\sigma^2} \right\}$$
+
+$$\mu | \sigma^2, \underline{y} \sim \text{N}\left(\mu_n, \frac{\sigma^2}{k_n}\right)$$
+
+$-(n + k_0)\mu_n^2 + n\bar{y}^2 + k_0\mu_0^2 = -(n + k_0)\frac{(n\bar{y} + k_0\mu_0)^2}{(n + k_0)^2} + n\bar{y}^2 + k_0\mu_0^2 = -\frac{(n^2\bar{y}^2 + 2n\bar{y}k_0\mu_0 + k_0^2\mu_0^2)}{n + k_0} + n\bar{y}^2 + k_0\mu_0^2$
+
+$$= \frac{-n^2\bar{y}^2 - 2n\bar{y}k_0\mu_0 - k_0^2\mu_0^2 + n\bar{y}^2(n + k_0) + k_0\mu_0^2(n + k_0)}{n + k_0}$$
+
+$$= \frac{-n^2\bar{y}^2 - 2n\bar{y}k_0\mu_0 - k_0^2\mu_0^2 + n^2\bar{y}^2 + n k_0 \bar{y}^2 + k_0 n \mu_0^2 + k_0^2 \mu_0^2}{n + k_0}$$
+
+$$= \frac{n k_0 (\bar{y}^2 - 2\bar{y}\mu_0 + \mu_0^2)}{n + k_0} = \frac{n k_0 (\bar{y} - \mu_0)^2}{n + k_0}$$</div></div></section><section><h2>66. IMG-20261203-WA0208</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Modelos de un parámetro: Normal con varianza desconocida y Exponencial (P.1 y P.2)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0208.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0208.jpg"></a>
+<div class="txt"><b>P.1</b>
+a. $y = \text{tiempo de respuesta (segundos) de una API crítica}$
+
+$\text{Dist. pred.}: y \mid \sigma^2 \sim N(\theta = 0.2, \sigma^2)$
+
+$\text{Dist. a priori}: \sigma^2 \sim \chi_{inv}^2 (\nu_0 = 5, \sigma_0^2 = 0.004)$
+
+$\text{Dist. posterior}: \sigma^2 \mid \underline{y} \sim \chi_{inv}^2 (\nu_{16} = 21, \sigma_{16}^2 = 0.0009595714)$
+
+b. $\Pr(\sigma &lt; 0.03 \mid \underline{y}) = 0.3773425$
+
+c. $\tilde{y} = \sum_{i=1}^5 \tilde{y}_i \quad \text{Dist. predictiva post}: \tilde{y} \mid \underline{y} \sim t_{\nu_{16}}(50, 5\sigma_{16}^2)$
+
+$\Pr(\tilde{y} &gt; 1.005 \mid \underline{y}) = 0.47715689$
+
+<b>P.2</b>
+a. $y = \text{tiempo (unids de horas) que un microservicio permanece [ilegible]}$
+
+$\text{Dist. pred.}: y \mid \lambda \sim E(\lambda)$
+
+$\text{Dist. a priori}: \lambda \sim G(\alpha_0 = 6, \beta = 2)$
+
+$\text{Dist. post.}: \lambda \mid \underline{y} \sim G(\alpha_{10} = 16, \beta_{10} = 42.1)$
+
+b. $\Pr(0.2 &lt; \lambda &lt; 0.5 \mid \underline{y}) = 0.8781076$
+
+c. $\tilde{y} = \sum_{i=1}^5 \tilde{y}_i \quad \text{Dist. pred. post.}: \tilde{z} = \frac{\tilde{y}}{\beta_{10}} \sim \text{Bp}(m = 5, d_{10} = 16)$
+
+$\Pr(12 &lt; \tilde{y} &lt; 25 \mid \underline{y}) = 0.4517463$</div></div></section><section><h2>67. IMG-20261203-WA0210</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Problema 3: Priori de Jeffreys y distribución a posteriori para la escala de la distribución Laplace</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0210.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0210.jpg"></a>
+<div class="txt">P3.
+
+a) 
+$$f(y|\sigma) = \frac{1}{2\sigma} \exp\left\{ - \frac{|y-\mu|}{\sigma} \right\}$$
+
+$$\log f = -\log \sigma - \log 2 - \frac{|y-\mu|}{\sigma}$$
+
+$$\frac{d \log f}{d\sigma} = -\frac{1}{\sigma} + \frac{|y-\mu|}{\sigma^2}$$
+
+$$\frac{d^2 \log f}{d\sigma^2} = \frac{1}{\sigma^2} - \frac{2|y-\mu|}{\sigma^3}$$
+
+$$J(\sigma) = -\frac{1}{\sigma^2} + \frac{2}{\sigma^3} E[|y-\mu|]$$
+
+1. $w = |y-\mu|, \quad w &gt; 0$
+
+2. Caso 1: $|y-\mu| \ge 0$
+$$w = y - \mu$$
+$$y = w + \mu$$
+$$J_1 = 1$$
+
+3. Caso 2: $|y-\mu| &lt; 0$
+$$w = \mu - y$$
+$$y = \mu - w$$
+$$J_2 = -1$$
+
+4. 
+$$f(w|\sigma) = |1| \frac{1}{2\sigma} \exp\left\{ - \frac{w}{\sigma} \right\} I_{(0,\infty)}(w) + |-1| \frac{1}{2\sigma} \exp\left\{ - \frac{w}{\sigma} \right\} I_{(0,\infty)}(w)$$
+
+$$f(w|\sigma) = \frac{1}{\sigma} \exp\left\{ - \frac{w}{\sigma} \right\}, \quad w &gt; 0$$
+
+$$w|\sigma \sim \mathcal{E}\left(\frac{1}{\sigma}\right)$$
+
+$$J(\sigma) = -\frac{1}{\sigma^2} + \frac{2\sigma}{\sigma^3} = \frac{1}{\sigma^2}$$
+
+$$f(\sigma) \propto \sigma^{-1}$$
+
+b)
+$$\sigma|\underline{y} \sim \mathcal{GI}\left(\alpha_n = n, \beta_n = \sum_{i=1}^n |y_i - \mu|\right)$$</div></div></section><section><h2>68. IMG-20261203-WA0211</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejercicio 4: Modelo Bernoulli con priori de mixtura y distribución predictiva posterior</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0211.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0211.jpg"></a>
+<div class="txt">P.4:
+
+$$y = \begin{cases} 0 &amp; \text{no resistente al antibiótico} \\ 1 &amp; \text{resistente al antibiótico} \end{cases}$$
+
+a. $y = \text{condición de las bacterias}, \quad n = 20, \quad \sum_{i=1}^{20} y_i = 9$
+
+$\text{Dist. fund:} \quad y|\theta \sim \mathcal{B}(\theta)$
+
+$\text{Dist. a priori:} \quad f(\theta) = 0.7 \, \text{BE}_1(5, 15) + 0.3 \, \text{BE}_2(12, 4)$
+
+$\text{Dist. posterior:} \quad f(\theta|y) = 0.8514539 \, \text{BE}_1(14, 26) + 0.1485461 \, \text{BE}_2(21, 15)$
+
+$\Pr(\theta &lt; 0.3 | y) = 0.2216506$
+
+b. $\tilde{y} = \sum_{i=1}^{10} \tilde{y}_i$
+
+$\underline{\text{Dist. pred. posterior:}}$
+
+$f(\tilde{y}|y) = 0.8514539 \, \text{BB}_1(10, 14, 26) + 0.1485461 \, \text{BB}_2(10, 21, 15)$
+
+$\Pr(\tilde{y} \ge 5 | y) = 0.1886222$</div></div></section><section><h2>69. IMG-20261203-WA0212</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Priori de Jeffreys multiparamétrica para distribución Inversa Gamma, ejercicio 3.c</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0212.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0212.jpg"></a>
+<div class="txt">3. c.
+
+$f(y, \underline{\theta}) = \frac{\beta^\alpha}{\Gamma(\alpha)} \cdot y^{-(\alpha+1)} \cdot \exp\left\{-\frac{\beta}{y}\right\}, \quad y &gt; 0$
+
+$\underline{\theta} = (\alpha, \beta)$
+
+$\log f = \alpha \log(\beta) - \log(\Gamma(\alpha)) - (\alpha+1)\log(y) - \frac{\beta}{y}$
+
+$f(\underline{\theta}) = \begin{bmatrix} \alpha \, \text{trigamma}(\alpha) &amp; \frac{-1}{\beta} \\ \frac{-1}{\beta} &amp; \frac{\alpha}{\beta^2} \end{bmatrix}$
+
+$J_{11}:$
+$\frac{d \log f}{d\alpha} = \log(\beta) - \text{digamma}(\alpha) - \log(y)$
+$\frac{d^2 \log f}{d\alpha^2} = -\text{trigamma}(\alpha) \implies J_{11} = -E[-\text{trigamma}(\alpha) | \underline{\theta}] = \text{trigamma}(\alpha)$
+
+$J_{12} = J_{21}:$
+$\frac{d^2 \log f}{d\alpha d\beta} = \frac{1}{\beta}$
+$J_{12} = J_{21} = -E\left[\frac{1}{y} \Big| \underline{\theta}\right] = -\frac{1}{\beta}$
+
+$J_{22}:$
+$\frac{d \log f}{d\beta} = \frac{\alpha}{\beta} - \frac{1}{y}$
+$\frac{d^2 \log f}{d\beta^2} = -\frac{\alpha}{\beta^2}$
+$J_{22} = -E\left[-\frac{\alpha}{\beta^2} \Big| \underline{\theta}\right] = \frac{\alpha}{\beta^2}$
+
+$f(\underline{\theta}) \propto \left[ \frac{\alpha \, \text{trigamma}(\alpha)}{\beta^2} - \frac{1}{\beta^2} \right]^{1/2}$
+
+$f(\underline{\theta}) \propto \beta^{-1} [\alpha \, \text{trigamma}(\alpha) - 1]^{1/2}$</div></div></section><section><h2>70. IMG-20261203-WA0213</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Priori de Jeffreys multiparamétrica para la distribución Gamma (Práctica 3, pregunta 3.b)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0213.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0213.jpg"></a>
+<div class="txt">### Práctica 3 (Proyección)
+
+...siguientes distribuciones, co[n...]
+a. $\operatorname{Normal}(\mu, \sigma^2)$. Respues[...]
+b. $\operatorname{Gamma}(\alpha, \beta)$. Respues[...]
+c. $\operatorname{Gamma inversa}(\alpha, \beta)$.
+
+3. Determine la distribución a... siguientes distribuciones:
+a. $\operatorname{Normal}(\mu, \sigma^2)$. Respuc...
+b. $\operatorname{Gamma}(\alpha, \beta)$.
+c. $\operatorname{Gamma inversa}(\alpha, \beta)$.
+d. $\operatorname{Lognormal}(\mu, \sigma^2)$. Su...
+   entonces $w \mid \sigma^2 \sim \operatorname{Norma...}$
+
+4. Algunos geólogos y mete...
+   métodos usados para enc...
+   acumulado en ellos. En un...
+   sedimentos en el Bloody [...
+   sedimento llamado Older...
+   Suponga que la cantidad d...
+   a. Obtener un intervam...
+      distribución a priori...
+   74, 7288, 0.11, 0.49
+
+---
+
+### Desarrollo en Pizarra
+
+$$\theta = (\alpha, \beta)$$
+
+$$3.b) \ f(y, \theta) = \frac{\beta^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp\{-\beta y\}$$
+
+$$\log f = \alpha \log(\beta) - \log(\Gamma(\alpha)) + (\alpha-1)\log(y) - \beta y$$CAPITULO: 3
+TIPO: ejercicio
+TITULO: Priori de Jeffreys multiparamétrica para la distribución Gamma (Práctica 3, pregunta 3.b)
+---
+### Tercera Práctica Dirigida Bayes.pdf (Proyección)
+
+3. Determine la distribución a... siguientes distribuciones:
+   a. $\operatorname{Normal}(\mu, \sigma^2)$. Respues...
+   b. $\operatorname{Gamma}(\alpha, \beta)$. Respues...
+   c. Gamma inversa$(\alpha, \beta)$.
+   d. $\operatorname{Lognormal}(\mu, \sigma^2)$. Su... entonces $w \mid \sigma^2 \sim \operatorname{Norma}$...
+
+4. Algunos geólogos y meto... métodos usados para enc... acumulado en ellos. En un... sedimentos en el Bloody C... sedimento llamado Older... Suponga que la cantidad $C$...
+   a. Obtener un intervalo... distribución a priori...
+
+---
+
+### Desarrollo en Pizarra
+
+$$\theta = (\alpha, \beta)$$
+
+$$3.b)\ f(y, \theta) = \frac{\beta^\alpha}{\Gamma(\alpha)} y^{\alpha-1} \exp\{-\beta y\}$$
+
+$$\log f = \alpha \log(\beta) - \log(\Gamma(\alpha)) + (\alpha-1)\log(y) - \beta y$$
+
+$$J_{11}: \frac{d\log f}{d\alpha} = -\text{digamma}(\alpha) + \log(\beta) + \log(y)$$
+
+$$\frac{d^2\log f}{d\alpha^2} = -\text{trigamma}(\alpha)$$
+
+$$J_{11} = -E[-\text{trigamma}(\alpha) \mid \theta] = \text{trigamma}(\alpha)$$
+
+$$J_{12} = J_{21}:\ \frac{d\log f}{d\alpha d\beta} = \frac{1}{\beta}, \quad J_{12} = J_{21} = -E\left[\frac{1}{\beta} \mid \theta\right] = -\frac{1}{\beta}$$
+
+$$J_{22}:\ \frac{d\log f}{d\beta} = \frac{\alpha}{\beta} - y, \quad \frac{d^2\log f}{d\beta^2} = -\frac{\alpha}{\beta^2}, \quad J_{22} = -E\left[-\frac{\alpha}{\beta^2} \mid \theta\right] = \frac{\alpha}{\beta^2}$$
+
+$$J(\theta) = \begin{bmatrix} J_{11} &amp; J_{12} \\ J_{21} &amp; J_{22} \end{bmatrix} = \begin{bmatrix} \text{trigamma}(\alpha) &amp; -\frac{1}{\beta} \\ -\frac{1}{\beta} &amp; \frac{\alpha}{\beta^2} \end{bmatrix}$$
+
+$$J(\theta) = \begin{bmatrix} \text{trigamma}(\alpha) &amp; -\frac{1}{\beta} \\ -\frac{1}{\beta} &amp; \frac{\alpha}{\beta^2} \end{bmatrix}$$
+
+$$f(\theta) = \left[ \text{trigamma}(\alpha) \frac{\alpha}{\beta^2} - \left(-\frac{1}{\beta}\right)^2 \right]^{1/2}$$
+
+$$f(\theta) \propto \beta^{-1} \left[ \alpha \text{trigamma}(\alpha) - 1 \right]^{1/2}$$</div></div></section><section><h2>71. IMG-20261203-WA0215</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Ejercicio 3.c: Priori de Jeffreys multiparamétrica y matriz de información de Fisher</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0215.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0215.jpg"></a>
+<div class="txt">3.c:
+
+$\text{Var}(w) = E(w^2) - (E(w))^2$
+
+$\phi = E(w^2) - 0$
+
+$E(w^2) = \phi$
+
+$J_{11} = -\frac{1}{2\phi^2} + \frac{1}{\phi^3} E(w^2|\theta)$
+
+$= -\frac{1}{2\phi^2} + \frac{1}{\phi^3} \cdot \phi$
+
+$= -\frac{1}{2\phi^2} + \frac{1}{\phi^2}$
+
+$= \frac{-\phi^2 + 2\phi^2}{2\phi^4}$ [ilegible]
+
+$= \frac{1}{2\phi^2}$
+
+$J(\underline{\theta}) = \begin{bmatrix} \frac{1}{\phi} &amp; 0 \\ 0 &amp; \frac{1}{2\phi^2} \end{bmatrix}$
+
+$= \frac{1}{2(\phi)^3} - 0$
+
+$f(\underline{\theta}) \propto \left[ \frac{1}{|\phi^3|} \right]^{\frac{1}{2}}$
+
+$f(\underline{\theta}) \propto \left( \frac{1}{\sigma^3} \right)^{\frac{1}{2}}$
+
+$f(\underline{\theta}) \propto \frac{1}{\sigma^3}$
+
+$f(\underline{\theta}) \propto \sigma^{-3}$</div></div></section><section><h2>72. IMG-20261203-WA0216</h2><p class="cab">CAPITULO: 3
+TIPO: teoria
+TITULO: Derivación de la matriz de información de Fisher para la distribución Log-Normal biparamétrica (Ejercicio 3.d)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0216.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0216.jpg"></a>
+<div class="txt">3.d) $\text{log-normal}(M, \sigma^2), \quad \underline{\theta} = (M, \sigma^2)$
+
+$$f(y|\underline{\theta}) = \frac{1}{\sqrt{2\pi}} \cdot \frac{1}{(\sigma^2)^{1/2}} \cdot \frac{1}{y} \exp\left(-\frac{1}{2\sigma^2}(\log(y)-M)^2\right)$$
+
+$$\log f = -\log(\sqrt{2\pi}) - \frac{1}{2}\log(\sigma^2) - \log(y) - \frac{1}{2\sigma^2}(\log(y)-M)^2$$
+
+$J_{11}$:
+$$\frac{d\log f}{dM} = -\frac{2(\log(y)-M)}{2\sigma^2}(-1) = \frac{\log(y)-M}{\sigma^2}$$
+
+$$\frac{d^2\log f}{dM^2} = -\frac{1}{\sigma^2}$$
+
+$$J_{11} = -E\left[-\frac{1}{\sigma^2}\Big|\underline{\theta}\right] = \frac{1}{\sigma^2}$$
+
+---
+
+Sea $\sigma^2 = \phi$:
+
+$J_{12} = J_{21}$:
+$$\frac{d\log f}{dMd\phi} = \left((\log(y)-M)(\phi^{-1})\right)&#x27; = -\phi^{-2}(\log(y)-M) = -\frac{\log(y)-M}{\phi^2}$$
+
+$$J_{12} = J_{21} = -E\left[-\frac{\log(y)-M}{\phi^2}\Big|\underline{\theta}\right] = -\frac{1}{\phi^2} E[\log(y)-M|\underline{\theta}] = 0$$
+
+Notas auxiliares:
+$$W = \log(y) - M$$
+$$W + M = \log(y)$$
+$$e^{W+M} = e^{\log(y)}$$
+$$e^W e^M = y \implies e^W = y$$
+$$\frac{dy}{dw} = e^W, \quad J = e^W$$
+
+---
+
+Sección derecha:
+
+$$f(w|\underline{\theta}) = e^{W+M} \cdot \frac{1}{\sqrt{2\pi}} \frac{1}{\phi^{1/2}} \cdot \frac{1}{e^{w+M}} \cdot \exp\left(-\frac{(w+M-M)^2}{2\phi}\right)$$
+
+$$= \frac{1}{\sqrt{2\pi}} \cdot \frac{1}{\phi^{1/2}} \cdot \exp\left(-\frac{w^2}{2\phi}\right) = \frac{1}{\sqrt{2\pi}\sqrt{\phi}} \exp\left(-\frac{(w-0)^2}{2\phi}\right)$$
+
+$$W|\underline{\theta} \sim \mathcal{N}(M=0, \phi=\sigma^2)$$
+
+$J_{22}$:
+$$\frac{d\log f}{d\phi} = -\frac{1}{\phi} + \frac{(\log(y)-M)^2}{2\phi^2}$$
+
+$$\frac{d^2\log f}{d\phi^2} = \frac{1}{2\phi^2} - \frac{(\log(y)-M)^2}{\phi^3}$$
+
+$$= -E\left[\frac{1}{2\phi^2} - \frac{(\log(y)-M)^2}{\phi^3}\right] = -\frac{1}{2\phi^2} + \frac{1}{\phi^3} E(W^2)$$</div></div></section><section><h2>73. IMG-20261203-WA0218</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: Teoría de decisión bayesiana y cálculo de riesgo esperado</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0218.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0218.jpg"></a>
+<div class="txt">PD4:
+
+PI:
+
+$$p(a, y)$$
+
+| | $y_1$ | $y_2$ | $y_3$ |
+|---|---|---|---|
+| $\theta_1$ | 22.58075 | 8.065 | 12.7737 |
+| $\theta_2$ | 5.8062 | 40.644 | 29.3430 |
+| | $a_2$ | $a_1$ | $a_1$ |
+
+Regla de Bayes:
+
+| $y$ | $y_1$ | $y_2$ | $y_3$ |
+|---|---|---|---|
+| $d(y)$ | $a_2$ | $a_1$ | $a_1$ |
+
+b. $\mathbb{E}R(d) = 5.8062(0.403) + 8.065(0.186) + 12.7737(0.411) = 10.74$ [ilegible]
+
+---
+
+$f(y|\theta)$
+
+| |
+|---|
+| $\theta_1$ |
+| $\theta_2$ |
+
+a. Dist. posterior
+
+$f(y, \theta) = f(y|\theta)f(\theta)$
+
+| |
+|---|
+| $\theta_1$ |
+| $\theta_2$ |
+
+$f(y)$
+
+$f(\theta|y)$
+
+| |
+|---|
+| $\theta_1$ |
+| $\theta_2$ |</div></div></section><section><h2>74. IMG-20261203-WA0233</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Intervalos de credibilidad para ventas de impresoras A y B (modelo normal con media y varianza desconocidas)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0233.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0233.jpg"></a>
+<div class="txt">$y_A$: monto semanal de las ventas (soles) para la marca A  
+$y_B$: monto semanal de las ventas (soles) para la marca B  
+
+$\underline{\theta} = (M, \sigma^2)$
+
+* Para la impresora A:
+- Dist. Fund.: $f(y_A | \underline{\theta}) \sim N(M, \sigma^2)$
+- Dist. Priori: $f(\underline{\theta}) \propto \sigma^{-2}$
+- Dist. Post. para $M$: $M | \underline{y} \sim T_{n-1} \left(\bar{y} = 468.111, \frac{8593.361}{9}\right)$
+
+- Intervalo para la media:
+$$P(406.1826 &lt; M &lt; 530.0396 | \underline{y}) = 0.92$$
+
+- Intervalo para $\sigma^2$:
+$$P(3783.907 \le \sigma^2 &lt; 3384.19 | \underline{y})$$ [ilegible]
+
+* Para la impresora B:
+- Dist. Fund.: $f(y_B | \underline{\theta}) \sim N(M, \sigma^2)$
+- Dist. Priori: $\underline{\theta} \sim N\chi_c^2 \left(M_0 = 390, \frac{\sigma^2}{k_0}, \nu_0 = 3, \sigma_0^2 = 7\right)$
+- Dist. posterior: $\underline{\theta} | \underline{y} \sim N\chi_c^2 \left(M_9 = 391.533, \frac{\sigma^2}{k_9}, \nu_9 = 12, \sigma_9^2 = 304.3944\right)$
+
+- Intervalo de credibilidad para $M$:
+$$P(382.988 \le M \le 400.1479 | \underline{y}) = 0.92$$
+
+- Intervalo de credibilidad para $\sigma^2$:
+$$P(151.8553 \le \sigma^2 \le 874.2179 | \underline{y}) = 0.96$$</div></div></section><section><h2>75. IMG-20261203-WA0234</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Intervalos de credibilidad para media y varianza (normal con media y varianza desconocidas) - Ej. 4.1</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0234.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0234.jpg"></a>
+<div class="txt"># 4.1) $y = \text{Cantidad de cloro en el sedimento}$
+
+<b>Distribución fundante (verosimilitud):</b>
+$$y \mid \mu, \sigma^2 \sim \text{Normal}(\mu, \sigma^2)$$
+con $n = 9$, $\bar{y} = 77.6$, $s^2 = 13.7^2$.
+
+<b>Priori:</b>
+$$f(\theta) \propto \sigma^{-2}$$
+
+<b>Distribución posterior:</b>
+- Distribución posterior para $\mu$:
+  $$\mu \mid y \sim t_{n-1}\left(\bar{y} = 77.6, \frac{13.7^2}{9}\right)$$
+
+- Distribución posterior para $\sigma$:
+  $$\sigma \mid y \sim \chi^2_{ie}(8, 13.7^2)$$
+
+## 4a. Intervalo de credibilidad para $\mu$
+$$P(64.3728 &lt; \mu &lt; 90.82716 \mid y) = 0.98$$
+
+## Intervalo de credibilidad para $\sigma^2$
+$$P(74.7388 &lt; \sigma^2 &lt; 911.748 \mid y) = 0.98$$
+
+---
+
+*(Notas laterales / Modelo con priori conjugada)*
+
+- Parámetros a priori: $\mu_0 = 75$, $\frac{\sigma^2}{k_0} = \frac{\sigma^2}{4}$, $\nu_0 = 2$, $\sigma_0^2 = 8$
+- Distribución posterior:
+  $$\chi^2_{ie}\left(\mu_n = 76.8, \frac{\sigma^2}{k_n} = \frac{\sigma^2}{13}, \nu_n = 11, \sigma_n^2 = 139.6582\right)$$
+
+- Intervalos posteriores:
+  $$P_r(69.92961 &lt; \mu &lt; 83.6703 \mid y) = 0.98$$
+  $$P_r(71.9834 &lt; \sigma^2 &lt; 384.3328 \mid y) = 0.98$$</div></div></section><section><h2>76. IMG-20261203-WA0238</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Intervalos de credibilidad posterior para la media y varianza en modelo normal bivariado (desconocidas $\mu$ y $\sigma^2$)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0238.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0238.jpg"></a>
+<div class="txt">$y = \text{mediciones realizadas sobre las esporas (micras)}$
+
+$\underline{\theta} = (\mu, \sigma^2)$
+
+$\text{Dist. fund: } y | \underline{\theta} \sim N(\mu, \sigma^2)$
+
+$\llcorner n = 9, \, \bar{y} = 8.5485, \, s^2 = 0.975782$
+
+$\text{Priori: } \underline{\theta} \sim \text{IN}\chi^2_{ie} \left(\mu_0 = 8.2, \, \frac{\sigma^2}{\kappa_0} = \frac{\sigma^2}{10}, \, \nu_0 = 5, \, \sigma_0^2 = 1.6\right)$
+
+$\text{Posterior: } \underline{\theta} | y \sim \text{IN}\chi^2_{ie} \left(\mu_9 = 8.4033, \, \frac{\sigma^2}{\kappa_9} = \frac{\sigma^2}{24}, \, \nu_9 = 19, \, \sigma_9^2 = 1.125996\right)$
+
+$6.9:$
+
+$\text{Intervalo de credibilidad posterior para } \mu:$
+
+$$P_t(7.925790 \le \mu \le 8.880877 | y) = 0.96$$
+
+$\text{Intervalo de credibilidad posterior para } \sigma^2:$
+
+$$P_i(0.6652814 \le \sigma^2 \le 2.325316 | y) = 0.94$$</div></div></section><section><h2>77. IMG-20261203-WA0239</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Ejercicio 8: Modelo multinomial con priori Dirichlet y simulación Monte Carlo</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0239.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0239.jpg"></a>
+<div class="txt">8. Según una teoría genética, un cruce de una especie de conejos resultará en una descendencia blanca (1), negra (2) y gris (3). En una muestra de 8 conejos descendientes se obtuvieron 5 blancos, 2 negros y uno gris. Se desea calcular $\Pr(\theta_1 &gt; \theta_2 + \theta_3|\mathbf{y})$ usando un proceso de simulación con 5000 números pseudoaleatorios.
+
+a. Calcular aproximadamente la probabilidad mencionada considerando una distribución a priori no informativa Dirichlet con parámetros $(\alpha_1 = 1, \alpha_2 = 1, \alpha_3 = 1)$ y $\texttt{set.seed}(4813)$. \underline{Respuesta}: $0.6326$
+
+b. Calcular aproximadamente la probabilidad mencionada considerando una distribución a priori Dirichlet con parámetros $(\alpha_1 = 8, \alpha_2 = 4, \alpha_3 = 4)$ y $\texttt{set.seed}(7902)$. \underline{Respuesta}: $0.6464$</div></div></section><section><h2>78. IMG-20261203-WA0240</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Distribución predictiva y propiedades para el modelo Bernoulli-Beta</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0240.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0240.jpg"></a>
+<div class="txt">$$f(\tilde{y}|\underline{y}) = \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \frac{\tilde{y}^{\tilde{y}}}{\tilde{y}!} \left[ \frac{\Gamma(\tilde{y}+\alpha_n)}{(\tilde{\tau}+\beta_n)^{\tilde{y}+\alpha_n}} \right] ; \quad \tilde{y} = 0, 1, 2, \dots$$
+
+$$= \frac{\Gamma(\tilde{y}+\alpha_n)}{\Gamma(\alpha_n)\tilde{y}!} \left( \frac{\tilde{\tau}}{\tilde{\tau}+\beta_n} \right)^{\tilde{y}} \left( \frac{\beta_n}{\tilde{\tau}+\beta_n} \right)^{\alpha_n}$$
+
+$$= \frac{\Gamma(\tilde{y}+\alpha_n)}{\Gamma(\alpha_n)\tilde{y}!} \left( \frac{\frac{\beta_n}{\tilde{\tau}}}{1 + \frac{\beta_n}{\tilde{\tau}}} \right)^{\tilde{y}} \left( \frac{1}{1 + \frac{\beta_n}{\tilde{\tau}}} \right)^{\alpha_n}$$
+
+$$\text{P.5}: \quad \text{Dist. pred}: y|\theta \sim \mathcal{B}(\theta)$$
+$$\llcorner \quad \underline{y} = (y_1, y_2, \dots, y_n) \quad \sum_{i=1}^n y_i = k$$
+
+$$\text{Dist. a priori}: \quad \theta \sim U(\alpha=0, \beta=1)$$
+$$\theta \sim \mathcal{BE}(\alpha=1, \beta=1)$$
+
+$$\text{Dist. posterior}: \quad f(\theta|\underline{y}) \propto \theta^{\sum_{i=1}^n y_i} (1-\theta)^{n - \sum_{i=1}^n y_i}$$
+
+$$\theta|\underline{y} \sim \mathcal{BE}(\alpha_n=k+1, \beta_n=n-k+1)$$
+
+$$\text{Var}(\theta) = \frac{1}{12}$$
+
+$$\text{Var}(\theta|\underline{y}) = \frac{\alpha_n \beta_n}{(\alpha_n+\beta_n)^2(\alpha_n+\beta_n+1)}$$
+
+$$\text{Var}(\theta|\underline{y}) = \frac{\alpha_n \beta_n}{(\alpha_n+\beta_n)^2(n+3)}$$
+
+$$\text{Media armónica}(\alpha_n, \beta_n) = \frac{2\alpha_n \beta_n}{\alpha_n+\beta_n}$$
+
+$$\text{Media aritmética}(\alpha_n, \beta_n) = \frac{\alpha_n+\beta_n}{2}$$
+
+$$\frac{2\alpha_n \beta_n}{\alpha_n+\beta_n} \le \frac{\alpha_n+\beta_n}{2}$$
+
+$$\frac{\alpha_n \beta_n}{(\alpha_n+\beta_n)^2} \le \frac{1}{4} \dots (1)$$
+
+$$n+3 &gt; 3 \quad \text{ent} \quad \frac{1}{n+3} &lt; \frac{1}{3} \dots (2)$$</div></div></section><section><h2>79. IMG-20261203-WA0241</h2><p class="cab">CAPITULO: 2
+TIPO: teoria
+TITULO: Modelo Poisson con priori Gamma y distribución predictiva a posteriori</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0241.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0241.jpg"></a>
+<div class="txt">Pr.
+
+a. Dist. fund.: $y_i|\theta \sim P(t_i, \theta)$
+
+F.V.: $L(\theta|\underline{y}) = \frac{(t_1 \theta)^{y_1} \exp\{-t_1 \theta\}}{y_1!} \frac{(t_2 \theta)^{y_2} \exp\{-t_2 \theta\}}{y_2!} \dots \frac{(t_n \theta)^{y_n} \exp\{-t_n \theta\}}{y_n!}$
+
+$\propto \theta^{\sum_{i=1}^n y_i} \exp\left\{-\theta \sum_{i=1}^n t_i\right\}$
+
+Dist. a priori: $\theta \sim G(\alpha, \beta)$
+
+Dist. posterior: $\theta|\underline{y} \sim G\left(d_n = \sum_{i=1}^n y_i + \alpha, \beta_n = \sum_{i=1}^n t_i + \beta\right)$
+
+b. 
+
+$f(\tilde{y}|\underline{y}) = \int\limits_{\theta=0}^{\infty} \frac{(\tilde{t}\theta)^{\tilde{y}} \exp\{-\tilde{t}\theta\}}{\tilde{y}!} \theta^{d_n-1} \exp\{-\beta_n \theta\} d\theta$
+
+$= \frac{\tilde{t}^{\tilde{y}}}{\Gamma(d_n)\tilde{y}!} \frac{\Gamma(\alpha^*)}{(\beta^*)^{\alpha^*}} \int\limits_{\theta=0}^{\infty} \underbrace{\frac{(\beta^*)^{\alpha^*}}{\Gamma(\alpha^*)} \theta^{\tilde{y}+d_n-1} \exp\{-(\tilde{t}+\beta_n)\theta\}}_{\text{kernel Gamma}(\alpha^*, \beta^*)} d\theta$</div></div></section><section><h2>80. IMG-20261203-WA0249</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Problema 4: Modelo Gamma con parámetro de forma desconocido</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0249.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0249.jpg"></a>
+<div class="txt">P.4. $y = \text{tiempo de respuesta (segundos) de un microservicio crítico.}$
+
+a. Dist. fund: $y|\theta \sim G(\theta, \beta=0.5)$
+
+$$f(y|\theta) = \frac{(0.5)^\theta}{\Gamma(\theta)} y^{\theta-1} \exp\{-0.5y\}$$
+
+$$\llcorner \ \underline{y} = (y_1, y_2, \dots, y_n)$$
+
+F.V.: $L(\theta|\underline{y}) \propto \frac{(0.5)^{n\theta}}{[\Gamma(\theta)]^n} \left[ \prod_{i=1}^n y_i \right]^{\theta-1}$
+
+Dist. a priori: $\theta \sim W(\alpha=2, \beta=3)$
+
+$$f(\theta) \propto \theta^{2-1} \exp\left\{-\left(\frac{\theta}{3}\right)^2\right\}$$
+
+Dist. posterior:
+
+$$f(\theta|\underline{y}) = k \frac{(0.5)^{n\theta}}{[\Gamma(\theta)]^n} \left[ \prod_{i=1}^n y_i \right]^{\theta-1} \theta \exp\left\{-\left(\frac{\theta}{3}\right)^2\right\} \quad, \theta &gt; 0$$</div></div></section><section><h2>81. IMG-20261203-WA0253</h2><p class="cab">CAPITULO: 6
+TIPO: ejercicio
+TITULO: Ejemplo 24: Estimación Monte Carlo y muestreo de rechazo para proporción</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0253.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0253.jpg"></a>
+<div class="txt">Ejemplo 24: $y = \text{tipo de reacción}$
+
+$y = \begin{cases} 0 &amp; \text{positiva} \\ 1 &amp; \text{negativa} \end{cases}$
+
+$\text{Dist. fam.: } y|\theta \sim B(\theta)$
+$\hookrightarrow \underline{y} = (y_1, y_2, \dots, y_{16}), \quad \sum_{i=1}^{16} y_i = 7$
+
+$\text{Dist. a priori: } \theta \sim \text{Be}(\alpha = 2, \beta = 4)$
+
+$\text{Dist. posterior: } \theta|\underline{y} \sim \text{Be}(\alpha_{16} = 9, \beta_{16} = 13)$
+
+$\text{Se desea estimar: } h(\theta) = \log \theta$
+
+$\text{El estimador de Monte Carlo:}$
+$\hat{h(\theta)} = \bar{h} = -0.930016$
+
+---
+<b>Muestreo de rechazo:</b>
+(Gráfico que muestra las funciones $2g(\theta)$, $1.5 g(\theta)$, $g(\theta)$ y $f(\theta|y)$ en función de $\theta$).</div></div></section><section><h2>82. IMG-20261203-WA0254</h2><p class="cab">CAPITULO: 6
+TIPO: teoria
+TITULO: Métodos computacionales y cronograma del curso (Semanas 15 a 17)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0254.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0254.jpg"></a>
+<div class="txt">$$\frac{(0.0189)^\
+CAPITULO: 6
+TIPO: teoria
+TITULO: Cronograma y Métodos Computacionales (Monte Carlo y Muestreo de Rechazo)
+---
+### Apuntes de Pizarra y Cronograma
+
+- $\theta &gt; 0$
+- $\frac{(0.0189)^\theta \exp\left\{-\left(\fracCAPITULO: 6
+TIPO: teoria
+TITULO: Cronograma y métodos computacionales (Monte Carlo y Muestreo de Rechazo)
+---
+$$\frac{(0.0189)^\theta \exp\left\{-\left(\frac{\theta}{3}\right)^2\right\}}{\Gamma(\theta^5)}; \quad \theta &gt; 0$$
+
+$$P_r(0.4942254 \leqslant \theta \leqslant 1.742615) = \dots$$
+
+d. $Q_3 = q(0.75) = 1.248132$
+
+1. Método de Monte Carlo.
+2. Muestreo de Rechazo [MR]
+
+Semana 15 : 
+
+Semana 16 : EC2 [Función pérdida continua $\rightarrow$ MR]
+LES1. [Por confirmar]
+
+Semana 17 : Exposición Sábado
+
+[ilegible] $\theta | y] = 1.046119$ segundos?
+
+Absoluto:
+media $[\theta | y] = 1.02066$ segundos?
+
+[ilegible] $[\theta | y] = 0.9685003$ segundos?
+
+6. E...
+7. L...
+8. L... t...
+
+(*) La [ilegible] escrit... posib...</div></div></section><section><h2>83. IMG-20261203-WA0261</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Pregunta 4: Matriz de información de Fisher y priori de Jeffreys multiparamétrica</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0261.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0261.jpg"></a>
+<div class="txt">P.4:
+
+$$ \frac{\partial \log f}{\partial m} = \log m + 1 - \text{digamma}(m) - \log \varphi + 2\log y - \frac{y^2}{\varphi} $$
+
+$$ \frac{\partial^2 \log f}{\partial m^2} = \frac{1}{m} - \text{trigamma}(m) \quad \quad J_{11} = \text{trigamma}(m) - \frac{1}{m} $$
+
+$$ \frac{\partial \log f}{\partial \varphi} = -\frac{m}{\varphi} + \frac{m y^2}{\varphi^2} $$
+
+$$ \frac{\partial^2 \log f}{\partial \varphi^2} = \frac{m}{\varphi^2} - \frac{2my^2}{\varphi^3} \quad \quad J_{22} = \frac{2}{\varphi^2} E\left[\frac{my^2}{\varphi} \middle| \theta\right] $$
+
+$$ w = \frac{my^2}{\varphi} \quad \text{ent.} \quad w|\theta \sim G(\alpha=m, \beta=1) \quad E[w|\theta] = m $$
+
+$$ J_{22} = \frac{m}{\varphi^2} $$
+
+$$ \frac{\partial^2 \log f}{\partial m \partial \varphi} = -\frac{1}{\varphi} + \frac{y^2}{\varphi^2} $$
+
+$$ J_{12} = -\frac{1}{\varphi} + \frac{1}{m\varphi} E\left[\frac{my^2}{\varphi} \middle| \theta\right] = 0 $$
+
+$$ J(\theta) = \begin{bmatrix} \text{trigamma}(m) - \frac{1}{m} &amp; 0 \\ 0 &amp; \frac{m}{\varphi^2} \end{bmatrix} $$
+
+$$ f(\theta) \propto \varphi^{-1} \left(\text{trigamma}(m) - \frac{1}{m}\right)^{-1/2} $$</div></div></section><section><h2>84. IMG-20261203-WA0263</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Problema 2: Modelo multinomial-Dirichlet y distribución posterior marginal</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0263.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0263.jpg"></a>
+<div class="txt">P.2: $y_1 = \text{Número de fallas críticas en Disco.}$
+$\vdots$
+a. $y_5 = \text{Número de fallas críticas en Software.}$
+
+$\underline{y} = (y_1, y_2, \dots, y_5)$
+
+$\underline{\theta} = (\theta_1, \theta_2, \dots, \theta_5)$
+
+Dist. fund: $\underline{y} \mid \underline{\theta} \sim M(n=3000, \underline{\theta})$
+
+Dist. a priori: $\underline{\theta} \sim D(\alpha_1=5, \alpha_2=3, \alpha_3=8, \alpha_4=6, \alpha_5=7)$
+
+Dist. post: $\underline{\theta} \mid \underline{y} \sim D(\alpha_1^*=525, \alpha_2^*=313, \alpha_3^*=878, \alpha_4^*=646, \alpha_5^*=667)$
+
+b. Dist. post. marginal: $\theta_3 \mid \underline{y} \sim \text{Be}(878, 2151)$
+
+$\Pr(\theta_3 &gt; 0.30 \mid \underline{y}) = 0.1099588$
+
+c. $\Pr(\text{logit}(\theta_5) &gt; -1.25 \mid \underline{y}) \cong 0.3604$</div></div></section><section><h2>85. IMG-20261203-WA0267</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: Pregunta 3: Teoría de decisión, regla de Bayes y riesgo de Bayes</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0267.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0267.jpg"></a>
+<div class="txt">$\underline{\text{P3}}$:
+
+$\theta_1 = \text{óptimo}$ \quad $y_1 = \text{normal}$ \quad $a_1 = \text{implementar}$  
+$\theta_2 = \text{degradado}$ \quad $y_2 = \text{restringido}$ \quad $a_2 = \text{no implementar}$  
+$\theta_3 = \text{crítico}$ \quad $y_3 = \text{bloqueado}$  
+
+| $l(a,y)$ | $y_1$ | $y_2$ | $y_3$ |
+| :---: | :---: | :---: | :---: |
+| $a_1$ | 9 | 10.5 | 10.5 |
+| $a_2$ | 16 | 23 | 31 |
+| | $a_1$ | $a_1$ | $a_1$ |
+
+Regla de Bayes:
+
+| $y$ | $y_1$ | $y_2$ | $y_3$ |
+| :---: | :---: | :---: | :---: |
+| $d(y)$ | $a_1$ | $a_1$ | $a_1$ |
+
+Riesgo de Bayes:
+
+$$R(d) = 9.9 \text{ soles}$$</div></div></section><section><h2>86. IMG-20261203-WA0268</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: Pruebas de hipótesis y factor de Bayes (Ejemplo 20)</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0268.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0268.jpg"></a>
+<div class="txt">Pruebas de hipótesis:
+
+$$H_0: \theta \in \Omega_0$$
+$$H_1: \theta \in \Omega_1$$
+
+$$\frac{\pi_1}{\pi_0}: \text{odds a priori}$$
+
+$$\frac{\alpha_1}{\alpha_0}: \text{odds posterior}$$
+
+$$B = \frac{\text{odds posterior}}{\text{odds a priori}}$$
+
+Ejemplo 20: ¿$\theta &lt; 1$?
+
+$$H_0: \theta \ge 1$$
+$$H_1: \theta &lt; 1$$
+
+$$\text{odds a priori} = 0.3591409 \quad [\text{A favor de } H_0]$$
+
+$$\text{odds posterior} = 25.65258 \quad [\text{A favor de } H_1]$$
+
+Factor de Bayes:
+
+$$B = 71.42763$$
+
+La muestra proporciona evidencia muy fuerte a favor de $H_1$.</div></div></section><section><h2>87. IMG-20261203-WA0269</h2><p class="cab">CAPITULO: 3
+TIPO: ejercicio
+TITULO: Problema 1: diámetro de eje metálico, modelo normal con media y varianza desconocidas</p>
+<div class="par"><a href="fotos/IMG-20261203-WA0269.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261203-WA0269.jpg"></a>
+<div class="txt">P.1: $y = \text{diámetro (mm) de un tipo de eje metálico.}$
+
+a.
+- $\text{Dist. fund.: } y \mid \mu, \sigma^2 \sim N(\mu, \sigma^2)$
+- $\text{Dist. a priori: } \mu, \sigma^2 \sim N\chi^2_{ie}(\mu_0 = 12.6, \frac{\sigma_0^2}{\kappa_0} = \frac{\sigma^2}{8}, \nu_0 = 6, \sigma_0^2 = 0.04)$
+- $\text{Dist. post: } \mu, \sigma^2 \mid \underline{y} \sim N\chi^2_{ie}(\mu_{14} = 12.61818, \frac{\sigma_{14}^2}{\kappa_{14}} = \frac{\sigma^2}{22}, \nu_{14} = 20, \sigma_{14}^2 = 0.02693636)$
+- $\text{Dist. marg. para } \mu\text{: } \mu \mid \underline{y} \sim t_{\nu_{14}}\left(\mu_{14}, \frac{\sigma_{14}^2}{\kappa_{14}}\right)$
+- $\text{Dist. marg. para } \sigma^2\text{: } \sigma^2 \mid \underline{y} \sim \chi^2_{ie}(\nu_{14}, \sigma_{14}^2)$
+
+b.
+$\Pr(12.53643 \le \mu \le 12.69993 \mid \underline{y}) = 0.97$
+
+c.
+$\Pr(0.01639726 \le \sigma^2 \le 0.05297662 \mid \underline{y}) = 0.93$</div></div></section><section><h2>88. IMG-20261210-WA0003</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Problema 15: Modelo uniparamétrico con distribución fundante y priori Gamma Inversa</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0003.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0003.jpg"></a>
+<div class="txt">P15. $y = \text{tiempo de respuesta de un microservicio crítico (segundos)}$
+
+Dist. fund: 
+$$f(y|\theta) \propto \theta^{-\frac{1}{2}} \exp\left\{-\frac{y^2}{2\theta}\right\}$$
+$$\underline{y} = (y_1, y_2, \dots, y_n)$$
+
+F.V.: 
+$$L(\theta|\underline{y}) \propto \theta^{-\frac{n}{2}} \exp\left\{-\frac{\sum_{i=1}^n y_i^2}{2\theta}\right\}$$
+
+Dist. apriori: 
+$$\theta \sim GI(\alpha, \beta)$$
+$$f(\theta) \propto \theta^{-(\alpha+1)} \exp\left\{-\frac{\beta}{\theta}\right\}$$
+
+Dist. posterior: 
+$$\theta|\underline{y} \sim GI\left(\alpha_n = \alpha + \frac{n}{2}, \beta_n = \beta + \sum_{i=1}^n y_i^2\right)$$
+
+$$\theta|\underline{y} \sim GI(\alpha_5 = 5.5, \beta_5 = 27.2514)$$
+
+c. hpd al 90% para $\theta$
+$$\Pr(1.743203 \le \theta \le 8.170592 | \underline{y}) = 0.9$$
+
+d. 
+$$H_0: \theta \le 2$$
+$$H_1: 2 &lt; \theta \le 4$$</div></div></section><section><h2>89. IMG-20261210-WA0004</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Ejemplo 10: Modelo exponencial con distribución a priori Gamma para el tiempo de vida de un componente eléctrico</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0004.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0004.jpg"></a>
+<div class="txt">Ejemplo 10:
+a. $y = \text{tiempo de vida de un componente eléctrico (miles de horas)}$
+
+$\text{Dist. fund.: } y|\theta \sim E(\theta) \quad \Rightarrow \quad f(y|\theta) = \theta \exp\{-\theta y\}, \quad E[y|\theta] = \frac{1}{\theta}$
+
+$\underline{y} = (y_1, y_2, \dots, y_{10})$
+
+$\text{Dist. a priori: } \theta \sim G(\alpha = 45, \beta = 5)$
+
+$\text{Dist. post: } \theta | \underline{y} \sim G(\alpha_{10} = 55, \beta_{10} = 60,66)$
+
+b. $\Pr\left(\frac{1}{\theta} &gt; 0.1 \mid \underline{y}\right) = \Pr\left(\frac{1}{0.1} &gt; \theta \mid \underline{y}\right) = \Pr(\theta \le 10 \mid \underline{y}) = 0.7832084$</div></div></section><section><h2>90. IMG-20261210-WA0005</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Problema 3 - Distribución condicional binomial con $N$ Poisson a priori</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0005.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0005.jpg"></a>
+<div class="txt">P.3: $y =$ Número de transacciones fallidas ocurridas hasta el mediodía.
+
+$$\text{Dist. cond:} \quad y | N \sim \text{BI}(N, 0.4) \quad ; \quad y = 0, 1, 2, \dots, N \quad (\text{con } y \le N)$$
+
+$$\text{Dist. a priori:} \quad N \sim \mathcal{P}(\lambda = 3) \quad ; \quad N = 0, 1, 2, \dots$$
+
+a. $f(N | y) \propto \binom{N}{y} (0.4)^y (0.6)^{N-y} \cdot \frac{3^N}{N!}$
+
+$= \frac{N!}{(N-y)! y!} (0.6)^N (0.6)^{-y} \cdot \frac{3^N}{N!}$
+
+$= k \cdot \frac{(1.8)^N}{(N-y)!}$
+
+$f(N | y=2) = k \cdot \frac{(1.8)^N}{(N-2)!} \quad ; \quad N \ge 2$
+
+TAREA: 3 personas</div></div></section><section><h2>91. IMG-20261210-WA0006</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Modelo normal - Derivación de la distribución predictiva</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0006.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0006.jpg"></a>
+<div class="txt">Modelo normal
+
+$$f(\tilde{y} \mid \underline{y}) \propto \exp\left\{ -\frac{\tilde{y}^2}{2\sigma^2} \right\} \exp\left\{ \frac{\Delta^2}{2\sigma^2} \right\} \int\limits_{\theta=-\infty}^{\infty} \frac{1}{\sqrt{2\pi}\square} \exp\left\{ -\frac{1}{2\square^2}(\theta^2 - 2\theta\Delta + \Delta^2) \right\} d\theta$$
+
+$$f(\tilde{y} \mid \underline{y}) \propto \exp\left\{ -\frac{\tilde{y}^2}{2\sigma^2} \right\} \exp\left\{ \frac{\left(\frac{\tilde{y}\tau_n^2 + \mu_n\sigma^2}{\tau_nCAPITULO: 1
+TIPO: teoria
+TITULO: Modelo normal - Derivación de la distribución predictiva
+---
+Modelo normal
+
+$$f(\tilde{y} \mid \underline{y}) \propto \exp\left\{ -\frac{\tilde{y}^2}{2\sigma^2} \right\} \exp\left\{ \frac{\Delta^2}{2\sigma^2} \right\} \int\limits_{\theta=-\infty}^{\infty} \frac{1}{\sqrt{2\pi}\square} \exp\left\{ -\frac{1}{2\square^2} (\theta^2 - 2\theta\Delta - \Delta^2) \right\} d\theta$$
+
+$$f(\tilde{y} \mid \underline{y}) \propto \exp\left\{ -\frac{\tilde{y}^2}{2\sigma^2} \right\} \exp\left\{ \frac{\left( \frac{\tilde{y}\tau_n^2 + \mu_n \sigma^2}{\tau_n^2 + \Delta^2} \right)^2}{2\frac{\sigma^2 \tau_n^2}{\tau_n^2 + \Delta^2}} \right\} \cdot 1$$
+
+$$\propto \exp\left\{ -\frac{\tilde{y}^2}{2\sigma^2} + \frac{\left( \tilde{y}\tau_n^2 + \mu_n \sigma^2 \right)^2}{2\sigma^2 \tau_n^2 (\tau_n^2 + \Delta^2)} \right\}$$
+
+$$\propto \exp\left\{ \frac{-\tilde{y}^2 \tau_n^2 (\tau_n^2 + \Delta^2) + \tilde{y}^2 \tau_n^4 + 2\tilde{y}\tau_n^2 \mu_n \sigma^2 + \mu_n^2 \sigma^4}{2\sigma^2 \tau_n^2 (\tau_n^2 + \Delta^2)} \right\}$$
+
+$$\propto \exp\left\{ \frac{-\tilde{y}^2 \tau_n^4 - \tilde{y}^2 \tau_n^2 \Delta^2 - \tilde{y}^2 \tau_n^4 + 2\tilde{y} \tau_n^2 \mu_n \sigma^2}{2\sigma^2 \tau_n^2 (\tau_n^2 + \Delta^2)} \right\} = \exp\left\{ -\frac{\tilde{y}^2 \tau_n^2 \Delta^2 + 2\tilde{y}\tau_n^2 \mu_n \sigma^2}{2\sigma^2 \tau_n^2 (\tau_n^2 + \Delta^2)} \right\}$$</div></div></section><section><h2>92. IMG-20261210-WA0007</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Distribución predictiva a posteriori del modelo normal</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0007.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0007.jpg"></a>
+<div class="txt">Modelo normal
+
+$f(\tilde{y} | \underline{y}) \propto \left[ \frac{(\tilde{y} - \theta)^2 + v_n \sigma_n^2}{v_{n+1}} \right]^{-\frac{v_{n+1}}{2}}$
+
+$\propto \left[ (\tilde{y} - \theta)^2 + v_n \sigma_n^2 \right]^{-\frac{v_{n+1}}{2}}$
+
+$\propto \left[ \frac{(\tilde{y} - \theta)^2 + v_n \sigma_n^2}{v_n \sigma_n^2} \right]^{-\frac{v_{n+1}}{2}}$
+
+$f(\tilde{y} | \underline{y}) \propto \left[ 1 + \frac{1}{v_n} \left( \frac{\tilde{y} - \theta}{\sigma_n} \right)^2 \right]^{-\frac{v_{n+1}}{2}}$
+
+$\tilde{y} | \underline{y} \sim \mathcal{T}_{v_n} (\theta, \sigma_n^2)$</div></div></section><section><h2>93. IMG-20261210-WA0008</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Priori de Jeffreys para la distribución Normal con media desconocida y varianza conocida (PD2, P16c)</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0008.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0008.jpg"></a>
+<div class="txt">PD2
+P16
+c) $y \mid \mu \sim N(\mu, \sigma^2)$ ($\sigma^2$ conocido)
+
+$\log f = \log \frac{1}{\sqrt{2\pi}\sigma} + \log \exp\left\{ -\frac{1}{2\sigma^2} (y-\mu)^2 \right\} = \log \frac{1}{\sqrt{2\pi}\sigma} - \frac{1}{2\sigma^2} (y-\mu)^2$
+
+$\frac{d \log f}{d\mu} = -\frac{1}{2\sigma^2} \cdot 2(y-\mu)(-1) = \frac{y-\mu}{\sigma^2}$
+
+$\frac{d^2 \log f}{d\mu^2} = -\frac{1}{\sigma^2}$
+
+$J(\mu) = -E\left[ -\frac{1}{\sigma^2} \mid \mu \right] = \frac{1}{\sigma^2}$
+
+la dist. a priori NIJ:
+
+$f(\mu) \propto \left[ \frac{1}{\sigma^2} \right]^{-\frac{1}{2}}$
+
+$f(\mu) \propto 1 \longrightarrow \text{dist. impropia}$
+
+¿ $f(\mu) = k$ ; $\mu \in \mathbb{R}$ ?</div></div></section><section><h2>94. IMG-20261210-WA0009</h2><p class="cab">CAPITULO: 5
+TIPO: ejercicio
+TITULO: Regresión lineal bayesiana: precio promedio y predictivo para departamentos</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0009.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0009.jpg"></a>
+<div class="txt">P.4 : $\hat{y} = \text{Precio promedio de los departamentos con las características definidas en } x_1, x_2 \text{ y } x_3.$
+
+| | | |
+|---|---|---|
+| $x_A$ | $140.1029$ | miles de dólares |
+| $x_B$ | $125.9378$ | miles de dólares |
+| $x_C$ | $138.4646$ | miles de dólares |
+| $x_D$ | $124.3300$ | miles de dólares |
+
+P.5 : $\checkmark$
+
+P.6 : $\tilde{y} = \text{Precio de los departamentos}\dots$
+
+| | | |
+|---|---|---|
+| $x_A$ | $139.9031$ | miles de dólares |
+| $x_B$ | $125.2517$ | miles de dólares |
+| $x_C$ | $137.8712$ | miles de dólares |
+| $x_D$ | $123.7724$ | miles de dólares |</div></div></section><section><h2>95. IMG-20261210-WA0010</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Problema 6: Inferencia para N con distribución uniforme discreta y priori geométrica</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0010.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0010.jpg"></a>
+<div class="txt">PD6:
+P1: $y = \text{Número observado del telefónico}$
+
+a. 
+- Dist. cond: $y | N \sim \text{UD}(N)$
+  $f(y|N) = \frac{1}{N}, \quad y = 1, 2, 3, \dots, N$
+
+- Dist. a priori: $N \sim G(0.01)$
+  $f(N) = 0.01 (0.99)^{N-1}, \quad N = 1, 2, 3, \dots$
+
+- Dist. post: $f(N|y) \propto \frac{(0.99)^N}{N}, \quad N \ge y$
+  $f(N|y=203) = k \frac{(0.99)^N}{N}$
+  $N = 203, 204, 205, \dots$
+  $k = \left( \sum_{N=203}^{\infty} \frac{(0.99)^N}{N} \right)^{-1} = 21.46929$
+
+$f(N|y=203) = 21.46929 \frac{(0.99)^N}{N}, \quad N = 203, 204, 205, \dots$
+
+b. 
+$E[N|y=203] = 279.0885$
+
+$V[N|y=203] = 6394.336$
+
+c. 
+$\text{Mediana}[N|y=203] = 254$
+
+$\text{Moda}[N|y=203] = 203$</div></div></section><section><h2>96. IMG-20261210-WA0011</h2><p class="cab">CAPITULO: 4
+TIPO: ejercicio
+TITULO: P.2: Inferencia y función de pérdida por valor absoluto para un modelo con parámetro N</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0011.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0011.jpg"></a>
+<div class="txt">P.2: $y = \text{número de errores observados al } 80\% \text{ de ejecución del programa de software}$
+
+a. $\text{Dist. fund: } y/N \sim \text{UD}(N), \quad f(y|N) = \frac{1}{N+1}, \quad y = 0, 1, 2, \dots, N, \quad y \le N$
+
+$\text{Dist. a priori: } N \sim \text{BN}(\alpha=8, \beta=2)$
+
+$\text{Dist. posterior: } f(N|y) \propto \frac{1}{N+1} \cdot \binom{N+7}{7} \cdot \left(\frac{1}{3}\right)^N$
+
+$= \frac{1}{N+1} \cdot \frac{(N+7)!}{N! \, 7!} \cdot \frac{1}{3^N}$
+
+$f(N|y=5) = k \cdot \frac{(N+7)!}{(N+1)!} \cdot \frac{1}{3^N}, \quad N \ge 5$
+
+$\text{OBSV: } f(N|y=5) = k^* \frac{(N+7)(N+6)(N+5)(N+4)(N+3)(N+2)}{3^N}$
+
+b. $\underline{\text{Función pérdida valor absoluto}}$:
+
+$\hat{N} = \text{Mediana}[N|y=5] = 6$</div></div></section><section><h2>97. IMG-20261210-WA0012</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Priori de Jeffreys uniparamétrica y ejercicio de distribución exponencial con priori Gamma</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0012.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0012.jpg"></a>
+<div class="txt"># Principio de invariancia de Jeffreys
+
+- El principio considera que cualquier regla para... distribución a priori debe conducir a un resultado... se aplica al parámetro transformado.
+- La distribución a priori no informativa de Jeffre...
+
+$$f(\theta) \propto [J(\theta)]^{1/2}$$
+
+donde $J(\theta)$ es la información de Fisher.
+
+$$J(\theta) = E\left[ \left(\frac{d}{d\theta} \log f(y|\theta)\right)^2 \Big| \theta \right] = -E\left[ \dots \right]$$
+
+---
+
+## Ejercicio
+
+Suponga que $Y | \theta \sim E(\theta)$ y que la dist. a priori es $G(\alpha, \beta)$. Se observa que $y \geq 100$. Hallar la dist. posterior $\theta | y \geq 100$. ¿Cuál es la media y la varianza posterior?
+
+<b>Solución:</b>
+
+$$f(y|\theta) = \theta \exp\{-\theta y\}, \quad y \geq 0$$
+
+$$F(y|\theta) = \begin{cases} 0 &amp; y &lt; 0 \\ 1 - \exp\{-\theta y\} &amp; y \geq 0 \end{cases}$$
+
+$$F(y|\theta) = \Pr(Y \leq y | \theta) = 1 - \exp\{-\theta y\}$$
+
+$$f(\theta | y \geq 100) \propto \Pr(y \geq 100 | \theta) f(\theta)$$
+
+$$= \exp[-100\theta] \, \theta^{\alpha-1} \exp[-\beta \theta]$$
+
+$$= \theta^{\alpha-1} \exp[-(100+\beta)\theta]$$
+
+$$\theta | y \geq 100 \sim G(\alpha, 100+\beta)$$
+
+$$E[\theta | y \geq 100] = \frac{\alpha}{100+\beta}$$
+
+$$\text{Var}[\theta | y \geq 100] = \frac{\alpha}{(100+\beta)^2}$$</div></div></section><section><h2>98. IMG-20261210-WA0013</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Función de verosimilitud para un modelo uniparamétrico</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0013.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0013.jpg"></a>
+<div class="txt">PD 1:
+P 1:
+
+Dist. fundamental (Dist. muestreo):
+$$f(y \mid \theta) = \frac{1}{2\theta} \exp\left\{ -\frac{|y_1|}{\theta} \right\}, \quad y \in \mathbb{R}$$
+donde $\underline{y} = (y_1, y_2, \dots, y_n)$
+
+F.V.:
+$$L(\theta \mid \underline{y}) = \frac{1}{2\theta} \exp\left\{ -\frac{|y_1|}{\theta} \right\} \dots \frac{1}{2\theta} \exp\left\{ -\frac{|y_n|}{\theta} \right\}$$
+
+$$= (2\theta)^{-n} \exp\left\{ -\frac{\sum_{i=1}^n |y_i|}{\theta} \right\}$$
+
+$$L(\theta \mid \underline{y}) \propto \theta^{-n} \exp\left\{ -\frac{\sum_{i=1}^n |y_i|}{\theta} \right\}$$</div></div></section><section><h2>99. IMG-20261210-WA0014</h2><p class="cab">CAPITULO: 6
+TIPO: teoria
+TITULO: Método de Monte Carlo, estimación y simulación</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0014.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0014.jpg"></a>
+<div class="txt">Método de Monte Carlo
+
+Dist. fnd: $f(y|\theta)$
+$\llcorner \ \underline{y} = (y_1, y_2, \dots, y_n)$
+
+Dist. a priori: $f(\theta)$
+
+Dist. posterior: $f(\theta|\underline{y}) \propto L(\theta|\underline{y})f(\theta)$
+
+Objetivo: Estimar $h(\theta)$
+
+$$\hat{h(\theta)} = E[h(\theta)|\underline{y}] = \int_{\Theta} h(\theta) f(\theta|\underline{y}) d\theta$$
+Monte Carlo
+
+$$f(\theta|\underline{y}) \xrightarrow{\text{simulación}} \theta^{(1)}, \theta^{(2)}, \dots, \theta^{(m)}$$
+
+$$\hat{h(\theta)} = \bar{h} = \frac{1}{m} \sum_{j=1}^m h(\theta^{(j)})$$
+Estimador de Monte Carlo</div></div></section><section><h2>100. IMG-20261210-WA0015</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Pregunta 7: Modelo normal con varianza desconocida, distribución a priori, posterior y predictiva (longitud de tornillos)</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0015.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0015.jpg"></a>
+<div class="txt">P.7: $y = \text{longitud de los tornillos (cm)}$
+
+a. 
+$\text{Dist. fund:} \quad y \mid \sigma^2 \sim N(\theta = 5, \sigma^2) \quad [\text{Caso } 2]$
+
+$\hookrightarrow n = 12 \quad \underline{y} = (y_1, y_2, \dots, y_{12})$
+
+$\text{Dist. a priori:} \quad \sigma^2 \sim \chi^2_{ie}(\nu_0 = 2, \sigma_0^2 = 0.065)$
+
+$\text{Dist. posterior:} \quad \sigma^2 \mid \underline{y} \sim \chi^2_{ie}(\nu_{12} = 14, \sigma_{12}^2 = 0.009463857)$
+
+$\Pr(\sigma^2 \le 0.1^2 \mid \underline{y}) = 0.5069865$
+
+b. 
+$\tilde{y} = \tilde{y}_* \quad \text{Dist. predict. post:} \quad \tilde{y} \mid \underline{y} \sim \mathcal{T}_{\nu_{12}}(\theta = 5, \sigma_{12}^2)$
+
+$\Pr(\tilde{y} &gt; 5.05 \mid \underline{y}) = 1 - \Pr(\tilde{y} \le 5.05 \mid \underline{y}) = 0.3076454$</div></div></section><section><h2>101. IMG-20261210-WA0016</h2><p class="cab">CAPITULO: 2
+TIPO: codigo
+TITULO: Distribución normal: caso 2, Ejemplo 8 (Media conocida)</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0016.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0016.jpg"></a>
+<div class="txt">```R
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+
+###########################################
+### Distribucion normal: caso 2
+### Ejemplo 8: Media conocida
+###########################################
+
+## Pregunta 1: distribucion posterior
+y &lt;- c(499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.8,
+         500.27, 499.75, 499.81, 499.95)
+n &lt;- length(y)
+theta &lt;- 500
+v0 &lt;- 4
+sigma2.0 &lt;- 0.025
+vn &lt;- v0 + n
+sigma2.n &lt;- (v0*sigma2.0 + sum((y - theta)^2))/vn
+vn
+sigma2.n
+
+## Pregunta 2: Probabilidad posterior
+```</div></div></section><section><h2>102. IMG-20261210-WA0017</h2><p class="cab">CAPITULO: 1
+TIPO: teoria
+TITULO: Distribución predictiva posterior</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0017.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0017.jpg"></a>
+<div class="txt">Dist predictiva post: $\tilde{y} = \tilde{y}_n$ ant. $f(\tilde{y}|\theta) = f(y|\theta)$
+
+$$f(\tilde{y}|\underline{y}) = \int_0^\infty f(\tilde{y}|\theta) f(\theta|\underline{y}) d\theta = \int_0^\infty \theta \exp\{-\theta \tilde{y}\} \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \theta^{\alpha_n - 1} \exp\{-\beta_n \theta\} d\theta$$
+
+$$= \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \int_0^\infty \theta^{1+\alpha_n-1} \exp\{-(\tilde{y} + \beta_n)\theta\} d\theta$$
+
+$$f(\tilde{y}|\underline{y}) = \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \frac{\Gamma(\alpha_n + 1)}{(\tilde{y} + \beta_n)^{\alpha_n + 1}} \quad , \quad \tilde{y} &gt; 0$$
+
+$$f(\tilde{y}|\underline{y}) = \frac{\alpha_n \beta_n^{\alpha_n}}{(\tilde{y} + \beta_n)^{\alpha_n + 1}} \quad , \quad \tilde{y} &gt; 0$$
+
+Sea $\tilde{\omega} = \tilde{y} + \beta_n$
+1. $\tilde{y} = \tilde{\omega} - \beta_n$
+2. $J = \frac{d\tilde{y}}{d\tilde{\omega}} = 1$
+3. $f(\tilde{\omega}|\underline{y})$</div></div></section><section><h2>103. IMG-20261210-WA0018</h2><p class="cab">CAPITULO: 1
+TIPO: ejercicio
+TITULO: Distribución predictiva posterior Beta-Binomial, ejercicio 3</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0018.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0018.jpg"></a>
+<div class="txt">sobrevive más de 6 meses
+
+3. $\underline{\tilde{y}} = (\tilde{y}_1, \tilde{y}_2, \dots, \tilde{y}_5)$ ; $\tilde{y} = \sum_{i=1}^5 \tilde{y}_i$
+
+Dist. predictiva posterior:
+$$\tilde{y} | \underline{y} \sim \text{BB}(m = 5, \alpha_{15} = 12, \beta_{15} = 13)$$
+
+$$\Pr(\tilde{y} = 2 | \underline{y}) = 0.2988506$$</div></div></section><section><h2>104. IMG-20261210-WA0019</h2><p class="cab">CAPITULO: 2
+TIPO: ejercicio
+TITULO: Problema 5: Modelo normal con varianza conocida y priori Cauchy</p>
+<div class="par"><a href="fotos/IMG-20261210-WA0019.jpg" target="_blank"><img loading="lazy" src="fotos/IMG-20261210-WA0019.jpg"></a>
+<div class="txt">P.5: $y = \text{resistencia a la compresión (MPa) de un nuevo tipo de concreto}$, $-\infty &lt; y &lt; \infty$, $-\infty &lt; \theta &lt; \infty$
+
+Dist. fred: $y|\theta \sim N(\theta, \sigma^2=4)$, $-\infty &lt; y &lt; \infty$
+$\underline{y} = (y_1, y_2, \dots, y_n)$
+
+F.V.: $L(\theta|\underline{y}) \propto \exp\left\{-\frac{1}{8} \sum_{i=1}^n (y_i - \theta)^2\right\}$
+
+$\sum_{i=1}^n (y_i - \theta)^2 = \sum_{i=1}^n (y_i^2 - 2\theta y_i + \theta^2) = \sum_{i=1}^n y_i^2 - 2\theta \sum_{i=1}^n y_i + n\theta^2$
+
+$\sum_{i=1}^n (y_i - \theta)^2 = \sum_{i=1}^n (y_i^2 - 2\theta y_i + \theta^2)$
+
+$L(\theta|\underline{y}) \propto \exp\left\{-\frac{1}{8} (n\theta^2 - 2\theta \sum_{i=1}^n y_i)\right\}$
+
+$\propto \exp\left\{-\frac{n}{8} (\theta^2 - 2\theta \bar{y})\right\}$
+
+$L(\theta|\underline{y}) \propto \exp\left\{-\frac{n}{8} (\theta - \bar{y})^2\right\}$
+
+Dist. a priori: $\theta \sim C(0, 1)$
+
+$f(\theta) \propto \frac{1}{1 + \theta^2} \quad , \quad -\infty &lt; \theta &lt; \infty$</div></div></section></html>

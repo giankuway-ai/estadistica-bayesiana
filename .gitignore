@@ -1,0 +1,11 @@
+# Archivos pesados: siguen en la PC, git no los versiona
+fotos/
+fotos-mejoradas/
+material/
+Bayes Material/
+*.zip
+
+# Claves y temporales
+.env
+__pycache__/
+.ipynb_checkpoints/

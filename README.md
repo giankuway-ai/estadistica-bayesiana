@@ -1,0 +1,21 @@
+# Estadística Bayesiana: índice del material
+
+| Capítulo | Teoría | Práctica | Código | Apuntes de clase | Fotos |
+|---|---|---|---|---|---|
+| 1. Introducción | [PDF](material/01-introduccion/teoria.pdf) · [texto](material/01-introduccion/teoria.md) | [PDF](material/01-introduccion/practica.pdf) · [texto](material/01-introduccion/practica.md) | - | [apuntes](material/01-introduccion/apuntes.html) · [**revisados**](material/01-introduccion/apuntes-revisados.html) | 17 |
+| 2. Modelos uniparamétricos | [PDF](material/02-uniparametricos/teoria.pdf) · [texto](material/02-uniparametricos/teoria.md) | [PDF](material/02-uniparametricos/practica.pdf) · [texto](material/02-uniparametricos/practica.md) | [R](material/02-uniparametricos/codigo.R) | [apuntes](material/02-uniparametricos/apuntes.html) · [**revisados**](material/02-uniparametricos/apuntes-revisados.html) | 32 |
+| 3. Modelos multiparamétricos | [PDF](material/03-multiparametricos/teoria.pdf) · [texto](material/03-multiparametricos/teoria.md) | [PDF](material/03-multiparametricos/practica.pdf) · [texto](material/03-multiparametricos/practica.md) | [R](material/03-multiparametricos/codigo.R) | [apuntes](material/03-multiparametricos/apuntes.html) · [**revisados**](material/03-multiparametricos/apuntes-revisados.html) | 27 |
+| 4. Inferencia bayesiana | [PDF](material/04-inferencia/teoria.pdf) · [texto](material/04-inferencia/teoria.md) | [PDF](material/04-inferencia/practica.pdf) · [texto](material/04-inferencia/practica.md) | [R](material/04-inferencia/codigo.R) | [apuntes](material/04-inferencia/apuntes.html) · [**revisados**](material/04-inferencia/apuntes-revisados.html) | 12 |
+| 5. Regresión bayesiana | [PDF](material/05-regresion/teoria.pdf) · [texto](material/05-regresion/teoria.md) | [PDF](material/05-regresion/practica.pdf) · [texto](material/05-regresion/practica.md) | [R](material/05-regresion/codigo.R) | [apuntes](material/05-regresion/apuntes.html) · [**revisados**](material/05-regresion/apuntes-revisados.html) | 2 |
+| 6. Métodos computacionales | [PDF](material/06-computacionales/teoria.pdf) · [texto](material/06-computacionales/teoria.md) | [PDF](material/06-computacionales/practica.pdf) · [texto](material/06-computacionales/practica.md) | [R](material/06-computacionales/codigo.R) | [apuntes](material/06-computacionales/apuntes.html) · [**revisados**](material/06-computacionales/apuntes-revisados.html) | 14 |
+
+Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](material/00-curso/trabajo-encargado.pdf) · [distribuciones](material/00-curso/distribuciones-gelman.pdf)
+
+## Estado
+
+- [x] Material del profesor ordenado por capítulo
+- [x] 104 fotos transcritas y ubicadas
+- [ ] 111 fotos por transcribir ([lista](pendientes.md))
+- [ ] Revisar el orden dentro de cada capítulo
+- [x] Apuntes revisados de los 6 capítulos, con los patrones del profesor
+- [ ] Revisar las fórmulas contra las fotos
