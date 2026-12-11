@@ -17,3 +17,6 @@ material/*
 material/*/*
 !material/*/apuntes-clase.md
 !material/*/apuntes-revisados.md
+
+# Página de inicio local, se genera con scripts/hacer_inicio.py
+inicio.html
