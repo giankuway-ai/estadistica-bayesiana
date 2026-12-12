@@ -14,8 +14,9 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 ## Estado
 
 - [x] Material del profesor ordenado por capítulo
-- [x] 104 fotos transcritas y ubicadas
-- [ ] 111 fotos por transcribir ([lista](pendientes.md))
+- [x] 196 de 215 fotos transcritas y ubicadas en su capítulo
+- [ ] 19 fotos por transcribir ([lista](pendientes.md))
+- [ ] Actualizar los apuntes revisados con las fotos nuevas
 - [ ] Revisar el orden dentro de cada capítulo
 - [x] Apuntes revisados de los 6 capítulos, con los patrones del profesor
 - [ ] Revisar las fórmulas contra las fotos
