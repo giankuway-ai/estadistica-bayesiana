@@ -1,0 +1,850 @@
+{
+ "Pregunta 1:": [
+  [
+   "n",
+   "Γ′(α)",
+   "¿Cómo se calcula la primera derivada de Γ?",
+   "$\\Gamma(\\alpha)\\,\\text{digamma}(\\alpha)$",
+   [
+    [
+     "$\\text{digamma}(\\alpha)$",
+     "Eso es la derivada de log Γ, no de Γ."
+    ],
+    [
+     "$\\Gamma(\\alpha)\\,\\text{trigamma}(\\alpha)$",
+     "Trigamma es la segunda derivada de log Γ."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Γ″(α)",
+   "¿Y la segunda derivada?",
+   "$\\Gamma(\\alpha)[\\text{trigamma}(\\alpha)+\\text{digamma}(\\alpha)^2]$",
+   [
+    [
+     "$\\Gamma(\\alpha)\\,\\text{trigamma}(\\alpha)$",
+     "Falta el término de digamma al cuadrado."
+    ],
+    [
+     "$\\Gamma(\\alpha)[\\text{trigamma}(\\alpha)-\\text{digamma}(\\alpha)^2]$",
+     "Al despejar, el cuadrado pasa sumando."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 2:": [
+  [
+   "a",
+   "Normal",
+   "Con independencia, ¿cuál es la priori de $(\\mu,\\sigma^2)$?",
+   "$\\sigma^{-2}$",
+   [
+    [
+     "$\\sigma^{-3}$",
+     "Esa es la de la matriz completa (sin asumir independencia)."
+    ],
+    [
+     "$1$",
+     "Eso es solo la de μ."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Gamma",
+   "¿Priori de α con β fijo?",
+   "$\\text{trigamma}(\\alpha)^{1/2}$",
+   [
+    [
+     "$\\text{trigamma}(\\alpha)$",
+     "Falta la raíz."
+    ],
+    [
+     "$\\alpha^{-1}$",
+     "α aparece dentro de Γ: su información es trigamma."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Juntar",
+   "¿Priori conjunta de Gamma(α,β)?",
+   "$\\text{trigamma}(\\alpha)^{1/2}\\beta^{-1}$",
+   [
+    [
+     "$[\\alpha\\,\\text{trigamma}(\\alpha)-1]^{1/2}\\beta^{-1}$",
+     "Esa sale del determinante, no de la independencia."
+    ],
+    [
+     "$\\text{trigamma}(\\alpha)^{1/2}\\beta^{-2}$",
+     "J(β)=α/β²; al sacar raíz queda β⁻¹."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 3:": [
+  [
+   "a",
+   "La receta",
+   "¿Cuál es la priori de Jeffreys con varios parámetros?",
+   "$|\\det J|^{1/2}$",
+   [
+    [
+     "$\\det J$",
+     "Falta la raíz."
+    ],
+    [
+     "$\\prod_i J_{ii}^{1/2}$",
+     "Eso es asumir independencia."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Normal",
+   "¿Matriz de información de la normal?",
+   "$\\text{diag}\\left(\\tfrac{1}{\\sigma^2},\\ \\tfrac{1}{2\\sigma^4}\\right)$",
+   [
+    [
+     "$\\text{diag}\\left(\\tfrac{1}{\\sigma^2},\\ \\tfrac{1}{\\sigma^4}\\right)$",
+     "Con E[(y−μ)²]=σ² queda un 2 en el denominador."
+    ],
+    [
+     "$\\text{diag}\\left(\\sigma^2,\\ 2\\sigma^4\\right)$",
+     "Es la inversa."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Gamma",
+   "¿Determinante en Gamma$(\\alpha,\\beta)$?",
+   "$\\dfrac{\\alpha\\,\\text{trigamma}(\\alpha)-1}{\\beta^2}$",
+   [
+    [
+     "$\\dfrac{\\alpha\\,\\text{trigamma}(\\alpha)}{\\beta^2}$",
+     "Falta restar el producto de las cruzadas."
+    ],
+    [
+     "$\\dfrac{\\alpha\\,\\text{trigamma}(\\alpha)+1}{\\beta^2}$",
+     "Las cruzadas se restan."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4:": [
+  [
+   "a",
+   "Priori",
+   "Sin información previa, ¿qué priori se usa?",
+   "$f(\\mu,\\sigma^2)\\propto\\sigma^{-2}$",
+   [
+    [
+     "$f(\\mu,\\sigma^2)\\propto 1$",
+     "Falta la parte de σ²."
+    ],
+    [
+     "$N\\chi^2(0,\\sigma^2,1,1)$",
+     "Esa es una priori conjugada, con información."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Las colas",
+   "Para un intervalo central del 98 %, ¿cuánto va en cada cola?",
+   "$0.01$",
+   [
+    [
+     "$0.02$",
+     "Eso es todo lo que queda fuera, repartido mal."
+    ],
+    [
+     "$0.98$",
+     "Ese es el nivel, no la cola."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "νn",
+   "¿Grados de libertad de la posterior conjugada?",
+   "$\\nu_0+n$",
+   [
+    [
+     "$n-1$",
+     "Eso es en el caso no informativo."
+    ],
+    [
+     "$\\nu_0+n-1$",
+     "Con priori conjugada no se resta 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "σn²",
+   "¿Qué entra en $\\nu_n\\sigma_n^2$?",
+   "$\\nu_0\\sigma_0^2+(n-1)s^2+\\tfrac{k_0n}{k_0+n}(\\bar y-\\mu_0)^2$",
+   [
+    [
+     "$\\nu_0\\sigma_0^2+(n-1)s^2$",
+     "Falta el castigo por la diferencia entre medias."
+    ],
+    [
+     "$\\nu_0\\sigma_0^2+ns^2+(\\bar y-\\mu_0)^2$",
+     "Es (n−1)s² y la diferencia va ponderada."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal de μ",
+   "¿Qué distribución tiene $\\mu\\mid\\underline{y}$ (conjugada)?",
+   "$t_{\\nu_n}(\\mu_n,\\ \\sigma_n^2/k_n)$",
+   [
+    [
+     "$N(\\mu_n,\\ \\sigma_n^2/k_n)$",
+     "σ² es desconocida: al integrarla salen colas de t."
+    ],
+    [
+     "$t_{\\nu_n}(\\mu_n,\\ \\sigma_n^2)$",
+     "Falta dividir entre kn."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal de σ²",
+   "¿Qué función de R da su intervalo?",
+   "`qinvchisq(c(a, 1-a), nu = vn, tau = sigma2.n)`",
+   [
+    [
+     "`qchisq(c(a, 1-a), df = vn)`",
+     "Falta la escala: es una chi-cuadrado inversa escalada."
+    ],
+    [
+     "`qgamma(c(a, 1-a), vn, sigma2.n)`",
+     "σ² no es gamma, es inversa."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 5:": [
+  [
+   "a",
+   "Priori",
+   "Sin información previa, ¿qué priori se usa?",
+   "$f(\\mu,\\sigma^2)\\propto\\sigma^{-2}$",
+   [
+    [
+     "$f(\\mu,\\sigma^2)\\propto 1$",
+     "Falta la parte de σ²."
+    ],
+    [
+     "$N\\chi^2(0,\\sigma^2,1,1)$",
+     "Esa es una priori conjugada, con información."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "νn",
+   "¿Grados de libertad de la posterior conjugada?",
+   "$\\nu_0+n$",
+   [
+    [
+     "$n-1$",
+     "Eso es en el caso no informativo."
+    ],
+    [
+     "$\\nu_0+n-1$",
+     "Con priori conjugada no se resta 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "σn²",
+   "¿Qué entra en $\\nu_n\\sigma_n^2$?",
+   "$\\nu_0\\sigma_0^2+(n-1)s^2+\\tfrac{k_0n}{k_0+n}(\\bar y-\\mu_0)^2$",
+   [
+    [
+     "$\\nu_0\\sigma_0^2+(n-1)s^2$",
+     "Falta el castigo por la diferencia entre medias."
+    ],
+    [
+     "$\\nu_0\\sigma_0^2+ns^2+(\\bar y-\\mu_0)^2$",
+     "Es (n−1)s² y la diferencia va ponderada."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Homogeneidad",
+   "¿Con qué se compara la homogeneidad de dos marcas?",
+   "El coeficiente de variación",
+   [
+    [
+     "La varianza",
+     "Las medias son distintas: la varianza sola no es comparable."
+    ],
+    [
+     "La media",
+     "La media no mide dispersión."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 6:": [
+  [
+   "p",
+   "νn",
+   "¿Grados de libertad de la posterior conjugada?",
+   "$\\nu_0+n$",
+   [
+    [
+     "$n-1$",
+     "Eso es en el caso no informativo."
+    ],
+    [
+     "$\\nu_0+n-1$",
+     "Con priori conjugada no se resta 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "σn²",
+   "¿Qué entra en $\\nu_n\\sigma_n^2$?",
+   "$\\nu_0\\sigma_0^2+(n-1)s^2+\\tfrac{k_0n}{k_0+n}(\\bar y-\\mu_0)^2$",
+   [
+    [
+     "$\\nu_0\\sigma_0^2+(n-1)s^2$",
+     "Falta el castigo por la diferencia entre medias."
+    ],
+    [
+     "$\\nu_0\\sigma_0^2+ns^2+(\\bar y-\\mu_0)^2$",
+     "Es (n−1)s² y la diferencia va ponderada."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal de μ",
+   "¿Qué distribución tiene $\\mu\\mid\\underline{y}$ (conjugada)?",
+   "$t_{\\nu_n}(\\mu_n,\\ \\sigma_n^2/k_n)$",
+   [
+    [
+     "$N(\\mu_n,\\ \\sigma_n^2/k_n)$",
+     "σ² es desconocida: al integrarla salen colas de t."
+    ],
+    [
+     "$t_{\\nu_n}(\\mu_n,\\ \\sigma_n^2)$",
+     "Falta dividir entre kn."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Las colas",
+   "Para un intervalo central del 96 %, ¿cuánto va en cada cola?",
+   "$0.02$",
+   [
+    [
+     "$0.04$",
+     "Eso es todo lo que queda fuera, repartido mal."
+    ],
+    [
+     "$0.96$",
+     "Ese es el nivel, no la cola."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 7:": [
+  [
+   "p",
+   "νn",
+   "¿Grados de libertad de la posterior conjugada?",
+   "$\\nu_0+n$",
+   [
+    [
+     "$n-1$",
+     "Eso es en el caso no informativo."
+    ],
+    [
+     "$\\nu_0+n-1$",
+     "Con priori conjugada no se resta 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "σn²",
+   "¿Qué entra en $\\nu_n\\sigma_n^2$?",
+   "$\\nu_0\\sigma_0^2+(n-1)s^2+\\tfrac{k_0n}{k_0+n}(\\bar y-\\mu_0)^2$",
+   [
+    [
+     "$\\nu_0\\sigma_0^2+(n-1)s^2$",
+     "Falta el castigo por la diferencia entre medias."
+    ],
+    [
+     "$\\nu_0\\sigma_0^2+ns^2+(\\bar y-\\mu_0)^2$",
+     "Es (n−1)s² y la diferencia va ponderada."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal de μ",
+   "¿Qué distribución tiene $\\mu\\mid\\underline{y}$ (conjugada)?",
+   "$t_{\\nu_n}(\\mu_n,\\ \\sigma_n^2/k_n)$",
+   [
+    [
+     "$N(\\mu_n,\\ \\sigma_n^2/k_n)$",
+     "σ² es desconocida: al integrarla salen colas de t."
+    ],
+    [
+     "$t_{\\nu_n}(\\mu_n,\\ \\sigma_n^2)$",
+     "Falta dividir entre kn."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Conclusión",
+   "El intervalo de μ es (8.19, 8.74) y el nivel establecido 8. ¿Qué se concluye?",
+   "Hay evidencia de un aumento",
+   [
+    [
+     "No hay cambio",
+     "8 queda fuera del intervalo."
+    ],
+    [
+     "El nivel disminuyó",
+     "Todo el intervalo está por encima de 8."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 8:": [
+  [
+   "f",
+   "Fundamental",
+   "Se cuentan observaciones en varias categorías. ¿Modelo?",
+   "$\\underline{y}\\mid\\underline\\theta\\sim M(n,\\underline\\theta)$",
+   [
+    [
+     "$y\\mid\\theta\\sim\\mathcal B(\\theta)$",
+     "Bernoulli solo tiene dos categorías."
+    ],
+    [
+     "$y\\mid\\theta\\sim\\mathcal P(\\theta)$",
+     "Poisson no tiene n fijo."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Posterior",
+   "Multinomial con priori $D(\\alpha_j)$: ¿posterior?",
+   "$D(\\alpha_j+y_j)$",
+   [
+    [
+     "$D(\\alpha_j+n-y_j)$",
+     "Se suma el conteo de cada categoría."
+    ],
+    [
+     "$D(y_j)$",
+     "Se olvida la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Cómo calcular",
+   "¿Cómo se halla $\\Pr(\\theta_1>\\theta_2+\\theta_3\\mid\\underline y)$?",
+   "Simular de la Dirichlet posterior y contar",
+   [
+    [
+     "Sumar las marginales",
+     "Las probabilidades no se suman así."
+    ],
+    [
+     "Usar la priori",
+     "Ya hay datos: se usa la posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 9:": [
+  [
+   "f",
+   "Plantear",
+   "¿Qué integral es $E[Z^m(1-Z)^n]$?",
+   "$\\int_0^1 z^m(1-z)^n f(z)\\,dz$",
+   [
+    [
+     "$\\int_0^1 z\\,f(z)\\,dz$",
+     "Eso es solo la media."
+    ],
+    [
+     "$\\left(\\int_0^1 z f(z)dz\\right)^m$",
+     "La esperanza de una potencia no es la potencia de la esperanza."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Media",
+   "¿Media de la beta?",
+   "$\\dfrac{\\alpha}{\\alpha+\\beta}$",
+   [
+    [
+     "$\\dfrac{\\alpha}{\\beta}$",
+     "El denominador es la suma."
+    ],
+    [
+     "$\\dfrac{\\alpha-1}{\\alpha+\\beta-2}$",
+     "Eso es la moda."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Varianza",
+   "¿Varianza?",
+   "$\\dfrac{\\alpha\\beta}{(\\alpha+\\beta)^2(\\alpha+\\beta+1)}$",
+   [
+    [
+     "$\\dfrac{\\alpha\\beta}{(\\alpha+\\beta)^2}$",
+     "Falta (α+β+1)."
+    ],
+    [
+     "$\\dfrac{\\alpha(\\alpha+1)}{(\\alpha+\\beta)(\\alpha+\\beta+1)}$",
+     "Eso es E[Z²], falta restar E[Z]²."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 10:": [
+  [
+   "p",
+   "Idea",
+   "¿Cómo se llega a la marginal?",
+   "Integrando una componente a la vez",
+   [
+    [
+     "Derivando la conjunta",
+     "Para marginalizar se integra."
+    ],
+    [
+     "Multiplicando marginales",
+     "Las componentes no son independientes."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Al integrar",
+   "Al integrar una componente, ¿qué pasa con los parámetros?",
+   "Los dos últimos se suman",
+   [
+    [
+     "Desaparece el α de la integrada",
+     "Se acumula en la categoría que queda."
+    ],
+    [
+     "Se multiplican",
+     "Los exponentes de b se suman."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 11:": [
+  [
+   "a",
+   "n",
+   "¿Qué n se usa para reproducir las respuestas?",
+   "Los 3591 portadores",
+   [
+    [
+     "Los 29474 genotipados",
+     "Con ese n haría falta una categoría «sin haplotipo»."
+    ],
+    [
+     "5 categorías",
+     "Eso es k, no n."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Posterior",
+   "Multinomial con priori $D(\\alpha_j)$: ¿posterior?",
+   "$D(\\alpha_j+y_j)$",
+   [
+    [
+     "$D(\\alpha_j+n-y_j)$",
+     "Se suma el conteo de cada categoría."
+    ],
+    [
+     "$D(y_j)$",
+     "Se olvida la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal",
+   "¿Qué distribución tiene una sola proporción $\\theta_j$?",
+   "$\\mathcal{BE}(\\alpha_j^*,\\ \\alpha_0^*-\\alpha_j^*)$",
+   [
+    [
+     "$\\mathcal{BE}(\\alpha_j^*,\\ \\alpha_0^*)$",
+     "El segundo parámetro es la suma de los demás."
+    ],
+    [
+     "$D(\\alpha_j^*)$",
+     "Una sola proporción frente al resto es una Beta."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Parte c",
+   "¿Cómo se calcula $\\Pr(\\theta_1/\\theta_2-\\theta_3/\\theta_4\\le3.5)$?",
+   "Por simulación",
+   [
+    [
+     "Con una Beta",
+     "Combina cuatro proporciones."
+    ],
+    [
+     "Con una normal exacta",
+     "No tiene fórmula cerrada."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 12:": [
+  [
+   "p",
+   "Despejar",
+   "Con $\\alpha=\\theta_1/(\\theta_1+\\theta_2)$ y $\\beta=\\theta_1+\\theta_2$, ¿cuánto es $\\theta_2$?",
+   "$(1-\\alpha)\\beta$",
+   [
+    [
+     "$\\alpha\\beta$",
+     "Ese es θ1."
+    ],
+    [
+     "$\\beta-\\alpha$",
+     "α es una proporción de β."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Jacobiano",
+   "¿Jacobiano?",
+   "$\\beta$",
+   [
+    [
+     "$1$",
+     "El cambio no es lineal con determinante 1."
+    ],
+    [
+     "$1/\\beta$",
+     "Ese es el de la transformación inversa."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Independencia",
+   "¿Por qué son independientes?",
+   "La densidad se factoriza en un dominio rectangular",
+   [
+    [
+     "Porque tienen media distinta",
+     "Eso no implica independencia."
+    ],
+    [
+     "Porque θ1 y θ2 lo son",
+     "En la Dirichlet no lo son."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 13:": [
+  [
+   "p",
+   "La técnica",
+   "Para separar $\\theta$, ¿qué se hace con el exponente?",
+   "Completar el cuadrado",
+   [
+    [
+     "Integrar antes de juntar",
+     "Primero se junta priori y verosimilitud."
+    ],
+    [
+     "Derivar",
+     "No hay que maximizar nada."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Segunda parte",
+   "¿Qué distribución queda para el parámetro de dispersión?",
+   "$\\mathcal{GI}(\\alpha+n/2,\\ \\beta^*)$",
+   [
+    [
+     "$\\mathcal{GI}(\\alpha+n,\\ \\beta^*)$",
+     "Cada observación aporta medio grado."
+    ],
+    [
+     "$\\mathcal N(\\alpha,\\beta)$",
+     "Es un parámetro positivo."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal de θ",
+   "¿Qué t queda?",
+   "$\\mathcal T_{2\\alpha^*}(\\mu^*,\\ \\beta^*\\tau^*/\\alpha^*)$",
+   [
+    [
+     "$\\mathcal T_{\\alpha^*}(\\mu^*,\\ \\beta^*\\tau^*/\\alpha^*)$",
+     "Los grados de libertad son 2α*."
+    ],
+    [
+     "$\\mathcal T_{2\\alpha^*}(\\mu^*,\\ \\beta^*/(\\alpha^*\\tau^*))$",
+     "Revisa si τ* multiplica a la varianza o a la precisión."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 14:": [
+  [
+   "p",
+   "La técnica",
+   "Para separar $\\theta$, ¿qué se hace con el exponente?",
+   "Completar el cuadrado",
+   [
+    [
+     "Integrar antes de juntar",
+     "Primero se junta priori y verosimilitud."
+    ],
+    [
+     "Derivar",
+     "No hay que maximizar nada."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Segunda parte",
+   "¿Qué distribución queda para el parámetro de dispersión?",
+   "$\\mathcal{G}(\\alpha+n/2,\\ \\beta^*)$",
+   [
+    [
+     "$\\mathcal{G}(\\alpha+n,\\ \\beta^*)$",
+     "Cada observación aporta medio grado."
+    ],
+    [
+     "$\\mathcal N(\\alpha,\\beta)$",
+     "Es un parámetro positivo."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal de θ",
+   "¿Qué t queda?",
+   "$\\mathcal T_{2\\alpha^*}(\\mu^*,\\ \\beta^*/(\\alpha^*\\tau^*))$",
+   [
+    [
+     "$\\mathcal T_{\\alpha^*}(\\mu^*,\\ \\beta^*/(\\alpha^*\\tau^*))$",
+     "Los grados de libertad son 2α*."
+    ],
+    [
+     "$\\mathcal T_{2\\alpha^*}(\\mu^*,\\ \\beta^*\\tau^*/\\alpha^*)$",
+     "Revisa si τ* multiplica a la varianza o a la precisión."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 15:": [
+  [
+   "f",
+   "Plantear",
+   "¿Cómo se quita $\\theta_i$?",
+   "Integrando la fundamental por la priori",
+   [
+    [
+     "Con la posterior",
+     "Se pide la marginal, sin condicionar."
+    ],
+    [
+     "Derivando",
+     "Se integra."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Resultado",
+   "¿Qué distribución queda?",
+   "$\\mathcal{BN}(\\alpha,\\beta)$",
+   [
+    [
+     "$\\mathcal P(\\alpha/\\beta)$",
+     "Al mezclar con una gamma crece la varianza."
+    ],
+    [
+     "$\\mathcal G(\\alpha,\\beta)$",
+     "y es un conteo."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 16:": [
+  [
+   "a",
+   "Cruzadas",
+   "¿Cuánto vale $J_{ij}$ con $i\\ne j$?",
+   "$0$",
+   [
+    [
+     "$1$",
+     "Cada término del logaritmo depende de un solo θ."
+    ],
+    [
+     "$J_iJ_j$",
+     "La derivada cruzada de una suma separada es cero."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Determinante",
+   "¿Determinante de la matriz diagonal?",
+   "$\\prod_i J_i$",
+   [
+    [
+     "$\\sum_i J_i$",
+     "Eso es la traza."
+    ],
+    [
+     "$\\max_i J_i$",
+     "Es el producto."
+    ]
+   ]
+  ]
+ ]
+}

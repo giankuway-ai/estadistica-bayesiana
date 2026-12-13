@@ -1,0 +1,1426 @@
+# Modelos multiparamétricos: práctica resuelta
+
+## Práctica Dirigida 3 resuelta
+
+### 1. Pregunta 1: funciones gamma, digamma y trigamma
+
+> **Enunciado**
+>
+> Con $\Gamma(\alpha)=\int_0^\infty t^{\alpha-1}e^{-t}dt$, $\text{digamma}(\alpha)=\dfrac{d\log\Gamma(\alpha)}{d\alpha}$ y $\text{trigamma}(\alpha)=\dfrac{d^2\log\Gamma(\alpha)}{d\alpha^2}$, calcular en R: **a.** $\Gamma(3.2)$ **b.** $\Gamma'(3.2)$ **c.** $\Gamma''(3.2)$
+
+> **💡 Pistas**
+>
+> - R trae gamma, digamma y trigamma, pero no las derivadas de Γ.
+> - Despeja Γ′ de la definición de digamma.
+> - Despeja Γ″ de la definición de trigamma.
+
+**Solución**
+
+**Variable:** no hay muestra; son funciones que aparecen en las prioris de Jeffreys (preguntas 2 y 3).
+
+:::paso n Paso (a). Γ
+? el valor de la función.
+```r
+gamma(3.2)
+#> [1] 2.423965
+```
+:::
+
+:::paso n Paso (b). Primera derivada
+? llegar a $\Gamma'$ con lo que R sí calcula.
++ Partimos de la definición
+$$\text{digamma}(\alpha)=\frac{\Gamma'(\alpha)}{\Gamma(\alpha)}$$
++ Despejamos
+$$\boxed{\Gamma'(\alpha)=\Gamma(\alpha)\,\text{digamma}(\alpha)}$$
+```r
+gamma(3.2)*digamma(3.2)
+#> [1] 2.421151
+```
+:::
+
+:::paso n Paso (c). Segunda derivada
+? llegar a $\Gamma''$.
++ Partimos de la definición
+$$\text{trigamma}(\alpha)=\frac{\Gamma''(\alpha)\Gamma(\alpha)-\Gamma'(\alpha)^2}{\Gamma(\alpha)^2}=\frac{\Gamma''(\alpha)}{\Gamma(\alpha)}-\text{digamma}(\alpha)^2$$
++ Despejamos
+$$\boxed{\Gamma''(\alpha)=\Gamma(\alpha)\left[\text{trigamma}(\alpha)+\text{digamma}(\alpha)^2\right]}$$
+```r
+gamma(3.2)*(trigamma(3.2) + digamma(3.2)^2)
+#> [1] 3.30629
+```
+:::
+
+### 2. Pregunta 2: Jeffreys considerando independencia
+
+> **Enunciado**
+>
+> Determinar la priori no informativa de Jeffreys para el vector de parámetros, **considerando independencia**:
+>
+> **a.** Normal$(\mu,\sigma^2)$ **b.** Gamma$(\alpha,\beta)$ **c.** Gamma inversa$(\alpha,\beta)$
+
+> **💡 Pistas**
+>
+> - Con independencia no hay matriz: una Jeffreys por parámetro, con los demás fijos.
+> - Al final se multiplican.
+> - En Gamma aparece trigamma(α).
+
+**Solución**
+
+**Variable:** $y$ continua: $y\in\mathbb R$ en la normal, $y>0$ en las gamma.
+
+:::paso a Paso (a). Normal
+? multiplicar la Jeffreys de $\mu$ por la de $\sigma^2$.
++ Partimos de la fundamental, con $\phi=\sigma^2$
+$$\fu{\log f=\text{cte}-\tfrac12\log\phi-\frac{(y-\mu)^2}{2\phi}}$$
++ Para $\mu$: primera y segunda derivada
+$$\frac{\partial\log f}{\partial\mu}=\frac{y-\mu}{\phi},\qquad\frac{\partial^2\log f}{\partial\mu^2}=-\frac1\phi$$
++ No depende de $\mu$: constante
+$$J(\mu)=\frac1\phi\;\Rightarrow\;\ap{f(\mu)\propto1}$$
++ Para $\phi$: primera y segunda derivada
+$$\frac{\partial\log f}{\partial\phi}=-\frac1{2\phi}+\frac{(y-\mu)^2}{2\phi^2},\qquad\frac{\partial^2\log f}{\partial\phi^2}=\frac1{2\phi^2}-\frac{(y-\mu)^2}{\phi^3}$$
++ Con $E[(y-\mu)^2]=\phi$
+$$J(\phi)=-\frac1{2\phi^2}+\frac{\phi}{\phi^3}=\frac1{2\phi^2}\;\Rightarrow\;\ap{f(\phi)\propto\phi^{-1}}$$
++ Multiplicamos. Queda
+$$\boxed{\ap{f(\mu,\sigma^2)\propto\sigma^{-2}}}$$
+:::
+
+:::paso a Paso (b). Gamma
+? multiplicar la Jeffreys de cada parámetro, con el otro fijo.
++ Partimos de la fundamental
+$$\fu{f=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{\alpha-1}e^{-\beta y}}$$
++ Logaritmo
+$$\log f=\alpha\log\beta-\log\Gamma(\alpha)+(\alpha-1)\log y-\beta y$$
++ Parámetro $\alpha$ (β fijo): primera y segunda derivada
+$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)+\log y$$
+$$\frac{\partial^2\log f}{\partial\alpha^2}=-\text{trigamma}(\alpha)$$
++ No depende de $y$, así que la esperanza no cambia nada
+$$J(\alpha)=\text{trigamma}(\alpha)\;\Rightarrow\;\ap{f(\alpha)\propto\text{trigamma}(\alpha)^{1/2}}$$
++ Parámetro $\beta$ (α fijo)
+$$\frac{\partial\log f}{\partial\beta}=\frac{\alpha}{\beta}-y$$
+$$\frac{\partial^2\log f}{\partial\beta^2}=-\frac{\alpha}{\beta^2}$$
++ $\alpha$ es constante para $\beta$: se tacha
+$$J(\beta)=\frac{\alpha}{\beta^2}\;\Rightarrow\;\ap{f(\beta)\propto\beta^{-1}}$$
++ Multiplicamos (independencia). Queda
+$$\boxed{\ap{f(\alpha,\beta)\propto\text{trigamma}(\alpha)^{1/2}\,\beta^{-1}}}$$
+:::
+
+:::paso a Paso (c). Gamma inversa
+? multiplicar la Jeffreys de cada parámetro, con el otro fijo.
++ Partimos de la fundamental
+$$\fu{f=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{-(\alpha+1)}e^{-\beta/y}}$$
++ Logaritmo
+$$\log f=\alpha\log\beta-\log\Gamma(\alpha)-(\alpha+1)\log y-\frac{\beta}{y}$$
++ Parámetro $\alpha$ (β fijo): primera y segunda derivada
+$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)-\log y$$
+$$\frac{\partial^2\log f}{\partial\alpha^2}=-\text{trigamma}(\alpha)$$
++ No depende de $y$, así que la esperanza no cambia nada
+$$J(\alpha)=\text{trigamma}(\alpha)\;\Rightarrow\;\ap{f(\alpha)\propto\text{trigamma}(\alpha)^{1/2}}$$
++ Parámetro $\beta$ (α fijo)
+$$\frac{\partial\log f}{\partial\beta}=\frac{\alpha}{\beta}-\frac1y$$
+$$\frac{\partial^2\log f}{\partial\beta^2}=-\frac{\alpha}{\beta^2}$$
++ $\alpha$ es constante para $\beta$: se tacha
+$$J(\beta)=\frac{\alpha}{\beta^2}\;\Rightarrow\;\ap{f(\beta)\propto\beta^{-1}}$$
++ Multiplicamos (independencia). Queda
+$$\boxed{\ap{f(\alpha,\beta)\propto\text{trigamma}(\alpha)^{1/2}\,\beta^{-1}}}$$
+:::
+
+### 3. Pregunta 3: Jeffreys multiparamétrica (matriz de información)
+
+> **Enunciado**
+>
+> Determinar la priori no informativa de Jeffreys para el vector de parámetros:
+>
+> **a.** Normal$(\mu,\sigma^2)$ **b.** Gamma$(\alpha,\beta)$ **c.** Gamma inversa$(\alpha,\beta)$ **d.** Lognormal$(\mu,\sigma^2)$. Sugerencia: si $w=\log y-\mu$, entonces $w\mid\sigma^2\sim\mathcal N(0,\sigma^2)$.
+
+> **💡 Pistas**
+>
+> - Ahora sí se arma la matriz J y se usa su determinante.
+> - J12 es la derivada cruzada: en la normal su esperanza es cero.
+> - La lognormal se reduce a la normal con el cambio w.
+
+**Solución**
+
+**Variable:** $y$ continua: $y\in\mathbb R$ (normal), $y>0$ (las demás). **Receta:** $\fu{f(y\mid\underline\theta)}\to\log f\to$ derivadas $\to J_{ij}=-E[\cdot]\to\ap{f(\underline\theta)\propto|\det J|^{1/2}}$
+
+:::paso a Paso (a). Normal
+? $\ap{f(\mu,\sigma^2)\propto\sqrt{\det J}}$.
++ Partimos de la fundamental
+$$\fu{\log f=\text{cte}-\tfrac12\log\phi-\frac{(y-\mu)^2}{2\phi}}$$
++ Primeras derivadas, con $\phi=\sigma^2$
+$$\frac{\partial\log f}{\partial\mu}=\frac{y-\mu}{\phi},\qquad\frac{\partial\log f}{\partial\phi}=-\frac1{2\phi}+\frac{(y-\mu)^2}{2\phi^2}$$
++ Segundas derivadas
+$$\frac{\partial^2\log f}{\partial\mu^2}=-\frac1\phi,\quad\frac{\partial^2\log f}{\partial\phi^2}=\frac1{2\phi^2}-\frac{(y-\mu)^2}{\phi^3},\quad\frac{\partial^2\log f}{\partial\mu\,\partial\phi}=-\frac{y-\mu}{\phi^2}$$
++ Esperanzas: $E[y-\mu]=0$ y $E[(y-\mu)^2]=\phi$
+$$J_{11}=\frac1\phi,\qquad J_{12}=0,\qquad J_{22}=\frac1{2\phi^2}$$
++ Determinante
+$$\det J=\frac1{2\phi^3}$$
++ Queda
+$$\boxed{\ap{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3}}}$$
+:::
+
+:::paso a Paso (b). Gamma
+? $\ap{f(\alpha,\beta)\propto\sqrt{\det J}}$.
++ Partimos de la fundamental
+$$\fu{f=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{\alpha-1}e^{-\beta y}}$$
++ Logaritmo
+$$\log f=\alpha\log\beta-\log\Gamma(\alpha)+(\alpha-1)\log y-\beta y$$
++ Primeras derivadas
+$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)+\log y$$
+$$\frac{\partial\log f}{\partial\beta}=\frac{\alpha}{\beta}-y$$
++ Segundas derivadas (ninguna depende de $y$)
+$$\frac{\partial^2\log f}{\partial\alpha^2}=-\text{trigamma}(\alpha),\quad\frac{\partial^2\log f}{\partial\beta^2}=-\frac{\alpha}{\beta^2},\quad\frac{\partial^2\log f}{\partial\alpha\,\partial\beta}=\frac1\beta$$
++ Matriz de información (menos la esperanza)
+$$J=\begin{bmatrix}\text{trigamma}(\alpha)&-1/\beta\\-1/\beta&\alpha/\beta^2\end{bmatrix}$$
++ Determinante
+$$\det J=\frac{\alpha\,\text{trigamma}(\alpha)-1}{\beta^2}$$
++ Queda
+$$\boxed{\ap{f(\alpha,\beta)\propto\left[\alpha\,\text{trigamma}(\alpha)-1\right]^{1/2}\beta^{-1}}}$$
+:::
+
+:::paso a Paso (c). Gamma inversa
+? $\ap{f(\alpha,\beta)\propto\sqrt{\det J}}$.
++ Partimos de la fundamental
+$$\fu{f=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{-(\alpha+1)}e^{-\beta/y}}$$
++ Logaritmo
+$$\log f=\alpha\log\beta-\log\Gamma(\alpha)-(\alpha+1)\log y-\frac{\beta}{y}$$
++ Primeras derivadas
+$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)-\log y$$
+$$\frac{\partial\log f}{\partial\beta}=\frac{\alpha}{\beta}-\frac1y$$
++ Segundas derivadas (ninguna depende de $y$)
+$$\frac{\partial^2\log f}{\partial\alpha^2}=-\text{trigamma}(\alpha),\quad\frac{\partial^2\log f}{\partial\beta^2}=-\frac{\alpha}{\beta^2},\quad\frac{\partial^2\log f}{\partial\alpha\,\partial\beta}=\frac1\beta$$
++ Matriz de información (menos la esperanza)
+$$J=\begin{bmatrix}\text{trigamma}(\alpha)&-1/\beta\\-1/\beta&\alpha/\beta^2\end{bmatrix}$$
++ Determinante
+$$\det J=\frac{\alpha\,\text{trigamma}(\alpha)-1}{\beta^2}$$
++ Queda
+$$\boxed{\ap{f(\alpha,\beta)\propto\left[\alpha\,\text{trigamma}(\alpha)-1\right]^{1/2}\beta^{-1}}}$$
+:::
+
+:::paso a Paso (d). Lognormal
+? $\ap{f(\mu,\sigma^2)\propto\sqrt{\det J}}$.
++ Partimos de la fundamental
+$$\fu{f(y)=\frac{1}{y\sqrt{2\pi\phi}}\exp\left\{-\frac{(\log y-\mu)^2}{2\phi}\right\}}$$
++ Cambio $w=\log y-\mu$, con $y=e^{w+\mu}$ y jacobiano $e^{w+\mu}=y$
+$$\fu{f(w\mid\phi)=\frac{1}{\sqrt{2\pi\phi}}e^{-w^2/(2\phi)}}\;\Rightarrow\;w\sim\mathcal N(0,\phi)$$
++ Logaritmo
+$$\log f=\text{cte}-\tfrac12\log\phi-\frac{(\log y-\mu)^2}{2\phi}$$
++ Primeras derivadas, con $\phi=\sigma^2$
+$$\frac{\partial\log f}{\partial\mu}=\frac{w}{\phi},\qquad\frac{\partial\log f}{\partial\phi}=-\frac1{2\phi}+\frac{(w)^2}{2\phi^2}$$
++ Segundas derivadas
+$$\frac{\partial^2\log f}{\partial\mu^2}=-\frac1\phi,\quad\frac{\partial^2\log f}{\partial\phi^2}=\frac1{2\phi^2}-\frac{(w)^2}{\phi^3},\quad\frac{\partial^2\log f}{\partial\mu\,\partial\phi}=-\frac{w}{\phi^2}$$
++ Esperanzas: $E[w]=0$ y $E[(w)^2]=\phi$
+$$J_{11}=\frac1\phi,\qquad J_{12}=0,\qquad J_{22}=\frac1{2\phi^2}$$
++ Determinante
+$$\det J=\frac1{2\phi^3}$$
++ Queda
+$$\boxed{\ap{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3}}}$$
+:::
+
+### 4. Pregunta 4: cloro en sedimentos
+
+> **Enunciado**
+>
+> La cantidad de cloro en un sedimento es normal. Con $n=9$: $\bar y=77.6$, $s=13.7$. Intervalos de credibilidad para $\mu$ y $\sigma^2$:
+>
+> **a.** Del 98 %, con priori no informativa.
+>
+> **b.** Del 94 %, con priori $N\chi^2(\mu_0=75,\ \sigma^2/4,\ \nu_0=2,\ \sigma_0^2=8)$.
+
+:::dist
+Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+Marginal de μ, con $\nu=n-1$ @ T @ \mu\mid\underline{y} @ \nu @ \bar y @ \sqrt{s^2/n}
+Marginal de σ², con $\nu=n-1$ @ CI @ \sigma^2\mid\underline{y} @ \nu @ s^2
+A priori conjunta @ NX @ \mu,\sigma^2 @ 0
+Posterior conjunta @ NX @ \mu,\sigma^2\mid\underline{y} @ n
+Marginal de μ @ T @ \mu\mid\underline{y} @ \nu_n @ \mu_n @ \sqrt{\sigma_n^2/k_n}
+Marginal de σ² @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+```r
+ # código del profesor (Ejemplos 15, 16)
+y <- c(28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+       36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+       28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+       29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25)
+
+n <- length(y)
+y.mean <- mean(y)
+s2 <- var(y)
+
+ # Pregunta 1: Intervalo de credibilidad central al 95% para la media
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt(s2/n)
+
+library(LaplacesDemon)
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad central al 95% para la varianza
+
+library(extraDistr)
+q1 <- qinvchisq(0.025, nu = n - 1, tau = s2)
+q1
+q2 <- qinvchisq(0.975, nu = n - 1, tau = s2)
+q2
+
+ # Pregunta 3: Intervalo de credibilidad central al 95% para una nueva observacion
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt((1 + 1/n)*s2)
+
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q2
+
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
+
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
+
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+
+mu.n
+kn
+vn
+sigma2.n
+
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+```
+:::
+
+> **💡 Pistas**
+>
+> - Las marginales son una t para μ y una chi-cuadrado inversa para σ².
+> - En b primero se calculan μn, kn, νn y σn².
+> - 98 % deja 0.01 en cada cola; 94 % deja 0.03.
+
+**Solución**
+
+**Variable:** $y$: cantidad de cloro en el sedimento. $\underline{y}=(y_1,\dots,y_n)$, $y\in\mathbb R$. **Parámetros:** $\mu\in\mathbb R$, $\sigma^2>0$
+
+:::paso f Paso 1. Dist. fundamental
+? cómo se genera **una** observación.
++ Partimos de
+$$\fu{y\mid\mu,\sigma^2\sim\mathcal N(\mu,\sigma^2)}$$
+:::
+
+:::paso v Paso 2. Verosimilitud
+? la información de toda la muestra.
++ Partimos del producto y sumamos y restamos $\bar y$ (el término cruzado se anula)
+$$\ve{L(\mu,\sigma^2\mid\y)\propto\sigma^{-n}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}$$
+:::
+
+:::paso a Paso 3. Dist. a priori (a)
+? sin información previa.
++ Partimos de la priori no informativa (independencia)
+$$\ap{f(\mu,\sigma^2)\propto\sigma^{-2}}$$
+:::
+
+:::paso p Paso 4. Posterior y marginales (a)
+? quedarnos con cada parámetro por separado.
++ Partimos de priori × verosimilitud
+$$\po{f(\mu,\sigma^2\mid\y)\propto\sigma^{-n-2}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}$$
++ Identificamos $n=9$, $\bar y=77.6$, $s^2=187.69$. Las marginales ya se conocen
+$$\po{\mu\mid\y\sim t_{8}\left(77.6,\;\frac{187.69}{9}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(8,\;187.69)}$$
+:::
+
+:::paso p Paso 5. Intervalos (a)
+? 98 % para $\mu$ y 98 % para $\sigma^2$.
++ Central: se deja 0.01 en cada cola para $\mu$ y 0.01 para $\sigma^2$
+```r
+n <- 9; y.mean <- 77.6; s2 <- 13.7^2     # cambia: datos resumidos
+qst(c(0.01, 1 - 0.01), mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+qinvchisq(c(0.01, 1 - 0.01), nu = n - 1, tau = s2)
+#> [1] 64.37284 90.82716
+#> [1]  74.7388 911.9480
+```
+:::
+
+:::paso a Paso 6. Dist. a priori (b)
+? lo que se sabe antes de los datos.
++ Partimos de la conjugada
+$$\ap{\mu\mid\sigma^2\sim\mathcal N\left(75,\frac{\sigma^2}{4}\right),\qquad\sigma^2\sim\chi^2\text{-inv}(2,\;8)}$$
++ Identificamos $\ap{\mu_0=75,\ k_0=4,\ \nu_0=2,\ \sigma_0^2=8}$ y $\ve{n=9,\ \bar y=77.6,\ s^2=187.69}$
+:::
+
+:::paso p Paso 7. Dist. posterior (b)
+? los cuatro parámetros actualizados.
++ Media y tamaños
+$$\mu_n=\frac{\ap{4\cdot75}+\ve{9\cdot77.6}}{\ap{4}+\ve{9}}=76.8,\qquad k_n=4+9=13,\qquad\nu_n=2+9=11$$
++ Suma de cuadrados: priori + muestra + distancia entre medias
+$$\nu_n\sigma_n^2=\ap{2\cdot8}+\ve{8\cdot187.69}+\frac{4\cdot9}{13}(77.6-75)^2$$
++ Queda
+$$\boxed{\po{\sigma_n^2=139.658}}$$
++ Las marginales ya se conocen
+$$\po{\mu\mid\y\sim t_{11}\left(76.8,\;\frac{139.658}{13}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(11,\;139.658)}$$
+:::
+
+:::paso p Paso 8. Intervalos (b)
+? 94 % para $\mu$ y 94 % para $\sigma^2$.
++ Central: se deja 0.03 en cada cola para $\mu$ y 0.03 para $\sigma^2$
+```r
+y.mean <- 77.6; s2 <- 13.7^2; n <- 9      # cambia: datos resumidos
+mu.0 <- 75; k0 <- 4; v0 <- 2; sigma2.0 <- 8     # cambia: la priori
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n; vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+c(mu.n, kn, vn, sigma2.n)
+qst(c(0.03, 1 - 0.03), mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+qinvchisq(c(0.03, 1 - 0.03), nu = vn, tau = sigma2.n)
+#> [1]  76.8000  13.0000  11.0000 139.6582
+#> [1] 69.92961 83.67039
+#> [1]  71.98341 384.33279
+```
+:::
+
+### 5. Pregunta 5: ventas de recarga de tinta, dos marcas
+
+> **Enunciado**
+>
+> Ventas semanales (soles) de 9 distribuidores. A: 550 599 385 396 475 395 389 419 605. B: 370 425 369 375 389 385 395 425 400. Normales; priori **no informativa para A** y $N\chi^2(390,\ \sigma^2/6,\ 3,\ 7)$ para B.
+>
+> **a.** Intervalo del 92 % para la venta media de cada marca.
+>
+> **b.** Intervalo del 96 % para la varianza de cada marca.
+>
+> **c.** ¿Cuál tiene la venta media más homogénea?
+
+:::dist
+Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+Marginal de μ, con $\nu=n-1$ @ T @ \mu\mid\underline{y} @ \nu @ \bar y @ \sqrt{s^2/n}
+Marginal de σ², con $\nu=n-1$ @ CI @ \sigma^2\mid\underline{y} @ \nu @ s^2
+A priori conjunta @ NX @ \mu,\sigma^2 @ 0
+Posterior conjunta @ NX @ \mu,\sigma^2\mid\underline{y} @ n
+Marginal de μ @ T @ \mu\mid\underline{y} @ \nu_n @ \mu_n @ \sqrt{\sigma_n^2/k_n}
+Marginal de σ² @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+```r
+ # código del profesor (Ejemplos 15, 16)
+y <- c(28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+       36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+       28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+       29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25)
+
+n <- length(y)
+y.mean <- mean(y)
+s2 <- var(y)
+
+ # Pregunta 1: Intervalo de credibilidad central al 95% para la media
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt(s2/n)
+
+library(LaplacesDemon)
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad central al 95% para la varianza
+
+library(extraDistr)
+q1 <- qinvchisq(0.025, nu = n - 1, tau = s2)
+q1
+q2 <- qinvchisq(0.975, nu = n - 1, tau = s2)
+q2
+
+ # Pregunta 3: Intervalo de credibilidad central al 95% para una nueva observacion
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt((1 + 1/n)*s2)
+
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q2
+
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
+
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
+
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+
+mu.n
+kn
+vn
+sigma2.n
+
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+```
+:::
+
+> **💡 Pistas**
+>
+> - Se resuelve cada marca por separado.
+> - A usa n−1 grados de libertad; B usa ν0+n.
+> - Homogeneidad: coeficiente de variación de la posterior de μ.
+
+**Solución**
+
+**Variable:** $y$: ventas semanales de una marca. $\underline{y}=(y_1,\dots,y_n)$, $y\in\mathbb R$. **Parámetros:** $\mu\in\mathbb R$, $\sigma^2>0$
+
+:::paso f Paso 1. Dist. fundamental
+? cómo se genera **una** observación.
++ Partimos de
+$$\fu{y\mid\mu,\sigma^2\sim\mathcal N(\mu,\sigma^2)}$$
+:::
+
+:::paso v Paso 2. Verosimilitud
+? la información de toda la muestra.
++ Partimos del producto y sumamos y restamos $\bar y$ (el término cruzado se anula)
+$$\ve{L(\mu,\sigma^2\mid\y)\propto\sigma^{-n}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}$$
+:::
+
+:::paso a Paso 3. Dist. a priori (A)
+? sin información previa.
++ Partimos de
+$$\ap{f(\mu,\sigma^2)\propto\sigma^{-2}}$$
+:::
+
+:::paso p Paso 4. Marca A: marginales e intervalos
+? 92 % para $\mu$ y 96 % para $\sigma^2$.
++ Con $n=9$, $\bar y_A=468.1111$, $s_A^2=8593.361$
+$$\po{\mu\mid\y\sim t_8\left(468.11,\frac{8593.36}{9}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(8,\;8593.36)}$$
+```r
+y <- c(550,599,385,396,475,395,389,419,605)     # cambia: datos de A
+n <- length(y); y.mean <- mean(y); s2 <- var(y)
+c(y.mean, s2)
+qst(c(0.04, 0.96), mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+qinvchisq(c(0.02, 0.98), nu = n - 1, tau = s2)
+cv.A <- sqrt((n-1)/(n-3) * s2/n) / y.mean
+#> [1]  468.1111 8593.3611
+#> [1] 406.1826 530.0396
+#> [1]  3783.907 33824.192
+```
+:::
+
+:::paso a Paso 5. Dist. a priori (B)
+? lo que se sabe antes de los datos.
++ Partimos de la conjugada
+$$\ap{\mu\mid\sigma^2\sim\mathcal N\left(390,\frac{\sigma^2}{6}\right),\qquad\sigma^2\sim\chi^2\text{-inv}(3,\;7)}$$
++ Identificamos $\ap{\mu_0=390,\ k_0=6,\ \nu_0=3,\ \sigma_0^2=7}$ y $\ve{n=9,\ \bar y=392.5556,\ s^2=451.0278}$
+:::
+
+:::paso p Paso 6. Dist. posterior (B)
+? los cuatro parámetros actualizados.
++ Media y tamaños
+$$\mu_n=\frac{\ap{6\cdot390}+\ve{9\cdot392.5556}}{\ap{6}+\ve{9}}=391.5333,\qquad k_n=6+9=15,\qquad\nu_n=3+9=12$$
++ Suma de cuadrados: priori + muestra + distancia entre medias
+$$\nu_n\sigma_n^2=\ap{3\cdot7}+\ve{8\cdot451.0278}+\frac{6\cdot9}{15}(392.5556-390)^2$$
++ Queda
+$$\boxed{\po{\sigma_n^2=304.3944}}$$
++ Las marginales ya se conocen
+$$\po{\mu\mid\y\sim t_{12}\left(391.5333,\;\frac{304.3944}{15}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(12,\;304.3944)}$$
+:::
+
+:::paso p Paso 7. Intervalos (B)
+? 92 % para $\mu$ y 96 % para $\sigma^2$.
++ Central: se deja 0.04 en cada cola para $\mu$ y 0.02 para $\sigma^2$
+```r
+y <- c(370,425,369,375,389,385,395,425,400)     # cambia: datos de B
+n <- length(y); y.mean <- mean(y); s2 <- var(y)
+mu.0 <- 390; k0 <- 6; v0 <- 3; sigma2.0 <- 7     # cambia: la priori
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n; vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+c(mu.n, kn, vn, sigma2.n)
+qst(c(0.04, 1 - 0.04), mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+qinvchisq(c(0.02, 1 - 0.02), nu = vn, tau = sigma2.n)
+#> [1] 391.5333  15.0000  12.0000 304.3944
+#> [1] 382.9188 400.1479
+#> [1] 151.8558 874.2179
+```
+:::
+
+:::paso p Paso 8 (c). ¿Cuál es más homogénea?
+? comparar la dispersión relativa de $\mu$.
++ Una t con $\nu$ grados de libertad y escala $\tau^2$ tiene media en su centro y varianza
+$$\po{\text{Var}(\mu\mid\y)=\frac{\nu}{\nu-2}\,\tau^2}$$
++ Coeficiente de variación
+$$CV=\frac{\sqrt{\text{Var}(\mu\mid\y)}}{E[\mu\mid\y]}$$
+```r
+cv.B <- sqrt(vn/(vn-2) * sigma2.n/kn) / mu.n
+100*c(cv.A, cv.B)
+#> [1] 7.622206 1.260360
+```
++ Queda: **B** es mucho más homogénea ($1.26\,\%$ frente a $7.62\,\%$)
+:::
+
+### 6. Pregunta 6: esporas de Amanita phalloides
+
+> **Enunciado**
+>
+> Mediciones (micras) de 14 esporas: 7.96 6.73 8.52 8.68 7.25 9.59 9.58 8.36 8.72 8.57 8.21 9.12 7.81 10.58. Normales, con priori $N\chi^2(8.2,\ \sigma^2/10,\ 5,\ 1.6)$.
+>
+> **a.** Intervalo del 96 % para la media. **b.** Intervalo del 94 % para la varianza.
+
+:::dist
+Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+A priori conjunta @ NX @ \mu,\sigma^2 @ 0
+Posterior conjunta @ NX @ \mu,\sigma^2\mid\underline{y} @ n
+Marginal de μ @ T @ \mu\mid\underline{y} @ \nu_n @ \mu_n @ \sqrt{\sigma_n^2/k_n}
+Marginal de σ² @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+```r
+ # código del profesor (Ejemplo 16)
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
+
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
+
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+
+mu.n
+kn
+vn
+sigma2.n
+
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+```
+:::
+
+> **💡 Pistas**
+>
+> - Calcula primero ȳ y s² de las 14 mediciones.
+> - Priori conjugada: actualiza los cuatro parámetros.
+> - 96 % deja 0.02 por cola; 94 % deja 0.03.
+
+**Solución**
+
+**Variable:** $y$: medida de una espora (micras). $\underline{y}=(y_1,\dots,y_n)$, $y\in\mathbb R$. **Parámetros:** $\mu\in\mathbb R$, $\sigma^2>0$
+
+:::paso f Paso 1. Dist. fundamental
+? cómo se genera **una** observación.
++ Partimos de
+$$\fu{y\mid\mu,\sigma^2\sim\mathcal N(\mu,\sigma^2)}$$
+:::
+
+:::paso v Paso 2. Verosimilitud
+? la información de toda la muestra.
++ Partimos del producto y sumamos y restamos $\bar y$ (el término cruzado se anula)
+$$\ve{L(\mu,\sigma^2\mid\y)\propto\sigma^{-n}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}$$
+:::
+
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe antes de los datos.
++ Partimos de la conjugada
+$$\ap{\mu\mid\sigma^2\sim\mathcal N\left(8.2,\frac{\sigma^2}{10}\right),\qquad\sigma^2\sim\chi^2\text{-inv}(5,\;1.6)}$$
++ Identificamos $\ap{\mu_0=8.2,\ k_0=10,\ \nu_0=5,\ \sigma_0^2=1.6}$ y $\ve{n=14,\ \bar y=8.548571,\ s^2=0.975782}$
+:::
+
+:::paso p Paso 4. Dist. posterior
+? los cuatro parámetros actualizados.
++ Media y tamaños
+$$\mu_n=\frac{\ap{10\cdot8.2}+\ve{14\cdot8.548571}}{\ap{10}+\ve{14}}=8.403333,\qquad k_n=10+14=24,\qquad\nu_n=5+14=19$$
++ Suma de cuadrados: priori + muestra + distancia entre medias
+$$\nu_n\sigma_n^2=\ap{5\cdot1.6}+\ve{13\cdot0.975782}+\frac{10\cdot14}{24}(8.548571-8.2)^2$$
++ Queda
+$$\boxed{\po{\sigma_n^2=1.125996}}$$
++ Las marginales ya se conocen
+$$\po{\mu\mid\y\sim t_{19}\left(8.403333,\;\frac{1.125996}{24}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(19,\;1.125996)}$$
+:::
+
+:::paso p Paso 5. Intervalos
+? 96 % para $\mu$ y 94 % para $\sigma^2$.
++ Central: se deja 0.02 en cada cola para $\mu$ y 0.03 para $\sigma^2$
+```r
+y <- c(7.96,6.73,8.52,8.68,7.25,9.59,9.58,8.36,8.72,8.57,8.21,9.12,7.81,10.58)   # cambia: datos
+n <- length(y); y.mean <- mean(y); s2 <- var(y)
+mu.0 <- 8.2; k0 <- 10; v0 <- 5; sigma2.0 <- 1.6     # cambia: la priori
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n; vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+c(mu.n, kn, vn, sigma2.n)
+qst(c(0.02, 1 - 0.02), mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+qinvchisq(c(0.03, 1 - 0.03), nu = vn, tau = sigma2.n)
+#> [1]  8.403333 24.000000 19.000000  1.125996
+#> [1] 7.925790 8.880877
+#> [1] 0.6652814 2.3253161
+```
+:::
+
+### 7. Pregunta 7: contaminación de un río
+
+> **Enunciado**
+>
+> El nivel medio establecido de un químico es 8 ppm. En 30 mediciones: $\bar y=8.5$, $s=0.75$. Normal con priori $N\chi^2(8,\ \sigma^2/2,\ 2,\ 5)$.
+>
+> **a.** Intervalo del 90 % para el nivel medio. **b.** Intervalo del 97 % para la varianza.
+
+:::dist
+Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+A priori conjunta @ NX @ \mu,\sigma^2 @ 0
+Posterior conjunta @ NX @ \mu,\sigma^2\mid\underline{y} @ n
+Marginal de μ @ T @ \mu\mid\underline{y} @ \nu_n @ \mu_n @ \sqrt{\sigma_n^2/k_n}
+Marginal de σ² @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+```r
+ # código del profesor (Ejemplo 16)
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
+
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
+
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+
+mu.n
+kn
+vn
+sigma2.n
+
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+```
+:::
+
+> **💡 Pistas**
+>
+> - Los datos ya vienen resumidos.
+> - 90 % deja 0.05 por cola; 97 % deja 0.015.
+> - Mira si el intervalo de la media queda por encima de 8.
+
+**Solución**
+
+**Variable:** $y$: concentración del químico (ppm). $\underline{y}=(y_1,\dots,y_n)$, $y\in\mathbb R$. **Parámetros:** $\mu\in\mathbb R$, $\sigma^2>0$
+
+:::paso f Paso 1. Dist. fundamental
+? cómo se genera **una** observación.
++ Partimos de
+$$\fu{y\mid\mu,\sigma^2\sim\mathcal N(\mu,\sigma^2)}$$
+:::
+
+:::paso v Paso 2. Verosimilitud
+? la información de toda la muestra.
++ Partimos del producto y sumamos y restamos $\bar y$ (el término cruzado se anula)
+$$\ve{L(\mu,\sigma^2\mid\y)\propto\sigma^{-n}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}$$
+:::
+
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe antes de los datos.
++ Partimos de la conjugada
+$$\ap{\mu\mid\sigma^2\sim\mathcal N\left(8,\frac{\sigma^2}{2}\right),\qquad\sigma^2\sim\chi^2\text{-inv}(2,\;5)}$$
++ Identificamos $\ap{\mu_0=8,\ k_0=2,\ \nu_0=2,\ \sigma_0^2=5}$ y $\ve{n=30,\ \bar y=8.5,\ s^2=0.5625}$
+:::
+
+:::paso p Paso 4. Dist. posterior
+? los cuatro parámetros actualizados.
++ Media y tamaños
+$$\mu_n=\frac{\ap{2\cdot8}+\ve{30\cdot8.5}}{\ap{2}+\ve{30}}=8.46875,\qquad k_n=2+30=32,\qquad\nu_n=2+30=32$$
++ Suma de cuadrados: priori + muestra + distancia entre medias
+$$\nu_n\sigma_n^2=\ap{2\cdot5}+\ve{29\cdot0.5625}+\frac{2\cdot30}{32}(8.5-8)^2$$
++ Queda
+$$\boxed{\po{\sigma_n^2=0.836914}}$$
++ Las marginales ya se conocen
+$$\po{\mu\mid\y\sim t_{32}\left(8.46875,\;\frac{0.836914}{32}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(32,\;0.836914)}$$
+:::
+
+:::paso p Paso 5. Intervalos
+? 90 % para $\mu$ y 97 % para $\sigma^2$.
++ Central: se deja 0.05 en cada cola para $\mu$ y 0.015 para $\sigma^2$
+```r
+y.mean <- 8.5; s2 <- 0.75^2; n <- 30      # cambia: datos resumidos
+mu.0 <- 8; k0 <- 2; v0 <- 2; sigma2.0 <- 5     # cambia: la priori
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n; vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+c(mu.n, kn, vn, sigma2.n)
+qst(c(0.05, 1 - 0.05), mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+qinvchisq(c(0.015, 1 - 0.015), nu = vn, tau = sigma2.n)
+#> [1]  8.4687500 32.0000000 32.0000000  0.8369141
+#> [1] 8.194813 8.742687
+#> [1] 0.5174809 1.5601063
+```
+:::
+
+Todo el intervalo de $\mu$ está por encima de 8, así que **hay evidencia de un aumento**.
+
+### 8. Pregunta 8: cruce de conejos
+
+> **Enunciado**
+>
+> Un cruce da descendencia blanca, negra o gris. En 8 conejos: 5 blancos, 2 negros, 1 gris. Calcular $\Pr(\theta_1>\theta_2+\theta_3\mid\underline y)$ simulando 5000 valores, con:
+>
+> **a.** Priori $D(1,1,1)$ y `set.seed(4813)`. **b.** Priori $D(8,4,4)$ y `set.seed(7902)`.
+
+:::dist
+Fundamental @ M @ \underline{y}\mid\underline{\theta} @ n
+A priori @ D @ \underline{\theta} @ \alpha_j
+Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*
+```r
+ # código del profesor (Ejemplo 17)
+ # Pregunta 1: Parametros de la distribucion posterior
+
+y1 <- 660
+y2 <- 581
+y3 <- 329
+alpha.1 <- 2
+alpha.2 <- 2
+alpha.3 <- 2
+
+alpha.post.1 <- alpha.1 + y1
+alpha.post.2 <- alpha.2 + y2
+alpha.post.3 <- alpha.3 + y3
+
+alpha.post.1
+alpha.post.2
+alpha.post.3
+
+ # Pregunta 2: Simulacion de valores a partir de la distribucion posterior
+
+library(LaplacesDemon)
+RNGkind(sample.kind = "Rejection")
+set.seed(300)
+theta <- rdirichlet(1000, alpha = c(alpha.post.1, alpha.post.2, alpha.post.3))
+
+mean(theta[, 1] - theta[, 2] > 0)
+```
+:::
+
+> **💡 Pistas**
+>
+> - Multinomial con priori Dirichlet: se suman los conteos.
+> - Se simulan vectores θ de la posterior.
+> - θ1 > θ2 + θ3 equivale a θ1 > 0.5.
+
+**Solución**
+
+**Variable:** $\underline y=(y_1,y_2,y_3)$: conejos blancos, negros y grises; $y_j\in\{0,\dots,8\}$, $\sum y_j=8$. $\underline y=(5,2,1)$
+
+:::paso f Paso 1. Dist. fundamental
+? cómo se reparten las observaciones en categorías.
++ Partimos de
+$$\fu{\underline y\mid\underline\theta\sim M(8,\underline\theta)},\qquad\textstyle\sum\theta_j=1$$
+:::
+
+:::paso v Paso 2. Verosimilitud
+? solo lo que tiene $\theta$.
++ El coeficiente multinomial no depende de $\theta$: se tacha
+$$\ve{L(\underline\theta\mid\y)\propto\prod_j\theta_j^{y_j}}$$
+:::
+
+:::paso a Paso 3. Dist. a priori
+? las dos prioris Dirichlet.
++ Partimos de
+$$\ap{f(\underline\theta)\propto\prod_j\theta_j^{\alpha_j-1}}$$
++ a) $\ap{D(1,1,1)}$  b) $\ap{D(8,4,4)}$
+:::
+
+:::paso p Paso 4. Dist. posterior
+? priori × verosimilitud.
++ Se suman los exponentes
+$$\po{f(\underline\theta\mid\y)\propto\prod_j\theta_j^{\alpha_j+y_j-1}}$$
++ Queda
+$$\boxed{\po{\text{a) }D(6,3,2),\qquad\text{b) }D(13,6,5)}}$$
+:::
+
+:::paso p Paso 5 (a). Simulación
+? la proporción de simulaciones que cumplen.
+```r
+library(LaplacesDemon)
+RNGkind(sample.kind = "Rejection")
+set.seed(4813)
+theta <- rdirichlet(5000, alpha = c(1, 1, 1) + c(5, 2, 1))     # cambia: parámetros posteriores
+mean(theta[, 1] > theta[, 2] + theta[, 3])                     # cambia: el evento pedido
+#> [1] 0.6326
+```
+:::
+
+:::paso p Paso 6 (b). Con la otra priori
+? lo mismo.
+```r
+set.seed(7902)
+theta <- rdirichlet(5000, alpha = c(8, 4, 4) + c(5, 2, 1))     # cambia: priori y semilla
+mean(theta[, 1] > theta[, 2] + theta[, 3])
+#> [1] 0.6464
+```
+:::
+
+:::paso p Paso 7. Comprobación exacta
+? saber cuánto es error de simulación.
++ Como $\sum\theta_j=1$, el evento es $\theta_1>0.5$, y la marginal de $\theta_1$ es Beta (se demuestra en la pregunta 10)
+$$\po{\theta_1\mid\y\sim\mathcal{BE}(\alpha_1^*,\;\alpha_0^*-\alpha_1^*)}$$
+```r
+1 - pbeta(0.5, 6, 5)
+1 - pbeta(0.5, 13, 11)
+#> [1] 0.6230469
+#> [1] 0.6611803
+```
+:::
+
+### 9. Pregunta 9: momentos de la beta
+
+> **Enunciado**
+>
+> Con $\int_0^1u^{\alpha-1}(1-u)^{\beta-1}du=\dfrac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}$ y $Z\sim$ beta$(\alpha,\beta)$:
+>
+> **a.** Hallar $E[Z^m(1-Z)^n]$ para $m,n$ enteros no negativos. **b.** Obtener la media y la varianza de $Z$.
+
+> **💡 Pistas**
+>
+> - La esperanza es la integral de la función por la densidad.
+> - Al juntar bases queda otra integral beta.
+> - Usa Γ(a+1) = aΓ(a).
+
+**Solución**
+
+**Variable:** $Z\in(0,1)$, con parámetros $\alpha,\beta>0$
+
+:::paso f Paso 1 (a). Plantear y reconocer la integral
+? $E[Z^m(1-Z)^n]$.
++ Partimos de la definición
+$$E=\int_0^1z^m(1-z)^n\;\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}z^{\alpha-1}(1-z)^{\beta-1}dz$$
++ Sale la constante y se juntan bases
+$$=\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}\int_0^1z^{\alpha+m-1}(1-z)^{\beta+n-1}dz$$
++ Es la integral dada con $\alpha+m$ y $\beta+n$. Queda
+$$\boxed{E[Z^m(1-Z)^n]=\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}\cdot\frac{\Gamma(\alpha+m)\Gamma(\beta+n)}{\Gamma(\alpha+\beta+m+n)}}$$
+:::
+
+:::paso n Paso 2 (b). Media
+? el caso $m=1$, $n=0$.
++ Reemplazamos y usamos $\Gamma(a+1)=a\,\Gamma(a)$
+$$E[Z]=\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+1)}{\Gamma(\alpha+\beta+1)}$$
++ Queda
+$$\boxed{E[Z]=\frac{\alpha}{\alpha+\beta}}$$
+:::
+
+:::paso n Paso 3 (b). Varianza
+? $E[Z^2]-E[Z]^2$.
++ Con $m=2$, $n=0$
+$$E[Z^2]=\frac{\alpha(\alpha+1)}{(\alpha+\beta)(\alpha+\beta+1)}$$
++ Restamos el cuadrado de la media
+$$\text{Var}(Z)=\frac{\alpha(\alpha+1)}{(\alpha+\beta)(\alpha+\beta+1)}-\frac{\alpha^2}{(\alpha+\beta)^2}$$
++ Queda
+$$\boxed{\text{Var}(Z)=\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}}$$
+:::
+
+### 10. Pregunta 10: marginales de la Dirichlet
+
+> **Enunciado**
+>
+> Sea $\underline\theta=(\theta_1,\dots,\theta_k)\sim D(\alpha_1,\dots,\alpha_k)$ y $\alpha_0=\sum\alpha_i$.
+>
+> **a.** Demostrar que $\theta_j\sim\mathcal{BE}(\alpha_j,\alpha_0-\alpha_j)$. Sugerencia: $\int_0^b\theta^{p-1}(b-\theta)^{q-1}d\theta=\dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}b^{p+q-1}$.
+>
+> **b.** Demostrar que $(\theta_i,\theta_j,1-\theta_i-\theta_j)\sim D(\alpha_i,\alpha_j,\alpha_0-\alpha_i-\alpha_j)$.
+
+:::dist
+Distribución conjunta @ D @ \underline{\theta} @ \alpha_j
+:::
+
+> **💡 Pistas**
+>
+> - No integres todo de golpe: integra una componente y mira qué queda.
+> - La última componente es 1 menos las demás.
+> - Al integrar una, sus α se suman.
+
+**Solución**
+
+**Variable:** $\theta_j\in(0,1)$, $\sum\theta_j=1$
+
+:::paso f Paso 1. La densidad
+? dejar explícita la restricción.
++ Partimos de la Dirichlet, con $\theta_k=1-\theta_1-\dots-\theta_{k-1}$
+$$f\propto\theta_1^{\alpha_1-1}\cdots\theta_{k-2}^{\alpha_{k-2}-1}\;\theta_{k-1}^{\alpha_{k-1}-1}(b-\theta_{k-1})^{\alpha_k-1},\qquad b=1-\theta_1-\dots-\theta_{k-2}$$
+:::
+
+:::paso p Paso 2. Integrar una componente
+? eliminar $\theta_{k-1}$.
++ Partimos de la sugerencia con $p=\alpha_{k-1}$ y $q=\alpha_k$
+$$\int_0^b\theta_{k-1}^{\alpha_{k-1}-1}(b-\theta_{k-1})^{\alpha_k-1}d\theta_{k-1}\propto b^{\alpha_{k-1}+\alpha_k-1}$$
++ Queda una Dirichlet con una categoría menos: las dos últimas se **juntan**
+$$\boxed{(\theta_1,\dots,\theta_{k-2},\,b)\sim D(\alpha_1,\dots,\alpha_{k-2},\;\alpha_{k-1}+\alpha_k)}$$
++ El orden de las categorías es arbitrario, así que se puede juntar cualquier par
+:::
+
+:::paso p Paso 3 (a). Repetir hasta dos categorías
+? dejar solo $\theta_j$ y el resto.
++ Se juntan todas las categorías distintas de $j$; sus parámetros suman $\alpha_0-\alpha_j$
++ Una Dirichlet de dos categorías es una Beta. Queda
+$$\boxed{\theta_j\sim\mathcal{BE}(\alpha_j,\;\alpha_0-\alpha_j)}\;\;\blacksquare$$
+:::
+
+:::paso p Paso 4 (b). Parar en tres categorías
+? conservar $\theta_i$ y $\theta_j$.
++ Se juntan todas las que no son $i$ ni $j$
++ Queda
+$$\boxed{(\theta_i,\theta_j,1-\theta_i-\theta_j)\sim D(\alpha_i,\;\alpha_j,\;\alpha_0-\alpha_i-\alpha_j)}\;\;\blacksquare$$
+:::
+
+### 11. Pregunta 11: haplotipos en vacas Holstein
+
+> **Enunciado**
+>
+> Portadores de cinco haplotipos entre 29474 animales genotipados: HH1 1135, HH2 255, HH3 841, HH4 827, HH5 533.
+>
+> **a.** Posterior con priori conjugada de parámetros todos iguales a 4.
+>
+> **b.** $\Pr(\theta_3>0.23\mid\underline y)$.
+>
+> **c.** $\Pr\left(\dfrac{\theta_1}{\theta_2}-\dfrac{\theta_3}{\theta_4}\le3.5\mid\underline y\right)$ con 3000 simulaciones y `set.seed(5834)`.
+
+:::dist
+Fundamental @ M @ \underline{y}\mid\underline{\theta} @ n
+A priori @ D @ \underline{\theta} @ \alpha_j
+Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*
+```r
+ # código del profesor (Ejemplo 17)
+ # Pregunta 1: Parametros de la distribucion posterior
+
+y1 <- 660
+y2 <- 581
+y3 <- 329
+alpha.1 <- 2
+alpha.2 <- 2
+alpha.3 <- 2
+
+alpha.post.1 <- alpha.1 + y1
+alpha.post.2 <- alpha.2 + y2
+alpha.post.3 <- alpha.3 + y3
+
+alpha.post.1
+alpha.post.2
+alpha.post.3
+
+ # Pregunta 2: Simulacion de valores a partir de la distribucion posterior
+
+library(LaplacesDemon)
+RNGkind(sample.kind = "Rejection")
+set.seed(300)
+theta <- rdirichlet(1000, alpha = c(alpha.post.1, alpha.post.2, alpha.post.3))
+
+mean(theta[, 1] - theta[, 2] > 0)
+```
+:::
+
+> **💡 Pistas**
+>
+> - La respuesta usa solo a los portadores: n es la suma de los cinco.
+> - θ3 sola tiene distribución Beta.
+> - La diferencia de razones no tiene fórmula: se simula.
+
+**Solución**
+
+📝 El enunciado da 29474 animales, pero sus respuestas salen usando **solo los 3591 portadores**. En la pizarra la priori figura como $D(1,4,4,1,1)$ y $n=28174$; la posterior anotada corresponde a todos iguales a 4.
+
+**Variable:** $\underline y=(y_1,\dots,y_5)$: portadores de cada haplotipo; $\sum y_j=3591$. $\theta_j$: proporción de HH$j$ **entre los portadores**
+
+:::paso f Paso 1. Dist. fundamental
+? cómo se reparten las observaciones en categorías.
++ Partimos de
+$$\fu{\underline y\mid\underline\theta\sim M(3591,\underline\theta)},\qquad\textstyle\sum\theta_j=1$$
+:::
+
+:::paso v Paso 2. Verosimilitud
+? solo lo que tiene $\theta$.
++ El coeficiente multinomial no depende de $\theta$: se tacha
+$$\ve{L(\underline\theta\mid\y)\propto\prod_j\theta_j^{y_j}}$$
+:::
+
+:::paso a Paso 3. Dist. a priori
+? conjugada con todos iguales.
++ Partimos de
+$$\ap{\underline\theta\sim D(4,4,4,4,4)}$$
+:::
+
+:::paso p Paso 4 (a). Dist. posterior
+? sumar los conteos.
++ Partimos de
+$$\po{\alpha_j^*=\alpha_j+y_j}$$
++ Queda
+$$\boxed{\po{\underline\theta\mid\y\sim D(1139,\,259,\,845,\,831,\,537)}},\qquad\alpha_0^*=3611$$
+:::
+
+:::paso p Paso 5 (b). Probabilidad sobre θ3
+? usar su marginal.
++ La marginal de una componente es Beta (pregunta 10)
+$$\po{\theta_3\mid\y\sim\mathcal{BE}(845,\;3611-845=2766)}$$
+```r
+1 - pbeta(0.23, shape1 = 845, shape2 = 2766)
+#> [1] 0.7136314
+```
+:::
+
+:::paso p Paso 6 (c). Simulación
+? la proporción que cumple.
+```r
+library(LaplacesDemon)
+RNGkind(sample.kind = "Rejection")
+set.seed(5834)
+theta <- rdirichlet(3000, alpha = c(1139, 259, 845, 831, 537))      # cambia: cinco parámetros
+mean(theta[, 1]/theta[, 2] - theta[, 3]/theta[, 4] <= 3.5)          # cambia: el evento pedido
+#> [1] 0.6446667
+```
+:::
+
+### 12. Pregunta 12: transformación de la Dirichlet
+
+> **Enunciado**
+>
+> $\underline y$ es multinomial y $\underline\theta\sim D(\alpha_1,\dots,\alpha_k)$. Sobre la marginal posterior de $(\theta_1,\theta_2,1-\theta_1-\theta_2)$ se definen $(\alpha,\beta)=\left(\dfrac{\theta_1}{\theta_1+\theta_2},\ \theta_1+\theta_2\right)$.
+>
+> **a.** Demostrar que $\alpha$ y $\beta$ son independientes.
+>
+> **b.** Demostrar que $\alpha\mid\underline y\sim\mathcal{BE}(y_1+\alpha_1,\ y_2+\alpha_2)$ y $\beta\mid\underline y\sim\mathcal{BE}(y_1+y_2+\alpha_1+\alpha_2,\ y^*+\alpha^*)$, con $y^*=y_3+\dots+y_k$ y $\alpha^*=\alpha_3+\dots+\alpha_k$.
+
+:::dist
+Fundamental @ M @ \underline{y}\mid\underline{\theta} @ n
+A priori @ D @ \underline{\theta} @ \alpha_j
+Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*
+:::
+
+> **💡 Pistas**
+>
+> - Primero escribe la marginal posterior de las tres categorías (pregunta 10).
+> - Despeja θ1 y θ2 en función de α y β, y halla el jacobiano.
+> - Si la densidad se separa en un factor de α por uno de β, son independientes.
+
+**Solución**
+
+**Variable:** $\alpha\in(0,1)$, $\beta\in(0,1)$
+
+:::paso p Paso 1. Marginal posterior de partida
+? las tres categorías.
++ Por la pregunta 10, con $a=y_1+\alpha_1$, $b=y_2+\alpha_2$, $c=y^*+\alpha^*$
+$$\po{f(\theta_1,\theta_2\mid\y)\propto\theta_1^{a-1}\theta_2^{b-1}(1-\theta_1-\theta_2)^{c-1}}$$
+:::
+
+:::paso p Paso 2. Cambio de variable
+? pasar a $\alpha$ y $\beta$.
++ Despejamos
+$$\theta_1=\alpha\beta,\qquad\theta_2=(1-\alpha)\beta$$
++ Jacobiano
+$$\left|\det\begin{bmatrix}\beta&\alpha\\-\beta&1-\alpha\end{bmatrix}\right|=\beta$$
++ Reemplazamos
+$$\po{f(\alpha,\beta\mid\y)\propto(\alpha\beta)^{a-1}\big((1-\alpha)\beta\big)^{b-1}(1-\beta)^{c-1}\,\beta}$$
+:::
+
+:::paso p Paso 3 (a y b). Separar factores
+? ver que se factoriza.
++ Juntamos las potencias de $\beta$
+$$\po{f(\alpha,\beta\mid\y)\propto\left[\alpha^{a-1}(1-\alpha)^{b-1}\right]\left[\beta^{a+b-1}(1-\beta)^{c-1}\right]}$$
++ El dominio es el cuadrado $(0,1)\times(0,1)$ y la densidad es un producto: **son independientes** $\blacksquare$
++ Cada factor es el núcleo de una Beta. Queda
+$$\boxed{\po{\alpha\mid\y\sim\mathcal{BE}(a,\,b),\qquad\beta\mid\y\sim\mathcal{BE}(a+b,\,c)}}\;\;\blacksquare$$
+:::
+
+### 13. Pregunta 13: normal con priori normal–gamma inversa
+
+> **Enunciado**
+>
+> $\underline y$ es una muestra de normal$(\theta,\sigma^2)$, ambos desconocidos. A priori $\theta\mid\sigma^2\sim$ normal$(\mu,\tau\sigma^2)$ y $\sigma^2\sim$ gamma inversa$(\alpha,\beta)$.
+>
+> **a.** Demostrar que $f(\theta,\sigma^2\mid\underline y)=f_1(\theta\mid\sigma^2,\underline y)f_2(\sigma^2\mid\underline y)$, con $f_1$ normal y $f_2$ gamma inversa, y hallar sus parámetros.
+>
+> **b.** Demostrar que $f(\theta\mid\underline y)$ es $t$ de Student y hallar sus parámetros.
+
+:::dist
+Fundamental @ N @ y\mid\theta,\sigma^2 @ \theta @ \sigma^2
+A priori de σ² @ GI @ \sigma^2 @ \alpha @ \beta
+:::
+
+> **💡 Pistas**
+>
+> - Escribe verosimilitud y priori solo con lo que tiene θ o σ².
+> - Completa el cuadrado en θ.
+> - Para la marginal, integra σ²: queda una gamma inversa.
+
+**Solución**
+
+**Variable:** $y\in\mathbb R$, $\underline y=(y_1,\dots,y_n)$. **Parámetros:** $\theta\in\mathbb R$, $\sigma^2>0$
+
+:::paso v Paso 1. Verosimilitud
+? la información de la muestra.
++ Partimos del producto de normales
+$$\ve{L\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1)s^2+n(\theta-\bar y)^2}{2\sigma^2}\right\}}$$
+:::
+
+:::paso a Paso 2. Dist. a priori
+? el producto de las dos.
++ Partimos de
+$$\ap{f(\theta,\sigma^2)\propto(\sigma^2)^{-1/2}e^{-\frac{(\theta-\mu)^2}{2\tau\sigma^2}}\;(\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}}$$
+:::
+
+:::paso p Paso 3 (a). Juntar y completar el cuadrado
+? separar lo que tiene $\theta$.
++ Juntamos bases y exponentes
+$$\po{f\propto(\sigma^2)^{-1/2}(\sigma^2)^{-\left(\alpha+\frac n2+1\right)}\exp\left\{-\frac{1}{\sigma^2}\left[\beta+\frac{(n-1)s^2}{2}+\frac{n(\theta-\bar y)^2+(\theta-\mu)^2/\tau}{2}\right]\right\}}$$
++ Completamos el cuadrado en $\theta$
+$$n(\theta-\bar y)^2+\frac{(\theta-\mu)^2}{\tau}=\left(n+\tfrac1\tau\right)(\theta-\mu^*)^2+\frac{n}{1+n\tau}(\bar y-\mu)^2$$
++ donde
+$$\mu^*=\frac{\mu+n\tau\bar y}{1+n\tau},\qquad\tau^*=\left(n+\tfrac1\tau\right)^{-1}=\frac{\tau}{1+n\tau}$$
+:::
+
+:::paso p Paso 4 (a). Factorizar
+? reconocer las dos densidades.
++ Un factor tiene $\theta$ (normal) y el otro no (gamma inversa)
+$$\po{f\propto\underbrace{(\sigma^2)^{-1/2}e^{-\frac{(\theta-\mu^*)^2}{2\tau^*\sigma^2}}}_{f_1}\;\underbrace{(\sigma^2)^{-(\alpha^*+1)}e^{-\beta^*/\sigma^2}}_{f_2}}$$
++ Queda
+$$\boxed{\po{\theta\mid\sigma^2,\y\sim\mathcal N(\mu^*,\;\tau^*\sigma^2),\qquad\sigma^2\mid\y\sim\mathcal{GI}(\alpha^*,\beta^*)}}$$
++ con
+$$\alpha^*=\alpha+\frac n2,\qquad\beta^*=\beta+\frac{(n-1)s^2}{2}+\frac{n(\bar y-\mu)^2}{2(1+n\tau)}\;\;\blacksquare$$
+:::
+
+:::paso p Paso 5 (b). Marginal de θ
+? integrar $\sigma^2$.
++ Partimos de
+$$\po{f(\theta\mid\y)\propto\int_0^\infty(\sigma^2)^{-\left(\alpha^*+\frac12+1\right)}\exp\left\{-\frac{\beta^*+\frac{(\theta-\mu^*)^2}{2\tau^*}}{\sigma^2}\right\}d\sigma^2}$$
++ Núcleo de una gamma inversa
+$$\propto\left[\beta^*+\frac{(\theta-\mu^*)^2}{2\tau^*}\right]^{-\left(\alpha^*+\frac12\right)}$$
++ Sacamos $\beta^*$ y ordenamos como una t
+$$\po{f(\theta\mid\y)\propto\left[1+\frac{1}{2\alpha^*}\,\frac{(\theta-\mu^*)^2}{\beta^*\tau^*/\alpha^*}\right]^{-\frac{2\alpha^*+1}{2}}}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal T_{2\alpha^*}\left(\mu^*,\;\frac{\beta^*\tau^*}{\alpha^*}\right)}}\;\;\blacksquare$$
+:::
+
+### 14. Pregunta 14: normal con precisión y priori normal–gamma
+
+> **Enunciado**
+>
+> $\underline y$ es una muestra de normal$(\theta,\phi^{-1})$. A priori $\theta\mid\phi\sim$ normal$(\mu,(\tau\phi)^{-1})$ y $\phi\sim$ gamma$(\alpha,\beta)$.
+>
+> **a.** Demostrar que $f(\theta,\phi\mid\underline y)=f_1(\theta\mid\phi,\underline y)f_2(\phi\mid\underline y)$, con $f_1$ normal y $f_2$ gamma. **b.** Demostrar que $\theta\mid\underline y$ es $t$ de Student.
+
+:::dist
+A priori de φ @ G @ \phi @ \alpha @ \beta
+:::
+
+> **💡 Pistas**
+>
+> - Es la pregunta 13 escrita con la precisión φ = 1/σ².
+> - Ahora τ multiplica a la precisión.
+> - Para la marginal, integra φ: queda una gamma.
+
+**Solución**
+
+**Variable:** $y\in\mathbb R$, $\underline y=(y_1,\dots,y_n)$. **Parámetros:** $\theta\in\mathbb R$, $\phi>0$ (precisión)
+
+:::paso v Paso 1. Verosimilitud
+? en función de la precisión.
++ Partimos de
+$$\ve{L\propto\phi^{n/2}\exp\left\{-\frac\phi2\left[(n-1)s^2+n(\theta-\bar y)^2\right]\right\}}$$
+:::
+
+:::paso a Paso 2. Dist. a priori
+? normal por gamma.
++ Partimos de
+$$\ap{f(\theta,\phi)\propto\phi^{1/2}e^{-\frac{\tau\phi}{2}(\theta-\mu)^2}\;\phi^{\alpha-1}e^{-\beta\phi}}$$
+:::
+
+:::paso p Paso 3 (a). Juntar y completar el cuadrado
+? separar lo que tiene $\theta$.
++ Juntamos
+$$\po{f\propto\phi^{1/2}\,\phi^{\alpha+\frac n2-1}\exp\left\{-\phi\left[\beta+\frac{(n-1)s^2}{2}+\frac{n(\theta-\bar y)^2+\tau(\theta-\mu)^2}{2}\right]\right\}}$$
++ Completamos el cuadrado
+$$n(\theta-\bar y)^2+\tau(\theta-\mu)^2=(\tau+n)(\theta-\mu^*)^2+\frac{\tau n}{\tau+n}(\mu-\bar y)^2$$
++ donde
+$$\mu^*=\frac{\tau\mu+n\bar y}{\tau+n},\qquad\tau^*=\tau+n$$
++ Se factoriza. Queda
+$$\boxed{\po{\theta\mid\phi,\y\sim\mathcal N(\mu^*,(\tau^*\phi)^{-1}),\qquad\phi\mid\y\sim\mathcal G(\alpha^*,\beta^*)}}$$
++ con
+$$\alpha^*=\alpha+\frac n2,\qquad\beta^*=\beta+\frac{(n-1)s^2}{2}+\frac{\tau n}{2(\tau+n)}(\mu-\bar y)^2\;\;\blacksquare$$
++ 📝 La respuesta de la hoja escribe $\mathcal{GI}$ para $\phi$, pero es **Gamma** (como dice el enunciado)
+:::
+
+:::paso p Paso 4 (b). Marginal de θ
+? integrar $\phi$.
++ Partimos de
+$$\po{f(\theta\mid\y)\propto\int_0^\infty\phi^{\alpha^*+\frac12-1}\exp\left\{-\phi\left[\beta^*+\frac{\tau^*(\theta-\mu^*)^2}{2}\right]\right\}d\phi}$$
++ Núcleo de una gamma
+$$\propto\left[\beta^*+\frac{\tau^*(\theta-\mu^*)^2}{2}\right]^{-\left(\alpha^*+\frac12\right)}$$
++ Sacamos $\beta^*$ y ordenamos como una t
+$$\po{f(\theta\mid\y)\propto\left[1+\frac{1}{2\alpha^*}\,\frac{(\theta-\mu^*)^2}{\beta^*/(\alpha^*\tau^*)}\right]^{-\frac{2\alpha^*+1}{2}}}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal T_{2\alpha^*}\left(\mu^*,\;\frac{\beta^*}{\alpha^*\tau^*}\right)}}\;\;\blacksquare$$
+:::
+
+### 15. Pregunta 15: marginal de varios Poisson
+
+> **Enunciado**
+>
+> $y_i\mid\theta_i\sim\mathcal P(\theta_i)$, independientes, $i=1,\dots,p$. Hallar la distribución marginal de $\underline y$ si $\theta_i\sim\mathcal G(\alpha,\beta)$ independientes.
+
+:::dist
+Fundamental @ P @ y_i\mid\theta_i @ \theta_i
+A priori @ G @ \theta_i @ \alpha @ \beta
+:::
+
+> **💡 Pistas**
+>
+> - Halla la marginal de un solo y_i integrando θ_i.
+> - Queda un núcleo gamma dentro de la integral.
+> - Por independencia, la conjunta es el producto.
+
+**Solución**
+
+**Variable:** $y_i\in\{0,1,2,\dots\}$, $\theta_i>0$
+
+:::paso f Paso 1. Una sola componente
+? quitar $\theta_i$.
++ Partimos de la marginal
+$$f(y_i)=\int_0^\infty\fu{\frac{\theta_i^{y_i}e^{-\theta_i}}{y_i!}}\,\ap{\frac{\beta^\alpha}{\Gamma(\alpha)}\theta_i^{\alpha-1}e^{-\beta\theta_i}}\,d\theta_i$$
++ Salen las constantes y se juntan bases
+$$=\frac{\beta^\alpha}{\Gamma(\alpha)\,y_i!}\int_0^\infty\theta_i^{y_i+\alpha-1}e^{-(\beta+1)\theta_i}d\theta_i$$
++ Núcleo de una gamma
+$$=\frac{\beta^\alpha}{\Gamma(\alpha)\,y_i!}\cdot\frac{\Gamma(y_i+\alpha)}{(\beta+1)^{y_i+\alpha}}$$
++ Se reordena como binomial negativa
+$$\boxed{\pr{f(y_i)=\frac{\Gamma(y_i+\alpha)}{\Gamma(\alpha)\,y_i!}\left(\frac{\beta}{\beta+1}\right)^{\alpha}\left(\frac{1}{\beta+1}\right)^{y_i}}}\;\Rightarrow\;\pr{y_i\sim\mathcal{BN}(\alpha,\beta)}$$
+:::
+
+:::paso n Paso 2. Todo el vector
+? juntar las $p$ componentes.
++ Son independientes: la conjunta es el producto. Queda
+$$\boxed{\pr{f(\underline y)=\prod_{i=1}^p\mathcal{BN}(y_i\mid\alpha,\beta)}}\;\;\blacksquare$$
+:::
+
+### 16. Pregunta 16: Jeffreys con modelos independientes
+
+> **Enunciado**
+>
+> $y_i\mid\theta_i\sim f(y_i\mid\theta_i)$, $i=1,\dots,p$, independientes, y $f_i(\theta_i)$ es la Jeffreys de cada uno. Demostrar que la Jeffreys de $\underline\theta=(\theta_1,\dots,\theta_p)$ es $\prod_{i=1}^pf_i(\theta_i)$.
+
+> **💡 Pistas**
+>
+> - El logaritmo de un producto es una suma.
+> - Cada término depende de un solo θ: las cruzadas se anulan.
+> - El determinante de una diagonal es el producto.
+
+**Solución**
+
+**Variable:** $\underline y=(y_1,\dots,y_p)$, con $\underline\theta=(\theta_1,\dots,\theta_p)$
+
+:::paso f Paso 1. Log de la fundamental conjunta
+? usar la independencia.
++ Partimos del producto y tomamos logaritmo
+$$\log f(\underline y\mid\underline\theta)=\sum_{i=1}^p\log f(y_i\mid\theta_i)$$
+:::
+
+:::paso a Paso 2. Matriz de información
+? sus elementos.
++ Las derivadas cruzadas son cero: cada sumando tiene un solo parámetro
+$$J_{ij}=-E\left[\frac{\partial^2\log f}{\partial\theta_i\,\partial\theta_j}\right]=0,\quad i\ne j$$
++ En la diagonal solo sobrevive el sumando $i$
+$$J_{ii}=-E\left[\frac{\partial^2\log f(y_i\mid\theta_i)}{\partial\theta_i^2}\right]=J_i(\theta_i)$$
+:::
+
+:::paso a Paso 3. Determinante
+? llegar a la priori.
++ Matriz diagonal
+$$\det J(\underline\theta)=\prod_{i=1}^pJ_i(\theta_i)$$
++ Sacamos raíz. Queda
+$$\boxed{\ap{f(\underline\theta)\propto\prod_{i=1}^pJ_i(\theta_i)^{1/2}=\prod_{i=1}^pf_i(\theta_i)}}\;\;\blacksquare$$
+:::

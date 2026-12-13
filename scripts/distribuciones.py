@@ -27,15 +27,26 @@ D = {
  'La': ('Laplace (doble exponencial)', r'\text{Laplace}(«a»,\,«b»)', r'\frac{1}{2\,«b»}\exp\left\{-\frac{|«v»-«a»|}{«b»}\right\}', r'«v»\in\mathbb R', r'E=Moda=«a»,\;\;Var=2\,«(b)»^2', True),
  'Lo': ('Logística', r'\text{Logística}(«a»,\,«b»)', r'\frac{\exp\left\{-\frac{«v»-«a»}{«b»}\right\}}{«b»\left(1+\exp\left\{-\frac{«v»-«a»}{«b»}\right\}\right)^2}', r'«v»\in\mathbb R', r'E=Moda=«a»,\;\;Var=\tfrac13«(b)»^2\pi^2', True),
  'W':  ('Weibull (forma, escala)', r'\text{Weibull}(«a»,\,«b»)', r'\frac{«a»}{«(b)»^{«a»}}\,«v»^{«a»-1}\exp\left\{-\left(\frac{«v»}{«b»}\right)^{«a»}\right\}', r'«v»>0', r'E=«b»\,\Gamma\left(1+\frac{1}{«a»}\right)', True),
+ 'M':  ('Multinomial', r'M(«a»,\,\underline{\theta})', r'\frac{«a»!}{y_1!\cdots y_k!}\,\theta_1^{y_1}\cdots\theta_k^{y_k}', r'\sum_j y_j=«a»', r'E[y_j]=«a»\,\theta_j', True),
+ 'D':  ('Dirichlet', r'D(«a»)', r'\frac{\Gamma\left(\sum_j «a»\right)}{\prod_j\Gamma(«a»)}\prod_{j=1}^k\theta_j^{«a»-1}', r'\theta_j>0,\;\sum_j\theta_j=1', r'E[\theta_j]=\alpha_j/\alpha_0', True),
+ 'NX': ('Normal chi-cuadrado inversa de escala', r'N\chi^2\left(\mu_{«a»},\,\sigma^2/k_{«a»},\,\nu_{«a»},\,\sigma_{«a»}^2\right)', r'\mathcal N\left(\mu\,\Big|\,\mu_{«a»},\frac{\sigma^2}{k_{«a»}}\right)\times\chi^2\text{-inv}\left(\sigma^2\,\Big|\,\nu_{«a»},\sigma_{«a»}^2\right)', r'\mu\in\mathbb R,\;\sigma^2>0', r'', False),
  'CI': ('Chi-cuadrado inversa escalada (grados de libertad, escala)', r'\chi^2\text{-inv}(«a»,\,«b»)', r'\frac{(«a»/2)^{«a»/2}}{\Gamma(«a»/2)}\,(«b»)^{«a»/2}\,«v»^{-(«a»/2+1)}\,e^{-«a»\,«b»/(2\,«v»)}', r'«v»>0', r'E=\frac{«a»}{«a»-2}«b»', True),
  'PA': ('Pareto', r'\text{Pareto}(«a»,\,«b»)', r'\frac{«a»\,«(b)»^{«a»}}{«v»^{«a»+1}}', r'«v»>«b»', r'E=\frac{«a»\,«b»}{«a»-1}\;(«a»>1),\;\;Moda=«b»', False),
  'F':  ('Fisher', r'F(«a»,\,«b»)', r'\frac{\Gamma\left(\frac{«a»+«b»}{2}\right)}{\Gamma\left(\frac{«a»}{2}\right)\Gamma\left(\frac{«b»}{2}\right)}\left(\frac{«a»}{«b»}\right)^{«a»/2}«v»^{«a»/2-1}\left(1+\frac{«a»}{«b»}«v»\right)^{-(«a»+«b»)/2}', r'«v»>0', r'E=\frac{«b»}{«b»-2}\;(«b»>2)', False),
 }
 
-def _poner(plantilla, v, ps):
+def _compuesto(x):
+    """True si hay una suma o resta fuera de llaves: al meterla en una fórmula va entre paréntesis."""
+    while re.search(r'\{[^{}]*\}', x):
+        x = re.sub(r'\{[^{}]*\}', '', x)
+    return bool(re.search(r'[+]|(?<=.)-', x))
+
+def _poner(plantilla, v, ps, agrupa=False):
     for letra, x in zip('abc', ps):
+        if agrupa:  # donde ya hay llaves o paréntesis no hace falta agrupar
+            plantilla = plantilla.replace(f'^{{«{letra}»}}', f'^{{{x}}}').replace(f'\\Gamma(«{letra}»)', f'\\Gamma({x})')
         base = rf'\left({x}\right)' if re.search(r'[+\-/ ]', x) else x
-        plantilla = plantilla.replace(f'«({letra})»', base).replace(f'«{letra}»', x)
+        plantilla = plantilla.replace(f'«({letra})»', base).replace(f'«{letra}»', rf'\left({x}\right)' if agrupa and _compuesto(x) else x)
     if '^' in v:  # p. ej. sigma al cuadrado: al elevarla va entre paréntesis
         plantilla = plantilla.replace('«v»^', rf'\left({v}\right)^')
     plantilla = plantilla.replace('«v»', v)
@@ -54,7 +65,7 @@ def _bloque(cuerpo):
         v = izq.split(r'\mid')[0].strip()
         fuera = '' if gelman else ' · *no está en la lista de Gelman*'
         out.append(f'**{rol}:** ${izq}\\sim {_poner(nota, v, ps)}$ · {nombre}{fuera}')
-        out.append(f'$$f({izq})={_poner(dens, v, ps)},\\qquad {_poner(dom, v, ps)}$$')
+        out.append(f'$$f({izq})={_poner(dens, v, ps, agrupa=True)},\\qquad {_poner(dom, v, ps)}$$')
         if momentos:
             out.append(f'${_poner(mom, v, ps)}$')
     if cerca:

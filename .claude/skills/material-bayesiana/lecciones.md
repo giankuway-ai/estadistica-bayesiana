@@ -18,5 +18,8 @@
 - Si el profesor acepta las tablas propias de Jeffreys y de pesos de mixtura (no están en sus diapositivas).
 - El modo «resolverla yo» del cap. 2 elige t o Pareto directamente, sin pasar por la deducción.
 
-## Para el capítulo 3
-- Hay pizarras de Jeffreys multiparamétrica (matriz de información de Fisher) y de la normal con media y varianza desconocidas.
+## Capítulo 3 (2026-12-13)
+- En `:::dist`, la escala de una t se escribe `\sqrt{s^2/n}` (la notación la muestra al cuadrado; `s/\sqrt{n}` salía como `s/n`). Para grados de libertad `n-1` usar ν y decir cuánto vale.
+- La práctica de haplotipos se resuelve con los 3591 portadores, no con los 29474 genotipados; la priori de la pizarra es inconsistente.
+- La hoja escribe GI para la precisión en la pregunta 14: es Gamma.
+- La marginal Dirichlet y la predictiva con priori conjugada no están en las diapositivas: se deducen.

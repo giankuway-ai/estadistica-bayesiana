@@ -85,6 +85,8 @@ $$\boxed{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3},\qquad\mu\in\mathbb
 
 ### 5. Práctica 3, ejercicio 3b: Gamma
 
+<!-- en-practica -->
+
 ![foto 5](fotos-revisados/04-261203-WA0213.jpg)
 
 **Variable**
@@ -121,6 +123,8 @@ $$\boxed{f(\alpha,\beta)\propto\beta^{-1}\left[\alpha\,\text{trigamma}(\alpha)-1
 
 ### 6. Práctica 3, ejercicio 3c: Gamma inversa
 
+<!-- en-practica -->
+
 ![foto 6](fotos-revisados/05-261203-WA0212.jpg)
 
 **Variable**
@@ -152,6 +156,8 @@ $$\frac{\partial\log f}{\partial\beta}=\frac\alpha\beta-\frac1y,\qquad J_{22}=\f
 $$\boxed{f(\alpha,\beta)\propto\beta^{-1}\left[\alpha\,\text{trigamma}(\alpha)-1\right]^{1/2}}$$
 
 ### 7. Práctica 3, ejercicio 3d: Lognormal
+
+<!-- en-practica -->
 
 ![foto 7](fotos-revisados/07-261203-WA0216.jpg)
 
@@ -217,61 +223,69 @@ $$\boxed{f(m,\varphi)\propto\varphi^{-1}\left[m\,\text{trigamma}(m)-1\right]^{1/
 
 ![foto 9](fotos-revisados/09-261203-WA0192.jpg)
 
-**Variable**
+**El camino de las demostraciones** (1 a 6):
 
-$y$: observación continua con distribución normal.
+[[f Normal con μ y σ² desconocidos]] → [[v Sumar y restar ȳ]] × [[a Priori σ⁻²]] → [[p Factorizar]] → [[p Integrar lo que estorba]] → [[r Predictiva: integrar dos veces]]
 
-$$\underline{y}=(y_1,y_2,\dots,y_n)$$
+**Variable:** $y$ continua, $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$. **Parámetros:** $\mu\in\mathbb{R}$, $\sigma^2>0$
 
-**Dominio:** $y\in\mathbb{R}$. **Parámetros:** $\mu\in\mathbb{R}$, $\sigma^2>0$, ambos desconocidos.
-
-**Dist. fundamental:** $y\mid\mu,\sigma^2\sim N(\mu,\sigma^2)$
-
-**F.V.**
-
-$$L(\mu,\sigma^2\mid\underline{y})\propto\sigma^{-n}\exp\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2\right\}$$
-
-El truco es sumar y restar $\bar y$ (el término cruzado se anula):
-
-$$\sum(y_i-\mu)^2=\sum\big[(y_i-\bar y)-(\mu-\bar y)\big]^2=(n-1)s^2+n(\mu-\bar y)^2$$
-
-$$\boxed{L(\mu,\sigma^2\mid\underline{y})\propto\sigma^{-n}\exp\left\{-\frac{1}{2\sigma^2}\left[(n-1)s^2+n(\mu-\bar y)^2\right]\right\}}$$
+:::paso v Demostración 1. F.V.
+? separar lo que informa sobre $\mu$ y sobre $\sigma^2$.
++ Partimos del producto de normales
+$$\ve{L(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{1}{2\sigma^2}\sum(y_i-\mu)^2\right\}}$$
++ Sumamos y restamos $\bar y$
+$$\sum(y_i-\mu)^2=\sum\big[(y_i-\bar y)-(\mu-\bar y)\big]^2$$
++ Desarrollamos; el término cruzado se anula porque $\sum(y_i-\bar y)=0$
+$$=\sum(y_i-\bar y)^2-\cancel{2(\mu-\bar y)\sum(y_i-\bar y)}+n(\mu-\bar y)^2$$
++ Con $(n-1)s^2=\sum(y_i-\bar y)^2$. Queda
+$$\boxed{\ve{L\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}}$$
+:::
 
 ### 10. Priori, posterior conjunta y su factorización
 
 ![foto 10](fotos-revisados/10-261203-WA0194.jpg)
 
-**Dist. a priori** (no informativa, con independencia):
+:::paso p Demostración 2. Posterior conjunta y su factorización
+? escribirla como $f(\mu\mid\sigma^2,\underline y)\,f(\sigma^2\mid\underline y)$.
++ Partimos de priori × verosimilitud, con $\ap{f\propto\sigma^{-2}}$
+$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac n2+1\right)}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}$$
++ Partimos la potencia en $-\frac12$ (para la normal) y el resto
+$$-\left(\tfrac n2+1\right)=-\tfrac12-\left(\tfrac{n-1}{2}+1\right)$$
++ Agrupamos
+$$\po{f\propto\underbrace{(\sigma^2)^{-1/2}e^{-\frac{n(\mu-\bar y)^2}{2\sigma^2}}}_{\text{normal en }\mu}\;\underbrace{(\sigma^2)^{-\left(\frac{n-1}{2}+1\right)}e^{-\frac{(n-1)s^2}{2\sigma^2}}}_{\chi^2\text{-inv en }\sigma^2}}$$
++ Queda
+$$\boxed{\po{\mu\mid\sigma^2,\y\sim\mathcal N\left(\bar y,\tfrac{\sigma^2}{n}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(n-1,\;s^2)}}$$
+:::
 
-$$f(\mu,\sigma^2)\propto\sigma^{-2}$$
+**Qué dice el resultado:** la posterior conjunta es una superficie sobre $(\mu,\sigma^2)$. Integrar un parámetro es aplastarla sobre el eje del otro: eso es la **marginal**, y el parámetro que se elimina es el **de ruido**.
 
-**Dist. posterior conjunta**
-
-$$f(\mu,\sigma^2\mid\underline{y})\propto\sigma^{-n-2}\exp\left\{-\frac{1}{2\sigma^2}\left[(n-1)s^2+n(\mu-\bar y)^2\right]\right\}$$
-
-**Objetivo:** obtener $f(\mu\mid\underline{y})$ y $f(\sigma^2\mid\underline{y})$. Se factoriza como $f(\mu\mid\sigma^2,\underline{y})\,f(\sigma^2\mid\underline{y})$:
-
-$$f(\mu,\sigma^2\mid\underline{y})\propto\underbrace{(\sigma^2)^{-1/2}\exp\left\{-\frac{n(\mu-\bar y)^2}{2\sigma^2}\right\}}_{\text{Normal}}\;\underbrace{(\sigma^2)^{-\left(\frac{n-1}{2}+1\right)}\exp\left\{-\frac{(n-1)s^2}{2\sigma^2}\right\}}_{\chi^2\text{ inversa}}$$
-
-$$\boxed{\mu\mid\sigma^2,\underline{y}\sim N\left(\bar y,\frac{\sigma^2}{n}\right)}$$
-
-$$\boxed{\sigma^2\mid\underline{y}\sim\chi^2\text{-inv}\left(n-1,\;s^2\right)}$$
+![Diagrama: posterior conjunta del Ejemplo 15 y marginal de μ](diagramas/conjunta.svg)
 
 ### 11. Dist. posterior marginal de μ
 
 ![foto 11](fotos-revisados/11-261203-WA0195.jpg)
 
-Con $\phi=\sigma^2$ y $A=(n-1)s^2+n(\mu-\bar y)^2$:
+:::paso p Demostración 3. Marginal de μ
+? eliminar $\sigma^2=\phi$.
++ Partimos de la integral, con $A=(n-1)s^2+n(\mu-\bar y)^2$
+$$\po{f(\mu\mid\y)}\propto\int_0^\infty\phi^{-\left(\frac n2+1\right)}e^{-A/(2\phi)}\,d\phi$$
++ Es el núcleo de una gamma inversa
+$$=\Gamma\left(\tfrac n2\right)\left(\frac A2\right)^{-n/2}\propto A^{-n/2}$$
++ Sacamos $(n-1)s^2$ y lo tachamos
+$$\po{f(\mu\mid\y)\propto\left[1+\frac{1}{n-1}\,\frac{(\mu-\bar y)^2}{s^2/n}\right]^{-\frac{(n-1)+1}{2}}}$$
++ Queda
+$$\boxed{\po{\mu\mid\y\sim t_{n-1}\left(\bar y,\;\tfrac{s^2}{n}\right)}}$$
+:::
 
-$$f(\mu\mid\underline{y})\propto\int_0^\infty\phi^{-\left(\frac n2+1\right)}\exp\left\{-\frac{A}{2\phi}\right\}d\phi$$
+:::paso p Demostración 4. Intervalo de credibilidad
+? dos límites que encierren $1-\alpha$.
++ Estandarizamos la marginal
+$$\frac{\mu-\bar y}{s/\sqrt n}\,\Big|\,\y\sim t_{n-1}$$
++ Se despeja $\mu$. Queda
+$$\boxed{\po{\bar y\pm t_{n-1,\,1-\alpha/2}\,\frac{s}{\sqrt n}}}$$
+:::
 
-Es el núcleo de una $\chi^2$ inversa, así que la integral vale una constante por $A^{-n/2}$:
-
-$$f(\mu\mid\underline{y})\propto\left[1+\frac{n(\mu-\bar y)^2}{(n-1)s^2}\right]^{-\frac{(n-1)+1}{2}}$$
-
-$$\boxed{\mu\mid\underline{y}\sim t_{n-1}\left(\bar y,\;\frac{s^2}{n}\right)}$$
-
-Intervalo de credibilidad: $\bar y\pm t_{n-1,\,1-\alpha/2}\,\dfrac{s}{\sqrt n}$
+Numéricamente coincide con el intervalo de confianza clásico, pero aquí sí es una probabilidad sobre $\mu$.
 
 ### 12. Dist. predictiva posterior: planteamiento
 
@@ -279,63 +293,103 @@ Intervalo de credibilidad: $\bar y\pm t_{n-1,\,1-\alpha/2}\,\dfrac{s}{\sqrt n}$
 
 **Variable:** $\tilde y$, una nueva observación. **Dominio:** $\tilde y\in\mathbb{R}$
 
-**Dist. fundamental:** $\tilde y\mid\mu,\sigma^2\sim N(\mu,\sigma^2)$
-
-**Dist. predictiva posterior**
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\int_{-\infty}^{\infty}f(\tilde y\mid\mu,\phi)\,f(\mu,\phi\mid\underline{y})\,d\mu\,d\phi$$
-
-Primero se integra $\phi$ (núcleo de $\chi^2$ inversa):
-
-$$f(\tilde y\mid\underline{y})\propto\int_{-\infty}^{\infty}\left[(\tilde y-\mu)^2+(n-1)s^2+n(\mu-\bar y)^2\right]^{-\frac{n+1}{2}}d\mu$$
+:::paso r Demostración 5. Predictiva: integrar σ²
+? quitar los dos parámetros, uno por vez.
++ Partimos de la definición
+$$\pr{f(\tilde y\mid\y)}=\int_{-\infty}^\infty\int_0^\infty\fu{f(\tilde y\mid\mu,\phi)}\,\po{f(\mu,\phi\mid\y)}\,d\phi\,d\mu$$
++ Juntamos las bases
+$$\int\int\phi^{-\left(\frac{n+1}{2}+1\right)}\exp\left\{-\frac{(\tilde y-\mu)^2+(n-1)s^2+n(\mu-\bar y)^2}{2\phi}\right\}d\phi\,d\mu$$
++ Integramos $\phi$ (gamma inversa). Queda
+$$\pr{f(\tilde y\mid\y)\propto\int_{-\infty}^{\infty}\left[(\tilde y-\mu)^2+(n-1)s^2+n(\mu-\bar y)^2\right]^{-\frac{n+1}{2}}d\mu}$$
+:::
 
 ### 13. Predictiva: completar cuadrados en μ
 
 ![foto 13](fotos-revisados/14-261203-WA0199.jpg)
 
+:::paso r Demostración 6. Completar cuadrados en μ
+? juntar todo lo que tiene $\mu$.
++ Agrupamos
 $$(\tilde y-\mu)^2+n(\mu-\bar y)^2=(n+1)\left[\mu^2-2\mu\,\frac{\tilde y+n\bar y}{n+1}+\frac{\tilde y^2+n\bar y^2}{n+1}\right]$$
-
-Se suma y resta $\left(\dfrac{\tilde y+n\bar y}{n+1}\right)^2$:
-
++ Sumamos y restamos el cuadrado. Queda
 $$=(n+1)\left(\mu-\frac{\tilde y+n\bar y}{n+1}\right)^2+\frac{n(\tilde y-\bar y)^2}{n+1}$$
+:::
 
 ### 14. Predictiva: resultado
 
 ![foto 14](fotos-revisados/13-261203-WA0202.jpg)
 
-Al integrar $\mu$ (núcleo de una $t$) queda:
+:::paso r Demostración 7. Integrar μ y reconocer la t
+? terminar la predictiva.
++ Llamamos $B=(n-1)s^2+\frac{n(\tilde y-\bar y)^2}{n+1}$. La integral es el núcleo de una t en $\mu$, y vale
+$$\int_{-\infty}^\infty\left[B+(n+1)(\mu-m)^2\right]^{-\frac{n+1}{2}}d\mu\;\propto\;B^{-n/2}$$
++ Sacamos $(n-1)s^2$
+$$\pr{f(\tilde y\mid\y)\propto\left[1+\frac{1}{n-1}\,\frac{(\tilde y-\bar y)^2}{\left(1+\frac1n\right)s^2}\right]^{-n/2}}$$
++ Queda
+$$\boxed{\pr{\tilde y\mid\y\sim t_{n-1}\left(\bar y,\;\left(1+\tfrac1n\right)s^2\right)}}$$
+:::
 
-$$f(\tilde y\mid\underline{y})\propto\left[(n-1)s^2+\frac{n(\tilde y-\bar y)^2}{n+1}\right]^{-n/2}$$
+**Qué dice el resultado:** la escala $\left(1+\frac1n\right)s^2$ es la variabilidad de una observación ($s^2$) más lo que no se sabe de $\mu$ ($s^2/n$).
 
-$$\boxed{\tilde y\mid\underline{y}\sim t_{n-1}\left(\bar y,\;\left(1+\frac1n\right)s^2\right)}$$
+> [!note] El exponente es $-n/2$, es decir $-\frac{(n-1)+1}{2}$. La transcripción de la foto muestra otro, que no corresponde a una $t_{n-1}$; el resultado coincide con la diapositiva.
 
-> [!note] El exponente es $-n/2$, es decir $-\frac{(n-1)+1}{2}$. La transcripción de la foto muestra $-\frac{(n+1)+1}{2}$, que no corresponde a una $t_{n-1}$. El resultado final coincide con la diapositiva.
+![Diagrama: marginal de μ frente a la predictiva del Ejemplo 15](diagramas/predictiva.svg)
 
 ### 15. Ejemplo 15: velocidad de la luz
 
-> [!note] Resuelto en la revisión con los datos del código R del profesor; no apareció en las fotos transcritas.
+**Variable:** $y$: tiempo que tarda la luz en recorrer 7442 m, como desviación respecto de 24 800 ns. $n=64$, $\bar y=27.75$, $s^2=25.84$
 
-**Variable**
+**Dist. a priori:** $\ap{f(\mu,\sigma^2)\propto\sigma^{-2}}$
 
-$y$: tiempo que tarda la luz en recorrer 7442 m, medido como desviación respecto de 24 800 nanosegundos.
+$$\po{\mu\mid\y\sim t_{63}\left(27.75,\;\tfrac{25.84}{64}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(63,\,25.84)}$$
 
-$$\underline{y}=(y_1,\dots,y_{64})$$
+**Código del profesor** (Ejemplo 15)
 
-**Dominio:** $y\in\mathbb{R}$
+```r
+y <- c(28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+       36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+       28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+       29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25)
 
-**Dist. fundamental:** $y\mid\mu,\sigma^2\sim N(\mu,\sigma^2)$, con $n=64$, $\bar y=27.75$, $s^2=25.84$
+n <- length(y)
+y.mean <- mean(y)
+s2 <- var(y)
 
-**Dist. a priori:** $f(\mu,\sigma^2)\propto\sigma^{-2}$
+ # Pregunta 1: Intervalo de credibilidad central al 95% para la media
 
-**Dist. posteriores marginales**
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt(s2/n)
 
-$$\mu\mid\underline{y}\sim t_{63}\left(27.75,\;\tfrac{25.84}{64}\right),\qquad\sigma^2\mid\underline{y}\sim\chi^2\text{-inv}(63,\,25.84)$$
+library(LaplacesDemon)
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q2
 
-| Intervalo del 95 % | Inferior | Superior |
-|---|---|---|
-| $\mu$ | 26.48 | 29.02 |
-| $\sigma^2$ | 18.75 | 37.90 |
-| $\tilde y$ (nueva observación) | 17.51 | 37.99 |
+ # Pregunta 2: Intervalo de credibilidad central al 95% para la varianza
+
+library(extraDistr)
+q1 <- qinvchisq(0.025, nu = n - 1, tau = s2)
+q1
+q2 <- qinvchisq(0.975, nu = n - 1, tau = s2)
+q2
+
+ # Pregunta 3: Intervalo de credibilidad central al 95% para una nueva observacion
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt((1 + 1/n)*s2)
+
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q2
+#> [1] 26.4802 29.0198
+#> [1] 26.4802
+#> [1] 29.0198
+#> [1] 18.74937
+#> [1] 37.9043
+#> [1] 17.51252 37.98748
+#> [1] 17.51252
+#> [1] 37.98748
+```
 
 ## Normal, caso 2: priori conjugada
 
@@ -343,79 +397,140 @@ $$\mu\mid\underline{y}\sim t_{63}\left(27.75,\;\tfrac{25.84}{64}\right),\qquad\s
 
 ![foto 16](fotos-revisados/15-261203-WA0203.jpg)
 
-**Variable**
+**El camino de las demostraciones** (8 a 11):
 
-$y$: observación continua con distribución normal, $\underline{y}=(y_1,y_2,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$
+[[f Normal]] × [[a Normal χ² inversa]] → [[p Completar cuadrados]] → [[p Marginales]] → [[r Predictiva]]
 
-**Dist. fundamental:** $y\mid\mu,\sigma^2\sim N(\mu,\sigma^2)$
+**Variable:** $y$ continua, $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$. **Parámetros:** $\mu\in\mathbb{R}$, $\sigma^2>0$
 
-**F.V.**
+:::paso a Demostración 8. Dist. a priori conjugada
+? una priori con la misma forma que la F.V.
++ Partimos de $\ap{f(\mu,\sigma^2)=f(\mu\mid\sigma^2)\,f(\sigma^2)}$
+$$\ap{\mu\mid\sigma^2\sim\mathcal N\left(\mu_0,\tfrac{\sigma^2}{k_0}\right),\qquad\sigma^2\sim\chi^2\text{-inv}(\nu_0,\sigma_0^2)}$$
++ Sin constantes. Queda
+$$\ap{f\propto(\sigma^2)^{-1/2}e^{-\frac{k_0(\mu-\mu_0)^2}{2\sigma^2}}\;(\sigma^2)^{-\left(\frac{\nu_0}{2}+1\right)}e^{-\frac{\nu_0\sigma_0^2}{2\sigma^2}}}$$
+:::
 
-$$L(\mu,\sigma^2\mid\underline{y})\propto\sigma^{-n}\exp\left\{-\frac{1}{2\sigma^2}\left[(n-1)s^2+n(\mu-\bar y)^2\right]\right\}$$
-
-**Dist. a priori:** $f(\mu,\sigma^2)=f(\mu\mid\sigma^2)\,f(\sigma^2)$
-
-$$\mu\mid\sigma^2\sim N\left(\mu_0,\frac{\sigma^2}{k_0}\right),\qquad\sigma^2\sim\chi^2\text{-inv}(\nu_0,\sigma_0^2)$$
-
-El producto es la **normal chi-cuadrado inversa de escala**:
-
-$$\mu,\sigma^2\sim N\chi^2\left(\mu_0,\frac{\sigma^2}{k_0},\nu_0,\sigma_0^2\right)$$
-
-$$f(\mu,\sigma^2)\propto\sigma^{-1}\exp\left\{-\frac{k_0}{2\sigma^2}(\mu-\mu_0)^2\right\}(\sigma^2)^{-\left(\frac{\nu_0}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2}{2\sigma^2}\right\}$$
+$\ap{k_0}$ son las observaciones «de la priori» sobre la media, y $\ap{\nu_0}$ las de la varianza.
 
 ### 17. Dist. posterior conjunta
 
 ![foto 17](fotos-revisados/16-261203-WA0205.jpg)
 
-$$f(\mu,\sigma^2\mid\underline{y})\propto(\sigma^2)^{-\left(\frac n2+\frac12+\frac{\nu_0}{2}+1\right)}\exp\left\{-\frac{1}{2\sigma^2}\left[(n-1)s^2+\nu_0\sigma_0^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2\right]\right\}$$
-
-**Objetivo:** llevarla a la forma $\underbrace{f(\mu\mid\sigma^2,\underline{y})}_{\text{Normal}}\;\underbrace{f(\sigma^2\mid\underline{y})}_{\chi^2\text{ inversa}}$. Para eso se agrupan los términos en $\mu$:
-
-$$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=(n+k_0)\left[\mu^2-2\mu\,\frac{n\bar y+k_0\mu_0}{n+k_0}+\frac{n\bar y^2+k_0\mu_0^2}{n+k_0}\right]$$
+:::paso p Demostración 9. Posterior conjunta
+? juntar y agrupar lo que tiene $\mu$.
++ Partimos de priori × verosimilitud
+$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac n2+\frac12+\frac{\nu_0}{2}+1\right)}\exp\left\{-\frac{(n-1)s^2+\nu_0\sigma_0^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
++ Desarrollamos los dos cuadrados
+$$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=(n+k_0)\mu^2-2\mu(n\bar y+k_0\mu_0)+n\bar y^2+k_0\mu_0^2$$
++ Sacamos $n+k_0$
+$$=(n+k_0)\left[\mu^2-2\mu\,\mu_n\right]+n\bar y^2+k_0\mu_0^2,\qquad\mu_n=\frac{k_0\mu_0+n\bar y}{k_0+n}$$
+:::
 
 ### 18. Completar cuadrados y parámetros posteriores
 
 ![foto 18](fotos-revisados/17-261203-WA0206.jpg)
 
-Con $\mu_n=\dfrac{k_0\mu_0+n\bar y}{k_0+n}$:
+:::paso p Demostración 10. Parámetros posteriores y marginales
+? reconocer otra normal χ² inversa.
++ Sumamos y restamos $(n+k_0)\mu_n^2$
+$$=(n+k_0)(\mu-\mu_n)^2+\underbrace{n\bar y^2+k_0\mu_0^2-(n+k_0)\mu_n^2}_{\frac{nk_0}{n+k_0}(\bar y-\mu_0)^2}$$
++ Queda
+$$\boxed{\po{\mu,\sigma^2\mid\y\sim N\chi^2\left(\mu_n,\tfrac{\sigma^2}{k_n},\nu_n,\sigma_n^2\right)}}$$
++ con
+$$k_n=k_0+n,\quad\nu_n=\nu_0+n,\quad\nu_n\sigma_n^2=\nu_0\sigma_0^2+(n-1)s^2+\frac{k_0n}{k_0+n}(\bar y-\mu_0)^2$$
++ Marginal de $\sigma^2$: se integra la normal en $\mu$, que se lleva el $(\sigma^2)^{-1/2}$
+$$\po{\sigma^2\mid\y\sim\chi^2\text{-inv}(\nu_n,\;\sigma_n^2)}$$
++ Marginal de $\mu$: se integra $\sigma^2$ como en la demostración 3
+$$\po{f(\mu\mid\y)\propto\left[1+\frac{k_n(\mu-\mu_n)^2}{\nu_n\sigma_n^2}\right]^{-\frac{\nu_n+1}{2}}\Rightarrow\;\mu\mid\y\sim t_{\nu_n}\left(\mu_n,\tfrac{\sigma_n^2}{k_n}\right)}$$
+:::
 
-$$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=(n+k_0)(\mu-\mu_n)^2+\frac{nk_0}{n+k_0}(\bar y-\mu_0)^2$$
+**Qué dice el resultado**
 
-**Dist. posterior**
-
-$$\boxed{\mu,\sigma^2\mid\underline{y}\sim N\chi^2\left(\mu_n,\frac{\sigma^2}{k_n},\nu_n,\sigma_n^2\right)}$$
-
-| Parámetro | Fórmula |
+| Término de $\nu_n\sigma_n^2$ | Qué representa |
 |---|---|
-| $\mu_n$ | $\dfrac{k_0}{k_0+n}\mu_0+\dfrac{n}{k_0+n}\bar y$ |
-| $k_n$ | $k_0+n$ |
-| $\nu_n$ | $\nu_0+n$ |
-| $\nu_n\sigma_n^2$ | $\nu_0\sigma_0^2+(n-1)s^2+\dfrac{k_0n}{k_0+n}(\bar y-\mu_0)^2$ |
+| $\ap{\nu_0\sigma_0^2}$ | la variabilidad que se suponía |
+| $\ve{(n-1)s^2}$ | la variabilidad de la muestra |
+| $\frac{k_0n}{k_0+n}(\bar y-\mu_0)^2$ | **castigo** si la media de la muestra contradice a la priori |
 
-**Dist. posteriores marginales**
-
-$$\mu\mid\underline{y}\sim t_{\nu_n}\left(\mu_n,\frac{\sigma_n^2}{k_n}\right),\qquad\sigma^2\mid\underline{y}\sim\chi^2\text{-inv}(\nu_n,\sigma_n^2)$$
+:::paso r Demostración 11. Predictiva con priori conjugada
+? una observación nueva. No está en las diapositivas: se deduce.
++ Partimos de integrar primero $\mu$: suma de normales independientes
+$$\fu{\tilde y\mid\sigma^2,\y\sim\mathcal N\left(\mu_n,\;\sigma^2\left(1+\tfrac1{k_n}\right)\right)}$$
++ Ahora integramos $\sigma^2$
+$$\pr{f(\tilde y\mid\y)}\propto\int_0^\infty(\sigma^2)^{-\left(\frac{\nu_n+1}{2}+1\right)}\exp\left\{-\frac{\nu_n\sigma_n^2+\frac{(\tilde y-\mu_n)^2}{1+1/k_n}}{2\sigma^2}\right\}d\sigma^2$$
++ Es una gamma inversa. Queda
+$$\boxed{\pr{\tilde y\mid\y\sim t_{\nu_n}\left(\mu_n,\;\sigma_n^2\left(1+\tfrac1{k_n}\right)\right)}}$$
++ Para la suma de $m$ observaciones, la primera línea es $\mathcal N\left(m\mu_n,\sigma^2(m+m^2/k_n)\right)$
+$$\boxed{\pr{\sum\tilde y_i\mid\y\sim t_{\nu_n}\left(m\mu_n,\;\sigma_n^2\left(m+\tfrac{m^2}{k_n}\right)\right)}}$$
+:::
 
 ### 19. Ejemplo 16: rendimiento de un proceso químico
 
-> [!note] Resuelto en la revisión con los datos de la diapositiva; no apareció en las fotos transcritas.
+**Variable:** $y$: rendimiento porcentual de un proceso químico. $n=20$, $\bar y=11.5$, $s=0.3567$
 
-**Variable**
+**Dist. a priori:** $\ap{\mu,\sigma^2\sim N\chi^2\left(12,\tfrac{\sigma^2}{2},3,4\right)}$. **Posterior:** $\po{\mu_{20}=11.5455,\ k_{20}=22,\ \nu_{20}=23,\ \sigma_{20}^2=0.6466}$
 
-$y$: rendimiento porcentual de un proceso químico, $\underline{y}=(y_1,\dots,y_{20})$. **Dominio:** $y\in\mathbb{R}$ (modelo normal)
+**Código del profesor** (Ejemplo 16)
 
-**Dist. fundamental:** $y\mid\mu,\sigma^2\sim N(\mu,\sigma^2)$, con $\bar y=11.5$, $s=0.3567$
+```r
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
 
-**Dist. a priori:** $\mu,\sigma^2\sim N\chi^2\left(\mu_0=12,\;\frac{\sigma^2}{2},\;\nu_0=3,\;\sigma_0^2=4\right)$
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
 
-**Dist. posterior:** $\mu_{20}=11.5455$, $k_{20}=22$, $\nu_{20}=23$, $\sigma_{20}^2=0.6466$
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
 
-| Intervalo del 95 % | Inferior | Superior |
-|---|---|---|
-| $\mu$ | 11.19 | 11.90 |
-| $\sigma^2$ | 0.391 | 1.272 |
+mu.n
+kn
+vn
+sigma2.n
 
-Todo el intervalo para $\mu$ está por debajo de 12, así que hay evidencia de que el rendimiento promedio disminuyó.
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+#> [1] 11.54545
+#> [1] 22
+#> [1] 23
+#> [1] 0.6466091
+#> [1] 11.19081 11.90010
+#> [1] 11.19081
+#> [1] 11.9001
+#> [1] 0.3905913
+#> [1] 1.272357
+```
+
+**¿Disminuyó el rendimiento?** Todo el intervalo de $\mu$ está por debajo de 12.
+
+![Diagrama: marginal de μ antes y después de los datos del Ejemplo 16](diagramas/rendimiento.svg)
 
 ## Modelo multinomial
 
@@ -423,21 +538,25 @@ Todo el intervalo para $\mu$ está por debajo de 12, así que hay evidencia de q
 
 > [!note] Resumen de la diapositiva "Distribución a priori conjugada".
 
-**Variable:** $\underline{y}=(y_1,\dots,y_k)$, número de observaciones en cada una de $k$ categorías.
+**El camino:** [[f Multinomial]] × [[a Dirichlet]] → [[p Dirichlet]] → [[p Marginal Beta o simulación]]
 
-**Dominio:** $y_j\in\{0,1,\dots,n\}$ con $\sum y_j=n$
+**Variable:** $\underline{y}=(y_1,\dots,y_k)$, observaciones en cada categoría; $y_j\in\{0,\dots,n\}$, $\sum y_j=n$. **Parámetros:** $\theta_j>0$, $\sum\theta_j=1$
 
-**Dist. fundamental:** $\underline{y}\mid\underline{\theta}\sim M(n,\underline{\theta})$, con $\sum\theta_j=1$
+:::paso p Demostración 12. Posterior Dirichlet
+? priori × verosimilitud.
++ Partimos de las dos, sin constantes
+$$\ve{L\propto\prod_j\theta_j^{y_j}},\qquad\ap{f(\underline\theta)\propto\prod_j\theta_j^{\alpha_j-1}}$$
++ Se suman los exponentes. Queda
+$$\boxed{\po{\underline\theta\mid\y\sim D(\alpha_1+y_1,\dots,\alpha_k+y_k)}}$$
+:::
 
-**Dist. a priori:** $\underline{\theta}\sim D(\alpha_1,\dots,\alpha_k)$
-
-**Dist. posterior**
-
-$$\boxed{\underline{\theta}\mid\underline{y}\sim D(\alpha_1+y_1,\;\dots,\;\alpha_k+y_k)}$$
-
-**Dist. posterior marginal**
-
-$$\theta_j\mid\underline{y}\sim\text{Beta}\left(\alpha_j^*,\;\alpha_0^*-\alpha_j^*\right),\qquad\alpha_j^*=\alpha_j+y_j,\;\;\alpha_0^*=\sum\alpha_j^*$$
+:::paso p Demostración 13. Marginal de una proporción
+? no está en las diapositivas: se deduce (caso general en la Pregunta 10).
++ Con tres categorías y $\theta_3=1-\theta_1-\theta_2$
+$$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}\int_0^{1-\theta_1}\theta_2^{\alpha_2^*-1}(1-\theta_1-\theta_2)^{\alpha_3^*-1}d\theta_2}$$
++ Con $\int_0^bt^{p-1}(b-t)^{q-1}dt\propto b^{p+q-1}$. Queda
+$$\boxed{\po{\theta_1\mid\y\sim\mathcal{BE}(\alpha_1^*,\;\alpha_0^*-\alpha_1^*)}}$$
+:::
 
 ### 21. Ejemplo 14: Jeffreys para la multinomial
 
@@ -471,21 +590,47 @@ Es una $D\left(\tfrac12,\tfrac12,\tfrac12\right)$.
 
 ### 23. Ejemplo 17: intención de voto
 
-> [!note] Resuelto en la revisión con los datos de la diapositiva; no apareció en las fotos transcritas.
+**Variable:** $y_1$: apoyan a A; $y_2$: apoyan a B; $y_3$: blanco o nulo. $\underline{y}=(660,581,329)$, $n=1570$
 
-**Variable:** $y_1$: apoyan al candidato A; $y_2$: apoyan al candidato B; $y_3$: votan en blanco o anulan.
+**Dist. a priori:** $\ap{\underline\theta\sim D(2,2,2)}$. **Posterior:** $\po{\underline\theta\mid\y\sim D(662,583,331)}$
 
-$$\underline{y}=(660,\;581,\;329),\qquad n=1570$$
+**Código del profesor** (Ejemplo 17)
 
-**Dominio:** $y_j\in\{0,\dots,1570\}$, $\sum y_j=1570$
+```r
+ # Pregunta 1: Parametros de la distribucion posterior
 
-**Dist. fundamental:** $\underline{y}\mid\underline{\theta}\sim M(1570,\underline{\theta})$
+y1 <- 660
+y2 <- 581
+y3 <- 329
+alpha.1 <- 2
+alpha.2 <- 2
+alpha.3 <- 2
 
-**Dist. a priori:** $\underline{\theta}\sim D(2,2,2)$
+alpha.post.1 <- alpha.1 + y1
+alpha.post.2 <- alpha.2 + y2
+alpha.post.3 <- alpha.3 + y3
 
-**Dist. posterior:** $\underline{\theta}\mid\underline{y}\sim D(662,\;583,\;331)$
+alpha.post.1
+alpha.post.2
+alpha.post.3
 
-La diferencia $\theta_1-\theta_2$ se estima por simulación: su media es cercana a 0.050 y $\Pr(\theta_1>\theta_2\mid\underline{y})\approx0.988$.
+ # Pregunta 2: Simulacion de valores a partir de la distribucion posterior
+
+library(LaplacesDemon)
+RNGkind(sample.kind = "Rejection")
+set.seed(300)
+theta <- rdirichlet(1000, alpha = c(alpha.post.1, alpha.post.2, alpha.post.3))
+
+mean(theta[, 1] - theta[, 2] > 0)
+#> [1] 662
+#> [1] 583
+#> [1] 331
+#> [1] 0.986
+```
+
+La diferencia $\theta_1-\theta_2$ tiene media cercana a 0.050 y $\Pr(\theta_1>\theta_2\mid\underline{y})\approx0.99$.
+
+![Diagrama: posteriores de las tres proporciones y de la diferencia](diagramas/voto.svg)
 
 ### 24. Fallas en un centro de datos (examen, pregunta 2)
 
@@ -515,6 +660,8 @@ $$\Pr(\theta_3>0.30\mid\underline{y})=0.1100$$
 
 ### 25. Práctica 3, ejercicio 8: conejos
 
+<!-- en-practica -->
+
 ![foto 25](fotos-revisados/21-261203-WA0239.jpg)
 
 **Variable:** $\underline{y}=(y_1,y_2,y_3)$, número de descendientes blancos, negros y grises. Se observó $(5,2,1)$.
@@ -530,7 +677,7 @@ Se pide $\Pr(\theta_1>\theta_2+\theta_3\mid\underline{y})$ simulando 5000 valore
 | a | $D(1,1,1)$ | $D(6,3,2)$ | 0.6326 |
 | b | $D(8,4,4)$ | $D(13,6,5)$ | 0.6464 |
 
-## Ejercicios con la normal
+## Del examen
 
 ### 26. Diámetro de un eje metálico (examen, pregunta 1)
 
@@ -563,6 +710,8 @@ $$\mu\mid\underline{y}\sim t_{20}(12.61818,\;0.00122438),\qquad\sigma^2\mid\unde
 **e.** $\Pr(\mu>12.6\mid\underline{y})=0.6955$
 
 > [!note] ✅ Examen calificado con puntaje completo en las partes a hasta e.
+
+## Ejercicios de práctica
 
 ### 27. Práctica 3, ejercicio 4: cloro en sedimentos
 

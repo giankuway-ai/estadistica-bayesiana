@@ -100,3 +100,55 @@ ax[0].plot(x, stats.beta.pdf(x, s+1, f+1), color=V, ls='-.', lw=1.6, label='Vero
 ax[0].set_title('Antes de los datos', loc='left', fontsize=11); ax[1].set_title('Después de los datos', loc='left', fontsize=11)
 ax[1].set_xlabel(r'$\theta$: probabilidad de cara')
 guarda(fig, 'mixtura', ax)
+
+# ===================== capítulo 3 =====================
+import re
+D = 'material/03-multiparametricos/diagramas'
+import os; os.makedirs(D, exist_ok=True)
+cod = open('material/03-multiparametricos/codigo.R').read()
+y = np.array([float(v) for v in re.search(r'y <- c\((.*?)\)', cod, re.S)[1].split(',')])
+n, yb, s2 = len(y), y.mean(), y.var(ddof=1)
+print(f'ej15: n={n} ybar={yb} s2={s2:.4f}')
+
+# posterior conjunta y marginal
+m = np.linspace(yb-2.5, yb+2.5, 300); v = np.linspace(12, 50, 300); M, VV = np.meshgrid(m, v)
+dens = stats.norm.pdf(M, yb, np.sqrt(VV/n)) * stats.invgamma.pdf(VV, (n-1)/2, scale=(n-1)*s2/2)
+fig, ax = plt.subplots(2, 1, figsize=(5.2, 6), sharex=True, gridspec_kw={'height_ratios': [2, 1]})
+ax[0].contour(M, VV, dens, levels=np.array([.05, .2, .4, .6, .8, .95])*dens.max(), colors=P, linewidths=1.4)
+ax[0].set_ylabel(r'$\sigma^2$'); ax[0].set_title('Posterior conjunta (curvas de nivel)', loc='left', fontsize=11)
+ax[1].plot(m, stats.t.pdf(m, n-1, yb, np.sqrt(s2/n)), color=P); ax[1].set_yticks([]); ax[1].set_ylim(bottom=0)
+ax[1].set_title(r'Marginal de $\mu$: se integró $\sigma^2$', loc='left', fontsize=11); ax[1].set_xlabel(r'$\mu$')
+fig.tight_layout(h_pad=1.4); fig.savefig(f'{D}/conjunta.svg', metadata={'Date': None}); plt.close(fig)
+
+x = np.linspace(yb-17, yb+17, 600)
+fig, ax = figura(); a = ax[0]
+a.plot(x, stats.t.pdf(x, n-1, yb, np.sqrt(s2/n)), color=P, label=r'Marginal de $\mu$: escala $s^2/n$')
+a.plot(x, stats.t.pdf(x, n-1, yb, np.sqrt(s2*(1+1/n))), color=R, label=r'Predictiva de $\tilde y$: escala $(1+1/n)\,s^2$')
+a.set_xlabel('desviación respecto de 24 800 ns')
+guarda(fig, 'predictiva', ax)
+
+# Ejemplo 16
+n16, yb16, s216, mu0, k0, v0, s0 = 20, 11.5, 0.3567**2, 12, 2, 3, 4
+kn, vn = k0+n16, v0+n16; mun = (k0*mu0+n16*yb16)/kn
+sn = (v0*s0+(n16-1)*s216+k0*n16/kn*(yb16-mu0)**2)/vn
+x = np.linspace(9, 15, 700)
+fig, ax = figura(); a = ax[0]
+a.plot(x, stats.t.pdf(x, v0, mu0, np.sqrt(s0/k0)), color=A, ls='--', label=r'A priori: $t_3(12,\ 4/2)$')
+a.plot(x, stats.t.pdf(x, vn, mun, np.sqrt(sn/kn)), color=P, label=rf'Posterior: $t_{{{vn}}}({mun:.2f},\ {sn/kn:.4f})$')
+a.axvline(12, color=GRIS, lw=1)
+a.set_xlabel(r'$\mu$: rendimiento medio (%)')
+guarda(fig, 'rendimiento', ax)
+
+# Ejemplo 17: intención de voto
+al = np.array([662, 583, 331]); a0 = al.sum()
+x = np.linspace(.17, .46, 700)
+fig, ax = figura(2, 6.4)
+for k, (nom, c, ls) in enumerate((('A', F, '-'), ('B', A, '--'), ('blanco o nulo', GRIS, ':'))):
+    ax[0].plot(x, stats.beta.pdf(x, al[k], a0-al[k]), color=c, ls=ls, label=rf'$\theta_{k+1}$ ({nom}): Be({al[k]}, {a0-al[k]})')
+ax[0].set_title('Cada proporción por separado', loc='left', fontsize=11)
+th = np.random.default_rng(300).dirichlet(al, 200000); dif = th[:, 0]-th[:, 1]
+ax[1].hist(dif, bins=80, density=True, color=P, alpha=.55, label=rf'$\theta_1-\theta_2$ simulada: Pr(>0) = {np.mean(dif>0):.3f}')
+ax[1].axvline(0, color=GRIS, lw=1)
+ax[1].xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(6))
+ax[1].set_title('La ventaja de A sobre B', loc='left', fontsize=11)
+guarda(fig, 'voto', ax)
