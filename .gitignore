@@ -19,7 +19,6 @@ material/*/*
 !material/*/apuntes-revisados.md
 !material/*/practica-resuelta.md
 !material/*/retos.json
-!material/*/github/
 !material/*/teoria-complemento.md
 
 # Página de inicio local, se genera con scripts/hacer_inicio.py
