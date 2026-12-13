@@ -798,11 +798,55 @@ $= \frac{1}{\theta^2} E[y \mid \theta] + \frac{1}{(1-\theta)^2} (E[1 \mid \theta
 
 $= \frac{1}{\theta^2} \cdot \theta + \frac{1}{(1-\theta)^2} (1 - \theta) = \frac{1}{\theta} + \frac{1}{1-\theta} = \frac{1}{\theta(1-\theta)}$
 
+### 33. Priori de Jeffreys uniparamétrica y distribución predictiva posterior (Problema P17)
+
+![foto 33](fotos/33-261210-WA0074.jpg)
+
+> [!warning] Hay partes ilegibles: revisar con la foto.
+
+### Principio de invarianza de Jeffreys (Pantalla)
+
+- El principio considera que cualquier distribución a priori debe conducir a [ilegible] se aplica al parámetro transformad[o]
+- La distribución a priori no informat[iva]...
+
+$$f(\theta) \propto |J(\theta)|^{1/2}$$
+
+donde $J(\theta)$ es la información de [ilegible]
+
+$$J(\theta) = \mathbb{E} \left[ \left( \frac{d}{d\theta} \log f(y|\theta) \right)^2 \middle| \theta \right]$$
+
+---
+
+### Pizarra
+
+a. Dist. pred. posterior $\tilde{y} = \sum_{i=1}^{5} \tilde{y}_i$
+
+$$\tilde{z} = \frac{\tilde{y}}{\beta_n} \quad \text{ent.} \quad \tilde{z}|\underline{y} \sim \text{BP}(m=5, d_{10}=18)$$
+
+$$\Pr(15 \le \tilde{y} \le 35 \mid \underline{y}) = \Pr\left(\frac{15}{54.5} \le \frac{\tilde{y}}{\beta_{10}} \le \frac{35}{54.5} \mid \underline{y}\right) = \Pr\left(\frac{15}{54.5} \le \tilde{z} \le \frac{35}{54.5} \mid \underline{y}\right)$$
+
+$$= \Pr\left(\tilde{z} \le \frac{35}{54.5} \mid \underline{y}\right) - \Pr\left(\tilde{z} \le \frac{15}{54.5} \mid \underline{y}\right) = 0.4367966$$
+
+$$\text{BP}(q, \underbrace{\text{shape}_1}_{m}, \underbrace{\text{shape}_2}_{d_{10}})$$
+
+---
+
+**P17** Hallar la dist. a priori no inf. de Jeffreys para $\theta$ cuando la dist. fundamental:
+$$f(y|\theta) = \frac{1}{\theta^2} y \exp\left\{-\frac{y^2}{2\theta^2}\right\}, \quad y > 0$$
+
+$$\log f(y|\theta) = -2\log\theta + \log y - \frac{y^2}{2\theta^2}$$
+
+$$\frac{d}{d\theta}\log f = -\frac{2}{\theta} + \frac{y^2}{\theta^3}$$
+
+$$\frac{d^2}{d\theta^2}\log f = \frac{2}{\theta^2} - \frac{3y^2}{\theta^4}$$
+
+$$J(\theta) = -\mathbb{E}\left[\frac{2}{\theta^2} - \frac{3y^2}{\theta^4}\right] = -\mathbb{E}\left[\frac{2}{\theta^2}\right] + \mathbb{E}\left[\frac{3y^2}{\theta^4}\right] = -\frac{2}{\theta^2} + \frac{3}{\theta^4}\mathbb{E}[y^2|\theta]$$
+
 ## Mixtura de prioris (Ejemplos 11 y 12)
 
-### 33. Mixtura de distribuciones a priori y Ejemplo 11
+### 34. Mixtura de distribuciones a priori y Ejemplo 11
 
-![foto 33](fotos/33-261203-WA0167.jpg)
+![foto 34](fotos/34-261203-WA0167.jpg)
 
 Dist fnd : $f(y | \theta)$
 $\hookrightarrow \underline{y} = (y_1, y_2, \dots, y_n) \to \text{f.v.}$
@@ -837,9 +881,9 @@ $$\theta \sim \text{Be}\left(\alpha = \frac{1}{2}, \beta = \frac{1}{2}\right)$$
 
 Dist posterior: $\theta | \underline{y} \sim \text{Be}\left(\alpha_{15} = 9.5, \beta_{15} = 6.5\right)$
 
-### 34. Priori de mixtura y actualización posterior
+### 35. Priori de mixtura y actualización posterior
 
-![foto 34](fotos/34-261203-WA0169.jpg)
+![foto 35](fotos/35-261203-WA0169.jpg)
 
 $$f(\theta|\underline{y}) \propto L(\underline{y}|\theta) f(\theta)$$
 
@@ -851,9 +895,9 @@ $$f(\theta|\underline{y}) \propto w_1 f_1(\theta|\underline{y}) + w_2 f_2(\theta
 
 $$f(\theta|\underline{y}) = w_1^* f_1(\theta|\underline{y}) + w_2^* f_2(\theta|\underline{y}) + \dots + w_k^* f_k(\theta|\underline{y})$$
 
-### 35. Distribución predictiva posterior Beta-Binomial, ejercicio 3
+### 36. Distribución predictiva posterior Beta-Binomial, ejercicio 3
 
-![foto 35](fotos/35-261210-WA0018.jpg)
+![foto 36](fotos/36-261210-WA0018.jpg)
 
 sobrevive más de 6 meses
 
@@ -864,9 +908,9 @@ $$\tilde{y} | \underline{y} \sim \text{BB}(m = 5, \alpha_{15} = 12, \beta_{15} =
 
 $$\Pr(\tilde{y} = 2 | \underline{y}) = 0.2988506$$
 
-### 36. Ejemplo 12. Moneda con imperfecciones
+### 37. Ejemplo 12. Moneda con imperfecciones
 
-![foto 36](fotos/36-261203-WA0171.jpg)
+![foto 37](fotos/37-261203-WA0171.jpg)
 
 Ejemplo 12. Moneda con imperfecciones
 
@@ -878,9 +922,9 @@ Ejemplo 12. Moneda con imperfecciones
 1. Hallar la distribución posterior asumiendo que en diez lanzamientos de la moneda se observaron 4 caras y 6 sellos.
 2. Calcular la probabilidad que $\theta$ se encuentre entre 0.3 y 0.7.
 
-### 37. Mixtura de distribuciones a priori y distribución predictiva (ejercicio 3)
+### 38. Mixtura de distribuciones a priori y distribución predictiva (ejercicio 3)
 
-![foto 37](fotos/37-261203-WA0165.jpg)
+![foto 38](fotos/38-261203-WA0165.jpg)
 
 3 $\tilde{y} = \sum_{i=1}^{5} \tilde{y}_i$
 
@@ -910,9 +954,9 @@ $w_2 > 0$
 
 ## Práctica 2
 
-### 38. Ejercicio 14: distribución predictiva posterior para la suma y media en modelo normal
+### 39. Ejercicio 14: distribución predictiva posterior para la suma y media en modelo normal
 
-![foto 38](fotos/38-261203-WA0143.jpg)
+![foto 39](fotos/39-261203-WA0143.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -922,9 +966,9 @@ a. Hallar la distribución predictiva posterior para la suma en una muestra de $
 b. Hallar la distribución predictiva posterior para la media en una muestra de $m$ observaciones.
 <u>Respuesta</u>: $\mathcal{N}\left(\mu_n, \tau_n^2 + \frac{\sigma^2}{m}\right)$.
 
-### 39. Ejercicio 15 y 16: Distribución predictiva posterior y priori de Jeffreys
+### 40. Ejercicio 15 y 16: Distribución predictiva posterior y priori de Jeffreys
 
-![foto 39](fotos/39-261203-WA0148.jpg)
+![foto 40](fotos/40-261203-WA0148.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -936,9 +980,9 @@ Respuesta: $\mathcal{N}\left(\mu_n, \tau_n + \frac{\sigma^2}{m}\right)$.
 16. Hallar la distribución a priori no informativa de Jeffreys para el parámetro de las siguientes distribuciones:
 [ilegible]
 
-### 40. Priori de Jeffreys para la distribución Normal con media desconocida y varianza conocida (PD2, P16c)
+### 41. Priori de Jeffreys para la distribución Normal con media desconocida y varianza conocida (PD2, P16c)
 
-![foto 40](fotos/40-261210-WA0008.jpg)
+![foto 41](fotos/41-261210-WA0008.jpg)
 
 PD2
 P16
@@ -960,9 +1004,9 @@ $f(\mu) \propto 1 \longrightarrow \text{dist. impropia}$
 
 ¿ $f(\mu) = k$ ; $\mu \in \mathbb{R}$ ?
 
-### 41. Ejercicio 26: Modelo Poisson con priori de mixtura Gamma
+### 42. Ejercicio 26: Modelo Poisson con priori de mixtura Gamma
 
-![foto 41](fotos/41-261021-WA0042.jpg)
+![foto 42](fotos/42-261021-WA0042.jpg)
 
 26. El número de accidentes de tránsito semanales ocurridos en el distrito de La Molina tiene distribución de Poisson con parámetro $\theta$. Se decide utilizar a priori una mezcla de las distribuciones $\text{gamma}(8, 2)$ y $\text{gamma}(9, 3)$ considerando que la segunda distribución tiene la mitad del peso asignado a la primera distribución.
 a. Hallar la distribución posterior considerando que en una muestra de 20 semanas se observaron en total 8 accidentes. Sugerencia: usar $y \leftarrow 8$ y $t \leftarrow 20$.
@@ -1011,9 +1055,9 @@ $Pr(\tilde{y} < 2 | \underline{y}) = Pr(\tilde{y} \le 1 | \underline{y}) = 0.830
 [1] 0.8301389
 ```
 
-### 42. Ejercicio 27: Modelo Poisson con priori mixtura Gamma
+### 43. Ejercicio 27: Modelo Poisson con priori mixtura Gamma
 
-![foto 42](fotos/42-261021-WA0041.jpg)
+![foto 43](fotos/43-261021-WA0041.jpg)
 
 27. El número de vehículos atendidos diariamente en un centro de inspección técnica tiene distribución de Poisson con parámetro $\theta$. Se considera que la distribución a priori es una mixtura de las distribuciones $\text{gamma}(27, 3)$ y $\text{gamma}(16, 2)$ con pesos proporcionales a 2 y 8 respectivamente. Se elige una muestra de 8 días y debido a una complicación con el personal encargado de recoger la información, no se pudo registrar el número de vehículos atendidos los días 4 y 5, pero se sabe que en total fueron 15. Los resultados obtenidos se presentan a continuación:
 
@@ -1074,9 +1118,9 @@ $\Pr(\tilde{y} > 23 | \underline{y}) = 1 - \Pr(\tilde{y} \le 23 | \underline{y})
 [1] 0.754865
 ```
 
-### 43. Ejercicio 30: Modelo normal con mixtura a priori (LearnBayes)
+### 44. Ejercicio 30: Modelo normal con mixtura a priori (LearnBayes)
 
-![foto 43](fotos/43-261021-WA0040.jpg)
+![foto 44](fotos/44-261021-WA0040.jpg)
 
 30. Suponga que los gastos de las personas en navidad de un distrito tienen distribución normal con una desviación estándar de 300 soles. Se considera a priori que el gasto promedio está definido por una mezcla de distribuciones a priori: normal con media 1500 soles y desviación estándar 200 soles y normal con media 1000 soles y desviación estándar 100 soles. Se sabe que el $60\%$ de los gastos de las personas están relacionadas con la primera distribución. En una muestra de diez personas en ese distrito se obtuvieron los siguientes resultados (en miles de soles):
 
@@ -1137,9 +1181,9 @@ $\Pr(\tilde{y} \le 1.008 \mid \underline{y}) = 0.4021169$
 [1] 0.4021169
 ```
 
-### 44. Ejercicio P.4: Modelo Poisson con priori Gamma, distribución posterior y predictiva
+### 45. Ejercicio P.4: Modelo Poisson con priori Gamma, distribución posterior y predictiva
 
-![foto 44](fotos/44-261210-WA0030.jpg)
+![foto 45](fotos/45-261210-WA0030.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -1168,9 +1212,9 @@ $\tilde{y} | \underset{\sim}{y} \sim BN(\alpha = 25, \beta = 13)$
 $Pr(\tilde{y} < 2 | \underset{\sim}{y}) = Pr(\tilde{y} = 0 | \underset{\sim}{y}) + Pr(\tilde{y} = 1 | \underset{\sim}{y})$
 $y = 0, 1, 2$
 
-### 45. Distribución predictiva posterior con Binomial Negativa
+### 46. Distribución predictiva posterior con Binomial Negativa
 
-![foto 45](fotos/45-261210-WA0031.jpg)
+![foto 46](fotos/46-261210-WA0031.jpg)
 
 b. Dist. pred. posterior: $\tilde{y} = \tilde{y}_i$
 $\tilde{y} | \underline{y} \sim \text{BN}(\alpha_{10} = 25, \beta_{10} = 14)$
@@ -1184,9 +1228,9 @@ OBSV: $\tilde{y} = \frac{1}{10} \sum_{i=1}^{10} \tilde{y}_i$
 
 $\Pr(\tilde{y} < 2 | \underline{y}) = \Pr\left(\frac{1}{10} \sum_{i=1}^{10} \tilde{y}_i < 2 \middle| \underline{y}\right) = \Pr\left(\sum_{i=1}^{10} \tilde{y}_i < 20 \middle| \underline{y}\right)$
 
-### 46. Distribución predictiva posterior y probabilidad predictiva
+### 47. Distribución predictiva posterior y probabilidad predictiva
 
-![foto 46](fotos/46-261210-WA0045.jpg)
+![foto 47](fotos/47-261210-WA0045.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -1207,9 +1251,9 @@ $y | \theta \sim E(\theta)$
 $E(y) = [ilegible]$
 $20 \cdot \frac{1}{\theta} + 30 \cdot \frac{1}{\theta} = [ilegible]$
 
-### 47. Distribución predictiva posterior (modelo Bernoulli-Beta)
+### 48. Distribución predictiva posterior (modelo Bernoulli-Beta)
 
-![foto 47](fotos/47-261210-WA0047.jpg)
+![foto 48](fotos/48-261210-WA0047.jpg)
 
 Dist predictiva post
 
@@ -1227,9 +1271,9 @@ $f(\tilde{y}|y) = \frac{m!}{\tilde{y}!(m-\tilde{y})!} \frac{\Gamma(\alpha_n+\bet
 
 $f(\tilde{y}|y) = \frac{\Gamma(m+1)}{\Gamma(\tilde{y}+1)\Gamma(m-\tilde{y}+1)} \frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)} \frac{\Gamma(\tilde{y}+\alpha_n)\Gamma(m-\tilde{y}+\beta_n)}{\Gamma(m+\alpha_n+\beta_n)}, \quad \tilde{y} \sim \text{BB}(\alpha_n, \beta_n, m)$
 
-### 48. Ejemplo 1: Cálculo de la distribución predictiva para el modelo Bernoulli-Beta
+### 49. Ejemplo 1: Cálculo de la distribución predictiva para el modelo Bernoulli-Beta
 
-![foto 48](fotos/48-261210-WA0050.jpg)
+![foto 49](fotos/49-261210-WA0050.jpg)
 
 $$y = \begin{cases} 1, & \text{defectuoso} \\ 0, & \text{no defectuoso} \end{cases}$$
 
@@ -1242,9 +1286,9 @@ $$= \binom{24}{24} \left(\frac{13}{14}\right)^{25} (1) + \binom{25}{24} \left(\f
 
 $$= \left(\frac{13}{14}\right)^{25} + 25 \left(\frac{13}{14}\right)^{25} \left(\frac{1}{14}\right)$$
 
-### 49. Problema 6: Modelo normal con varianza desconocida y distribución predictiva posterior
+### 50. Problema 6: Modelo normal con varianza desconocida y distribución predictiva posterior
 
-![foto 49](fotos/49-261210-WA0049.jpg)
+![foto 50](fotos/50-261210-WA0049.jpg)
 
 P02
 
@@ -1267,9 +1311,9 @@ $\Pr(\tilde{y} > 2.5 \mid \underline{y}) = 1 - \Pr(\tilde{y} \leq 2.5 \mid \unde
 
 $= 0.3007357$
 
-### 50. Distribución predictiva y Binomial Negativa
+### 51. Distribución predictiva y Binomial Negativa
 
-![foto 50](fotos/50-261211-WA0002.jpg)
+![foto 51](fotos/51-261211-WA0002.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -1291,9 +1335,9 @@ $\tilde{y} = 0, 1, 2, \dots$
 
 $\tilde{y}|\underline{y} \sim BN\left(\alpha_n, \frac{\beta_n}{m}\right)$
 
-### 51. Distribución predictiva y distribución Binomial Negativa
+### 52. Distribución predictiva y distribución Binomial Negativa
 
-![foto 51](fotos/51-261211-WA0003.jpg)
+![foto 52](fotos/52-261211-WA0003.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -1323,9 +1367,9 @@ $\tilde{y} = 0, 1, 2, \dots$
 
 $\tilde{y} | \underline{y} \sim BN\left(d_n, \frac{\beta_n}{m}\right)$
 
-### 52. Modelo Bernoulli-Beta: distribución posterior y predictiva (Pregunta 3)
+### 53. Modelo Bernoulli-Beta: distribución posterior y predictiva (Pregunta 3)
 
-![foto 52](fotos/52-261211-WA0035.jpg)
+![foto 53](fotos/53-261211-WA0035.jpg)
 
 $$\tilde{y} = \tilde{y}_i \longrightarrow f(\tilde{y}|\theta) = f(y|\theta)$$
 
@@ -1359,9 +1403,9 @@ b. Calcular la probabilidad posterior de que la proporción de solicitudes con l
 
 $$\Pr(\theta \ge 0.35 | y) = 1 - \Pr(\theta < 0.35 | y) = 0.9967829$$
 
-### 53. Examen - Modelo Poisson-Gamma (Pregunta 4)
+### 54. Examen - Modelo Poisson-Gamma (Pregunta 4)
 
-![foto 53](fotos/53-261211-WA0034.jpg)
+![foto 54](fotos/54-261211-WA0034.jpg)
 
 c. Calcular la probabilidad de que, en una nueva muestra de 6 solicitudes, menos de la mitad presenten latencia alta. $1.0\text{ ptos.}$
 
@@ -1404,11 +1448,131 @@ La Molina, 26 de marzo del 2026
 
 4
 
+### 55. Modelo normal (Caso 2): distribución predictiva posterior (P.15)
+
+![foto 55](fotos/55-261210-WA0067.jpg)
+
+P.15 : Modelo normal (Caso 2)
+
+a. $\tilde{y} = \tilde{y}_i \quad \text{ent.} \quad f(\tilde{y}|\sigma^2) = f(y|\sigma^2)$
+
+Dist. predictiva posterior:
+
+$f(\tilde{y}|\underline{y}) \propto \int_0^\infty f(\tilde{y}|\sigma^2) \cdot f(\sigma^2|\underline{y}) \, d\sigma^2$
+
+$= \int_0^\infty (\sigma^2)^{-\frac{1}{2}} \exp\left\{-\frac{1}{2\sigma^2}(\tilde{y}-\theta)^2\right\} \cdot (\sigma^2)^{-(\nu_n/2+1)} \exp\left\{-\frac{\nu_n \sigma_n^2}{2\sigma^2}\right\} \, d\sigma^2$
+
+$= \frac{\Gamma(\nu/2)}{(\nu/2)^{\nu/2}} \frac{1}{s^\nu} \int_0^\infty \frac{(\nu/2)^{\nu/2} s^\nu (\sigma^2)^{-(\frac{\nu_{n+1}}{2}+1)}}{\Gamma(\nu/2)} \exp\left\{-\frac{(\nu_n+1)\left[\frac{(\tilde{y}-\theta)^2 + \nu_n \sigma_n^2}{\nu_n+1}\right]}{2\sigma^2}\right\} \, d\sigma^2$
+
+$f(\tilde{y}|\underline{y}) \propto \frac{\Gamma(\nu/2)}{(\nu/2)^{\nu/2}} \frac{1}{s^\nu} [1]$
+
+### 56. Ejercicio 11: Modelo exponencial con priori Gamma y distribución predictiva posterior
+
+![foto 56](fotos/56-261210-WA0068.jpg)
+
+PD2.
+
+P11. $y = \text{Duración de un modelo de batería (miles de horas)}$
+
+$\text{Dist. fam.} \quad y | \lambda \sim \mathcal{E}(\lambda) \longrightarrow \underline{y} = (y_1, y_2, \dots, y_{10}) \quad \lambda = \text{tasa}$
+
+$\text{Dist. a priori} \quad \lambda \sim \mathcal{G}(\alpha = 8, \beta = 4)$
+
+a. $\underline{\text{Dist. posterior}} \quad \lambda | \underline{y} \sim \mathcal{G}(\alpha_{10} = 18, \beta_{10} = 54.5)$
+
+b. $\Pr(0.2 < \lambda < 0.4 | \underline{y}) = \Pr(\lambda \le 0.4 | \underline{y}) - \Pr(\lambda \le 0.2 | \underline{y}) = 0.7904942$
+
+c. $\underline{\text{Dist. pred. post.}} \quad \tilde{y} = \tilde{y}_{11}, \quad \tilde{w} = \tilde{y} + \beta_{10} \quad \text{ent.} \quad \tilde{w} | \underline{y} \sim \mathcal{Pa}(\alpha_n, \beta_n)$
+
+$\Pr(\tilde{y} > 6 | \underline{y}) = \Pr(\tilde{y} + \beta_{10} > 6 + 54.5 | \underline{y}) = \Pr(\tilde{w} > 60.5 | \underline{y}) = 1 - \Pr(\tilde{w} \le 60.5 | \underline{y}) = 0.152595$
+
+### 57. Modelo Bernoulli-Beta y distribución predictiva posterior
+
+![foto 57](fotos/57-261210-WA0079.jpg)
+
+$y$: condición del artículo
+$$y = \begin{cases} 1, & \text{defectuoso} \\ 0, & \text{no defectuoso} \end{cases}$$
+
+Dist fundamental
+$$y|\theta \sim \text{Be}(\theta)$$
+$$\sum_{i=1}^{20} y_i = 13$$
+
+Dist priori
+$$\theta \sim \text{Beta}(\alpha=1, \beta=3)$$
+
+(a) Dist post
+$$\theta|y \sim \text{Beta}(\alpha_{20}=14, \beta_{20}=10)$$
+$$\alpha_{20} = \sum y_i + \alpha, \quad \beta_{20} = n - \sum y_i + \beta$$
+
+(b) 
+$$P_r(0.60 \le \theta \le 0.90 | y) = P_r(\theta \le 0.90 | y) - P_r(\theta \le 0.60 | y) = 0.443737$$
+
+$$\tilde{y} = \sum_{i=1}^{10} \tilde{y}_i$$
+
+(c) Dist predictiva posterior
+$$\tilde{y}|y \sim \text{BN}(\alpha_{20}=14, \beta_{20}=10)$$
+$$1 - P_r(\tilde{y} < 5 | y) = 0.5808$$
+
+$$\tilde{y} \sim \tilde{y}_i$$
+$$\tilde{y} = \sum \tilde{y}_i$$
+$$\tilde{y}|\underline{y} \sim \text{BN}(\alpha, \beta)$$
+
+### 58. Modelo Poisson-Gamma para número de partículas contaminantes y distribución predictiva posterior
+
+![foto 58](fotos/58-261210-WA0080.jpg)
+
+3. Dist. fnd. $y | \theta \sim \mathcal{P}(\theta)$
+$\hookrightarrow \underline{\tilde{y}} = (\tilde{y}_1, \tilde{y}_2, \dots, \tilde{y}_m)$
+
+Dist. predict. posterior: $\tilde{y} = \tilde{y}_i$
+
+$\tilde{y} | \underline{y} \sim \text{BN}(\alpha_{10} = 6, \beta_{10} = 11)$
+
+$\Pr(\tilde{y} < 3 | \underline{y}) = \Pr(\tilde{y} \le 2 | \underline{y}) = 0.9764601$
+
+P10 $y = \text{número de partículas contaminantes por unidad de volumen de aire.}$
+
+Dist. fnd. $y | \theta \sim \mathcal{P}(\theta)$
+
+$\hookrightarrow \underline{y} = (2, 1, \dots, 1, 0, 3)$
+
+Dist. posterior: $\theta | \underline{y} \sim \mathcal{G}(\alpha_{10} = 25, \beta_{10} = 14)$
+
+Dist. a priori: $\theta \sim \mathcal{G}(\alpha = 10, \beta = 4)$
+
+$\text{Var}(\theta) = \frac{\alpha}{\beta^2}$
+
+### 59. Modelo Bernoulli-Beta: estado de cuenta y distribución predictiva posterior
+
+![foto 59](fotos/59-261210-WA0085.jpg)
+
+$y$ : estado de cuenta
+
+$$y = \begin{cases} 1 & \text{sospechoso} \\ 0 & \text{no sospechoso} \end{cases}$$
+
+Dist. Fundamental:
+$$y \mid \theta \sim \text{Be}(\theta)$$
+$$\vec{y} = (y_1, \dots, y_n), \quad n = 15, \quad \sum_{i=1}^{15} y_i = 4$$
+
+Dist. Priori:
+$$\theta \sim \text{Beta}(\alpha = 2, \beta = 48)$$
+$$E(\theta) = \frac{\alpha}{\alpha + \beta} = \frac{2}{2 + 48} = 0.04$$
+
+Dist. Posterior:
+$$\theta \mid \vec{y} \sim \text{Beta}(\alpha_{16} = 6, \beta_{16} = 48)$$
+
+(a) $\Pr(\theta > 0.05 \mid \vec{y}) = 1 - \Pr(\theta \leqslant 0.05 \mid \vec{y}) = 0.894125$
+
+Dist. Predictiva Posterior:
+$$\tilde{y} = \sum \tilde{y}_i$$
+$$\tilde{y} \mid \vec{y} \sim \text{BB}(n, \alpha, \beta)$$
+$$\Pr(\tilde{y} > 1 \mid \vec{y}) = 1 - \Pr(\tilde{y} \leqslant 1 \mid \vec{y}) = 0.1038483$$
+
 ## Otros ejercicios resueltos
 
-### 54. Distribución predictiva y propiedades para el modelo Bernoulli-Beta
+### 60. Distribución predictiva y propiedades para el modelo Bernoulli-Beta
 
-![foto 54](fotos/54-261203-WA0240.jpg)
+![foto 60](fotos/60-261203-WA0240.jpg)
 
 $$f(\tilde{y}|\underline{y}) = \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \frac{\tilde{y}^{\tilde{y}}}{\tilde{y}!} \left[ \frac{\Gamma(\tilde{y}+\alpha_n)}{(\tilde{\tau}+\beta_n)^{\tilde{y}+\alpha_n}} \right] ; \quad \tilde{y} = 0, 1, 2, \dots$$
 
@@ -1442,9 +1606,9 @@ $$\frac{\alpha_n \beta_n}{(\alpha_n+\beta_n)^2} \le \frac{1}{4} \dots (1)$$
 
 $$n+3 > 3 \quad \text{ent} \quad \frac{1}{n+3} < \frac{1}{3} \dots (2)$$
 
-### 55. Modelo con distribución a priori Gamma Inversa y distribución posterior conjugada
+### 61. Modelo con distribución a priori Gamma Inversa y distribución posterior conjugada
 
-![foto 55](fotos/55-261203-WA0086.jpg)
+![foto 61](fotos/61-261203-WA0086.jpg)
 
 b. Dist. a priori: $\theta \sim GI(\alpha, \beta)$
 
@@ -1473,9 +1637,9 @@ e. Sea $\tilde{z} = \dots$
 
 12. Suponga que ...
 
-### 56. Modelo Laplace y distribución posterior con priori Gamma Inversa
+### 62. Modelo Laplace y distribución posterior con priori Gamma Inversa
 
-![foto 56](fotos/56-261203-WA0133.jpg)
+![foto 62](fotos/62-261203-WA0133.jpg)
 
 Dist. muestro: $f(y|\theta) = \frac{1}{2\theta} \exp\left\{-\frac{|y|}{\theta}\right\}, y \in \mathbb{R}$
 
@@ -1503,9 +1667,9 @@ $$\theta|y \sim GI\left(\alpha_n = n+\alpha, \beta_n = \sum_{i=1}^n |y_i| + \bet
 
 $09:20 - 09:40$
 
-### 57. Problema 1 sobre modelo de mezcla y probabilidad a posteriori
+### 63. Problema 1 sobre modelo de mezcla y probabilidad a posteriori
 
-![foto 57](fotos/57-261203-WA0147.jpg)
+![foto 63](fotos/63-261203-WA0147.jpg)
 
 P.1.
 
@@ -1523,9 +1687,9 @@ $$f(\mu|y) = \begin{cases}
 c.
 $$\Pr(\mu=4|y=8) = 0.2894708$$
 
-### 58. Ejercicios de modelos de un parámetro (Problemas 2 y 3)
+### 64. Ejercicios de modelos de un parámetro (Problemas 2 y 3)
 
-![foto 58](fotos/58-261203-WA0146.jpg)
+![foto 64](fotos/64-261203-WA0146.jpg)
 
 ## P.2
 
@@ -1580,9 +1744,9 @@ $\Pr(\tilde{y}=2 \mid \underline{y}) = 0.2430098612$
     d. $y \mid \sigma^2 \sim \mathcal{N}(\mu, \sigma^2)$
     e. $y \mid \lambda \sim \mathcal{E}(\lambda)$
 
-### 59. Problema 3: Priori de Jeffreys y distribución a posteriori para la escala de la distribución Laplace
+### 65. Problema 3: Priori de Jeffreys y distribución a posteriori para la escala de la distribución Laplace
 
-![foto 59](fotos/59-261203-WA0210.jpg)
+![foto 65](fotos/65-261203-WA0210.jpg)
 
 P3.
 
@@ -1623,9 +1787,9 @@ $$f(\sigma) \propto \sigma^{-1}$$
 b)
 $$\sigma|\underline{y} \sim \mathcal{GI}\left(\alpha_n = n, \beta_n = \sum_{i=1}^n |y_i - \mu|\right)$$
 
-### 60. Ejercicio 4: Modelo Bernoulli con priori de mixtura y distribución predictiva posterior
+### 66. Ejercicio 4: Modelo Bernoulli con priori de mixtura y distribución predictiva posterior
 
-![foto 60](fotos/60-261203-WA0211.jpg)
+![foto 66](fotos/66-261203-WA0211.jpg)
 
 P.4:
 
@@ -1649,9 +1813,9 @@ $f(\tilde{y}|y) = 0.8514539 \, \text{BB}_1(10, 14, 26) + 0.1485461 \, \text{BB}_
 
 $\Pr(\tilde{y} \ge 5 | y) = 0.1886222$
 
-### 61. Modelos de un parámetro: Normal con varianza desconocida y Exponencial (P.1 y P.2)
+### 67. Modelos de un parámetro: Normal con varianza desconocida y Exponencial (P.1 y P.2)
 
-![foto 61](fotos/61-261203-WA0208.jpg)
+![foto 67](fotos/67-261203-WA0208.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -1687,9 +1851,9 @@ $\Pr(12 < \tilde{y} < 25 \mid \underline{y}) = 0.4517463$
 
 ## Exámenes
 
-### 62. Evaluación de Conocimientos 2 Estadística Bayesiana - Pregunta 1
+### 68. Evaluación de Conocimientos 2 Estadística Bayesiana - Pregunta 1
 
-![foto 62](fotos/62-261211-WA0011.jpg)
+![foto 68](fotos/68-261211-WA0011.jpg)
 
 Universidad Nacional Agraria La Molina
 Departamento de Estadística Informática
@@ -1721,9 +1885,9 @@ b. Hallar el estimador de $\theta$ para las funciones pérdida valor absoluto y 
 
 * $0-1 : \quad \text{moda} = \frac{\beta_n}{\alpha_n+1} = \frac{19.94715}{8+1} = 2.21635$
 
-### 63. Evaluación 2: Distribución posterior para modelo Nakagami con parámetro $\theta$ desconocido
+### 69. Evaluación 2: Distribución posterior para modelo Nakagami con parámetro $\theta$ desconocido
 
-![foto 63](fotos/63-261211-WA0018.jpg)
+![foto 69](fotos/69-261211-WA0018.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -1766,9 +1930,9 @@ $$\theta|\underline{y} \sim \text{GI}\left(\alpha_n = \alpha + 2n, \beta_n = 2 \
 
 $$\theta|\underline{y} \sim \text{GI}(\alpha_{10} = 28, \beta_{10} = 1908.16)$$
 
-### 64. Distribución de Nakagami, función de verosimilitud y distribución posterior
+### 70. Distribución de Nakagami, función de verosimilitud y distribución posterior
 
-![foto 64](fotos/64-261211-WA0036.jpg)
+![foto 70](fotos/70-261211-WA0036.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -1802,9 +1966,9 @@ $$= \theta^{-(\alpha + nm + 1)} \times \exp\left\{ -\frac{1}{\theta} \left( \bet
 
 $$\theta | y \sim \text{Gamma Inversa}\left(\alpha_n = \alpha + nm, \beta_n = m \sum_{i=1}^n y_i^2 + \beta\right)$$
 
-### 65. Examen - Distribución de Lévy y distribución posterior para sigma
+### 71. Examen - Distribución de Lévy y distribución posterior para sigma
 
-![foto 65](fotos/65-261211-WA0037.jpg)
+![foto 71](fotos/71-261211-WA0037.jpg)
 
 Universidad Nacional Agraria La Molina  
 Departamento de Estadística e Informática  
@@ -1839,9 +2003,9 @@ $$f(\sigma|y) = \begin{cases}
 \frac{\sqrt{\frac{6}{2\pi}} \frac{\exp\left\{-\frac{6}{2(y-3)}\right\}}{(y-3)^{3/2}} \times 0.2}{f(y)}, & \text{si } \sigma = 6 
 \end{cases}$$
 
-### 66. Ejemplo 12 - Distribución, verosimilitud, priori y posterior
+### 72. Ejemplo 12 - Distribución, verosimilitud, priori y posterior
 
-![foto 66](fotos/66-261210-WA0090.jpg)
+![foto 72](fotos/72-261210-WA0090.jpg)
 
 12)
 

@@ -415,11 +415,30 @@ $f(\tilde{w}|\underline{y}) = \frac{B_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \fra
 
 $W|y \sim \text{Pare}(\alpha_n, B_n)$
 
+### 17. Distribución predictiva posterior y Ejemplo 4 (Bernoulli)
+
+![foto 17](fotos/17-261211-WA0000.jpg)
+
+$$f(\tilde{y}|\underline{y}) = \begin{cases} 
+\sum_{\theta} f(\tilde{y}|\theta)f(\theta|\underline{y}) & \theta \text{ es disc.} \\ 
+\int_{\Theta} f(\tilde{y}|\theta)f(\theta|\underline{y}) d\theta & \theta \text{ es cont.} 
+\end{cases}$$
+
+Ejemplo 4 : (Ejemplo 2)
+
+Dist. muestral: $f(y|\theta) = \theta^y (1-\theta)^{1-y} \quad , \quad y = 0, 1$
+
+Dist. posterior: $\theta|\underline{y} \sim \text{BE}\left(\alpha_n = \sum_{i=1}^n y_i + \alpha, \, \beta_n = n - \sum_{i=1}^n y_i - \beta\right)$
+
+Dist. predictiva posterior: $\tilde{y} = \tilde{y}_i$
+
+$f(\tilde{y}|\theta) = f(y|\theta)$
+
 ## Práctica 1
 
-### 17. Función de verosimilitud para un modelo uniparamétrico
+### 18. Función de verosimilitud para un modelo uniparamétrico
 
-![foto 17](fotos/17-261210-WA0013.jpg)
+![foto 18](fotos/18-261210-WA0013.jpg)
 
 PD 1:
 P 1:
@@ -435,9 +454,9 @@ $$= (2\theta)^{-n} \exp\left\{ -\frac{\sum_{i=1}^n |y_i|}{\theta} \right\}$$
 
 $$L(\theta \mid \underline{y}) \propto \theta^{-n} \exp\left\{ -\frac{\sum_{i=1}^n |y_i|}{\theta} \right\}$$
 
-### 18. Modelo Binomial con priori Beta y distribución a posteriori
+### 19. Modelo Binomial con priori Beta y distribución a posteriori
 
-![foto 18](fotos/18-261203-WA0130.jpg)
+![foto 19](fotos/19-261203-WA0130.jpg)
 
 $y_i \mid \theta \sim \text{BI}(N_i, \theta), \quad f(y_i \mid \theta) = \binom{N_i}{y_i} \theta^{y_i} (1-\theta)^{N_i - y_i}$
 
@@ -453,9 +472,9 @@ $\propto \theta^{\sum_{i=1}^{n} y_i + \alpha - 1} (1-\theta)^{\sum_{i=1}^{n} (N_
 
 $\theta \mid \underset{\sim}{y} \sim \text{BE}(\alpha_n, \beta_n)$
 
-### 19. Modelo Beta-Binomial (P. 15)
+### 20. Modelo Beta-Binomial (P. 15)
 
-![foto 19](fotos/19-261203-WA0142.jpg)
+![foto 20](fotos/20-261203-WA0142.jpg)
 
 PD 1
 P. 15
@@ -468,9 +487,9 @@ $L(\theta \mid \underline{y}) \propto \theta^{\sum_{i=1}^n y_i} (1-\theta)^{\sum
 
 $\theta \mid \underline{y} \sim \text{Be}\left(\alpha_n = \alpha + \sum_{i=1}^n y_i, \beta_n = \beta + \sum_{i=1}^n (N_i - y_i)\right)$
 
-### 20. Modelo Poisson con priori Gamma y distribución predictiva a posteriori
+### 21. Modelo Poisson con priori Gamma y distribución predictiva a posteriori
 
-![foto 20](fotos/20-261203-WA0241.jpg)
+![foto 21](fotos/21-261203-WA0241.jpg)
 
 Pr.
 
@@ -490,9 +509,9 @@ $f(\tilde{y}|\underline{y}) = \int\limits_{\theta=0}^{\infty} \frac{(\tilde{t}\t
 
 $= \frac{\tilde{t}^{\tilde{y}}}{\Gamma(d_n)\tilde{y}!} \frac{\Gamma(\alpha^*)}{(\beta^*)^{\alpha^*}} \int\limits_{\theta=0}^{\infty} \underbrace{\frac{(\beta^*)^{\alpha^*}}{\Gamma(\alpha^*)} \theta^{\tilde{y}+d_n-1} \exp\{-(\tilde{t}+\beta_n)\theta\}}_{\text{kernel Gamma}(\alpha^*, \beta^*)} d\theta$
 
-### 21. Pregunta 4: Distribución predictiva para el modelo exponencial
+### 22. Pregunta 4: Distribución predictiva para el modelo exponencial
 
-![foto 21](fotos/21-261203-WA0121.jpg)
+![foto 22](fotos/22-261203-WA0121.jpg)
 
 P.4: $y|\theta \sim E(\theta)$
 
@@ -502,9 +521,9 @@ $f(\tilde{y}|\theta) = \frac{\theta^m}{\Gamma(m)} \tilde{y}^{m-1} \exp\{-\theta 
 
 $f(\tilde{y}|y) = \sum_{\theta=1}^{3} f(\tilde{y}|\theta) f(\theta|y) \quad , \quad \tilde{y} > 0$
 
-### 22. PD1: Distribución predictiva posterior para una distribución Laplace
+### 23. PD1: Distribución predictiva posterior para una distribución Laplace
 
-![foto 22](fotos/22-261211-WA0001.jpg)
+![foto 23](fotos/23-261211-WA0001.jpg)
 
 PD1:
 
@@ -521,9 +540,9 @@ $f(\tilde{y}|\underline{y}) = \int_{0}^{\infty} f(\tilde{y}|\theta) f(\theta|\un
 
 $= \int_{0}^{\infty} \left[ \frac{1}{2\theta} \exp\left\{-\frac{|\tilde{y}|}{\theta}\right\} \right] \left[ \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \theta^{-(\alpha_n+1)} \exp\left\{-\frac{\beta_n}{\theta}\right\} \right] d\theta$
 
-### 23. Distribución predictiva y transformación de variables
+### 24. Distribución predictiva y transformación de variables
 
-![foto 23](fotos/23-261210-WA0082.jpg)
+![foto 24](fotos/24-261210-WA0082.jpg)
 
 $$f(\tilde{y} | \underline{y}) = \frac{\beta_n^{\alpha_n}}{2 \Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha^*)}{(\beta^*)^{\alpha^*}} \int_{\theta=0}^{\infty} \frac{(\beta^*)^{\alpha^*}}{\Gamma(\alpha^*)} \theta^{-(\alpha_n + 1)} \exp\left\{ -\frac{|\tilde{y}| + \beta_n}{\theta} \right\} d\theta$$
 
@@ -551,9 +570,9 @@ $\Gamma(\alpha_n + 1) = \alpha_n \Gamma(\alpha_n)$
 OBSV:
 $$f(\tilde{y} | \underline{y}) = \frac{\alpha_n \beta_n^{\alpha_n}}{2(-\tilde{y} + \beta_n)^{\alpha_n + 1}} I_{(-\infty, 0)}(\tilde{y}) + \frac{\alpha_n \beta_n^{\alpha_n}}{2(\tilde{y} + \beta_n)^{\alpha_n + 1}} I_{(0, \infty)}(\tilde{y})$$
 
-### 24. Distribución predictiva posterior y probabilidad a posteriori (ítems c y d)
+### 25. Distribución predictiva posterior y probabilidad a posteriori (ítems c y d)
 
-![foto 24](fotos/24-261210-WA0027.jpg)
+![foto 25](fotos/25-261210-WA0027.jpg)
 
 c. $\Pr(\mu \ge 2 \mid y=3) = 1 - \Pr(\mu < 2 \mid y=3)$
 $= 1 - \Pr(\mu = 1 \mid y=3)$
@@ -570,9 +589,9 @@ $f(\tilde{y} \mid y) = \sum_{\mu} f(\tilde{y} \mid \mu) f(\mu \mid y)$
 $= \frac{1}{4} \left[ \exp\left\{ -\frac{|\tilde{y}-1|}{2} \right\} \cdot \frac{\frac{1}{4}\exp\left\{ -\frac{|y-1|}{2} \right\} 0.5}{f(y)} + \exp\left\{ -\frac{|\tilde{y}-2|}{2} \right\} \cdot \frac{\frac{1}{4} \exp\left\{ -\frac{|y-2|}{2} \right\} (0.2)}{f(y)} \right.$
 $\left. + \exp\left\{ -\frac{|\tilde{y}-3|}{2} \right\} \cdot \frac{\frac{1}{4} \exp\left\{ -\frac{|y-3|}{2} \right\} (0.3)}{f(y)} \right], \tilde{y} \in \mathbb{R}$
 
-### 25. Pregunta 6: Modelo de mezcla y distribución a posteriori
+### 26. Pregunta 6: Modelo de mezcla y distribución a posteriori
 
-![foto 25](fotos/25-261210-WA0083.jpg)
+![foto 26](fotos/26-261210-WA0083.jpg)
 
 P.6: $f(y|\mu) = \frac{1}{4} \exp\left\{ -\frac{|y-\mu|}{2} \right\} ; y \in \mathbb{R}$
 
@@ -586,9 +605,9 @@ $$f(\mu|y) = \frac{f(y|\mu) f(\mu)}{f(y)}$$
 
 $$f(\mu|y) = \begin{cases} \frac{\frac{1}{4} \exp\left\{-\frac{|y-1|}{2}\right\} (0.5)}{f(y)}, & \mu=1 \\ \frac{\frac{1}{4} \exp\left\{-\frac{|y-2|}{2}\right\} (0.2)}{f(y)}, & \mu=2 \\ \frac{\frac{1}{4} \exp\left\{-\frac{|y-3|}{2}\right\} (0.3)}{f(y)}, & \mu=3 \end{cases}$$
 
-### 26. Distribución predictiva a posteriori para el modelo Rayleigh
+### 27. Distribución predictiva a posteriori para el modelo Rayleigh
 
-![foto 26](fotos/26-261210-WA0028.jpg)
+![foto 27](fotos/27-261210-WA0028.jpg)
 
 (c)
 
@@ -608,9 +627,9 @@ $$= \tilde{y} \cdot \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \int_0^\infty \s
 
 $$= \tilde{y} \cdot \frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)} \cdot \frac{\Gamma(\alpha_*)}{(\beta_*)^{\alpha_*}} \int_0^\infty \frac{(\beta_*)^{\alpha_*^{\vphantom{1}}}}{\Gamma(\alpha_*)} \sigma^{-(\alpha_*+1)} \exp\left(-\frac{\beta_*}{\sigma}\right) \, d\sigma$$
 
-### 27. Priori de Jeffreys uniparamétrica
+### 28. Priori de Jeffreys uniparamétrica
 
-![foto 27](fotos/27-261210-WA0076.jpg)
+![foto 28](fotos/28-261210-WA0076.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -637,9 +656,9 @@ $f(\theta) \propto \left[ \frac{4}{\theta^2} \right]^{\frac{1}{2}}$
 
 $f(\theta) \propto \theta^{-1}, \quad \theta > 0$
 
-### 28. Distribución predictiva y modelo Pareto (ejemplo 3)
+### 29. Distribución predictiva y modelo Pareto (ejemplo 3)
 
-![foto 28](fotos/28-261210-WA0089.jpg)
+![foto 29](fotos/29-261210-WA0089.jpg)
 
 PDI
 
@@ -659,9 +678,9 @@ $|\tilde{y}| + \beta_n \ge \beta_n$
 
 $\tilde{\omega} \ge \beta_n$
 
-### 29. Distribución predictiva y modelo Pareto
+### 30. Distribución predictiva y modelo Pareto
 
-![foto 29](fotos/29-261210-WA0021.jpg)
+![foto 30](fotos/30-261210-WA0021.jpg)
 
 $$f(\tilde{w} | \underline{y}) = 1 \cdot \frac{d_n \beta_n^{d_n}}{(\tilde{w})^{d_n + 1}} = \frac{d_n \beta_n^{d_n}}{\tilde{w}^{d_n + 1}} \quad ; \quad \tilde{w} > \beta_n$$
 
@@ -671,9 +690,9 @@ $$\tilde{y} = \tilde{y}_i \quad \theta \sim G(d_n, \beta_n)$$
 
 $$\Pr(\tilde{y} > 5 | \underline{y}) = \Pr(\underbrace{\tilde{y} + \beta_n}_{\tilde{w}} > 5 + \beta_n)$$
 
-### 30. Priori de Jeffreys multiparamétrico para parámetros independientes
+### 31. Priori de Jeffreys multiparamétrico para parámetros independientes
 
-![foto 30](fotos/30-261210-WA0051.jpg)
+![foto 31](fotos/31-261210-WA0051.jpg)
 
 P.5 : $y_i | \theta_i \sim f_i (y_i | \theta_i)$
 
@@ -706,3 +725,58 @@ Finalmente:
 $J_{kl} = 0, \quad \forall k \neq l$
 
 $f(\underline{\theta}) \propto \prod_{i=1}^{n} f_i(\theta_i)$
+
+### 32. Ejercicio 3: Inferencia con priori discreta y distribución normal (mixtura)
+
+![foto 32](fotos/32-261210-WA0075.jpg)
+
+> [!warning] Hay partes ilegibles: revisar con la foto.
+
+3.
+
+Dis. Fundamental
+
+$f(y / \theta) = \frac{1}{\sqrt{2\pi}\cdot \sigma} \cdot \exp\left(-\frac{(y - \theta)^2}{2\sigma^2}\right)$ , $\theta = 1, 2$
+
+Dist. Priori :
+
+$f(\theta) = \begin{cases} 0.5 & , \theta = 1, 2 \\ 0 & , \text{en otro caso} \end{cases}$
+
+Dist. marginal de y
+
+$f(y) = \frac{1}{\sqrt{2\pi}\cdot 2} \cdot \exp\left(-\frac{(y-1)^2}{8}\right) \cdot 0.5 + \frac{1}{\sqrt{2\pi}\cdot 2} \exp\left(-\frac{(y-2)^2}{8}\right) \cdot 0.5$
+
+$f(y) = \frac{1}{4\sqrt{2\pi}} \left( \exp\left(-\frac{(y-1)^2}{8}\right) + \exp\left(-\frac{(y-2)^2}{8}\right) \right)$
+
+Dis. Posterior
+
+$f(\theta / y) = \begin{cases} \frac{\frac{1}{2\sqrt{2\pi}} \cdot \exp\left(-\frac{(y-1)^2}{8}\right) \cdot 0.5}{f(y)} & , \theta = 1 \\ \\ \frac{\frac{1}{2\sqrt{2\pi}} \cdot \exp\left(-\frac{(y-2)^2}{8}\right) \cdot 0.5}{f(y)} & , \theta = 2 \end{cases}$
+
+$\text{Pr}(\theta=1 / y=1) = \frac{\frac{1}{2\sqrt{2\pi}} \cdot 0.5}{\frac{1}{4\sqrt{2\pi}} \left(1 + \exp\left(-\frac{1}{8}\right)\right)}$
+
+$= \frac{\frac{1}{4\sqrt{2\pi}} (1 + \exp(-\frac{1}{8}))}{\pi \sqrt{2\pi} (1 + \exp(-\frac{1}{8})) \cdot \frac{1}{2}} [ilegible]$
+
+$= 0.532 [ilegible]$
+
+---
+
+*(Texto visible en pantalla auxiliar lateral)*:
+
+... las siguientes distribuciones.
+a. $\text{Bernoulli}(\theta)$.
+b. $\text{Poisson}(\lambda)$.
+c. $\text{Exponencial}(\lambda)$.
+d. $\text{Normal}(\mu, \sigma^2)$. Expresar la función [ilegible] muestral.
+
+3. Suponga que si $\theta = 1$, entonces $y$ tiene distribución $\sigma$, y si $\theta = 2$ entonces $y$ tiene distribución... se sabe que $\text{Pr}(\theta = 1) = \text{Pr}(\theta = 2) = 0.5$
+a. Hallar la distribución marginal para $y$.
+b. Calcular $\text{Pr}(\theta = 1 | y = 1)$ considerando...
+c. Describir como la distribución posterior... disminuye. Usar R o Python para...
+
+4. Suponga que $y$ tiene distribución exponencial... tomar los valores 1, 2 y 3 con probabilidades...
+a. Hallar la distribución marginal para...
+b. Obtener la distribución posterior...
+c. Calcular $\text{Pr}(\theta > 1 | y = 2)$. Resp...
+d. Hallar la distribución predictiva...
+Respuesta: $0.9670783$
+e. Hallar la distribución predictiva...

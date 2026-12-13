@@ -1027,3 +1027,40 @@ Cálculos por fila:
 - $\theta_3: \frac{0.1125}{0.2775} = 0.40540541$
 
 Y así en todos los casos.
+
+### 35. Tercera Práctica Calificada - Problema 1: Modelo normal con media y varianza desconocidas (control de calidad industrial)
+
+![foto 35](fotos/35-261211-WA0031.jpg)
+
+Universidad Nacional Agraria La Molina
+Departamento de Estadística e Informática
+Ciclo 2026 - 0
+Grupo A
+
+**Tercera Práctica Calificada de Estadística Bayesiana**
+
+1. En un proceso de control de calidad industrial, se evalúa el diámetro (en milímetros) de un tipo de eje metálico producido por una máquina CNC (Computer Numerical Control), ya que desviaciones pequeñas en el diámetro pueden afectar el ensamblaje final del producto. Se seleccionan 14 ejes al azar y se obtienen las siguientes mediciones (en mm):
+
+| 12.45 | 12.62 | 12.38 | 12.71 | 12.56 | 12.80 | 12.67 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 12.59 | 12.74 | 12.41 | 12.69 | 12.53 | 12.77 | 12.88 |
+
+Asumir que las mediciones tienen una distribución aproximadamente normal, con media y varianza desconocidas, y que la distribución a priori conjunta es normal chi-cuadrado inversa de escala con parámetros: $\mu_0 = 12.6$, $k_0 = 8$, $\nu_0 = 6$ y $\sigma_0^2 = 0.04$.
+
+a. Presentar las distribuciones marginales posteriores indicando los valores correspondientes para sus parámetros. (2.0 ptos.)
+
+* $Y$: Diámetro de un tipo de eje metálico (en milímetros)
+* $y \mid \mu, \sigma^2 \sim \mathcal{N}(\mu, \sigma^2)$, $y \in \mathbb{R}$
+* Muestra: $\underline{y} = (y_1, y_2, \dots, y_{14})$
+* Dist. a priori: $\mu, \sigma^2 \sim \mathcal{X}_{ic}^2 \left( \mu_0 = 12.6, \frac{\sigma^2}{k_0}, \nu_0 = 6, \hat{\sigma}_0^2 = 0.04 \right)$, $\mu, \sigma^2 > 0$
+* Dist. marginales post.:
+  * $\mu \mid \underline{y} \sim t_{20} \left( \mu_{14} = 12.61818, \sigma_{14}^2 = 0.00122438 \right)$
+  * $\sigma^2 \mid \underline{y} \sim \chi_{ic}^2 \left( \nu_{14} = 20, \hat{\sigma}_{14}^2 = 0.02693636 \right)$
+
+b. Hallar el intervalo de credibilidad posterior del 97% para la media. (1.0 pto.)
+
+$$\Pr(12.53643 \le \mu \le 12.699931 \mid \underline{y}) = 0.97$$
+
+c. Hallar el intervalo de credibilidad posterior del 93% para la varianza. (1.0 pto.)
+
+$$\Pr(0.01639726 \le \sigma^2 \le 0.05247662 \mid \underline{y}) = 0.93$$

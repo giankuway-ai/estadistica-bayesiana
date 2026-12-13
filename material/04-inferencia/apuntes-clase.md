@@ -276,11 +276,37 @@ $$L(\theta_1, a_2) = 60$$
 | **$y_2$** | $25 \times 0.3226 = 8.065$ | $60 \times 0.6774 = 40.644$ |
 | **$y_3$** | $25 \times 0.51095 = 12.77375$ | $60 \times 0.48905 = 29.3430$ |
 
+## Ejemplo 19
+
+### 8. Ejemplo 19: Distribución posterior con modelo exponencial y a priori exponencial
+
+![foto 8](fotos/08-261210-WA0062.jpg)
+
+Ejemplo 19
+
+Dist. fundamental: $y =$ resultado obtenido al someter el material a una prueba.
+
+$$f(y|\theta) = \exp\{-y + \theta\} \quad, y > \theta$$
+
+Dist. a priori: $\theta \sim E(1)$
+
+$$f(\theta) = \exp\{-\theta\} \quad, \theta > 0$$
+
+Dist. posterior: 
+
+$$f(\theta|y) \propto f(y|\theta) f(\theta)$$
+
+$$\propto \exp\{-y+\theta\} \exp\{-\theta\}$$
+
+$$\propto \exp\{-y\}$$
+
+$$f(\theta|y) \propto 1 \quad, 0 < \theta < y \quad \text{ent. } \theta|y \sim U(0, y)$$
+
 ## Estimación puntual y funciones de pérdida
 
-### 8. Inferencia puntual y función pérdida cuadrática
+### 9. Inferencia puntual y función pérdida cuadrática
 
-![foto 8](fotos/08-261210-WA0071.jpg)
+![foto 9](fotos/09-261210-WA0071.jpg)
 
 Se clasifica la etapa de la enfermedad del paciente como crítica.
 
@@ -309,9 +335,9 @@ $$a = \hat{\theta} = E[\theta|y]$$
 *(En la pantalla superior se observa parcialmente:)*
 $$\text{Teorema: El estimador para } \theta \text{ bajo la función } L(\theta, a) \text{ es la media de la distribución posterior}$$
 
-### 9. Función de pérdida por valor absoluto y derivación de la mediana a posteriori
+### 10. Función de pérdida por valor absoluto y derivación de la mediana a posteriori
 
-![foto 9](fotos/09-261210-WA0066.jpg)
+![foto 10](fotos/10-261210-WA0066.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -352,9 +378,9 @@ pgamma(200, 2, 0. [ilegible])
 qgamma(0.5, 6, 11)
 ```
 
-### 10. Función pérdida 0-1 y estimador por moda a posteriori
+### 11. Función pérdida 0-1 y estimador por moda a posteriori
 
-![foto 10](fotos/10-261210-WA0064.jpg)
+![foto 11](fotos/11-261210-WA0064.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -386,9 +412,9 @@ $$a = \hat{\theta} = \text{Moda}[\theta \mid y]$$
 
 ## Intervalos de credibilidad (Ejemplo 20)
 
-### 11. Intervalos de credibilidad central y HPD (Ejemplo 20)
+### 12. Intervalos de credibilidad central y HPD (Ejemplo 20)
 
-![foto 11](fotos/11-261210-WA0048.jpg)
+![foto 12](fotos/12-261210-WA0048.jpg)
 
 Intervalos de credibilidad
 
@@ -428,9 +454,9 @@ $\Pr(0.1622986 \le \theta \le 1.19168 | \underline{y}) = 0.98$
 Intervalo de máxima densidad posterior al 98%
 $\Pr(0.1262341 \le \theta \le 1.1174434 | \underline{y}) = 0.98$
 
-### 12. Ejemplo 20 - Modelo Poisson con distribución a priori Gamma y función de pérdida cuadrática
+### 13. Ejemplo 20 - Modelo Poisson con distribución a priori Gamma y función de pérdida cuadrática
 
-![foto 12](fotos/12-261210-WA0059.jpg)
+![foto 13](fotos/13-261210-WA0059.jpg)
 
 Ejemplo 20 $\quad y = \text{número de incendios semanales ocurridos en una ciudad.}$
 
@@ -443,9 +469,9 @@ Dist. posterior $\quad \theta | \underline{y} \sim G(\alpha_{10} = 6, \beta_{10}
 
 Función pérdida cuadrática: $\quad a = \hat{\theta} = \mathbb{E}[\theta | \underline{y}] = \frac{\alpha_{10}}{\beta_{10}} = \frac{6}{11} = 0.5454545$
 
-### 13. Ejemplo 20: Inferencia con funciones de pérdida cuadrática, valor absoluto y 0-1 (modelo Poisson-Gamma)
+### 14. Ejemplo 20: Inferencia con funciones de pérdida cuadrática, valor absoluto y 0-1 (modelo Poisson-Gamma)
 
-![foto 13](fotos/13-261210-WA0063.jpg)
+![foto 14](fotos/14-261210-WA0063.jpg)
 
 Ejemplo 20. $y = $ número de incendios semanales ocurridos en una ciudad (tasa).
 
@@ -463,9 +489,9 @@ Dist. posterior: $\theta \mid \underline{y} \sim \text{G}(\alpha_{10} = 6, \beta
 
 ## Pruebas de hipótesis (Ejemplo 20)
 
-### 14. Pruebas de hipótesis y factor de Bayes (Ejemplo 20)
+### 15. Pruebas de hipótesis y factor de Bayes (Ejemplo 20)
 
-![foto 14](fotos/14-261203-WA0268.jpg)
+![foto 15](fotos/15-261203-WA0268.jpg)
 
 Pruebas de hipótesis:
 
@@ -495,9 +521,9 @@ La muestra proporciona evidencia muy fuerte a favor de $H_1$.
 
 ## Práctica 4
 
-### 15. Ejercicio P4: Modelo normal con varianza conocida, distribución a priori normal y predictiva posterior
+### 16. Ejercicio P4: Modelo normal con varianza conocida, distribución a priori normal y predictiva posterior
 
-![foto 15](fotos/15-261203-WA0150.jpg)
+![foto 16](fotos/16-261203-WA0150.jpg)
 
 P4
 
@@ -518,9 +544,9 @@ $\Pr\left(\frac{1}{5} \sum_{i=1}^5 \tilde{y}_i > 1005 \mid \underline{y}\right) 
 
 $= 0.5867197$
 
-### 16. Problema 15: Modelo uniparamétrico con distribución fundante y priori Gamma Inversa
+### 17. Problema 15: Modelo uniparamétrico con distribución fundante y priori Gamma Inversa
 
-![foto 16](fotos/16-261210-WA0003.jpg)
+![foto 17](fotos/17-261210-WA0003.jpg)
 
 P15. $y = \text{tiempo de respuesta de un microservicio crítico (segundos)}$
 
@@ -547,9 +573,9 @@ d.
 $$H_0: \theta \le 2$$
 $$H_1: 2 < \theta \le 4$$
 
-### 17. Pregunta 7: Modelo normal con varianza desconocida, distribución a priori, posterior y predictiva (longitud de tornillos)
+### 18. Pregunta 7: Modelo normal con varianza desconocida, distribución a priori, posterior y predictiva (longitud de tornillos)
 
-![foto 17](fotos/17-261210-WA0015.jpg)
+![foto 18](fotos/18-261210-WA0015.jpg)
 
 P.7: $y = \text{longitud de los tornillos (cm)}$
 
@@ -569,9 +595,9 @@ $\tilde{y} = \tilde{y}_* \quad \text{Dist. predict. post:} \quad \tilde{y} \mid 
 
 $\Pr(\tilde{y} > 5.05 \mid \underline{y}) = 1 - \Pr(\tilde{y} \le 5.05 \mid \underline{y}) = 0.3076454$
 
-### 18. Práctica Dirigida 4, Pregunta 1: Teoría de decisión bayesiana, función de pérdida y pérdidas esperadas posteriores
+### 19. Práctica Dirigida 4, Pregunta 1: Teoría de decisión bayesiana, función de pérdida y pérdidas esperadas posteriores
 
-![foto 18](fotos/18-261210-WA0072.jpg)
+![foto 19](fotos/19-261210-WA0072.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -633,9 +659,9 @@ Se sabe que la pérdida por invertir en una campaña de [ilegible] el ECA es 25 
 a. Hallar las pérdidas esperadas posteriores y la regla de decisión [ilegible] concentración es baja e invertir cuando la concentración es [ilegible].
 b. Calcular el riesgo de Bayes. **Respuesta:** 10.74
 
-### 19. Teoría de la decisión y riesgo posterior, PD4 P4
+### 20. Teoría de la decisión y riesgo posterior, PD4 P4
 
-![foto 19](fotos/19-261210-WA0057.jpg)
+![foto 20](fotos/20-261210-WA0057.jpg)
 
 PD4
 
@@ -668,9 +694,9 @@ $$+ 3 \cdot P_r(\theta > 400 | y = 0.005)$$
 
 $$= 0.7142151 \text{ soles } \checkmark$$
 
-### 20. Ejercicio 2 de teoría de decisión bayesiana (función de pérdida y pérdida esperada)
+### 21. Ejercicio 2 de teoría de decisión bayesiana (función de pérdida y pérdida esperada)
 
-![foto 20](fotos/20-261210-WA0058.jpg)
+![foto 21](fotos/21-261210-WA0058.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -714,9 +740,9 @@ Hallar la distribución [ilegible] clasificaría la etapa [ilegible] crítica.
 
 ## Exámenes
 
-### 21. Examen - Estimación y funciones de pérdida (gamma inversa)
+### 22. Examen - Estimación y funciones de pérdida (gamma inversa)
 
-![foto 21](fotos/21-260615-WA0098.jpg)
+![foto 22](fotos/22-260615-WA0098.jpg)
 
 Universidad Nacional Agraria La Molina
 Departamento de Estadística Informática
@@ -743,9 +769,9 @@ b. Hallar el estimador de $\theta$ para las funciones pérdida valor absoluto y 
 - Valor absoluto: $\text{mediana} = \text{qinvgamma}(0.5, 8, 19.94715) = 2.600926$
 - $0-1$: $\text{moda} = \frac{\beta_5}{\alpha_5+1} = \frac{19.94715}{8+1} = 2.21635$
 
-### 22. Pregunta 2 de examen sobre clasificación de pacientes y teoría de decisión
+### 23. Pregunta 2 de examen sobre clasificación de pacientes y teoría de decisión
 
-![foto 22](fotos/22-260615-WA0099.jpg)
+![foto 23](fotos/23-260615-WA0099.jpg)
 
 c. Obtener un intervalo de de máxima densidad posterior del $90\%$ para $\theta$. Presentar los códigos utilizados en la obtención de su respuesta. Sugerencia: Usar la función `qinvgamma(q = , alpha = , beta = )` dentro de la librería `extraDistr`. 1.0 pto.
 
@@ -778,9 +804,9 @@ $\hat{c} = 0.7245971\ ?$
 
 $\therefore \text{Se clasificaría al paciente como etapa moderada.}$
 
-### 23. Examen final - Regresión lineal bayesiana y estimador por función de pérdida lineal (Preguntas 4 y 5)
+### 24. Examen final - Regresión lineal bayesiana y estimador por función de pérdida lineal (Preguntas 4 y 5)
 
-![foto 23](fotos/23-260615-WA0100.jpg)
+![foto 24](fotos/24-260615-WA0100.jpg)
 
 a. Presentar el modelo de regresión lineal usando una muestra de tamaño 8000 a partir de la distribución posterior conjunta de $(\beta, \sigma^2)$ considerando una distribución a priori no informativa. Usar `set.seed(7543)`. **1.5 ptos.**
 
@@ -818,9 +844,9 @@ donde $k_0 > 0$ y $k_1 > 0$.
 La Molina, 3 de julio del 2025  
 4
 
-### 24. Ejercicio 3: Prueba de hipótesis, factor de Bayes y función de pérdida (modelo Beta-Binomial) y Ejercicio 4
+### 25. Ejercicio 3: Prueba de hipótesis, factor de Bayes y función de pérdida (modelo Beta-Binomial) y Ejercicio 4
 
-![foto 24](fotos/24-260615-WA0101.jpg)
+![foto 25](fotos/25-260615-WA0101.jpg)
 
 > [!warning] Hay partes ilegibles: revisar con la foto.
 
@@ -851,9 +877,9 @@ $$\implies a \cdot \frac{\Gamma(17)\Gamma(18)}{\Gamma(29)} = \frac{\Gamma(18)\Ga
 
 4. Se realizó un experimento para evaluar el impacto de las variables: fuerza (g), potencia (mW), temperatura (°C) y tiempo (años) sobre la resistencia de un cable (gm). Los datos se encuentran en el archivo ResistenciaCable. Presentar sus resultados usando todos los decimales obtenidos en su resolución.
 
-### 25. Ejercicio sobre riesgo de Bayes y decisión en perforación petrolera
+### 26. Ejercicio sobre riesgo de Bayes y decisión en perforación petrolera
 
-![foto 25](fotos/25-260615-WA0106.jpg)
+![foto 26](fotos/26-260615-WA0106.jpg)
 
 b. Mostrar las operaciones necesarias para calcular el riesgo de Bayes. Presentar la distribución marginal. 2.0 ptos.
 
@@ -873,9 +899,9 @@ $$f(y|\theta) = \begin{cases} 0.8 \exp\left\{ - \frac{\theta}{100000} \right\} &
 
 Hallar la distribución posterior y la función pérdida. 4.0 ptos.
 
-### 26. Pregunta de simulación en R y teoría de decisión bayesiana con pérdida
+### 27. Pregunta de simulación en R y teoría de decisión bayesiana con pérdida
 
-![foto 26](fotos/26-260615-WA0107.jpg)
+![foto 27](fotos/27-260615-WA0107.jpg)
 
 c. Usar un proceso de simulación sobre la distribución posterior con $5000$ números pseudoaleatorios y `set.seed(2763)` para calcular aproximadamente $\Pr\left(\frac{\theta_5}{1-\theta_5} > 0.28\right)$. Presentar los códigos utilizados en R. 1.5 ptos.
 
@@ -962,9 +988,9 @@ De esta manera armamos nuestro cuadro:
 | $a_2$ | 6.21621622 | 4.68613139 | 4.65789474 |
 | | $a_1$ | $a_2$ | $a_2$ |
 
-### 27. Pregunta de examen sobre probabilidad posterior en intervalo C y distribuciones de referencia (Rayleigh y Uniforme)
+### 28. Pregunta de examen sobre probabilidad posterior en intervalo C y distribuciones de referencia (Rayleigh y Uniforme)
 
-![foto 27](fotos/27-261211-WA0008.jpg)
+![foto 28](fotos/28-261211-WA0008.jpg)
 
 b. Probar que la probabilidad posterior de que $\theta$ se encuentre en el intervalo $C$, esta dada por:
 
@@ -982,9 +1008,9 @@ La distribución uniforme con parámetros $\alpha$ y $\beta$:
 
 $$f(y) = \frac{1}{\beta - \alpha} \quad \alpha \le y \le \beta$$
 
-### 28. Examen - Prueba de hipótesis bayesiana y clasificación de riesgo de infección posoperatoria
+### 29. Examen - Prueba de hipótesis bayesiana y clasificación de riesgo de infección posoperatoria
 
-![foto 28](fotos/28-261211-WA0017.jpg)
+![foto 29](fotos/29-261211-WA0017.jpg)
 
 b. La gerencia clasifica el desempeño del sistema automatizado en tres categorías: insuficiente si $\theta \le 50$, adecuado si $50 < \theta < 80$ y excepcional si $\theta \ge 80$. Presentar las hipótesis y el odds posterior para la prueba de hipótesis que compara un desempeño insuficiente versus un desempeño adecuado. ¿Cuál es su conclusión? $1.5\text{ ptos}$
 
@@ -1016,9 +1042,9 @@ $$\text{Dist. post.} \quad f(\theta|y) \propto \theta^y (1-\theta)^{n-y} \theta^
 
 $$\theta|y \sim \text{BE}(\alpha_n = y+\alpha, \beta_n = n-y+\beta) \sim \text{BE}(\alpha_n = 9, \beta_n = 8)$$
 
-### 29. Examen: Pérdidas esperadas posteriores y distribución posterior Poisson-Binomial (Pregunta 3)
+### 30. Examen: Pérdidas esperadas posteriores y distribución posterior Poisson-Binomial (Pregunta 3)
 
-![foto 29](fotos/29-261211-WA0019.jpg)
+![foto 30](fotos/30-261211-WA0019.jpg)
 
 b. ¿Cómo clasificaría al paciente de la pregunta anterior? Presentar las pérdidas esperadas posteriores y el procedimiento que justifica los resultados obtenidos. 1.5 ptos
 
@@ -1057,9 +1083,9 @@ $k = 59.11245$
 
 $f(N|y=3) = 0.01691691 \frac{2^N}{(N-3)!}, \quad N \ge 3$
 
-### 30. Problema de decisión y riesgo de Bayes en perforación petrolera
+### 31. Problema de decisión y riesgo de Bayes en perforación petrolera
 
-![foto 30](fotos/30-261211-WA0021.jpg)
+![foto 31](fotos/31-261211-WA0021.jpg)
 
 b. Mostrar las operaciones necesarias para calcular el riesgo de Bayes. Presentar la distribución marginal. 2.0 ptos.
 
@@ -1082,3 +1108,68 @@ $$f(y|\theta) = \begin{cases}
 \end{cases}$$
 
 Hallar la distribución posterior y la función pérdida. 4.0 ptos.
+
+### 32. Inferencia bayesiana: intervalos de credibilidad y teoría de decisión con función de pérdida (modelo normal-normal)
+
+![foto 32](fotos/32-261211-WA0032.jpg)
+
+> [!warning] Hay partes ilegibles: revisar con la foto.
+
+c. Obtener un intervalo de de máxima densidad posterior del 90% para $\theta$. Presentar los códigos utilizados en la obtención de su respuesta. Sugerencia: Usar la función $\text{qinvgamma}(q, \text{alpha}, \text{beta})$ dentro de la librería `extraDistr`. $1.0 \text{ pto.}$
+- `library(TeachingDemos)`
+- `hpd(qinvgamma, alpha, beta, conf = 0.90)`
+$P(0.03505067 \le \theta \le 0.07369119) = 0.90$
+
+2. Se desea clasificar a un paciente con insuficiencia renal en una de las tres etapas de la enfermedad según la tasa de filtración glomerular (TFG), medida por un dispositivo que introduce error en la medición. El valor observado del dispositivo tiene distribución $\text{normal}(\theta, \sigma^2 = 25)$, siendo $\theta$ la verdadera TFG cuya distribución es $\text{normal}(\mu_0 = 60, \tau_0^2 = 100)$. Cada etapa de la enfermedad se clasifica de la siguiente manera: etapa crítica: si $\theta < 40$, etapa moderada: si $40 \le \theta < 50$ y etapa inicial: si $\theta \ge 50$. La pérdida asociada a una clasificación incorrecta está dada en la siguiente tabla:
+
+| Verdadera Etapa | Etapa clasificada como | | |
+|---|---|---|---|
+| | Critica | Moderada | Inicial |
+| Critica ($\theta < 40$) | 0 | 2 | 3 |
+| Moderada ($40 \le \theta < 50$) | 1 | 0 | 1 |
+| Inicial ($\theta \ge 50$) | 3 | 2 | 0 |
+
+Se ha obtenido una lectura del dispositivo en un paciente obteniéndose $y = 40$. ¿Cómo clasificaría la etapa de la enfermedad del paciente? $4.0 \text{ ptos.}$
+- $y \mid \theta \sim \text{Normal}(\theta, \sigma^2 = 25) \quad ; \quad \theta \sim \text{Normal}(\mu_0 = 60, \tau_0^2 = 100)$
+  $\theta \mid y \sim \text{Normal}(\mu_1 = 44, \tau_1^2 = 20)$
+- $\rho(a_1, y=40) = 0 \cdot \int_{-\infty}^{40} f(\theta \mid y) d\theta + 1 \cdot \int_{40}^{50} f(\theta \mid y) d\theta + 3 \cdot \int_{50}^{+\infty} f(\theta \mid y) d\theta = 0.9941658$
+- $\rho(a_2, y=40) = 2 \cdot \int_{-\infty}^{40} f(\theta \mid y) d\theta + 0 \cdot \int_{40}^{50} f(\theta \mid y) d\theta + 2 \cdot \int_{50}^{+\infty} f(\theta \mid y) d\theta = 0.5508059$
+- $\rho(a_3, y=40) = 3 \cdot \int_{-\infty}^{40} f(\theta \mid y) d\theta + 1 \cdot \int_{40}^{50} f(\theta \mid y) d\theta + 0 \cdot \int_{50}^{+\infty} f(\theta \mid y) d\theta = 1.281237$
+
+$\hat{c} = 0.7245971 \text{ [ilegible]}$
+
+$\therefore \text{ Clasificaría al paciente como etapa moderada.}$
+
+### 33. Factor de Bayes y función de pérdida (Pregunta 3)
+
+![foto 33](fotos/33-261211-WA0033.jpg)
+
+> [!warning] Hay partes ilegibles: revisar con la foto.
+
+$$\frac{\alpha-1}{3\alpha-1} = \frac{4}{13}$$
+$$\quad 3\alpha = \alpha + \beta \quad \implies \beta = 2\alpha$$
+$$\alpha = 5, \, \beta = 10$$
+
+3. Se desea evaluar el efecto de un lubricante sobre el rendimiento de los automóviles. En una muestra aleatoria de veinte vehículos que usaron el lubricante, doce tuvieron un rendimiento por encima del promedio. Sea $\theta$ la proporción de vehículos que tienen un rendimiento por encima del promedio luego de usar el lubricante. Se asume que $\theta$ tiene distribución a priori conjugada con media $\frac{1}{3}$ y moda $\frac{4}{13}$. $n = 20 \quad ; \quad \sum y_i = 12 \quad \theta \sim \text{Beta}(\alpha=5, \beta=10)$
+
+a. El fabricante afirma que la proporción de vehículos que usaron su lubricante y tienen un rendimiento por encima del promedio es superior al $45\%$. Presentar las hipótesis, calcular el *odds* a priori, el *odds* posterior y el factor de Bayes. Interpretar el valor obtenido. 3.0 ptos.
+- $\theta \mid y \sim \text{Beta}(\alpha_n = \alpha + \sum y_i, \, \beta_n = \beta + n - \sum y_i)$
+- $\theta \mid y \sim \text{Beta}(\alpha_{20} = 17, \, \beta_{20} = 18)$
+- $H_0: \theta \le 0.45 \quad H_1: \theta > 0.45$
+- $\alpha_0 = \text{pbeta}(0.45, 5, 10) \quad \alpha_1 = 1 - \alpha_0$
+- $\text{odds a priori} = \frac{\alpha_1}{\alpha_0} = \frac{0.5321036}{0.4678964} = 1.132225$
+- $\pi_0 = \text{pbeta}(0.45, 17, 18) = 0.004192455 \quad \pi_1 = 1 - \pi_0 = 0.9958075$
+- $\text{odds posterior} = \frac{\pi_1}{\pi_0} = \frac{255.5237}{1} = 255.5237$
+- $\text{Factor de Bayes} = \frac{255.5237}{1.132225} = 208.8025$
+
+Existe una fuerte evidencia para afirmar que la proporción de vehículos y tienen un rendimiento superior al $45\%$ (Evidencia extrema).
+
+b. Calcule el estimador para $\theta$ usando la función pérdida: 2.0 ptos.
+$$L(\theta, a) = \theta^{-4} + a(a - 2\theta)\theta^{-6}$$
+- $p(a, y) = \int (\theta^{-4} + a(a - 2\theta)\theta^{-6}) \cdot \theta^{16} (1-\theta)^{18} d\theta$
+- $p(a, y) = \int [ilegible] + \int \theta^{12}(1-\theta)^{n} d\theta + \int (a^2 - 2\theta a)\theta^{10}(1-\theta)^{18} d\theta$
+- $\frac{dP(a, y)}{da} = \int (2a - 2\theta) \theta^{10} (1-\theta)^{17} d\theta = 0 \implies 2a \int \theta^{10} (1-\theta)^{17} d\theta = 2 \int \theta^{11} (1-\theta)^{17} d\theta$
+- $\to a \cdot \frac{\Gamma(11)\Gamma(18)}{\Gamma(29)} = \frac{\Gamma(12)\Gamma(18)}{\Gamma(30)} \implies a \cdot \frac{1}{\Gamma(29)} = \frac{11!}{29 \cdot \Gamma(29)}$
+- $\to a = \frac{11}{29} = 0.37931034$
+
+4. Se realizó un experimento para evaluar el impacto de las variables: fuerza (g), potencia (mW), temperatura (°C) y tiempo (años) sobre la resistencia de un cable (gm). Los datos se encuentran en el archivo `ResistenciaCable`. Presentar sus resultados usando todos los decimales obtenidos en su resolución.
