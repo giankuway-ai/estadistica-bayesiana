@@ -47,6 +47,51 @@ $$RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy$$
 
 Con estados u observaciones discretos, las integrales son sumas.
 
+### 0. La regla de decisión y el riesgo de Bayes
+
+[[f cada y posible]] → [[p posterior]] → [[n acción de menor ρ]] → [[n regla d(y)]] → [[r riesgo de Bayes]]
+
+Una **regla de decisión** $d$ dice, **antes de ver el dato**, qué acción se tomará para cada valor que pueda salir: es una función $y\mapsto a$. En el Ejemplo 18 hay 4 reacciones y 2 acciones, así que existen $2^4=16$ reglas.
+
+:::paso n Por qué la regla de Bayes es la mejor
+? Encontrar la regla $d$ con menor riesgo.
++ El riesgo de una regla cualquiera
+$$RB(d)=\sum_y\rho(d(y),y)\,\pr{f(y)}$$
++ Cada sumando depende **solo** de la acción que se elige para ese $y$, y su peso $f(y)$ no es negativo.
++ Entonces la suma es mínima si cada sumando es mínimo: se decide $y$ por $y$
+$$d_B(y)=\arg\min_a\;\rho(a,y)$$
++ Queda: ninguna otra estrategia tiene menor costo esperado, como dice la diapositiva
+$$\boxed{RB(d_B)\le RB(d)\quad\text{para toda regla }d}$$
+:::
+
+**Con los números del Ejemplo 18**
+
+| Regla (insignificante, suave, moderada, fuerte) | $RB$ en soles |
+|---|---|
+| Vacunar a todos | $8(0.6)=4.80$ |
+| No vacunar a nadie | $20(0.4)=8.00$ |
+| Vacunar solo si es fuerte | $4.75$ |
+| **Bayes:** vacunar si es moderada o fuerte | **3.76** |
+
+**Cuando y es continua (Ejemplo 19)**
+
+En clase se decidió solo para $y=4$. La regla completa sale repitiendo el cálculo con un $y$ cualquiera (añadido en la revisión).
+
+:::paso n La regla para cualquier y
+? $d(y)$ para todo $y>0$, con la posterior $\theta\mid y\sim U(0,y)$.
++ Si $y\le1$, todo θ es de tipo A: no hay pérdida al decir A.
++ Si $1<y\le2$, solo hay tipos A y B, con probabilidades $1/y$ y $(y-1)/y$
+$$\rho(a_1)=\frac{y-1}{y},\qquad\rho(a_2)=\frac{2}{y},\qquad\rho(a_3)=\frac{y+3}{y}$$
++ Como $y-1<2$, gana A.
++ Si $y>2$, las probabilidades son $1/y$, $1/y$ y $(y-2)/y$
+$$\rho(a_1)=\frac{2y-3}{y},\qquad\rho(a_2)=1,\qquad\rho(a_3)=\frac{5}{y}$$
++ A gana a B mientras $2y-3<y$, o sea $y<3$. B gana a C mientras $1<5/y$, o sea $y<5$.
++ Queda (en $y=3$ y $y=5$ hay empate)
+$$\boxed{d(y)=\begin{cases}\text{tipo A}&y\le3\\\text{tipo B}&3<y\le5\\\text{tipo C}&y>5\end{cases}}$$
+:::
+
+Con $y=4$ da tipo B, igual que en clase.
+
 ### 0. Las tres pérdidas y su estimador
 
 ![Diagrama: las tres funciones de pérdida según el error](diagramas/perdidas.svg)
