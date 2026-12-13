@@ -17,6 +17,8 @@ material/*
 material/*/*
 !material/*/apuntes-clase.md
 !material/*/apuntes-revisados.md
+!material/*/practica-resuelta.md
+!material/*/teoria-complemento.md
 
 # Página de inicio local, se genera con scripts/hacer_inicio.py
 inicio.html

@@ -15,7 +15,7 @@ h2{font:700 22px Georgia,serif;margin:48px 0 16px;padding-bottom:8px;border-bott
 article{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:24px 28px;margin-bottom:22px;box-shadow:0 2px 10px #0000000a}
 h3{margin:0 0 16px;font-size:17px}h3 span{display:inline-block;background:var(--azul);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:10px;vertical-align:2px}
 .par{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-.txt{overflow-x:auto}.txt p{margin:0 0 12px}.txt mjx-container[display="true"]{background:#f3f6ff;border-left:3px solid var(--azul);border-radius:6px;padding:10px 14px;text-align:left!important;overflow-x:auto}
+.par>.txt:only-child{grid-column:1/-1}.txt{overflow-x:auto}.txt p{margin:0 0 12px}.txt mjx-container[display="true"]{background:#f3f6ff;border-left:3px solid var(--azul);border-radius:6px;padding:10px 14px;text-align:left!important;overflow-x:auto}
 .txt blockquote{margin:0 0 12px;background:#eef8ee;border-radius:8px;padding:8px 14px;font-size:14px}.txt table{border-collapse:collapse;margin-bottom:12px}.txt td,.txt th{border:1px solid var(--borde);padding:4px 12px}.txt pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
 figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:10px;cursor:zoom-in}figcaption{font-size:11px;color:var(--gris);text-align:center}
 .aviso{background:#fff4d6;color:#7a5600;border-radius:8px;padding:6px 12px;font-size:13px;margin-bottom:14px}
@@ -48,7 +48,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('figure img')){d.firs
 window.MathJax={tex:{inlineMath:[['$','$']]}};
 const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'; document.body.appendChild(s);
 </script></html>'''
-for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md')):
+for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md') + glob.glob('material/*/super.md')):
     t = open(md).read()
     titulo = t.split('\n',1)[0].lstrip('# ').split(':')[0]
     secciones = []
@@ -59,14 +59,14 @@ for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/
         texto = t[m.end(): ms[i+1].start() if i + 1 < len(ms) else len(t)]
         aviso = '> [!warning]' in texto
         texto = texto.replace('> [!note] ', '> 📝 ')
-        texto = re.split(r'^## [^\n]+\n\n(?=### \d)', texto, flags=re.M)[0] if 'revisados' in md else texto
+        texto = re.split(r'^## [^\n]+\n\n(?=### \d)', texto, flags=re.M)[0] if 'revisados' in md or 'super' in md else texto
         texto = re.sub(r'^> \[!warning\].*\n', '', texto, flags=re.M).strip()
         if m['sec']: secciones.append({'nombre': m['sec'], 'apuntes': []})
         secciones[-1]['apuntes'].append({'titulo': m['tit'], 'foto': m['foto'], 'texto': texto, 'aviso': aviso})
     print(len(ms), end=' ')
     html = PLANTILLA.replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
-    rev = 'revisados' in md
+    rev = 'revisados' in md or 'super' in md
     if rev:
         html = html.replace('Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.', 'Versión revisada y corregida. Lo marcado con 📝 se añadió en la revisión.')
-    open(os.path.join(os.path.dirname(md), 'apuntes-revisados.html' if rev else 'apuntes.html'), 'w').write(html)
+    open(os.path.join(os.path.dirname(md), 'super.html' if 'super' in md else 'apuntes-revisados.html' if rev else 'apuntes.html'), 'w').write(html)
     print(os.path.dirname(md))

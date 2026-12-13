@@ -1,0 +1,503 @@
+# Introducción: práctica resuelta
+
+## Práctica Dirigida 1 resuelta
+
+### 1. Pregunta 1: hemofilia
+
+**Variable:** $y_i$: estado del hijo $i$ de Dolores (1 = enfermo, 0 = sano). **Dominio:** $y_i\in\{0,1\}$. **Parámetro:** $\theta$: 1 si Dolores es portadora, 0 si no.
+
+**Dist. a priori.** El hermano de Dolores está enfermo y sus padres no. El hermano heredó su único cromosoma X de la madre, así que la madre es portadora y le pasó el gen a Dolores con probabilidad $\tfrac12$:
+
+$$\Pr(\theta=1)=\Pr(\theta=0)=\tfrac12$$
+
+**Dist. fundamental.** Un hijo de portadora enferma con probabilidad $\tfrac12$; si la madre no es portadora, no enferma:
+
+$$\Pr(y_i=0\mid\theta=1)=\tfrac12,\qquad\Pr(y_i=0\mid\theta=0)=1$$
+
+**a.** Con $y_1=0$, por Bayes:
+
+$$\Pr(\theta=1\mid y_1=0)=\frac{(\tfrac12)(\tfrac12)}{(\tfrac12)(\tfrac12)+(1)(\tfrac12)}=\frac13=\mathbf{0.3333}$$
+
+**b.** Con $y_1=0$ y $y_2=0$, independientes dado $\theta$:
+
+$$\Pr(\theta=1\mid y_1=0,y_2=0)=\frac{(\tfrac12)^2(\tfrac12)}{(\tfrac12)^2(\tfrac12)+(1)^2(\tfrac12)}=\frac15=\mathbf{0.20}$$
+
+### 2. Pregunta 2: funciones de verosimilitud
+
+En los cuatro casos, $\underline{y}=(y_1,y_2,\dots,y_n)$ es una muestra aleatoria, y por independencia:
+
+$$L(\text{parámetro}\mid\underline{y})=\prod_{i=1}^n f(y_i\mid\text{parámetro})$$
+
+**a. Bernoulli.** Dominio $y\in\{0,1\}$, $f(y\mid\theta)=\theta^y(1-\theta)^{1-y}$
+
+$$L(\theta\mid\underline{y})=\theta^{y_1}(1-\theta)^{1-y_1}\cdots\theta^{y_n}(1-\theta)^{1-y_n}=\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}$$
+
+**b. Poisson.** Dominio $y\in\{0,1,2,\dots\}$, $f(y\mid\lambda)=e^{-\lambda}\lambda^y/y!$
+
+$$L(\lambda\mid\underline{y})=\frac{e^{-\lambda}\lambda^{y_1}}{y_1!}\cdots\frac{e^{-\lambda}\lambda^{y_n}}{y_n!}=\frac{e^{-n\lambda}\lambda^{\sum y_i}}{\prod y_i!}\propto e^{-n\lambda}\lambda^{\sum y_i}$$
+
+**c. Exponencial.** Dominio $y>0$, $f(y\mid\lambda)=\lambda e^{-\lambda y}$
+
+$$L(\lambda\mid\underline{y})=\lambda e^{-\lambda y_1}\cdots\lambda e^{-\lambda y_n}=\lambda^n e^{-\lambda\sum y_i}$$
+
+**d. Normal.** Dominio $y\in\mathbb R$
+
+$$L(\mu,\sigma^2\mid\underline{y})=\prod_{i=1}^n\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(y_i-\mu)^2}{2\sigma^2}\right\}=(2\pi\sigma^2)^{-n/2}\exp\left\{-\frac{1}{2\sigma^2}\sum(y_i-\mu)^2\right\}$$
+
+Se suma y resta la media muestral $\bar y$:
+
+$$\sum(y_i-\mu)^2=\sum\big[(y_i-\bar y)+(\bar y-\mu)\big]^2$$
+
+$$=\sum(y_i-\bar y)^2+2(\bar y-\mu)\sum(y_i-\bar y)+n(\bar y-\mu)^2$$
+
+El término del medio es cero porque $\sum(y_i-\bar y)=0$. Con $s^2=\frac{1}{n-1}\sum(y_i-\bar y)^2$:
+
+$$\boxed{L(\mu,\sigma^2\mid\underline{y})\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1)s^2+n(\bar y-\mu)^2}{2\sigma^2}\right\}}$$
+
+### 3. Pregunta 3: mezcla de dos normales
+
+**Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta\in\{1,2\}$
+
+**Dist. fundamental:** $y\mid\theta\sim N(\theta,\sigma^2)$. **Dist. a priori:** $\Pr(\theta=1)=\Pr(\theta=2)=0.5$
+
+**a. Marginal** con $\sigma=2$: se suma sobre los dos valores de $\theta$.
+
+$$f(y)=\sum_\theta f(y\mid\theta)f(\theta)=\frac{0.5}{2\sqrt{2\pi}}\left[e^{-(y-1)^2/8}+e^{-(y-2)^2/8}\right]$$
+
+**b. Dist. posterior** en $y=1$. Las constantes se cancelan:
+
+$$\Pr(\theta=1\mid y=1)=\frac{e^{0}}{e^{0}+e^{-1/8}}=\mathbf{0.531}$$
+
+**c.** Para cualquier $\sigma$:
+
+$$\Pr(\theta=1\mid y=1)=\frac{1}{1+e^{-1/(2\sigma^2)}}$$
+
+| σ | 0.25 | 0.5 | 1 | 2 | 4 | 10 |
+|---|---|---|---|---|---|---|
+| Pr(θ=1 ∣ y=1) | 0.9997 | 0.881 | 0.622 | 0.531 | 0.508 | 0.501 |
+
+Si $\sigma$ es pequeño, el dato casi decide que $\theta=1$. Si $\sigma$ es grande, el dato no informa y la posterior vuelve a la priori (0.5).
+
+```python
+import numpy as np
+from scipy.stats import norm
+for s in [0.25, 0.5, 1, 2, 4, 10]:
+    f = norm.pdf(1, [1, 2], s) * 0.5
+    print(s, f[0] / f.sum())
+```
+
+### 4. Pregunta 4: exponencial con θ discreto
+
+**Variable:** $y$: tiempo hasta un evento. **Dominio:** $y>0$. **Parámetro:** $\theta\in\{1,2,3\}$
+
+**Dist. fundamental:** $f(y\mid\theta)=\theta e^{-\theta y}$. **Dist. a priori:** $f(\theta)=0.2,\;0.3,\;0.5$
+
+**a. Marginal**
+
+$$f(y)=\sum_{\theta=1}^3 f(y\mid\theta)f(\theta)=0.2e^{-y}+0.6e^{-2y}+1.5e^{-3y},\qquad y>0$$
+
+**b. Dist. posterior**
+
+$$f(\theta\mid y)=\frac{\theta e^{-\theta y}f(\theta)}{f(y)},\qquad\theta=1,2,3$$
+
+**c.** Con $y=2$:
+
+| θ | 1 | 2 | 3 |
+|---|---|---|---|
+| f(θ∣y=2) | 0.6479 | 0.2631 | 0.0890 |
+
+$$\Pr(\theta>1\mid y=2)=0.2631+0.0890=\mathbf{0.3521}$$
+
+**d. Dist. predictiva posterior** para una observación:
+
+$$f(\tilde y\mid y)=\sum_\theta f(\tilde y\mid\theta)f(\theta\mid y)=\sum_\theta\theta e^{-\theta\tilde y}\,f(\theta\mid y),\qquad\tilde y>0$$
+
+Como $\int_0^3\theta e^{-\theta\tilde y}d\tilde y=1-e^{-3\theta}$:
+
+$$\Pr(\tilde y\le3\mid y=2)=\sum_\theta(1-e^{-3\theta})f(\theta\mid y=2)=\mathbf{0.96708}$$
+
+**e.** Para $\tilde y=\sum_{i=1}^m\tilde y_i$, la suma de $m$ exponenciales independientes es $\tilde y\mid\theta\sim\text{Gamma}(m,\theta)$:
+
+$$\boxed{f(\tilde y\mid y)=\sum_{\theta=1}^3\frac{\theta^m}{\Gamma(m)}\tilde y^{m-1}e^{-\theta\tilde y}\,f(\theta\mid y),\qquad\tilde y>0}$$
+
+### 5. Pregunta 5: logística con θ discreto
+
+**Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta\in\{2,3,4\}$
+
+**Dist. fundamental** con $\sigma=2$:
+
+$$f(y\mid\theta)=\frac{e^{-(y-\theta)/2}}{2\left(1+e^{-(y-\theta)/2}\right)^2}$$
+
+**Dist. a priori:** $f(\theta)=0.4,\;0.5,\;0.1$
+
+**a. Marginal**
+
+$$f(y)=0.4f(y\mid2)+0.5f(y\mid3)+0.1f(y\mid4)$$
+
+**b.** Con $y=1$:
+
+| θ | 2 | 3 | 4 |
+|---|---|---|---|
+| f(θ∣y=1) | 0.4536 | 0.4744 | 0.0720 |
+
+$$\Pr(\theta\ge3\mid y=1)=\mathbf{0.5464}$$
+
+> [!note] La hoja dice 0.6424, que no puede ser: $y=1$ está más cerca de $\theta=2$ que de 3 o 4, así que los datos bajan la probabilidad de $\theta\ge3$ respecto de la priori (0.6). Conviene consultarlo con el profesor.
+
+**c. Dist. predictiva posterior**
+
+$$f(\tilde y\mid y=1)=\sum_{\theta=2}^4 f(\tilde y\mid\theta)\,f(\theta\mid y=1)$$
+
+### 6. Pregunta 6: Laplace con μ discreto
+
+**Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\mu\in\{1,2,3\}$
+
+**Dist. fundamental** con $\sigma=2$:
+
+$$f(y\mid\mu)=\frac{1}{4}\exp\left\{-\frac{|y-\mu|}{2}\right\}$$
+
+**Dist. a priori:** $f(\mu)=0.5,\;0.2,\;0.3$
+
+**a. Marginal**
+
+$$f(y)=\frac14\left[0.5e^{-|y-1|/2}+0.2e^{-|y-2|/2}+0.3e^{-|y-3|/2}\right]$$
+
+**b. Dist. posterior**
+
+$$f(\mu\mid y)=\frac{f(y\mid\mu)f(\mu)}{f(y)},\qquad\mu=1,2,3$$
+
+**c.** Con $y=3$:
+
+| μ | 1 | 2 | 3 |
+|---|---|---|---|
+| f(μ∣y=3) | 0.3039 | 0.2004 | 0.4957 |
+
+$$\Pr(\mu\ge2\mid y=3)=\mathbf{0.69609}$$
+
+**d. Dist. predictiva posterior**
+
+$$f(\tilde y\mid y)=\sum_{\mu=1}^3\frac14 e^{-|\tilde y-\mu|/2}\,f(\mu\mid y)$$
+
+### 7. Pregunta 7: Weibull con α discreto
+
+**Variable:** $y$: tiempo de vida. **Dominio:** $y>0$. **Parámetro:** $\alpha\in\{3,5,7\}$
+
+> [!note] La hoja llama a $\alpha$ «parámetro de locación», pero en la Weibull es el de **forma**. Se usa la parametrización de Gelman, con escala $\beta=2$.
+
+**Dist. fundamental**
+
+$$f(y\mid\alpha)=\frac{\alpha}{2^\alpha}y^{\alpha-1}\exp\left\{-\left(\frac y2\right)^\alpha\right\}$$
+
+**Dist. a priori:** $f(\alpha)=0.1,\;0.4,\;0.5$
+
+**a. Marginal**
+
+$$f(y)=0.1f(y\mid3)+0.4f(y\mid5)+0.5f(y\mid7)$$
+
+**b. Dist. posterior:** $f(\alpha\mid y)=f(y\mid\alpha)f(\alpha)/f(y)$. Con $y=1$:
+
+| α | 3 | 5 | 7 |
+|---|---|---|---|
+| f(y=1∣α) | 0.3309 | 0.1514 | 0.0543 |
+| f(α∣y=1) | 0.2740 | 0.5015 | 0.2246 |
+
+**c.**
+
+$$\Pr(3\le\alpha\le6\mid y=1)=0.2740+0.5015=\mathbf{0.7754}$$
+
+**d. Dist. predictiva posterior**
+
+$$f(\tilde y\mid y)=\sum_{\alpha\in\{3,5,7\}}f(\tilde y\mid\alpha)\,f(\alpha\mid y)$$
+
+### 8. Pregunta 8: exponencial con priori gamma inversa
+
+**Variable:** $y$: tiempo hasta un evento. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta$, media, $\theta>0$
+
+**Dist. fundamental:** $f(y\mid\theta)=\dfrac1\theta e^{-y/\theta}$
+
+**a. F.V.**
+
+$$L(\theta\mid\underline{y})=\frac1\theta e^{-y_1/\theta}\cdot\frac1\theta e^{-y_2/\theta}\cdots\frac1\theta e^{-y_n/\theta}=\theta^{-n}\exp\left\{-\frac{\sum y_i}{\theta}\right\}$$
+
+**Dist. a priori:** $\theta\sim GI(\alpha,\beta)$, $f(\theta)\propto\theta^{-(\alpha+1)}e^{-\beta/\theta}$
+
+**b. Dist. posterior**
+
+$$f(\theta\mid\underline{y})\propto\theta^{-n}e^{-\sum y_i/\theta}\cdot\theta^{-(\alpha+1)}e^{-\beta/\theta}=\theta^{-(\alpha+n+1)}\exp\left\{-\frac{\beta+\sum y_i}{\theta}\right\}$$
+
+$$\boxed{\theta\mid\underline{y}\sim GI\left(\alpha_n=\alpha+n,\;\;\beta_n=\beta+\sum y_i\right)}$$
+
+**c. Dist. predictiva posterior**
+
+$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac1\theta e^{-\tilde y/\theta}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}\,d\theta$$
+
+$$=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{-(\alpha_n+2)}e^{-(\tilde y+\beta_n)/\theta}\,d\theta$$
+
+Es el núcleo de una $GI(\alpha_n+1,\;\tilde y+\beta_n)$, así que la integral vale $\Gamma(\alpha_n+1)/(\tilde y+\beta_n)^{\alpha_n+1}$:
+
+$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde y+\beta_n)^{\alpha_n+1}},\qquad\tilde y>0}$$
+
+**d.** Con $\tilde w=\tilde y+\beta_n$ se tiene $d\tilde y/d\tilde w=1$:
+
+$$f(\tilde w\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n\qquad\Rightarrow\qquad\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)\qquad\blacksquare$$
+
+### 9. Pregunta 9: modelo Erlang
+
+**Variable:** $y$: tiempo hasta el evento número $k$. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$, con $k$ conocido
+
+**Dist. fundamental:** $f(y\mid\theta)=\dfrac{\theta^k y^{k-1}e^{-\theta y}}{(k-1)!}$
+
+**a. F.V.**
+
+$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{\theta^k y_i^{k-1}e^{-\theta y_i}}{(k-1)!}=\frac{\theta^{nk}\left(\prod y_i\right)^{k-1}e^{-\theta\sum y_i}}{[(k-1)!]^n}\propto\theta^{nk}e^{-\theta\sum y_i}$$
+
+**Dist. a priori:** $\theta\sim G(\alpha,\beta)$
+
+**b. Dist. posterior**
+
+$$f(\theta\mid\underline{y})\propto\theta^{nk}e^{-\theta\sum y_i}\cdot\theta^{\alpha-1}e^{-\beta\theta}=\theta^{\alpha+nk-1}e^{-(\beta+\sum y_i)\theta}$$
+
+$$\boxed{\theta\mid\underline{y}\sim G\left(\alpha_n=\alpha+nk,\;\;\beta_n=\beta+\sum y_i\right)}$$
+
+**c. Dist. predictiva posterior**
+
+$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{\theta^k\tilde y^{k-1}e^{-\theta\tilde y}}{\Gamma(k)}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}\,d\theta$$
+
+$$=\frac{\tilde y^{k-1}\beta_n^{\alpha_n}}{\Gamma(k)\Gamma(\alpha_n)}\int_0^\infty\theta^{\alpha_n+k-1}e^{-(\tilde y+\beta_n)\theta}\,d\theta$$
+
+$$\boxed{f(\tilde y\mid\underline{y})=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{k-1}}{(\tilde y+\beta_n)^{\alpha_n+k}},\qquad\tilde y>0}$$
+
+**d.** Con $\tilde w=\dfrac{\alpha_n}{k\beta_n}\tilde y$, se despeja $\tilde y=\dfrac{k\beta_n}{\alpha_n}\tilde w$ y $\dfrac{d\tilde y}{d\tilde w}=\dfrac{k\beta_n}{\alpha_n}$:
+
+$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\left(\frac{k\beta_n}{\alpha_n}\tilde w\right)^{k-1}}{\beta_n^{\alpha_n+k}\left(1+\frac{k}{\alpha_n}\tilde w\right)^{\alpha_n+k}}\cdot\frac{k\beta_n}{\alpha_n}$$
+
+Los $\beta_n$ se cancelan y $\frac{k}{\alpha_n}=\frac{2k}{2\alpha_n}$:
+
+$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\left(\frac{2k}{2\alpha_n}\right)^{k}\tilde w^{k-1}\left(1+\frac{2k}{2\alpha_n}\tilde w\right)^{-(\alpha_n+k)}$$
+
+Es la densidad $\boxed{\tilde w\mid\underline{y}\sim F(2k,\,2\alpha_n)}\qquad\blacksquare$
+
+### 10. Pregunta 10: modelo de Maxwell
+
+**Variable:** $y$: rapidez de una partícula. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$
+
+**Dist. fundamental:** $f(y\mid\theta)=\sqrt{2/\pi}\;\theta^{3/2}y^2e^{-\theta y^2/2}$
+
+**a. F.V.**
+
+$$L(\theta\mid\underline{y})=\prod_{i=1}^n\sqrt{\tfrac2\pi}\,\theta^{3/2}y_i^2e^{-\theta y_i^2/2}\propto\theta^{3n/2}\exp\left\{-\frac\theta2\sum y_i^2\right\}$$
+
+**Dist. a priori:** $\theta\sim G(\alpha,\beta)$
+
+**b. Dist. posterior**
+
+$$f(\theta\mid\underline{y})\propto\theta^{\alpha+3n/2-1}\exp\left\{-\left(\beta+\tfrac12\sum y_i^2\right)\theta\right\}$$
+
+$$\boxed{\theta\mid\underline{y}\sim G\left(\alpha_n=\alpha+\tfrac{3n}{2},\;\;\beta_n=\beta+\tfrac12\sum y_i^2\right)}$$
+
+**c. Dist. predictiva posterior**
+
+$$f(\tilde y\mid\underline{y})=\sqrt{\tfrac2\pi}\,\tilde y^2\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{\alpha_n+3/2-1}e^{-(\beta_n+\tilde y^2/2)\theta}\,d\theta$$
+
+$$\boxed{f(\tilde y\mid\underline{y})=\sqrt{\tfrac2\pi}\,\tilde y^2\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}}{(\beta_n+\tilde y^2/2)^{\alpha_n+3/2}},\qquad\tilde y>0}$$
+
+**d.** Con $\tilde w=\dfrac{\alpha_n}{3\beta_n}\tilde y^2$: $\;\tilde y=\sqrt{3\beta_n\tilde w/\alpha_n}$ y $\dfrac{d\tilde y}{d\tilde w}=\dfrac{3\beta_n}{2\alpha_n\tilde y}$. Entonces $\tilde y^2\,\dfrac{d\tilde y}{d\tilde w}=\dfrac12\left(\dfrac{3\beta_n}{\alpha_n}\right)^{3/2}\tilde w^{1/2}$ y $\beta_n+\tilde y^2/2=\beta_n\left(1+\dfrac{3\tilde w}{2\alpha_n}\right)$.
+
+Usando $\sqrt{2/\pi}\cdot\tfrac12=\dfrac{1}{\sqrt{2\pi}}$ y $\Gamma(\tfrac32)=\sqrt\pi/2$, de modo que $\dfrac{3^{3/2}}{\sqrt{2\pi}}=\dfrac{(3/2)^{3/2}\,2}{\sqrt\pi}=\dfrac{(3/2)^{3/2}}{\Gamma(3/2)}$:
+
+$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\frac32)\Gamma(\alpha_n)}\left(\frac{3}{2\alpha_n}\right)^{3/2}\tilde w^{1/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{-(\alpha_n+3/2)}$$
+
+$$\boxed{\tilde w\mid\underline{y}\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
+
+### 11. Pregunta 11: modelo Laplace centrado en cero
+
+**Variable:** $y$: error o desviación alrededor de cero. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta>0$
+
+**Dist. fundamental:** $f(y\mid\theta)=\dfrac{1}{2\theta}e^{-|y|/\theta}$
+
+**a. F.V.**
+
+$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{1}{2\theta}e^{-|y_i|/\theta}\propto\theta^{-n}\exp\left\{-\frac{\sum|y_i|}{\theta}\right\}$$
+
+**Dist. a priori:** $\theta\sim GI(\alpha,\beta)$
+
+**b. Dist. posterior**
+
+$$\boxed{\theta\mid\underline{y}\sim GI\left(\alpha_n=\alpha+n,\;\;\beta_n=\beta+\sum|y_i|\right)}$$
+
+**c. Dist. predictiva posterior**
+
+$$f(\tilde y\mid\underline{y})=\frac{\beta_n^{\alpha_n}}{2\,\Gamma(\alpha_n)}\int_0^\infty\theta^{-(\alpha_n+2)}e^{-(|\tilde y|+\beta_n)/\theta}\,d\theta$$
+
+$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{2\,(|\tilde y|+\beta_n)^{\alpha_n+1}},\qquad\tilde y\in\mathbb R}$$
+
+**d.** $\tilde w=|\tilde y|+\beta_n$ **no es uno a uno**: $\tilde y$ y $-\tilde y$ dan el mismo $\tilde w$. Se suman las dos ramas, cada una con jacobiano 1, y eso cancela el 2:
+
+$$f(\tilde w\mid\underline{y})=2\cdot\frac{\alpha_n\beta_n^{\alpha_n}}{2\,\tilde w^{\alpha_n+1}}=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n$$
+
+$$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}\qquad\blacksquare$$
+
+### 12. Pregunta 12: modelo de Rayleigh
+
+**Variable:** $y$: magnitud positiva. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\sigma>0$
+
+**Dist. fundamental:** $f(y\mid\sigma)=\dfrac y\sigma e^{-y^2/(2\sigma)}$
+
+**a. F.V.**
+
+$$L(\sigma\mid\underline{y})=\prod_{i=1}^n\frac{y_i}{\sigma}e^{-y_i^2/(2\sigma)}\propto\sigma^{-n}\exp\left\{-\frac{\sum y_i^2}{2\sigma}\right\}$$
+
+**Dist. a priori:** $\sigma\sim GI(\alpha,\beta)$
+
+**b. Dist. posterior**
+
+$$\boxed{\sigma\mid\underline{y}\sim GI\left(\alpha_n=\alpha+n,\;\;\beta_n=\beta+\tfrac12\sum y_i^2\right)}$$
+
+**c. Dist. predictiva posterior**
+
+$$f(\tilde y\mid\underline{y})=\tilde y\,\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\sigma^{-(\alpha_n+2)}e^{-(\tilde y^2/2+\beta_n)/\sigma}\,d\sigma$$
+
+$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}\,\tilde y}{(\tilde y^2/2+\beta_n)^{\alpha_n+1}},\qquad\tilde y>0}$$
+
+**d.** Con $\tilde w=\tilde y^2/2+\beta_n$ se tiene $d\tilde w=\tilde y\,d\tilde y$, así que $\dfrac{d\tilde y}{d\tilde w}=\dfrac1{\tilde y}$:
+
+$$f(\tilde w\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n\qquad\Rightarrow\qquad\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)\qquad\blacksquare$$
+
+**e.** Con $\tilde z=\dfrac{\alpha_n}{2\beta_n}\tilde y^2$ se tiene $\tilde y^2/2=\beta_n\tilde z/\alpha_n$, y $\dfrac{d\tilde y}{d\tilde z}=\dfrac{\beta_n}{\alpha_n\tilde y}$:
+
+$$f(\tilde z\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\beta_n^{\alpha_n+1}(1+\tilde z/\alpha_n)^{\alpha_n+1}}\cdot\frac{\beta_n}{\alpha_n}=\left(1+\frac{2\tilde z}{2\alpha_n}\right)^{-(\alpha_n+1)}$$
+
+Es la densidad $\boxed{\tilde z\mid\underline{y}\sim F(2,\,2\alpha_n)}\qquad\blacksquare$
+
+### 13. Pregunta 13: modelo de Nakagami
+
+**Variable:** $y$: amplitud de una señal. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
+
+**Dist. fundamental:** $f(y\mid\theta)=\dfrac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}e^{-my^2/\theta}$
+
+**a. F.V.**
+
+$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{2m^m}{\Gamma(m)\theta^m}y_i^{2m-1}e^{-my_i^2/\theta}\propto\theta^{-nm}\exp\left\{-\frac{m\sum y_i^2}{\theta}\right\}$$
+
+**Dist. a priori:** $\theta\sim GI(\alpha,\beta)$
+
+**b. Dist. posterior**
+
+$$\boxed{\theta\mid\underline{y}\sim GI\left(\alpha_n=\alpha+nm,\;\;\beta_n=\beta+m\sum y_i^2\right)}$$
+
+**c. Dist. predictiva posterior**
+
+$$f(\tilde y\mid\underline{y})=\frac{2m^m\tilde y^{2m-1}}{\Gamma(m)}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{-(\alpha_n+m+1)}e^{-(m\tilde y^2+\beta_n)/\theta}\,d\theta$$
+
+$$\boxed{f(\tilde y\mid\underline{y})=\frac{2m^m\,\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{2m-1}}{(m\tilde y^2+\beta_n)^{\alpha_n+m}},\qquad\tilde y>0}$$
+
+**d.** Con $\tilde w=\dfrac{\alpha_n}{\beta_n}\tilde y^2$: $\;m\tilde y^2=m\beta_n\tilde w/\alpha_n$, $\dfrac{d\tilde y}{d\tilde w}=\dfrac{\beta_n}{2\alpha_n\tilde y}$ y $\tilde y^{2m-1}\dfrac{d\tilde y}{d\tilde w}=\dfrac12\left(\dfrac{\beta_n}{\alpha_n}\right)^m\tilde w^{m-1}$. Al sustituir, los $\beta_n$ y el 2 se cancelan:
+
+$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\left(\frac{2m}{2\alpha_n}\right)^m\tilde w^{m-1}\left(1+\frac{2m}{2\alpha_n}\tilde w\right)^{-(\alpha_n+m)}$$
+
+$$\boxed{\tilde w\mid\underline{y}\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
+
+### 14. Pregunta 14: Poisson con exposición
+
+**Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y_i\in\{0,1,2,\dots\}$. **Parámetro:** $\theta>0$, tasa
+
+**Dist. fundamental:** $y_i\mid\theta\sim\text{Poisson}(t_i\theta)$
+
+**F.V.**
+
+$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{(t_i\theta)^{y_i}e^{-t_i\theta}}{y_i!}\propto\theta^{\sum y_i}e^{-\theta\sum t_i}$$
+
+**Dist. a priori:** $\theta\sim G(\alpha,\beta)$
+
+**Dist. posterior**
+
+$$f(\theta\mid\underline{y})\propto\theta^{\alpha+\sum y_i-1}e^{-(\beta+\sum t_i)\theta}\quad\Rightarrow\quad\boxed{\theta\mid\underline{y}\sim G\left(\alpha+\sum y_i,\;\beta+\sum t_i\right)}$$
+
+### 15. Pregunta 15: binomial con tamaños distintos
+
+**Variable:** $y_i$: número de éxitos en $N_i$ ensayos. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y_i\in\{0,1,\dots,N_i\}$. **Parámetro:** $0\le\theta\le1$
+
+**Dist. fundamental:** $y_i\mid\theta\sim\text{Binomial}(N_i,\theta)$
+
+**F.V.**
+
+$$L(\theta\mid\underline{y})=\prod_{i=1}^n\binom{N_i}{y_i}\theta^{y_i}(1-\theta)^{N_i-y_i}\propto\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}$$
+
+**Dist. a priori:** $\theta\sim\text{Beta}(\alpha,\beta)$
+
+**Dist. posterior**
+
+$$\boxed{\theta\mid\underline{y}\sim\text{Beta}\left(\alpha+\sum y_i,\;\;\beta+\sum(N_i-y_i)\right)}$$
+
+### 16. Pregunta 16: normal con media conocida
+
+**Variable:** $y$: medición. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\sigma^2>0$, con media $\theta$ conocida
+
+**Dist. fundamental:** $y\mid\sigma^2\sim N(\theta,\sigma^2)$
+
+**F.V.**
+
+$$L(\sigma^2\mid\underline{y})=\prod_{i=1}^n\frac{1}{\sqrt{2\pi\sigma^2}}e^{-(y_i-\theta)^2/(2\sigma^2)}\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{\sum(y_i-\theta)^2}{2\sigma^2}\right\}$$
+
+**Dist. a priori:** $\sigma^2\sim GI(\alpha,\beta)$, $f(\sigma^2)\propto(\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}$
+
+**a. Dist. posterior**
+
+$$f(\sigma^2\mid\underline{y})\propto(\sigma^2)^{-(\alpha+n/2+1)}\exp\left\{-\frac{\beta+\frac12\sum(y_i-\theta)^2}{\sigma^2}\right\}$$
+
+$$\boxed{\sigma^2\mid\underline{y}\sim GI\left(\alpha_n=\alpha+\tfrac n2,\;\;\beta_n=\beta+\tfrac12\sum(y_i-\theta)^2\right)}\qquad\blacksquare$$
+
+**b. Dist. predictiva posterior** para una observación:
+
+$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{e^{-(\tilde y-\theta)^2/(2\sigma^2)}}{\sqrt{2\pi\sigma^2}}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}\,d\sigma^2$$
+
+$$=\frac{\beta_n^{\alpha_n}}{\sqrt{2\pi}\,\Gamma(\alpha_n)}\int_0^\infty(\sigma^2)^{-(\alpha_n+\frac12+1)}\exp\left\{-\frac{\beta_n+(\tilde y-\theta)^2/2}{\sigma^2}\right\}d\sigma^2$$
+
+Es un núcleo gamma inversa:
+
+$$f(\tilde y\mid\underline{y})=\frac{\Gamma(\alpha_n+\frac12)}{\sqrt{2\pi}\,\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}}{\left(\beta_n+(\tilde y-\theta)^2/2\right)^{\alpha_n+1/2}}$$
+
+Se saca $\beta_n$ del paréntesis y se llama $\nu=2\alpha_n$, $s^2=\beta_n/\alpha_n$ (así $2\beta_n=\nu s^2$):
+
+$$f(\tilde y\mid\underline{y})=\frac{\Gamma(\frac{\nu+1}{2})}{\Gamma(\frac\nu2)\sqrt{\nu\pi}\,s}\left(1+\frac{(\tilde y-\theta)^2}{\nu s^2}\right)^{-(\nu+1)/2}$$
+
+$$\boxed{\tilde y\mid\underline{y}\sim t_{2\alpha_n}\left(\theta,\;\frac{\beta_n}{\alpha_n}\right)}\qquad\blacksquare$$
+
+**c.** Para la suma $\tilde y=\sum_{i=1}^m\tilde y_i$ se tiene $\tilde y\mid\sigma^2\sim N(m\theta,\,m\sigma^2)$. Es la misma integral, con media $m\theta$ y varianza $m\sigma^2$:
+
+$$\boxed{\tilde y\mid\underline{y}\sim t_{2\alpha_n}\left(m\theta,\;\frac{m\beta_n}{\alpha_n}\right)}\qquad\blacksquare$$
+
+### 17. Pregunta 17: uniforme con priori Pareto
+
+**Variable:** $y$: valor entre cero y un máximo desconocido. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $0<y<\theta$. **Parámetro:** $\theta>0$
+
+**Dist. fundamental:** $f(y\mid\theta)=\dfrac1\theta\,I_{(0,\theta)}(y)$
+
+**F.V.** Todas las observaciones deben ser menores que $\theta$, o sea que el máximo $\omega_n$ debe serlo:
+
+$$L(\theta\mid\underline{y})=\theta^{-n}\,I_{(\omega_n,\infty)}(\theta),\qquad\omega_n=\max\{y_1,\dots,y_n\}$$
+
+**Dist. a priori:** $f(\theta)=\dfrac{\alpha\beta^\alpha}{\theta^{\alpha+1}}\,I_{(\beta,\infty)}(\theta)$
+
+**a. Dist. posterior**
+
+$$f(\theta\mid\underline{y})\propto\theta^{-(\alpha+n+1)}\,I_{(\omega_n,\infty)}(\theta)\,I_{(\beta,\infty)}(\theta)$$
+
+Los dos indicadores juntos exigen $\theta>\max\{\beta,\omega_n\}$:
+
+$$\boxed{\theta\mid\underline{y}\sim\text{Pareto}\left(\alpha_n=\alpha+n,\;\beta_n=\max\{\beta,\omega_n\}\right)}\qquad\blacksquare$$
+
+**b. Dist. predictiva posterior.** Se integra donde $\theta>\beta_n$ **y** $\theta>\tilde y$:
+
+$$f(\tilde y\mid\underline{y})=\int_{\max\{\beta_n,\tilde y\}}^\infty\frac1\theta\cdot\frac{\alpha_n\beta_n^{\alpha_n}}{\theta^{\alpha_n+1}}\,d\theta=\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\,\max\{\beta_n,\tilde y\}^{\alpha_n+1}}$$
+
+Hay dos casos:
+
+- Si $0<\tilde y<\beta_n$, el límite es $\beta_n$ y queda $\dfrac{\alpha_n}{(\alpha_n+1)\beta_n}$
+- Si $\tilde y>\beta_n$, el límite es $\tilde y$ y queda $\dfrac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\,\tilde y^{\alpha_n+1}}$
+
+$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)}\qquad\blacksquare$$
+
+**c. Marginal.** Es la misma integral con la priori en lugar de la posterior, es decir con $\alpha$ y $\beta$:
+
+$$\boxed{f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)}\qquad\blacksquare$$

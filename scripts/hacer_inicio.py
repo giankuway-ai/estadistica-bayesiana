@@ -11,6 +11,7 @@ for nombre, d in cap:
     m = f"material/{d}/"
     fotos = len(os.listdir(m + "fotos")) if os.path.isdir(m + "fotos") else 0
     filas += f'''<section><h2>{html.escape(nombre)}</h2><div class="g">
+{'<div class="b rev"><b>Material completo</b>'+a("Abrir", m+"super.html")+'</div>' if os.path.exists(m+"super.html") else ""}
 <div class="b rev"><b>Apuntes revisados</b>{a("Con fotos", m+"apuntes-revisados.html")}{a("Texto", m+"apuntes-revisados.md")}</div>
 <div class="b"><b>Apuntes de clase</b>{a("Con fotos", m+"apuntes.html")}{a("Texto", m+"apuntes-clase.md")}</div>
 <div class="b"><b>Teoría</b>{a("PDF", m+"teoria.pdf")}{a("Texto", m+"teoria.md")}</div>
