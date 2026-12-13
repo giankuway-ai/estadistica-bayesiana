@@ -1468,7 +1468,6 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\be
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ GI @ \sigma^2 @ \alpha @ \beta
 Posterior @ GI @ \sigma^2\mid\underline{y} @ \alpha_n @ \beta_n
-Para reconocer el resultado (en Gelman) @ T @ \tilde y\mid\underline{y} @ 2\alpha_n @ \theta @ \sqrt{\beta_n/\alpha_n}
 :::
 
 > **💡 Pistas**
@@ -1477,6 +1476,7 @@ Para reconocer el resultado (en Gelman) @ T @ \tilde y\mid\underline{y} @ 2\alph
 > - La priori es gamma inversa; lee αₙ y βₙ en los exponentes.
 > - Para la t, al final hay que sacar βₙ del paréntesis.
 > - Para la suma cambia la media y la varianza de la fundamental.
+> - Al final reconoce la forma $\left[1+\frac{1}{\nu}\left(\frac{x-\mu}{\sigma}\right)^2\right]^{-(\nu+1)/2}$: es una t de Student con $\nu$ grados de libertad, centro $\mu$ y escala $\sigma^2$.
 
 **Solución**
 

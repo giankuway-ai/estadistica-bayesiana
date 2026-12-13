@@ -23,65 +23,102 @@ $$f(\theta_1,\theta_2\mid\underline{y})=\int_{\theta_3}f(\theta_1,\theta_2,\thet
 
 ### 2. La receta de Jeffreys
 
-> [!note] Resumen añadido en la revisión a partir de la diapositiva "Distribución a priori de Jeffreys".
+**El camino** (es una demostración: se escribe completo)
 
-1. Escribir $f(y\mid\underline{\theta})$ y su dominio.
-2. Sacar $\log f$.
-3. Derivar dos veces y tomar esperanza para cada elemento de la **matriz de información de Fisher**:
+[[f Fundamental]] → [[f log f]] → [[a Primeras derivadas]] → [[a Segundas y cruzadas]] → [[a J = −E]] → [[a |det J|^½]] → [[a ¿Propia?]]
 
-$$J_{ii}=-E\left[\frac{\partial^2\log f}{\partial\theta_i^2}\,\Big|\,\underline{\theta}\right],\qquad J_{ij}=-E\left[\frac{\partial^2\log f}{\partial\theta_i\,\partial\theta_j}\,\Big|\,\underline{\theta}\right]$$
+**Qué es $J$.** La segunda derivada de $\log f$ mide la **curvatura**: si al mover un poco el parámetro $\log f$ cae rápido, una observación dice mucho sobre él. $J$ es esa curvatura promediada sobre todos los datos posibles. Jeffreys pone más peso a priori donde los datos distinguen mejor.
 
-4. Calcular la priori:
+![Diagrama: la curvatura de log f respecto de μ con varianza chica y grande](diagramas/curvatura.svg)
 
-$$\boxed{f(\underline{\theta})\propto\left|\det J(\underline{\theta})\right|^{1/2}}$$
+| Con varios parámetros | Qué significa |
+|---|---|
+| $J_{ii}$ | cuánto informa $y$ sobre $\theta_i$ |
+| $J_{ij}$ | cuánto se confunden $\theta_i$ y $\theta_j$; si es 0 se llaman **ortogonales** |
+| $\det J$ | la información conjunta |
 
-La alternativa es **asumir independencia**: multiplicar las prioris de Jeffreys de cada parámetro por separado.
+$$J_{ii}=-E\left[\frac{\partial^2\log f}{\partial\theta_i^2}\right],\qquad J_{ij}=-E\left[\frac{\partial^2\log f}{\partial\theta_i\,\partial\theta_j}\right],\qquad\boxed{\ap{f(\underline\theta)\propto|\det J(\underline\theta)|^{1/2}}}$$
+
+:::paso a Demostración. Por qué la raíz del determinante
+? que la regla dé lo mismo si se cambia de parámetros.
++ Sea $\underline\theta=h(\underline\phi)$ y $A$ la matriz de derivadas $A_{ki}=\partial\theta_k/\partial\phi_i$. Por la regla de la cadena
+$$J_\phi=A^{T}J_\theta\,A$$
++ El determinante de un producto es el producto de determinantes
+$$\det J_\phi=(\det A)^2\,\det J_\theta$$
++ Sacamos raíz
+$$|\det J_\phi|^{1/2}=|\det J_\theta|^{1/2}\;|\det A|$$
++ $|\det A|$ es el jacobiano del cambio de variable. Queda
+$$\boxed{\ap{f_\phi(\underline\phi)=f_\theta(h(\underline\phi))\,|\det A|}}\;\;\blacksquare$$
++ Por eso no importa si se trabaja con $\sigma$ o con $\sigma^2$
+:::
+
+**La alternativa: asumir independencia.** Una Jeffreys por parámetro, con los demás fijos, y se multiplican. En general **no** da lo mismo:
+
+| Modelo | Con la matriz | Con independencia | ¿Propia? |
+|---|---|---|---|
+| Normal $(\mu,\sigma^2)$ | $\sigma^{-3}$ | $\sigma^{-2}$ | no |
+| Lognormal $(\mu,\sigma^2)$ | $\sigma^{-3}$ | $\sigma^{-2}$ | no |
+| Gamma y Gamma inversa | $[\alpha\,\text{trigamma}(\alpha)-1]^{1/2}\beta^{-1}$ | $\text{trigamma}(\alpha)^{1/2}\beta^{-1}$ | no |
+| Multinomial | $D(\tfrac12,\dots,\tfrac12)$ | — | sí |
+
+> [!note] Si el enunciado no dice «considerando independencia», se usa la matriz.
 
 ### 3. Ejemplo 13: normal, elementos de la matriz
 
 ![foto 3](fotos-revisados/03-261203-WA0184.jpg)
 
-**Variable**
+**Variable:** $y$ continua, $y\in\mathbb R$. **Parámetros:** $(\mu,\phi)$ con $\phi=\sigma^2$
 
-$y$: observación continua con distribución normal. **Dominio:** $y\in\mathbb{R}$
+:::paso f Fundamental y logaritmo
+? la función de **una** observación y su logaritmo.
++ Partimos de
+$$\fu{f(y\mid\mu,\phi)=\frac{1}{\sqrt{2\pi\phi}}\exp\left\{-\frac{(y-\mu)^2}{2\phi}\right\}}$$
++ Logaritmo: el producto pasa a suma y los exponentes bajan
+$$\fu{\log f=-\tfrac12\log(2\pi)-\tfrac12\log\phi-\frac{(y-\mu)^2}{2\phi}}$$
++ Dominio: $y\in\mathbb R$, $\mu\in\mathbb R$, $\phi=\sigma^2>0$. Se usa $\phi$ para derivar sin confundirse con el cuadrado
+:::
 
-**Parámetros:** $\underline{\theta}=(\mu,\phi)$ con $\phi=\sigma^2$; $\mu\in\mathbb{R}$, $\phi>0$
-
-**Dist. fundamental**
-
-$$f(y\mid\underline{\theta})=\frac{1}{\sqrt{2\pi}\,\phi^{1/2}}\exp\left\{-\frac{1}{2\phi}(y-\mu)^2\right\}$$
-
-$$\log f\propto-\frac12\log\phi-\frac{1}{2\phi}(y-\mu)^2$$
-
-**$J_{11}$**
-
-$$\frac{\partial\log f}{\partial\mu}=\frac{y-\mu}{\phi},\qquad\frac{\partial^2\log f}{\partial\mu^2}=-\frac1\phi\quad\Rightarrow\quad J_{11}=\frac1\phi$$
-
-**$J_{22}$**
-
-$$\frac{\partial\log f}{\partial\phi}=-\frac{1}{2\phi}+\frac{(y-\mu)^2}{2\phi^2},\qquad\frac{\partial^2\log f}{\partial\phi^2}=\frac{1}{2\phi^2}-\frac{(y-\mu)^2}{\phi^3}$$
-
-Como $E[(y-\mu)^2\mid\underline{\theta}]=\text{Var}(y\mid\underline{\theta})=\phi$:
-
-$$J_{22}=-\frac{1}{2\phi^2}+\frac{\phi}{\phi^3}=\frac{1}{2\phi^2}$$
+:::paso a Derivadas
+? las primeras y las segundas, incluida la cruzada.
++ Primera respecto de $\mu$ (regla de la cadena: baja el 2 y sale un $-1$)
+$$\frac{\partial\log f}{\partial\mu}=-\frac{2(y-\mu)(-1)}{2\phi}=\frac{(y-\mu)}{\phi}$$
++ Primera respecto de $\phi$ (la derivada de $1/\phi$ es $-1/\phi^2$)
+$$\frac{\partial\log f}{\partial\phi}=-\frac{1}{2\phi}+\frac{(y-\mu)^2}{2\phi^2}$$
++ Segunda respecto de $\mu$
+$$\frac{\partial^2\log f}{\partial\mu^2}=-\frac1\phi$$
++ Segunda respecto de $\phi$
+$$\frac{\partial^2\log f}{\partial\phi^2}=\frac{1}{2\phi^2}-\frac{(y-\mu)^2}{\phi^3}$$
++ Cruzada: se deriva la de $\mu$ respecto de $\phi$
+$$\frac{\partial^2\log f}{\partial\mu\,\partial\phi}=-\frac{(y-\mu)}{\phi^2}$$
+:::
 
 ### 4. Ejemplo 13: normal, priori final
 
 ![foto 4](fotos-revisados/02-261203-WA0186.jpg)
 
-**$J_{12}=J_{21}$**
+:::paso a Información: menos la esperanza
+? cada elemento de $J$. Los datos se promedian; los parámetros son constantes.
++ Esperanzas que hacen falta: $E[(y-\mu)]=0$ y $E[(y-\mu)^2]=\text{Var}={\phi}$
++ $J_{11}$: no hay $y$, la esperanza no cambia nada
+$$J_{11}=-E\left[-\tfrac1\phi\right]=\frac1\phi$$
++ $J_{22}$
+$$J_{22}=-\frac{1}{2\phi^2}+\frac{E[(y-\mu)^2]}{\phi^3}=-\frac{1}{2\phi^2}+\frac{\cancel{\phi}}{\phi^{\cancel{3}\,2}}=\frac{1}{2\phi^2}$$
++ $J_{12}=J_{21}$
+$$J_{12}=\frac{E[(y-\mu)]}{\phi^2}=0$$
+:::
 
-$$\frac{\partial^2\log f}{\partial\mu\,\partial\phi}=-\frac{y-\mu}{\phi^2}\quad\Rightarrow\quad J_{12}=\frac{1}{\phi^2}E[y-\mu\mid\underline{\theta}]=0$$
+:::paso a Matriz, determinante y priori
+? $\ap{f\propto|\det J|^{1/2}}$.
++ Armamos la matriz
+$$J=\begin{bmatrix}1/\phi&0\\0&1/(2\phi^2)\end{bmatrix}$$
++ Determinante de una diagonal: el producto
+$$\det J=\frac1\phi\cdot\frac{1}{2\phi^2}=\frac{1}{2\phi^3}$$
++ Raíz, y se tacha la constante $\sqrt{2}$
+$$\boxed{\ap{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3}}}$$
++ **Impropia:** $\int_{-\infty}^{\infty}d\mu=\infty$, no integra a una constante
+:::
 
-**Matriz de información**
-
-$$J(\underline{\theta})=\begin{bmatrix}\dfrac1\phi&0\\[4pt]0&\dfrac{1}{2\phi^2}\end{bmatrix},\qquad\det J=\frac{1}{2\phi^3}$$
-
-**Dist. a priori**
-
-$$\boxed{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3},\qquad\mu\in\mathbb{R},\;\sigma>0}$$
-
-> [!note] Asumiendo independencia (práctica 3, ejercicio 2a) el resultado es otro: $f(\mu,\sigma^2)\propto\sigma^{-2}$. Esa es la que se usa en el Caso 1 del modelo normal.
+> [!note] Asumiendo independencia sale $f(\mu,\sigma^2)\propto\sigma^{-2}$ (práctica 3, ejercicio 2a). Esa es la que se usa en el Caso 1 del modelo normal.
 
 ### 5. Práctica 3, ejercicio 3b: Gamma
 
@@ -89,37 +126,46 @@ $$\boxed{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3},\qquad\mu\in\mathbb
 
 ![foto 5](fotos-revisados/04-261203-WA0213.jpg)
 
-**Variable**
+:::paso f Fundamental y logaritmo
+? la función de **una** observación y su logaritmo.
++ Partimos de
+$$\fu{f(y\mid\alpha,\beta)=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{\alpha-1}e^{-\beta y}}$$
++ Logaritmo: el producto pasa a suma y los exponentes bajan
+$$\fu{\log f=\alpha\log\beta-\log\Gamma(\alpha)+(\alpha-1)\log y-\beta y}$$
++ Dominio: $y>0$, $\alpha>0$, $\beta>0$
+:::
 
-$y$: observación continua positiva. **Dominio:** $y>0$
+:::paso a Derivadas
+? las primeras y las segundas, incluida la cruzada.
++ Primera respecto de $\alpha$. La derivada de $\log\Gamma(\alpha)$ es, por definición, $\text{digamma}(\alpha)$
+$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)+\log y$$
++ Primera respecto de $\beta$
+$$\frac{\partial\log f}{\partial\beta}=\frac{\alpha}{\beta}-y$$
++ Segunda respecto de $\alpha$. La derivada de digamma es trigamma
+$$\frac{\partial^2\log f}{\partial\alpha^2}=-\text{trigamma}(\alpha)$$
++ Segunda respecto de $\beta$
+$$\frac{\partial^2\log f}{\partial\beta^2}=-\frac{\alpha}{\beta^2}$$
++ Cruzada: la de $\alpha$ se deriva respecto de $\beta$
+$$\frac{\partial^2\log f}{\partial\alpha\,\partial\beta}=\frac1\beta$$
+:::
 
-**Parámetros:** $\underline{\theta}=(\alpha,\beta)$; $\alpha>0$, $\beta>0$
+:::paso a Información: menos la esperanza
+? cada elemento de $J$.
++ Ninguna segunda derivada tiene $y$: la esperanza de una constante es la misma constante. Solo cambia el signo
++ Queda
+$$J_{11}=\text{trigamma}(\alpha),\qquad J_{22}=\frac{\alpha}{\beta^2},\qquad J_{12}=J_{21}=-\frac1\beta$$
+:::
 
-**Dist. fundamental**
-
-$$f(y\mid\underline{\theta})=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{\alpha-1}e^{-\beta y}$$
-
-$$\log f=\alpha\log\beta-\log\Gamma(\alpha)+(\alpha-1)\log y-\beta y$$
-
-**$J_{11}$**
-
-$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)+\log y,\qquad J_{11}=\text{trigamma}(\alpha)$$
-
-**$J_{12}=J_{21}$**
-
-$$\frac{\partial^2\log f}{\partial\alpha\,\partial\beta}=\frac1\beta,\qquad J_{12}=-\frac1\beta$$
-
-**$J_{22}$**
-
-$$\frac{\partial\log f}{\partial\beta}=\frac\alpha\beta-y,\qquad J_{22}=\frac{\alpha}{\beta^2}$$
-
-**Matriz de información**
-
-$$J(\underline{\theta})=\begin{bmatrix}\text{trigamma}(\alpha)&-1/\beta\\-1/\beta&\alpha/\beta^2\end{bmatrix}$$
-
-**Dist. a priori**
-
-$$\boxed{f(\alpha,\beta)\propto\beta^{-1}\left[\alpha\,\text{trigamma}(\alpha)-1\right]^{1/2}}$$
+:::paso a Matriz, determinante y priori
+? $\ap{f\propto|\det J|^{1/2}}$.
++ Armamos la matriz
+$$J=\begin{bmatrix}\text{trigamma}(\alpha)&-1/\beta\\-1/\beta&\alpha/\beta^2\end{bmatrix}$$
++ Determinante $2\times2$: diagonal principal menos la otra
+$$\det J=\text{trigamma}(\alpha)\frac{\alpha}{\beta^2}-\left(-\frac1\beta\right)^2=\frac{\alpha\,\text{trigamma}(\alpha)-1}{\beta^2}$$
++ Raíz. $\alpha\,\text{trigamma}(\alpha)>1$, así que existe
+$$\boxed{\ap{f(\alpha,\beta)\propto\left[\alpha\,\text{trigamma}(\alpha)-1\right]^{1/2}\beta^{-1}}}$$
++ **Impropia:** $\int_0^\infty\beta^{-1}d\beta=\infty$
+:::
 
 ### 6. Práctica 3, ejercicio 3c: Gamma inversa
 
@@ -127,33 +173,46 @@ $$\boxed{f(\alpha,\beta)\propto\beta^{-1}\left[\alpha\,\text{trigamma}(\alpha)-1
 
 ![foto 6](fotos-revisados/05-261203-WA0212.jpg)
 
-**Variable**
+:::paso f Fundamental y logaritmo
+? la función de **una** observación y su logaritmo.
++ Partimos de
+$$\fu{f(y\mid\alpha,\beta)=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{-(\alpha+1)}e^{-\beta/y}}$$
++ Logaritmo: el producto pasa a suma y los exponentes bajan
+$$\fu{\log f=\alpha\log\beta-\log\Gamma(\alpha)-(\alpha+1)\log y-\frac{\beta}{y}}$$
++ Dominio: $y>0$, $\alpha>0$, $\beta>0$
+:::
 
-$y$: observación continua positiva. **Dominio:** $y>0$
+:::paso a Derivadas
+? las primeras y las segundas, incluida la cruzada.
++ Primera respecto de $\alpha$. La derivada de $\log\Gamma(\alpha)$ es, por definición, $\text{digamma}(\alpha)$
+$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)-\log y$$
++ Primera respecto de $\beta$
+$$\frac{\partial\log f}{\partial\beta}=\frac{\alpha}{\beta}-\frac1y$$
++ Segunda respecto de $\alpha$. La derivada de digamma es trigamma
+$$\frac{\partial^2\log f}{\partial\alpha^2}=-\text{trigamma}(\alpha)$$
++ Segunda respecto de $\beta$
+$$\frac{\partial^2\log f}{\partial\beta^2}=-\frac{\alpha}{\beta^2}$$
++ Cruzada: la de $\alpha$ se deriva respecto de $\beta$
+$$\frac{\partial^2\log f}{\partial\alpha\,\partial\beta}=\frac1\beta$$
+:::
 
-**Parámetros:** $\underline{\theta}=(\alpha,\beta)$
+:::paso a Información: menos la esperanza
+? cada elemento de $J$.
++ Ninguna segunda derivada tiene $y$: la esperanza de una constante es la misma constante. Solo cambia el signo
++ Queda
+$$J_{11}=\text{trigamma}(\alpha),\qquad J_{22}=\frac{\alpha}{\beta^2},\qquad J_{12}=J_{21}=-\frac1\beta$$
+:::
 
-**Dist. fundamental**
-
-$$f(y\mid\underline{\theta})=\frac{\beta^\alpha}{\Gamma(\alpha)}y^{-(\alpha+1)}e^{-\beta/y}$$
-
-$$\log f=\alpha\log\beta-\log\Gamma(\alpha)-(\alpha+1)\log y-\frac\beta y$$
-
-**$J_{11}$**
-
-$$\frac{\partial\log f}{\partial\alpha}=\log\beta-\text{digamma}(\alpha)-\log y,\qquad J_{11}=\text{trigamma}(\alpha)$$
-
-**$J_{12}=J_{21}$**
-
-$$\frac{\partial^2\log f}{\partial\alpha\,\partial\beta}=\frac1\beta,\qquad J_{12}=-\frac1\beta$$
-
-**$J_{22}$**
-
-$$\frac{\partial\log f}{\partial\beta}=\frac\alpha\beta-\frac1y,\qquad J_{22}=\frac{\alpha}{\beta^2}$$
-
-**Dist. a priori:** la misma que en la Gamma.
-
-$$\boxed{f(\alpha,\beta)\propto\beta^{-1}\left[\alpha\,\text{trigamma}(\alpha)-1\right]^{1/2}}$$
+:::paso a Matriz, determinante y priori
+? $\ap{f\propto|\det J|^{1/2}}$.
++ Armamos la matriz
+$$J=\begin{bmatrix}\text{trigamma}(\alpha)&-1/\beta\\-1/\beta&\alpha/\beta^2\end{bmatrix}$$
++ Determinante $2\times2$: diagonal principal menos la otra
+$$\det J=\text{trigamma}(\alpha)\frac{\alpha}{\beta^2}-\left(-\frac1\beta\right)^2=\frac{\alpha\,\text{trigamma}(\alpha)-1}{\beta^2}$$
++ Raíz. $\alpha\,\text{trigamma}(\alpha)>1$, así que existe
+$$\boxed{\ap{f(\alpha,\beta)\propto\left[\alpha\,\text{trigamma}(\alpha)-1\right]^{1/2}\beta^{-1}}}$$
++ **Impropia:** $\int_0^\infty\beta^{-1}d\beta=\infty$
+:::
 
 ### 7. Práctica 3, ejercicio 3d: Lognormal
 
@@ -161,61 +220,100 @@ $$\boxed{f(\alpha,\beta)\propto\beta^{-1}\left[\alpha\,\text{trigamma}(\alpha)-1
 
 ![foto 7](fotos-revisados/07-261203-WA0216.jpg)
 
-**Variable**
+:::paso f Fundamental y logaritmo
+? la función de **una** observación y su logaritmo.
++ Partimos de
+$$\fu{f(y\mid\mu,\phi)=\frac{1}{y\sqrt{2\pi\phi}}\exp\left\{-\frac{(\log y-\mu)^2}{2\phi}\right\}}$$
++ Para las esperanzas usamos $w=\log y-\mu$. Se despeja $y=e^{w+\mu}$; el jacobiano es $e^{w+\mu}=y$ y se cancela con $\tfrac1y$
+$$\fu{f(w\mid\phi)=\frac{1}{\sqrt{2\pi\phi}}e^{-w^2/(2\phi)}}\;\Rightarrow\;w\sim\mathcal N(0,\phi)$$
++ Logaritmo: el producto pasa a suma y los exponentes bajan
+$$\fu{\log f=-\tfrac12\log(2\pi)-\log y-\tfrac12\log\phi-\frac{(\log y-\mu)^2}{2\phi}}$$
++ Dominio: $y>0$ y $\mu\in\mathbb R$, $\phi=\sigma^2>0$
+:::
 
-$y$: observación positiva cuyo logaritmo es normal. **Dominio:** $y>0$
+:::paso a Derivadas
+? las primeras y las segundas, incluida la cruzada.
++ Primera respecto de $\mu$ (regla de la cadena: baja el 2 y sale un $-1$)
+$$\frac{\partial\log f}{\partial\mu}=-\frac{2(\log y-\mu)(-1)}{2\phi}=\frac{(\log y-\mu)}{\phi}$$
++ Primera respecto de $\phi$ (la derivada de $1/\phi$ es $-1/\phi^2$)
+$$\frac{\partial\log f}{\partial\phi}=-\frac{1}{2\phi}+\frac{(\log y-\mu)^2}{2\phi^2}$$
++ Segunda respecto de $\mu$
+$$\frac{\partial^2\log f}{\partial\mu^2}=-\frac1\phi$$
++ Segunda respecto de $\phi$
+$$\frac{\partial^2\log f}{\partial\phi^2}=\frac{1}{2\phi^2}-\frac{(\log y-\mu)^2}{\phi^3}$$
++ Cruzada: se deriva la de $\mu$ respecto de $\phi$
+$$\frac{\partial^2\log f}{\partial\mu\,\partial\phi}=-\frac{(\log y-\mu)}{\phi^2}$$
+:::
 
-**Parámetros:** $\underline{\theta}=(\mu,\phi)$ con $\phi=\sigma^2$
+:::paso a Información: menos la esperanza
+? cada elemento de $J$. Los datos se promedian; los parámetros son constantes.
++ Esperanzas que hacen falta: $E[w]=0$ y $E[w^2]=\text{Var}={\phi}$
++ $J_{11}$: no hay $y$, la esperanza no cambia nada
+$$J_{11}=-E\left[-\tfrac1\phi\right]=\frac1\phi$$
++ $J_{22}$
+$$J_{22}=-\frac{1}{2\phi^2}+\frac{E[w^2]}{\phi^3}=-\frac{1}{2\phi^2}+\frac{\cancel{\phi}}{\phi^{\cancel{3}\,2}}=\frac{1}{2\phi^2}$$
++ $J_{12}=J_{21}$
+$$J_{12}=\frac{E[w]}{\phi^2}=0$$
+:::
 
-**Dist. fundamental**
-
-$$f(y\mid\underline{\theta})=\frac{1}{\sqrt{2\pi\phi}}\,\frac1y\exp\left\{-\frac{(\log y-\mu)^2}{2\phi}\right\}$$
-
-**Cambio de variable** $w=\log y-\mu$: 1) se despeja $y=e^{w+\mu}$; 2) el jacobiano es $e^{w+\mu}$; 3) la densidad queda
-
-$$f(w\mid\underline{\theta})=\frac{1}{\sqrt{2\pi\phi}}\exp\left\{-\frac{w^2}{2\phi}\right\}\quad\Rightarrow\quad w\mid\underline{\theta}\sim N(0,\phi),\;\;E[w]=0,\;E[w^2]=\phi$$
-
-**Elementos de la matriz**
-
-$$J_{11}=\frac1\phi,\qquad J_{12}=\frac{1}{\phi^2}E[w]=0,\qquad J_{22}=-\frac{1}{2\phi^2}+\frac{E[w^2]}{\phi^3}=\frac{1}{2\phi^2}$$
-
-**Dist. a priori**
-
-$$\boxed{f(\mu,\sigma^2)\propto\sigma^{-3}}$$
+:::paso a Matriz, determinante y priori
+? $\ap{f\propto|\det J|^{1/2}}$.
++ Armamos la matriz
+$$J=\begin{bmatrix}1/\phi&0\\0&1/(2\phi^2)\end{bmatrix}$$
++ Determinante de una diagonal: el producto
+$$\det J=\frac1\phi\cdot\frac{1}{2\phi^2}=\frac{1}{2\phi^3}$$
++ Raíz, y se tacha la constante $\sqrt{2}$
+$$\boxed{\ap{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3}}}$$
++ **Impropia:** $\int_{-\infty}^{\infty}d\mu=\infty$, no integra a una constante
+:::
 
 ### 8. Ejercicio con dos parámetros m y φ
 
 ![foto 8](fotos-revisados/08-261203-WA0261.jpg)
 
-**Variable**
+> [!note] El enunciado no sale en la foto. Por las derivadas es una distribución Nakagami; la densidad se reconstruyó en la revisión.
 
-$y$: observación continua positiva. **Dominio:** $y>0$
+:::paso f Fundamental y logaritmo
+? la función de **una** observación y su logaritmo.
++ Partimos de
+$$\fu{f(y\mid m,\varphi)=\frac{2m^m}{\Gamma(m)\,\varphi^m}y^{2m-1}e^{-my^2/\varphi}}$$
++ Logaritmo: el producto pasa a suma y los exponentes bajan
+$$\fu{\log f=\log2+m\log m-\log\Gamma(m)-m\log\varphi+(2m-1)\log y-\frac{my^2}{\varphi}}$$
++ Dominio: $y>0$, $m>0$, $\varphi>0$
+:::
 
-**Parámetros:** $\underline{\theta}=(m,\varphi)$
+:::paso a Derivadas
+? las primeras y las segundas.
++ Primera respecto de $m$ ($m\log m$ es un producto)
+$$\frac{\partial\log f}{\partial m}=\log m+1-\text{digamma}(m)-\log\varphi+2\log y-\frac{y^2}{\varphi}$$
++ Primera respecto de $\varphi$
+$$\frac{\partial\log f}{\partial\varphi}=-\frac m\varphi+\frac{my^2}{\varphi^2}$$
++ Segundas
+$$\frac{\partial^2\log f}{\partial m^2}=\frac1m-\text{trigamma}(m),\qquad\frac{\partial^2\log f}{\partial\varphi^2}=\frac{m}{\varphi^2}-\frac{2my^2}{\varphi^3}$$
++ Cruzada
+$$\frac{\partial^2\log f}{\partial m\,\partial\varphi}=-\frac1\varphi+\frac{y^2}{\varphi^2}$$
+:::
 
-> [!note] El enunciado no sale en la foto. Por las derivadas es una distribución Nakagami; la densidad de abajo se reconstruyó en la revisión.
+:::paso a Información: menos la esperanza
+? cada elemento de $J$. Hace falta $E[y^2]$.
++ Con $w=my^2/\varphi$: $w\sim\mathcal G(m,1)$, así que $E[w]=m$ y por lo tanto
+$$E[y^2]=\varphi$$
++ $J_{11}$ no tiene $y$
+$$J_{11}=\text{trigamma}(m)-\frac1m$$
++ $J_{22}$
+$$J_{22}=-\frac{m}{\varphi^2}+\frac{2m\,E[y^2]}{\varphi^3}=\frac{m}{\varphi^2}$$
++ $J_{12}$
+$$J_{12}=\frac1\varphi-\frac{E[y^2]}{\varphi^2}=0$$
+:::
 
-**Dist. fundamental**
-
-$$f(y\mid\underline{\theta})=\frac{2m^m}{\Gamma(m)\,\varphi^m}\,y^{2m-1}\exp\left\{-\frac{my^2}{\varphi}\right\}$$
-
-**$J_{11}$**
-
-$$\frac{\partial\log f}{\partial m}=\log m+1-\text{digamma}(m)-\log\varphi+2\log y-\frac{y^2}{\varphi},\qquad J_{11}=\text{trigamma}(m)-\frac1m$$
-
-**$J_{22}$.** Con $w=my^2/\varphi$ se tiene $w\mid\underline{\theta}\sim\text{Gamma}(m,1)$, así que $E[w]=m$:
-
-$$J_{22}=-\frac{m}{\varphi^2}+\frac{2}{\varphi^2}E[w]=\frac{m}{\varphi^2}$$
-
-**$J_{12}=J_{21}$**
-
-$$J_{12}=\frac1\varphi-\frac{1}{m\varphi}E[w]=0$$
-
-**Dist. a priori**
-
-$$\boxed{f(m,\varphi)\propto\varphi^{-1}\left[m\,\text{trigamma}(m)-1\right]^{1/2}}$$
-
-> [!note] La transcripción automática terminaba con exponente $-1/2$ en el corchete. Al recalcular el determinante el exponente es $+1/2$.
+:::paso a Determinante y priori
+? $\ap{f\propto|\det J|^{1/2}}$.
++ Matriz diagonal
+$$\det J=\left(\text{trigamma}(m)-\frac1m\right)\frac{m}{\varphi^2}=\frac{m\,\text{trigamma}(m)-1}{\varphi^2}$$
++ Queda
+$$\boxed{\ap{f(m,\varphi)\propto\left[m\,\text{trigamma}(m)-1\right]^{1/2}\varphi^{-1}}}$$
++ **Impropia:** $\int_0^\infty\varphi^{-1}d\varphi=\infty$
+:::
 
 ## Normal, caso 1: priori no informativa
 
@@ -562,31 +660,50 @@ $$\boxed{\po{\theta_1\mid\y\sim\mathcal{BE}(\alpha_1^*,\;\alpha_0^*-\alpha_1^*)}
 
 ![foto 21](fotos-revisados/18-261203-WA0187.jpg)
 
-**Variable:** $\underline{y}=(y_1,y_2,y_3)$, conteos en tres categorías.
+**Variable:** $\underline y=(y_1,y_2,y_3)$, conteos en tres categorías, $\sum y_i=n$. **Parámetros:** $\pi_i\ge0$, $\sum\pi_i=1$
 
-**Dominio:** $0\le y_i\le n$, $y_1+y_2+y_3=n$. **Parámetros:** $0\le\pi_i\le1$, $\pi_1+\pi_2+\pi_3=1$
+:::paso f Fundamental y logaritmo
+? la función de **una** observación y su logaritmo.
++ Partimos de
+$$\fu{f(\underline y\mid\underline\pi)=\frac{n!}{y_1!y_2!y_3!}\pi_1^{y_1}\pi_2^{y_2}\pi_3^{y_3}}$$
++ Logaritmo: el producto pasa a suma y los exponentes bajan
+$$\fu{\log f=\text{cte}+y_1\log\pi_1+y_2\log\pi_2+y_3\log\pi_3}$$
++ Se derivará como en la pizarra, tratando cada $\pi_i$ por separado
+:::
 
-**Dist. fundamental:** $\underline{y}\mid\underline{\pi}\sim M(n,\underline{\pi})$
-
-$$f(\underline{y}\mid\underline{\pi})=\frac{n!}{y_1!\,y_2!\,y_3!}\pi_1^{y_1}\pi_2^{y_2}\pi_3^{y_3}$$
-
-$$\log f\propto y_1\log\pi_1+y_2\log\pi_2+y_3\log\pi_3$$
-
-Cada $y_i\mid\underline{\pi}\sim\text{Binomial}(n,\pi_i)$, así que $E[y_i]=n\pi_i$:
-
-$$J_{ii}=\frac{E[y_i\mid\underline{\pi}]}{\pi_i^2}=\frac{n}{\pi_i},\qquad J_{ij}=0$$
+:::paso a Derivadas e información
+? los elementos de $J$.
++ Primera y segunda derivada
+$$\frac{\partial\log f}{\partial\pi_i}=\frac{y_i}{\pi_i},\qquad\frac{\partial^2\log f}{\partial\pi_i^2}=-\frac{y_i}{\pi_i^2}$$
++ Las cruzadas no tienen nada que derivar
+$$\frac{\partial^2\log f}{\partial\pi_i\,\partial\pi_j}=0$$
++ Cada $y_i$ es binomial: $E[y_i]=n\pi_i$
+$$J_{ii}=\frac{E[y_i]}{\pi_i^2}=\frac{n}{\pi_i},\qquad J_{ij}=0$$
+:::
 
 ### 22. Ejemplo 14: priori final
 
 ![foto 22](fotos-revisados/19-261203-WA0190.jpg)
 
-$$J(\underline{\pi})=\begin{bmatrix}n/\pi_1&0&0\\0&n/\pi_2&0\\0&0&n/\pi_3\end{bmatrix},\qquad\det J=\frac{n^3}{\pi_1\pi_2\pi_3}$$
+:::paso a Matriz, determinante y priori
+? $\ap{f\propto|\det J|^{1/2}}$.
++ Matriz diagonal
+$$J=\begin{bmatrix}n/\pi_1&0&0\\0&n/\pi_2&0\\0&0&n/\pi_3\end{bmatrix},\qquad\det J=\frac{n^3}{\pi_1\pi_2\pi_3}$$
++ Raíz, sin constantes. Queda
+$$\boxed{\ap{f(\underline\pi)\propto\pi_1^{-1/2}\pi_2^{-1/2}\pi_3^{-1/2}}}$$
++ Es una $D\left(\tfrac12,\tfrac12,\tfrac12\right)$: **propia**
+:::
 
-**Dist. a priori**
-
-$$\boxed{f(\underline{\pi})\propto\pi_1^{-1/2}\,\pi_2^{-1/2}\,\pi_3^{-1/2}}$$
-
-Es una $D\left(\tfrac12,\tfrac12,\tfrac12\right)$.
+:::paso a Comprobación: con la restricción
+? las tres proporciones suman 1, así que solo hay **dos** libres.
++ Con $\pi_3=1-\pi_1-\pi_2$
+$$\log f=\text{cte}+y_1\log\pi_1+y_2\log\pi_2+y_3\log(1-\pi_1-\pi_2)$$
++ Segundas derivadas y menos la esperanza
+$$J_{11}=\frac{n}{\pi_1}+\frac{n}{\pi_3},\qquad J_{22}=\frac{n}{\pi_2}+\frac{n}{\pi_3},\qquad J_{12}=\frac{n}{\pi_3}$$
++ Determinante $2\times2$, usando $\pi_1+\pi_2+\pi_3=1$
+$$\det J=n^2\left[\frac{1}{\pi_1\pi_2}+\frac{1}{\pi_1\pi_3}+\frac{1}{\pi_2\pi_3}\right]=\frac{n^2}{\pi_1\pi_2\pi_3}$$
++ Cambia la potencia de $n$, que es constante: **la priori es la misma**
+:::
 
 ### 23. Ejemplo 17: intención de voto
 

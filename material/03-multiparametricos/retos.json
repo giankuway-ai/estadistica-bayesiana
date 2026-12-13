@@ -35,6 +35,38 @@
  ],
  "Pregunta 2:": [
   [
+   "f",
+   "Fundamental",
+   "Para empezar la normal, ¿qué se escribe?",
+   "$\\log f(y\\mid\\mu,\\phi)=\\text{cte}-\\tfrac12\\log\\phi-\\frac{(y-\\mu)^2}{2\\phi}$",
+   [
+    [
+     "$\\log L$ de toda la muestra",
+     "Jeffreys usa la fundamental de una observación."
+    ],
+    [
+     "La priori conjugada",
+     "Jeffreys sale solo del modelo."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Esperanza",
+   "¿Cuánto vale $E[(y-\\mu)^2]$?",
+   "$\\sigma^2$",
+   [
+    [
+     "$0$",
+     "Cero es E[y−μ]."
+    ],
+    [
+     "$\\mu^2$",
+     "Es la definición de varianza."
+    ]
+   ]
+  ],
+  [
    "a",
    "Normal",
    "Con independencia, ¿cuál es la priori de $(\\mu,\\sigma^2)$?",
@@ -102,6 +134,38 @@
   ],
   [
    "a",
+   "Derivada",
+   "En la normal, ¿cuánto vale $\\partial^2\\log f/\\partial\\phi^2$?",
+   "$\\frac{1}{2\\phi^2}-\\frac{(y-\\mu)^2}{\\phi^3}$",
+   [
+    [
+     "$-\\frac{1}{2\\phi^2}+\\frac{(y-\\mu)^2}{\\phi^3}$",
+     "Ese es J antes de tomar esperanza, con el signo cambiado."
+    ],
+    [
+     "$-\\frac1\\phi$",
+     "Esa es la segunda derivada en μ."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Cruzada",
+   "¿Por qué $J_{12}=0$ en la normal?",
+   "Porque $E[y-\\mu]=0$",
+   [
+    [
+     "Porque la derivada cruzada es cero",
+     "La derivada no es cero; su esperanza sí."
+    ],
+    [
+     "Porque μ y σ² son independientes a priori",
+     "J sale del modelo, no de la priori."
+    ]
+   ]
+  ],
+  [
+   "a",
    "Normal",
    "¿Matriz de información de la normal?",
    "$\\text{diag}\\left(\\tfrac{1}{\\sigma^2},\\ \\tfrac{1}{2\\sigma^4}\\right)$",
@@ -129,6 +193,22 @@
     [
      "$\\dfrac{\\alpha\\,\\text{trigamma}(\\alpha)+1}{\\beta^2}$",
      "Las cruzadas se restan."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "¿Propia?",
+   "¿$\\sigma^{-3}$ es una priori propia?",
+   "No: la integral en μ diverge",
+   [
+    [
+     "Sí, porque decrece",
+     "Hay que integrar en todo el dominio."
+    ],
+    [
+     "Sí, es una gamma inversa",
+     "Falta que integre en μ."
     ]
    ]
   ]
@@ -814,6 +894,22 @@
   ]
  ],
  "Pregunta 16:": [
+  [
+   "f",
+   "Logaritmo",
+   "Con $y_i$ independientes, ¿qué es $\\log f(\\underline y\\mid\\underline\\theta)$?",
+   "$\\sum_i\\log f(y_i\\mid\\theta_i)$",
+   [
+    [
+     "$\\prod_i\\log f(y_i\\mid\\theta_i)$",
+     "El logaritmo convierte el producto en suma."
+    ],
+    [
+     "$\\log\\sum_i f(y_i\\mid\\theta_i)$",
+     "Primero es el producto de las f."
+    ]
+   ]
+  ],
   [
    "a",
    "Cruzadas",

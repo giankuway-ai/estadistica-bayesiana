@@ -152,3 +152,15 @@ ax[1].axvline(0, color=GRIS, lw=1)
 ax[1].xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(6))
 ax[1].set_title('La ventaja de A sobre B', loc='left', fontsize=11)
 guarda(fig, 'voto', ax)
+
+# curvatura de log f respecto de mu: informacion J = 1/phi
+x = np.linspace(-4, 4, 400)
+fig, ax = figura(); a = ax[0]
+for phi, c, ls in ((1, F, '-'), (9, A, '--')):
+    a.plot(x, -x**2/(2*phi), color=c, ls=ls, label=rf'$\sigma^2={phi}$: $J=1/{phi}$')
+a.set_xlabel(r'$\mu - y$'); a.set_yticks([])
+a.set_title(r'$\log f(y\mid\mu)$, sin la constante', loc='left', fontsize=11)
+a.legend(loc='upper center', bbox_to_anchor=(0.5, -0.3), fontsize=10.5)
+fig.tight_layout()
+fig.savefig(f'{D}/curvatura.svg', metadata={'Date': None})
+plt.close(fig)

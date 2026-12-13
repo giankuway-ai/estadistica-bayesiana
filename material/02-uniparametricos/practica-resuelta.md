@@ -743,7 +743,6 @@ $$\boxed{\pr{\Pr(-0.01<\tilde y<0.01\mid\y)}=0.2927461}$$
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
-Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 ```r
  # código del profesor (Ejemplo 8)
  # Pregunta 1: Distribucion posterior
@@ -775,6 +774,7 @@ pst(q = , mu = , sigma = , nu = )
 > - La media es conocida: se desconoce la varianza.
 > - La conjugada es la chi-cuadrado inversa escalada.
 > - Calcula la suma de cuadrados respecto de la media **conocida**, no de la muestral.
+> - Al final reconoce la forma $\left[1+\frac{1}{\nu}\left(\frac{x-\mu}{\sigma}\right)^2\right]^{-(\nu+1)/2}$: es una t de Student con $\nu$ grados de libertad, centro $\mu$ y escala $\sigma^2$.
 
 **Solución**
 
@@ -883,7 +883,6 @@ $$\boxed{\pr{\Pr(\tilde y>2.5\mid\y)}=0.3007357}$$
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
-Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 ```r
  # código del profesor (Ejemplo 8)
  # Pregunta 1: Distribucion posterior
@@ -915,6 +914,7 @@ pst(q = , mu = , sigma = , nu = )
 > - La media es conocida: se desconoce la varianza.
 > - La conjugada es la chi-cuadrado inversa escalada.
 > - Calcula la suma de cuadrados respecto de la media **conocida**, no de la muestral.
+> - Al final reconoce la forma $\left[1+\frac{1}{\nu}\left(\frac{x-\mu}{\sigma}\right)^2\right]^{-(\nu+1)/2}$: es una t de Student con $\nu$ grados de libertad, centro $\mu$ y escala $\sigma^2$.
 
 **Solución**
 
@@ -1975,7 +1975,6 @@ $$\boxed{\pr{\bar{\tilde y}\mid\y\sim\mathcal N\left(\mu_n,\;\tau_n^2+\frac{\sig
 :::dist
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
-Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 :::
 
 > **💡 Pistas**
@@ -1983,6 +1982,7 @@ Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 > - La posterior es chi-cuadrado inversa.
 > - Dentro de la integral queda otra chi-cuadrado inversa.
 > - Para la suma cambian la media y la varianza de la fundamental.
+> - Al final reconoce la forma $\left[1+\frac{1}{\nu}\left(\frac{x-\mu}{\sigma}\right)^2\right]^{-(\nu+1)/2}$: es una t de Student con $\nu$ grados de libertad, centro $\mu$ y escala $\sigma^2$.
 
 **Solución**
 

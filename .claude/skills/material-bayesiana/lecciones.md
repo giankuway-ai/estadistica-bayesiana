@@ -23,3 +23,5 @@
 - La práctica de haplotipos se resuelve con los 3591 portadores, no con los 29474 genotipados; la priori de la pizarra es inconsistente.
 - La hoja escribe GI para la precisión en la pregunta 14: es Gamma.
 - La marginal Dirichlet y la predictiva con priori conjugada no están en las diapositivas: se deducen.
+- Jeffreys multiparamétrica se pide desarrollada: fundamental, log, cada primera y segunda derivada (también la cruzada), la esperanza que se usa, J, determinante abierto, raíz y si es propia. Nunca saltar de la primera derivada a J.
+- En la multinomial la pizarra usa J de 3×3; con la restricción es 2×2 y da la misma priori: mostrar las dos.
