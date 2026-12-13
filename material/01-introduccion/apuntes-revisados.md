@@ -94,41 +94,51 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $y\in\{0,1\}$. **Parámetro:** $\theta$, probabilidad de éxito, $0\le\theta\le1$
 
-**Dist. muestral**
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\theta)=\theta^{y}(1-\theta)^{1-y}},\qquad y=0,1$$
+:::
 
-$$y\mid\theta\sim\text{Bernoulli}(\theta),\qquad f(y\mid\theta)=\theta^{y}(1-\theta)^{1-y},\quad y=0,1$$
+:::paso v Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\theta^{y_1}(1-\theta)^{1-y_1}}\cdot\fu{\theta^{y_2}(1-\theta)^{1-y_2}}\cdots\fu{\theta^{y_n}(1-\theta)^{1-y_n}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\theta^{y_1+y_2+\dots+y_n}(1-\theta)^{(1-y_1)+(1-y_2)+\dots+(1-y_n)}$$
++ Tachamos: **nada**, todos los términos dependen del parámetro
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)=\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}}$$
+:::
 
-**F.V.** (función de verosimilitud), con $\underline{y}=(y_1,y_2,\dots,y_n)$
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la Beta completa
+$$\ap{f(\theta)=\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}\,\theta^{\alpha-1}(1-\theta)^{\beta-1}}\qquad 0\le\theta\le1$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}}\;\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{\alpha-1}(1-\theta)^{\beta-1}}}$$
+:::
 
-Como las observaciones son independientes, es el producto de las $n$ distribuciones:
-
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n f(y_i\mid\theta)$$
-
-$$L(\theta\mid\underline{y})=\theta^{y_1}(1-\theta)^{1-y_1}\cdot\theta^{y_2}(1-\theta)^{1-y_2}\cdots\theta^{y_n}(1-\theta)^{1-y_n}$$
-
-Se juntan las bases iguales, sumando exponentes:
-
-$$L(\theta\mid\underline{y})=\theta^{y_1+y_2+\dots+y_n}\,(1-\theta)^{(1-y_1)+(1-y_2)+\dots+(1-y_n)}$$
-
-$$L(\theta\mid\underline{y})=\theta^{\sum_{i=1}^n y_i}\,(1-\theta)^{n-\sum_{i=1}^n y_i}$$
-
-**Dist. a priori:** $\theta\sim\text{Beta}(\alpha,\beta)$
-
-$$f(\theta)=\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}\,\theta^{\alpha-1}(1-\theta)^{\beta-1}\propto\theta^{\alpha-1}(1-\theta)^{\beta-1},\qquad 0\le\theta\le1$$
-
-La fracción de gammas es la constante; lo demás es el núcleo (*kernel*).
-
-**Dist. posterior**
-
-$$f(\theta\mid\underline{y})\propto L(\theta\mid\underline{y})\,f(\theta)$$
-
-$$f(\theta\mid\underline{y})\propto\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}\cdot\theta^{\alpha-1}(1-\theta)^{\beta-1}$$
-
-$$f(\theta\mid\underline{y})\propto\theta^{\left(\alpha+\sum y_i\right)-1}\,(1-\theta)^{\left(\beta+n-\sum y_i\right)-1}$$
-
-Es el núcleo de una Beta: basta leer los parámetros en los exponentes.
-
-$$\boxed{\theta\mid\underline{y}\sim\text{Beta}\left(\alpha_n=\alpha+\sum y_i,\;\;\beta_n=\beta+n-\sum y_i\right)}$$
+:::paso p Paso 4. Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}\cdot\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{\ve{\sum y_i}+\ap{\alpha}-1}(1-\theta)^{\ve{n-\sum y_i}+\ap{\beta}-1}$$
+$$\po{f(\theta\mid\y)}\propto \theta^{(\ap{\alpha}+\ve{\sum y_i})-1}(1-\theta)^{(\ap{\beta}+\ve{n-\sum y_i})-1}$$
++ Queda: es el núcleo de una Beta: se leen los parámetros en los exponentes
+$$\boxed{\po{\theta\mid\y\sim \mathcal{BE}(\alpha_n=\ap{\alpha}+\ve{\textstyle\sum y_i},\;\beta_n=\ap{\beta}+\ve{n-\textstyle\sum y_i})}}$$
+$$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\,\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}$$
+:::
 
 ### 6. Ejemplo 3: Poisson con priori Gamma
 
@@ -148,37 +158,52 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $y\in\{0,1,2,\dots\}$. **Parámetro:** $\lambda$, número medio de eventos, $\lambda>0$
 
-**Dist. muestral**
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\lambda)=\frac{e^{-\lambda}\lambda^{y}}{y!}},\qquad y=0,1,2,\dots$$
+:::
 
-$$y\mid\lambda\sim\text{Poisson}(\lambda),\qquad f(y\mid\lambda)=\frac{e^{-\lambda}\lambda^{y}}{y!},\quad y=0,1,2,\dots$$
+:::paso v Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\lambda$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\lambda\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \lambda)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\lambda\mid\y)}=\fu{\frac{e^{-\lambda}\lambda^{y_1}}{y_1!}}\cdot\fu{\frac{e^{-\lambda}\lambda^{y_2}}{y_2!}}\cdots\fu{\frac{e^{-\lambda}\lambda^{y_n}}{y_n!}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\lambda\mid\y)}=\frac{e^{-n\lambda}\lambda^{\sum y_i}}{\prod y_i!}$$
++ Tachamos lo que **no depende de** $\lambda$ (el producto de factoriales), y el = pasa a ∝
+$$\ve{L(\lambda\mid\y)}=\frac{\ve{e^{-n\lambda}\lambda^{\sum y_i}}}{\cancel{\prod y_i!}}$$
++ Queda
+$$\boxed{\ve{L(\lambda\mid\y)\propto e^{-n\lambda}\lambda^{\sum y_i}}}$$
+:::
 
-**F.V.**, con $\underline{y}=(y_1,y_2,\dots,y_n)$
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\lambda$ antes de ver los datos. Solo importa la parte que tiene $\lambda$.
++ Partimos de la Gamma completa
+$$\ap{f(\lambda)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\lambda^{\alpha-1}e^{-\beta\lambda}}\qquad \lambda>0$$
++ Tachamos la constante: **no depende de** $\lambda$
+$$\ap{f(\lambda)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\lambda^{\alpha-1}e^{-\beta\lambda}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\lambda)\propto \lambda^{\alpha-1}e^{-\beta\lambda}}}$$
+:::
 
-$$L(\lambda\mid\underline{y})=\prod_{i=1}^n f(y_i\mid\lambda)=\frac{e^{-\lambda}\lambda^{y_1}}{y_1!}\cdot\frac{e^{-\lambda}\lambda^{y_2}}{y_2!}\cdots\frac{e^{-\lambda}\lambda^{y_n}}{y_n!}$$
-
-Se multiplican las $n$ exponenciales y se suman los exponentes de $\lambda$:
-
-$$L(\lambda\mid\underline{y})=\frac{e^{-n\lambda}\,\lambda^{\sum y_i}}{\prod y_i!}$$
-
-Los factoriales no dependen de $\lambda$, así que pasan a la constante:
-
-$$L(\lambda\mid\underline{y})\propto e^{-n\lambda}\,\lambda^{\sum y_i}$$
-
-**Dist. a priori:** $\lambda\sim\text{Gamma}(\alpha,\beta)$
-
-$$f(\lambda)=\frac{\beta^{\alpha}}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\beta\lambda}\propto\lambda^{\alpha-1}e^{-\beta\lambda}$$
-
-**Dist. posterior**
-
-$$f(\lambda\mid\underline{y})\propto L(\lambda\mid\underline{y})\,f(\lambda)$$
-
-$$f(\lambda\mid\underline{y})\propto e^{-n\lambda}\lambda^{\sum y_i}\cdot\lambda^{\alpha-1}e^{-\beta\lambda}$$
-
-$$f(\lambda\mid\underline{y})\propto\lambda^{\left(\alpha+\sum y_i\right)-1}\,e^{-(\beta+n)\lambda}$$
-
-Es el núcleo de una Gamma.
-
-$$\boxed{\lambda\mid\underline{y}\sim\text{Gamma}\left(\alpha_n=\alpha+\sum y_i,\;\;\beta_n=\beta+n\right)}$$
+:::paso p Paso 4. Dist. posterior
+? $\po{f(\lambda\mid\y)}$, que todavía no conocemos: lo que se sabe de $\lambda$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\lambda\mid\y)}=\frac{\ve{L(\lambda\mid\y)}\;\ap{f(\lambda)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\lambda$
+$$\po{f(\lambda\mid\y)}=\frac{\ve{L(\lambda\mid\y)}\;\ap{f(\lambda)}}{\cancel{f(\y)}}$$
+$$\po{f(\lambda\mid\y)}\propto\ve{L(\lambda\mid\y)}\cdot\ap{f(\lambda)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\lambda\mid\y)}\propto\ve{e^{-n\lambda}\lambda^{\sum y_i}}\cdot\ap{\lambda^{\alpha-1}e^{-\beta\lambda}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\lambda\mid\y)}\propto \lambda^{\ve{\sum y_i}+\ap{\alpha}-1}\,e^{-\ve{n}\lambda-\ap{\beta}\lambda}$$
+$$\po{f(\lambda\mid\y)}\propto \lambda^{(\ap{\alpha}+\ve{\sum y_i})-1}\,e^{-(\ap{\beta}+\ve{n})\lambda}$$
++ Queda: es el núcleo de una Gamma
+$$\boxed{\po{\lambda\mid\y\sim \mathcal G(\alpha_n=\ap{\alpha}+\ve{\textstyle\sum y_i},\;\beta_n=\ap{\beta}+\ve{n})}}$$
+$$\po{f(\lambda\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\lambda^{\alpha_n-1}e^{-\beta_n \lambda}}$$
+:::
 
 ## Distribución predictiva posterior
 
@@ -208,17 +233,40 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $\tilde y\in\{0,1\}$
 
-**Escenario: una observación nueva** ($\tilde y=\tilde y_i$).
+:::paso f Paso 1. Dist. fundamental de lo nuevo
+? cómo se genera el ensayo **nuevo**. Escenario: una observación.
++ Partimos de
+$$\fu{f(\tilde y\mid\theta)=\theta^{\tilde y}(1-\theta)^{1-\tilde y}},\qquad\tilde y=0,1$$
+:::
 
-**Dist. muestral** del nuevo ensayo: $\tilde y\mid\theta\sim\text{Bernoulli}(\theta)$
+:::paso p Paso 2. Dist. posterior
+? reutilizar lo que salió en el ejemplo 2.
++ Partimos de la posterior completa
+$$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\,\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}$$
+:::
 
-**Dist. posterior** (ejemplo 2): $\theta\mid\underline{y}\sim\text{Beta}(\alpha_n,\beta_n)$
+:::paso r Paso 3. Dist. predictiva posterior
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^1\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^1\fu{\theta^{\tilde y}(1-\theta)^{1-\tilde y}}\cdot\po{\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\,\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}\,d\theta$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\po{\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}}\int_{0}^1\fu{\theta^{\tilde y}(1-\theta)^{1-\tilde y}}\,\po{\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}\,d\theta$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\po{\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}}\int_{0}^1\theta^{(\alpha_n+\tilde y)-1}(1-\theta)^{(\beta_n+1-\tilde y)-1}\,d\theta$$
++ La integral: quedó la forma de una Beta con $a=\alpha_n+\tilde y$ y $b=\beta_n+1-\tilde y$, y se sabe que
+$$\int_0^1\theta^{a-1}(1-\theta)^{b-1}d\theta=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$$
+$$\pr{f(\tilde y\mid\y)}=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\cdot\frac{\Gamma(\alpha_n+\tilde y)\,\Gamma(\beta_n+1-\tilde y)}{\Gamma(\alpha_n+\beta_n+1)}$$
++ Evaluamos en $\tilde y=1$ usando $\Gamma(a+1)=a\,\Gamma(a)$
+$$\pr{f(1\mid\y)}=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\cdot\frac{\alpha_n\Gamma(\alpha_n)\,\Gamma(\beta_n)}{(\alpha_n+\beta_n)\Gamma(\alpha_n+\beta_n)}$$
++ Tachamos las gammas que están arriba y abajo
+$$\pr{f(1\mid\y)}=\frac{\cancel{\Gamma(\alpha_n+\beta_n)}}{\cancel{\Gamma(\alpha_n)}\,\cancel{\Gamma(\beta_n)}}\cdot\frac{\alpha_n\cancel{\Gamma(\alpha_n)}\,\cancel{\Gamma(\beta_n)}}{(\alpha_n+\beta_n)\cancel{\Gamma(\alpha_n+\beta_n)}}=\frac{\alpha_n}{\alpha_n+\beta_n}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\left(\frac{\alpha_n}{\alpha_n+\beta_n}\right)^{\tilde y}\left(\frac{\beta_n}{\alpha_n+\beta_n}\right)^{1-\tilde y}}},\quad\tilde y=0,1$$
+:::
 
-**Dist. predictiva posterior**
-
-$$\Pr(\tilde y=1\mid\underline{y})=\int_0^1\theta\,f(\theta\mid\underline{y})\,d\theta=E[\theta\mid\underline{y}]=\frac{\alpha_n}{\alpha_n+\beta_n}$$
-
-$$\boxed{\tilde y\mid\underline{y}\sim\text{Bernoulli}\left(\frac{\alpha_n}{\alpha_n+\beta_n}\right)}$$
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal B\left(\frac{\alpha_n}{\alpha_n+\beta_n}\right)}}$$
 
 ### 9. Ejemplo 5: predictiva del modelo Poisson (binomial negativa)
 
@@ -240,23 +288,40 @@ $$\underline{y}=(y_1,y_2,\dots,y_n),\qquad \tilde y=\sum_{i=1}^m\tilde y_i$$
 
 Se quiere el total $\tilde y=\sum_{i=1}^m\tilde y_i$.
 
-**Escenario: la suma** ($\tilde y=\sum\tilde y_i$): cambia la fundamental.
+:::paso f Paso 1. Dist. fundamental de lo nuevo
+? el **total** de $m$ observaciones nuevas. Escenario: la suma, por eso es $\mathcal P(m\lambda)$.
++ Partimos de
+$$\fu{f(\tilde y\mid\lambda)=\frac{e^{-m\lambda}(m\lambda)^{\tilde y}}{\tilde y!}},\qquad\tilde y=0,1,2,\dots$$
+:::
 
-**Dist. muestral** del total: $\tilde y\mid\lambda\sim\text{Poisson}(m\lambda)$
+:::paso p Paso 2. Dist. posterior
+? reutilizar lo que salió en el ejemplo 3.
++ Partimos de la posterior completa
+$$\po{f(\lambda\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\lambda^{\alpha_n-1}e^{-\beta_n \lambda}}$$
+:::
 
-**Dist. posterior** (ejemplo 3): $\lambda\mid\underline{y}\sim\text{Gamma}(\alpha_n,\beta_n)$
+:::paso r Paso 3. Dist. predictiva posterior
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \lambda)}\;\po{f(\lambda\mid\y)}\;d\lambda$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{e^{-m\lambda}(m\lambda)^{\tilde y}}{\tilde y!}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\lambda^{\alpha_n-1}e^{-\beta_n \lambda}}\,d\lambda$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\fu{\frac{m^{\tilde y}}{\tilde y!}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{e^{-m\lambda}\lambda^{\tilde y}}\,\po{\lambda^{\alpha_n-1}e^{-\beta_n\lambda}}\,d\lambda$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\fu{\frac{m^{\tilde y}}{\tilde y!}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\lambda^{(\tilde y+\alpha_n)-1}\,e^{-(\fu{m}+\po{\beta_n})\lambda}\,d\lambda$$
++ La integral: adentro quedó la forma de una Gamma, $\lambda^{a-1}e^{-b\lambda}$, con $a=\tilde y+\alpha_n$ y $b=m+\beta_n$, y se sabe que
+$$\int_0^\infty \lambda^{a-1}e^{-b\lambda}\,d\lambda=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\frac{m^{\tilde y}}{\tilde y!}\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\tilde y+\alpha_n)}{(m+\beta_n)^{\tilde y+\alpha_n}}$$
++ Ordenamos: con $\alpha_n$ entero las gammas forman un combinatorio, y se separa la potencia de $(m+\beta_n)$
+$$\pr{f(\tilde y\mid\y)}=\underbrace{\frac{\Gamma(\tilde y+\alpha_n)}{\tilde y!\,\Gamma(\alpha_n)}}_{\binom{\tilde y+\alpha_n-1}{\alpha_n-1}}\left(\frac{\beta_n}{m+\beta_n}\right)^{\alpha_n}\left(\frac{m}{m+\beta_n}\right)^{\tilde y}$$
++ Dividimos arriba y abajo entre $m$
+$$\frac{\beta_n}{m+\beta_n}=\frac{\beta_n/m}{1+\beta_n/m},\qquad\frac{m}{m+\beta_n}=\frac{1}{1+\beta_n/m}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\binom{\tilde y+\alpha_n-1}{\alpha_n-1}\left(\frac{\beta_n/m}{\beta_n/m+1}\right)^{\alpha_n}\left(\frac{1}{\beta_n/m+1}\right)^{\tilde y}}}$$
+:::
 
-**Dist. predictiva posterior**
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{e^{-m\lambda}(m\lambda)^{\tilde y}}{\tilde y!}\;\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\lambda^{\alpha_n-1}e^{-\beta_n\lambda}\,d\lambda$$
-
-$$=\frac{m^{\tilde y}\beta_n^{\alpha_n}}{\tilde y!\,\Gamma(\alpha_n)}\int_0^\infty\lambda^{\tilde y+\alpha_n-1}e^{-(m+\beta_n)\lambda}\,d\lambda=\frac{m^{\tilde y}\beta_n^{\alpha_n}}{\tilde y!\,\Gamma(\alpha_n)}\cdot\frac{\Gamma(\tilde y+\alpha_n)}{(m+\beta_n)^{\tilde y+\alpha_n}}$$
-
-Con $\alpha_n$ entero:
-
-$$f(\tilde y\mid\underline{y})=\binom{\tilde y+\alpha_n-1}{\alpha_n-1}\left(\frac{\beta_n/m}{\beta_n/m+1}\right)^{\alpha_n}\left(\frac{1}{\beta_n/m+1}\right)^{\tilde y},\qquad\tilde y=0,1,2,\dots$$
-
-$$\boxed{\tilde y\mid\underline{y}\sim\text{BinNeg}\left(\alpha_n,\;\frac{\beta_n}{m}\right)}$$
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal{BN}\left(\alpha_n,\;\frac{\beta_n}{m}\right)}}$$
 
 ### 10. Predictiva del modelo exponencial (Pareto)
 
@@ -276,21 +341,51 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $\tilde y>0$. **Parámetro:** $\theta$, tasa, $\theta>0$
 
-**Dist. muestral:** $\tilde y\mid\theta\sim\text{Exp}(\theta)$
+:::paso f Paso 1. Dist. fundamental de lo nuevo
+? cómo se genera la observación **nueva**.
++ Partimos de
+$$\fu{f(\tilde y\mid\theta)=\theta e^{-\theta\tilde y}},\qquad\tilde y>0$$
+:::
 
-**Dist. posterior:** $\theta\mid\underline{y}\sim\text{Gamma}(\alpha_n,\beta_n)$
+:::paso p Paso 2. Dist. posterior
+? la posterior de la tasa.
++ Partimos de la Gamma completa
+$$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}$$
+:::
 
-**Dist. predictiva posterior**
+:::paso r Paso 3. Dist. predictiva posterior
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\theta e^{-\theta\tilde y}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}\,d\theta$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\theta e^{-\theta\tilde y}}\,\po{\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\theta^{(\alpha_n+1)-1}\,e^{-(\fu{\tilde y}+\po{\beta_n})\theta}\,d\theta$$
++ La integral: adentro quedó la forma de una Gamma, $\theta^{a-1}e^{-b\theta}$, con $a=\alpha_n+1$ y $b=\tilde y+\beta_n$, y se sabe que
+$$\int_0^\infty \theta^{a-1}e^{-b\theta}\,d\theta=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+1)}{(\tilde y+\beta_n)^{\alpha_n+1}}$$
++ Reemplazamos $\Gamma(\alpha_n+1)=\alpha_n\,\Gamma(\alpha_n)$
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\alpha_n\Gamma(\alpha_n)}{(\tilde y+\beta_n)^{\alpha_n+1}}$$
++ Tachamos lo que está **arriba y abajo** (se simplifica, el = se mantiene)
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{\cancel{\Gamma(\alpha_n)}}\cdot\frac{\alpha_n\cancel{\Gamma(\alpha_n)}}{(\tilde y+\beta_n)^{\alpha_n+1}}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde y+\beta_n)^{\alpha_n+1}}}},\quad\tilde y>0$$
+:::
 
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\theta e^{-\theta\tilde y}\;\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}\,d\theta=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+1)}{(\tilde y+\beta_n)^{\alpha_n+1}}$$
-
-Como $\Gamma(\alpha_n+1)=\alpha_n\Gamma(\alpha_n)$:
-
-$$f(\tilde y\mid\underline{y})=\frac{\alpha_n\,\beta_n^{\alpha_n}}{(\tilde y+\beta_n)^{\alpha_n+1}},\qquad\tilde y>0$$
-
-Con el cambio $\tilde w=\tilde y+\beta_n$ (jacobiano 1):
-
-$$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)},\qquad\tilde w>\beta_n$$
+:::paso r Paso 4. Cambio de variable
+? la distribución de $\tilde w$, una transformación de $\tilde y$.
++ Partimos de la fórmula del cambio de variable
+$$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
++ Reemplazamos: primero se despeja $\tilde y$ y se deriva
+$$\tilde y=\tilde w-\beta_n,\qquad \frac{d\tilde y}{d\tilde w}=1$$
+$$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde w-\beta_n+\beta_n)^{\alpha_n+1}}}$$
++ Tachamos lo que se anula o se simplifica
+$$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde w\,\cancel{-\beta_n}\,\cancel{+\beta_n})^{\alpha_n+1}}}$$
++ Queda
+$$\boxed{\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}},\qquad\tilde w>\beta_n$$
+:::
 
 ## Práctica Dirigida 1
 

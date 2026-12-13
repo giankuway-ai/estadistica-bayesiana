@@ -19,29 +19,49 @@ A priori @ B @ \theta @ \tfrac12
 
 **Solución**
 
-**Paso 1. Qué buscamos.** $\theta=1$ si Dolores es portadora y $\theta=0$ si no. **Variable:** $y_i=1$ si el hijo $i$ está enfermo y $0$ si está sano.
+**Variable:** $y_i=1$ si el hijo $i$ está enfermo y $0$ si está sano. **Parámetro:** $\theta=1$ si Dolores es portadora y $\theta=0$ si no.
 
-**Paso 2. Dist. a priori**, con lo que se sabe *antes* de mirar a los hijos. Su hermano está enfermo y sus padres no, así que la madre es portadora y le pasó el gen a Dolores con probabilidad $\tfrac12$:
+:::paso a Paso 1. Dist. a priori
+? lo que se sabe de Dolores **antes** de mirar a sus hijos.
++ Partimos del dato: su hermano está enfermo y sus padres no, así que la madre es portadora y le pasa el gen a Dolores con probabilidad ½
+$$\ap{\Pr(\theta=1)=\tfrac12},\qquad\ap{\Pr(\theta=0)=\tfrac12}$$
+:::
 
-$$\Pr(\theta=1)=\Pr(\theta=0)=\tfrac12$$
+:::paso f Paso 2. Dist. fundamental
+? cómo salen los hijos según Dolores sea o no portadora.
++ Hijo sano, en cada caso
+$$\fu{\Pr(y_i=0\mid\theta=1)=\tfrac12},\qquad\fu{\Pr(y_i=0\mid\theta=0)=1}$$
+:::
 
-**Paso 3. Dist. fundamental**, cómo salen los hijos según sea o no portadora:
+:::paso v Paso 3. Verosimilitud
+? la información de los $n$ hijos sanos.
++ Partimos del producto (hijos independientes dado θ)
+$$\ve{L(\theta)}=\prod_{i=1}^n\fu{\Pr(y_i=0\mid\theta)}$$
++ Reemplazamos en cada caso
+$$\ve{L(1)}=\fu{\tfrac12}\cdot\fu{\tfrac12}\cdots\fu{\tfrac12},\qquad\ve{L(0)}=\fu{1}\cdot\fu{1}\cdots\fu{1}$$
++ Queda
+$$\boxed{\ve{L(1)=\left(\tfrac12\right)^n}},\qquad\boxed{\ve{L(0)=1}}$$
+:::
 
-$$\Pr(y_i=0\mid\theta=1)=\tfrac12,\qquad\Pr(y_i=0\mid\theta=0)=1$$
+:::paso p Paso 4. Dist. posterior (a): un hijo sano
+? $\po{\Pr(\theta=1\mid y_1=0)}$.
++ Partimos de Bayes: verosimilitud × priori, entre la suma de los dos casos
+$$\po{\Pr(\theta=1\mid y)}=\frac{\ve{L(1)}\,\ap{\Pr(1)}}{\ve{L(1)}\,\ap{\Pr(1)}+\ve{L(0)}\,\ap{\Pr(0)}}$$
++ Reemplazamos con $n=1$
+$$\po{\Pr(\theta=1\mid y)}=\frac{\ve{(\frac12)}\,\ap{(\frac12)}}{\ve{(\frac12)}\,\ap{(\frac12)}+\ve{(1)}\,\ap{(\frac12)}}$$
++ Tachamos la priori ½, que está en todos los términos
+$$\po{\Pr(\theta=1\mid y)}=\frac{\ve{(\frac12)}\,\ap{\cancel{(\frac12)}}}{\ve{(\frac12)}\,\ap{\cancel{(\frac12)}}+\ve{(1)}\,\ap{\cancel{(\frac12)}}}$$
++ Queda
+$$\boxed{\po{\Pr(\theta=1\mid y_1=0)}=\frac{1/2}{1/2+1}=\frac13=\mathbf{0.3333}}$$
+:::
 
-**Paso 4. De la fundamental a la verosimilitud.** Los hijos son independientes dado $\theta$, así que se multiplica una fundamental por cada hijo sano:
-
-$$L(\theta=1)=\left(\tfrac12\right)^n,\qquad L(\theta=0)=1^n$$
-
-**Paso 5. Dist. posterior** = verosimilitud × priori, dividido entre la suma de los dos casos.
-
-**a.** Un hijo sano, $n=1$:
-
-$$\Pr(\theta=1\mid y_1=0)=\frac{(\tfrac12)(\tfrac12)}{(\tfrac12)(\tfrac12)+(1)(\tfrac12)}=\frac13=\mathbf{0.3333}$$
-
-**b.** Dos hijos sanos, $n=2$:
-
-$$\Pr(\theta=1\mid y_1=0,y_2=0)=\frac{(\tfrac12)^2(\tfrac12)}{(\tfrac12)^2(\tfrac12)+(1)^2(\tfrac12)}=\frac15=\mathbf{0.20}$$
+:::paso p Paso 5. Dist. posterior (b): dos hijos sanos
+? la misma probabilidad con un dato más.
++ Reemplazamos en la misma fórmula, con $n=2$ (la priori ya se tachó)
+$$\po{\Pr(\theta=1\mid y)}=\frac{\ve{(\frac12)^2}}{\ve{(\frac12)^2}+\ve{1^2}}$$
++ Queda
+$$\boxed{\po{\Pr(\theta=1\mid y_1=0,y_2=0)}=\frac{1/4}{1/4+1}=\frac15=\mathbf{0.20}}$$
+:::
 
 Cada hijo sano hace menos probable que sea portadora.
 
@@ -64,42 +84,101 @@ Fundamental d @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
 
 **Solución**
 
-La pregunta pide solo el paso **fundamental → verosimilitud**. La receta es la misma en los cuatro casos:
+En los cuatro casos se hace el mismo recorrido: **fundamental** de una observación → producto de las $n$ → juntar → tachar → resultado.
 
-1. Escribir la fundamental de **una** observación.
-2. Como $\underline{y}=(y_1,\dots,y_n)$ es una muestra aleatoria (independientes), multiplicar las $n$:
+:::paso f a. Paso 1. Dist. fundamental Bernoulli
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\theta)=\theta^{y}(1-\theta)^{1-y}},\qquad y\in\{0,1\}$$
+:::
 
-$$L(\text{parámetro}\mid\underline{y})=\prod_{i=1}^n f(y_i\mid\text{parámetro})$$
+:::paso v a. Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\theta^{y_1}(1-\theta)^{1-y_1}}\cdot\fu{\theta^{y_2}(1-\theta)^{1-y_2}}\cdots\fu{\theta^{y_n}(1-\theta)^{1-y_n}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\theta^{y_1+y_2+\dots+y_n}\,(1-\theta)^{(1-y_1)+(1-y_2)+\dots+(1-y_n)}$$
++ Tachamos: **nada**, todos los términos dependen del parámetro
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)=\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}}$$
+:::
 
-3. Juntar bases iguales sumando exponentes, y quitar lo que no dependa del parámetro.
+:::paso f b. Paso 1. Dist. fundamental Poisson
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\lambda)=\frac{e^{-\lambda}\lambda^{y}}{y!}},\qquad y=0,1,2,\dots$$
+:::
 
-**a. Bernoulli.** Fundamental: $f(y\mid\theta)=\theta^y(1-\theta)^{1-y}$
+:::paso v b. Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\lambda$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\lambda\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \lambda)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\lambda\mid\y)}=\fu{\frac{e^{-\lambda}\lambda^{y_1}}{y_1!}}\cdot\fu{\frac{e^{-\lambda}\lambda^{y_2}}{y_2!}}\cdots\fu{\frac{e^{-\lambda}\lambda^{y_n}}{y_n!}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\lambda\mid\y)}=\frac{e^{-n\lambda}\,\lambda^{\sum y_i}}{\prod y_i!}$$
++ Tachamos lo que **no depende de** $\lambda$ (el producto de factoriales), y el = pasa a ∝
+$$\ve{L(\lambda\mid\y)}=\frac{\ve{e^{-n\lambda}\,\lambda^{\sum y_i}}}{\cancel{\prod y_i!}}$$
++ Queda
+$$\boxed{\ve{L(\lambda\mid\y)\propto e^{-n\lambda}\lambda^{\sum y_i}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\theta^{y_1}(1-\theta)^{1-y_1}\cdot\theta^{y_2}(1-\theta)^{1-y_2}\cdots\theta^{y_n}(1-\theta)^{1-y_n}$$
+:::paso f c. Paso 1. Dist. fundamental exponencial
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\lambda)=\lambda e^{-\lambda y}},\qquad y>0$$
+:::
 
-$$=\theta^{y_1+\dots+y_n}(1-\theta)^{(1-y_1)+\dots+(1-y_n)}=\boxed{\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}$$
+:::paso v c. Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\lambda$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\lambda\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \lambda)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\lambda\mid\y)}=\fu{\lambda e^{-\lambda y_1}}\cdot\fu{\lambda e^{-\lambda y_2}}\cdots\fu{\lambda e^{-\lambda y_n}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\lambda\mid\y)}=\lambda^{n}\,e^{-\lambda y_1-\lambda y_2-\dots-\lambda y_n}$$
++ Tachamos: **nada**, todos los términos dependen del parámetro
++ Queda
+$$\boxed{\ve{L(\lambda\mid\y)=\lambda^n e^{-\lambda\sum y_i}}}$$
+:::
 
-**b. Poisson.** Fundamental: $f(y\mid\lambda)=e^{-\lambda}\lambda^y/y!$
+:::paso f d. Paso 1. Dist. fundamental normal
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(y-\mu)^2}{2\sigma^2}\right\}},\qquad y\in\mathbb R$$
+:::
 
-$$L(\lambda\mid\underline{y})=\frac{e^{-\lambda}\lambda^{y_1}}{y_1!}\cdot\frac{e^{-\lambda}\lambda^{y_2}}{y_2!}\cdots\frac{e^{-\lambda}\lambda^{y_n}}{y_n!}=\frac{e^{-n\lambda}\lambda^{\sum y_i}}{\prod y_i!}\propto\boxed{e^{-n\lambda}\lambda^{\sum y_i}}$$
+:::paso v d. Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\mu,\sigma^2$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\mu,\sigma^2\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \mu,\sigma^2)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\mu,\sigma^2\mid\y)}=\fu{(2\pi\sigma^2)^{-1/2}e^{-(y_1-\mu)^2/(2\sigma^2)}}\cdot\fu{(2\pi\sigma^2)^{-1/2}e^{-(y_2-\mu)^2/(2\sigma^2)}}\cdots\fu{(2\pi\sigma^2)^{-1/2}e^{-(y_n-\mu)^2/(2\sigma^2)}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\mu,\sigma^2\mid\y)}=(2\pi\sigma^2)^{-n/2}\exp\left\{-\frac{\sum(y_i-\mu)^2}{2\sigma^2}\right\}$$
++ Tachamos lo que **no depende de** $\mu,\sigma^2$ (la constante $(2\pi)^{-n/2}$), y el = pasa a ∝
+$$\ve{L}=\cancel{(2\pi)^{-n/2}}\,\ve{(\sigma^2)^{-n/2}\exp\left\{-\frac{\sum(y_i-\mu)^2}{2\sigma^2}\right\}}$$
++ Queda
+$$\boxed{\ve{L(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{\sum(y_i-\mu)^2}{2\sigma^2}\right\}}}$$
+:::
 
-**c. Exponencial.** Fundamental: $f(y\mid\lambda)=\lambda e^{-\lambda y}$
-
-$$L(\lambda\mid\underline{y})=\lambda e^{-\lambda y_1}\cdot\lambda e^{-\lambda y_2}\cdots\lambda e^{-\lambda y_n}=\boxed{\lambda^n e^{-\lambda\sum y_i}}$$
-
-**d. Normal.** Fundamental: $f(y\mid\mu,\sigma^2)=\dfrac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\dfrac{(y-\mu)^2}{2\sigma^2}\right\}$
-
-$$L(\mu,\sigma^2\mid\underline{y})=(2\pi\sigma^2)^{-n/2}\exp\left\{-\frac{1}{2\sigma^2}\sum(y_i-\mu)^2\right\}$$
-
-Piden la media y la varianza muestral, así que se suma y resta $\bar y$ dentro del cuadrado:
-
-$$\sum(y_i-\mu)^2=\sum\big[(y_i-\bar y)+(\bar y-\mu)\big]^2$$
-
-$$=\sum(y_i-\bar y)^2+2(\bar y-\mu)\sum(y_i-\bar y)+n(\bar y-\mu)^2$$
-
-El término del medio es cero porque $\sum(y_i-\bar y)=0$. Y como $s^2=\frac{1}{n-1}\sum(y_i-\bar y)^2$, el primero es $(n-1)s^2$:
-
-$$\boxed{L(\mu,\sigma^2\mid\underline{y})\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1)s^2+n(\bar y-\mu)^2}{2\sigma^2}\right\}}$$
+:::paso v d. Paso 3. En términos de la media y la varianza muestral
+? que aparezcan $\bar y$ y $s^2$ en lugar de cada $y_i$.
++ Partimos de la suma de cuadrados
+$$\sum(y_i-\mu)^2$$
++ Sumamos y restamos $\bar y$ dentro del cuadrado
+$$\sum\big[(y_i-\bar y)+(\bar y-\mu)\big]^2$$
++ Desarrollamos el cuadrado
+$$\sum(y_i-\bar y)^2+2(\bar y-\mu)\sum(y_i-\bar y)+n(\bar y-\mu)^2$$
++ Tachamos el término del medio, porque $\sum(y_i-\bar y)=0$
+$$\sum(y_i-\bar y)^2+\cancel{2(\bar y-\mu)\sum(y_i-\bar y)}+n(\bar y-\mu)^2$$
++ Reemplazamos con $s^2=\frac{1}{n-1}\sum(y_i-\bar y)^2$
+$$\sum(y_i-\mu)^2=(n-1)s^2+n(\bar y-\mu)^2$$
++ Queda
+$$\boxed{\ve{L(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1)s^2+n(\bar y-\mu)^2}{2\sigma^2}\right\}}}$$
+:::
 
 ### 3. Pregunta 3: mezcla de dos normales
 
@@ -119,17 +198,36 @@ Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 
 **Solución**
 
-**Variable:** $y$: observación, $y\in\mathbb R$. **Parámetro:** $\theta\in\{1,2\}$
+**Variable:** $y$: observación. **Parámetro:** $\theta\in\{1,2\}$
 
-**Paso 1. Dist. fundamental:** $y\mid\theta\sim\mathcal N(\theta,\sigma^2)$. Hay una sola observación, así que la verosimilitud es la misma fundamental.
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera la observación. Hay una sola, así que es también la verosimilitud.
++ Partimos de
+$$\fu{f(y\mid\theta)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\left\{-\frac{(y-\theta)^2}{2\sigma^2}\right\}}$$
+:::
 
-**Paso 2. Dist. a priori:** $\Pr(\theta=1)=\Pr(\theta=2)=0.5$
+:::paso a Paso 2. Dist. a priori
+? lo que se sabe de θ antes del dato.
++ Partimos del enunciado
+$$\ap{f(\theta=1)=0.5},\qquad\ap{f(\theta=2)=0.5}$$
+:::
 
-**Paso 3 (a). Marginal.** Como $\theta$ es discreto, se multiplica fundamental × priori y se **suma** sobre θ:
+:::paso v Paso 3 (a). Marginal
+? $f(y)$: la probabilidad del dato sin saber $\theta$.
++ Partimos de fundamental × priori, sumando sobre los valores del parámetro
+$$f(y)=\sum_{\theta}\fu{f(y\mid \theta)}\,\ap{f(\theta)}$$
++ Reemplazamos
+$$f(y)=\fu{\frac{1}{2\sqrt{2\pi}}e^{-(y-1)^2/8}}\,\ap{(0.5)}+\fu{\frac{1}{2\sqrt{2\pi}}e^{-(y-2)^2/8}}\,\ap{(0.5)}$$
++ Queda
+$$\boxed{f(y)=\frac{0.5}{2\sqrt{2\pi}}\left[e^{-(y-1)^2/8}+e^{-(y-2)^2/8}\right]}$$
+:::
 
-$$f(y)=\sum_\theta f(y\mid\theta)f(\theta)=\frac{0.5}{2\sqrt{2\pi}}\left[e^{-(y-1)^2/8}+e^{-(y-2)^2/8}\right]$$
-
-**Paso 4 (b). Dist. posterior** = cada sumando dividido entre la suma. En $y=1$:
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid y)}$: cuánto vale cada valor de $\theta$ después del dato.
++ Partimos de Bayes: cada sumando de la marginal entre la marginal
+$$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid \theta)}\,\ap{f(\theta)}}{f(y)}$$
++ Reemplazamos $y=1$ y ordenamos en una tabla: **× priori** y luego **÷ suma**
+:::
 
 | θ | f(y=1∣θ) | × priori | posterior |
 |---|---|---|---|
@@ -137,11 +235,17 @@ $$f(y)=\sum_\theta f(y\mid\theta)f(\theta)=\frac{0.5}{2\sqrt{2\pi}}\left[e^{-(y-
 | 2 | 0.17603 | 0.08802 | 0.469 |
 | Suma | | 0.18775 | 1 |
 
-$$\Pr(\theta=1\mid y=1)=\frac{0.09974}{0.18775}=\mathbf{0.531}$$
+$$\boxed{\po{\Pr(\theta=1\mid y=1)}=\frac{0.09974}{0.18775}=\mathbf{0.531}}$$
 
-**Paso 5 (c). Para cualquier σ.** Las constantes se cancelan y queda:
-
-$$\Pr(\theta=1\mid y=1)=\frac{e^0}{e^0+e^{-1/(2\sigma^2)}}=\frac{1}{1+e^{-1/(2\sigma^2)}}$$
+:::paso p Paso 5 (c). La posterior para cualquier σ
+? ver cómo cambia la posterior al mover σ.
++ Partimos de la misma fórmula con σ
+$$\po{\Pr(\theta=1\mid y=1)}=\frac{\frac{0.5}{\sqrt{2\pi}\sigma}e^{0}}{\frac{0.5}{\sqrt{2\pi}\sigma}e^{0}+\frac{0.5}{\sqrt{2\pi}\sigma}e^{-1/(2\sigma^2)}}$$
++ Tachamos la constante repetida en todos los términos
+$$\po{\Pr(\theta=1\mid y=1)}=\frac{\cancel{\frac{0.5}{\sqrt{2\pi}\sigma}}e^{0}}{\cancel{\frac{0.5}{\sqrt{2\pi}\sigma}}e^{0}+\cancel{\frac{0.5}{\sqrt{2\pi}\sigma}}e^{-1/(2\sigma^2)}}$$
++ Queda
+$$\boxed{\po{\Pr(\theta=1\mid y=1)=\frac{1}{1+e^{-1/(2\sigma^2)}}}}$$
+:::
 
 | σ | 0.25 | 0.5 | 1 | 2 | 4 | 10 |
 |---|---|---|---|---|---|---|
@@ -180,23 +284,36 @@ Suma de m exponenciales @ G @ \tilde y\mid\theta @ m @ \theta
 
 **Solución**
 
-**Variable:** $y$: tiempo hasta un evento, $y>0$. **Parámetro:** $\theta\in\{1,2,3\}$
+**Variable:** $y$: tiempo hasta un evento. **Parámetro:** $\theta\in\{1,2,3\}$
 
-**Paso 1. Dist. fundamental:** $f(y\mid\theta)=\theta e^{-\theta y}$. Hay una sola observación, así que la verosimilitud es la misma fundamental.
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera la observación. Hay una sola, así que es también la verosimilitud.
++ Partimos de
+$$\fu{f(y\mid\theta)=\theta e^{-\theta y}},\qquad y>0$$
+:::
 
-**Paso 2. Dist. a priori:** $f(\theta)=0.2,\;0.3,\;0.5$
+:::paso a Paso 2. Dist. a priori
+? lo que se sabe de θ antes del dato.
++ Partimos del enunciado
+$$\ap{f(\theta)=0.2,\;0.3,\;0.5}\quad\text{para }\theta=1,2,3$$
+:::
 
-**Paso 3 (a). Marginal:** fundamental × priori, sumando sobre θ.
+:::paso v Paso 3 (a). Marginal
+? $f(y)$: la probabilidad del dato sin saber $\theta$.
++ Partimos de fundamental × priori, sumando sobre los valores del parámetro
+$$f(y)=\sum_{\theta}\fu{f(y\mid \theta)}\,\ap{f(\theta)}$$
++ Reemplazamos
+$$f(y)=\fu{(1e^{-y})}\ap{(0.2)}+\fu{(2e^{-2y})}\ap{(0.3)}+\fu{(3e^{-3y})}\ap{(0.5)}$$
++ Queda
+$$\boxed{f(y)=0.2e^{-y}+0.6e^{-2y}+1.5e^{-3y},\quad y>0}$$
+:::
 
-$$f(y)=\sum_{\theta=1}^3 f(y\mid\theta)f(\theta)=(1e^{-y})(0.2)+(2e^{-2y})(0.3)+(3e^{-3y})(0.5)$$
-
-$$f(y)=0.2e^{-y}+0.6e^{-2y}+1.5e^{-3y},\qquad y>0$$
-
-**Paso 4 (b). Dist. posterior:** cada sumando entre la marginal.
-
-$$f(\theta\mid y)=\frac{f(y\mid\theta)f(\theta)}{f(y)}=\frac{\theta e^{-\theta y}f(\theta)}{f(y)}$$
-
-**Paso 5 (c).** Se reemplaza $y=2$:
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid y)}$: cuánto vale cada valor de $\theta$ después del dato.
++ Partimos de Bayes: cada sumando de la marginal entre la marginal
+$$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid \theta)}\,\ap{f(\theta)}}{f(y)}$$
++ Reemplazamos $y=2$ y ordenamos en una tabla: **× priori** y luego **÷ suma**
+:::
 
 | θ | f(y=2∣θ) | × priori | posterior |
 |---|---|---|---|
@@ -205,25 +322,43 @@ $$f(\theta\mid y)=\frac{f(y\mid\theta)f(\theta)}{f(y)}=\frac{\theta e^{-\theta y
 | 3 | 0.00744 | 0.00372 | 0.0890 |
 | Suma | | 0.04177 | 1 |
 
-$$\Pr(\theta>1\mid y=2)=0.2631+0.0890=\mathbf{0.3521}$$
+**c.** De la tabla:
 
-**Paso 6 (d). Predictiva, escenario: una observación nueva** $\tilde y=\tilde y_i$. La fundamental de $\tilde y$ es la misma exponencial. Como θ es discreto, la fórmula es una **sumatoria**:
+$$\boxed{\po{\Pr(\theta>1\mid y=2)}=0.2631+0.0890=\mathbf{0.3521}}$$
 
-$$f(\tilde y\mid y)=\sum_\theta f(\tilde y\mid\theta)\,f(\theta\mid y)$$
+:::paso r Paso 5 (d). Predictiva: una observación nueva
+? cómo será una observación **nueva** $\tilde y$.
++ Partimos de la fórmula (parámetro discreto: sumatoria)
+$$\pr{f(\tilde y\mid y)}=\sum_{\theta}\fu{f(\tilde y\mid \theta)}\,\po{f(\theta\mid y)}$$
++ Reemplazamos la fundamental con $\tilde y$
+$$\pr{f(\tilde y\mid y)}=\sum_{\theta=1}^3\fu{\theta e^{-\theta\tilde y}}\,\po{f(\theta\mid y=2)}$$
++ Reemplazamos la posterior de la tabla, término por término
+$$\pr{f(\tilde y\mid y)}=\fu{e^{-\tilde y}}\po{(0.6479)}+\fu{2e^{-2\tilde y}}\po{(0.2631)}+\fu{3e^{-3\tilde y}}\po{(0.0890)}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid y=2)=0.6479\,e^{-\tilde y}+0.5262\,e^{-2\tilde y}+0.2670\,e^{-3\tilde y}},\quad\tilde y>0}$$
+:::
 
-$$f(\tilde y\mid y=2)=0.6479\,e^{-\tilde y}+0.2631\,(2e^{-2\tilde y})+0.0890\,(3e^{-3\tilde y}),\qquad\tilde y>0$$
+:::paso r Paso 6 (d). La probabilidad pedida
+? $\Pr(\tilde y\le3\mid y=2)$.
++ Partimos de integrar la predictiva entre 0 y 3, término por término
+$$\int_0^3\theta e^{-\theta\tilde y}\,d\tilde y=1-e^{-3\theta}$$
++ Reemplazamos para θ = 1, 2, 3
+$$\Pr(\tilde y\le3\mid y)=\po{0.6479}\,(0.95021)+\po{0.2631}\,(0.99752)+\po{0.0890}\,(0.99988)$$
++ Queda
+$$\boxed{\pr{\Pr(\tilde y\le3\mid y=2)=\mathbf{0.9671}}}$$
+:::
 
-Para la probabilidad se integra cada término, con $\int_0^3\theta e^{-\theta\tilde y}d\tilde y=1-e^{-3\theta}$:
-
-$$\Pr(\tilde y\le3\mid y=2)=0.6479(0.95021)+0.2631(0.99752)+0.0890(0.99988)=\mathbf{0.9671}$$
-
-**Paso 7 (e). Predictiva, escenario: la suma** $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental:** la suma de $m$ exponenciales independientes es una Gamma.
-
-$$\tilde y\mid\theta\sim\mathcal G(m,\theta)$$
-
-Lo demás es igual: se suma contra la posterior.
-
-$$\boxed{f(\tilde y\mid y)=\sum_{\theta=1}^3\frac{\theta^m}{\Gamma(m)}\tilde y^{m-1}e^{-\theta\tilde y}\,f(\theta\mid y),\qquad\tilde y>0}$$
+:::paso r Paso 7 (e). Predictiva: la suma de m observaciones
+? la distribución de $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental**.
++ Partimos de la fundamental de la suma: $m$ exponenciales independientes suman una Gamma
+$$\fu{f(\tilde y\mid\theta)=\frac{\theta^m}{\Gamma(m)}\tilde y^{m-1}e^{-\theta\tilde y}},\quad\tilde y>0$$
++ Reemplazamos en la sumatoria
+$$\pr{f(\tilde y\mid y)}=\sum_{\theta=1}^3\fu{\frac{\theta^m}{\Gamma(m)}\tilde y^{m-1}e^{-\theta\tilde y}}\,\po{f(\theta\mid y)}$$
++ Sacamos de la suma lo que no depende de θ (no se tacha)
+$$\pr{f(\tilde y\mid y)}=\frac{\tilde y^{m-1}}{\Gamma(m)}\sum_{\theta=1}^3\theta^m e^{-\theta\tilde y}\,\po{f(\theta\mid y)}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)}\left[0.6479e^{-\tilde y}+0.2631(2^m)e^{-2\tilde y}+0.0890(3^m)e^{-3\tilde y}\right]}}$$
+:::
 
 ### 5. Pregunta 5: logística con θ discreto
 
@@ -243,19 +378,36 @@ Fundamental @ Lo @ y\mid\theta @ \theta @ 2
 
 **Solución**
 
-**Variable:** $y$: observación, $y\in\mathbb R$. **Parámetro:** $\theta\in\{2,3,4\}$
+**Variable:** $y$: observación. **Parámetro:** $\theta\in\{2,3,4\}$
 
-**Paso 1. Dist. fundamental** con $\sigma=2$ (una observación, así que es también la verosimilitud):
+:::paso f Paso 1. Dist. fundamental
+? la logística con σ = 2. Hay una sola observación, así que es también la verosimilitud.
++ Partimos de
+$$\fu{f(y\mid\theta)=\frac{e^{-(y-\theta)/2}}{2\left(1+e^{-(y-\theta)/2}\right)^2}},\qquad y\in\mathbb R$$
+:::
 
-$$f(y\mid\theta)=\frac{e^{-(y-\theta)/2}}{2\left(1+e^{-(y-\theta)/2}\right)^2}$$
+:::paso a Paso 2. Dist. a priori
+? lo que se sabe de θ antes del dato.
++ Partimos del enunciado
+$$\ap{f(\theta)=0.4,\;0.5,\;0.1}\quad\text{para }\theta=2,3,4$$
+:::
 
-**Paso 2. Dist. a priori:** $f(\theta)=0.4,\;0.5,\;0.1$
+:::paso v Paso 3 (a). Marginal
+? $f(y)$: la probabilidad del dato sin saber $\theta$.
++ Partimos de fundamental × priori, sumando sobre los valores del parámetro
+$$f(y)=\sum_{\theta}\fu{f(y\mid \theta)}\,\ap{f(\theta)}$$
++ Reemplazamos
+$$f(y)=\fu{f(y\mid2)}\ap{(0.4)}+\fu{f(y\mid3)}\ap{(0.5)}+\fu{f(y\mid4)}\ap{(0.1)}$$
++ Queda
+$$\boxed{f(y)=0.4f(y\mid2)+0.5f(y\mid3)+0.1f(y\mid4)}$$
+:::
 
-**Paso 3 (a). Marginal:** fundamental × priori, sumando.
-
-$$f(y)=0.4f(y\mid2)+0.5f(y\mid3)+0.1f(y\mid4)$$
-
-**Paso 4 (b). Dist. posterior** en $y=1$: cada sumando entre la marginal.
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid y)}$: cuánto vale cada valor de $\theta$ después del dato.
++ Partimos de Bayes: cada sumando de la marginal entre la marginal
+$$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid \theta)}\,\ap{f(\theta)}}{f(y)}$$
++ Reemplazamos $y=1$ y ordenamos en una tabla: **× priori** y luego **÷ suma**
+:::
 
 | θ | f(y=1∣θ) | × priori | posterior |
 |---|---|---|---|
@@ -264,15 +416,21 @@ $$f(y)=0.4f(y\mid2)+0.5f(y\mid3)+0.1f(y\mid4)$$
 | 4 | 0.07457 | 0.00746 | 0.0720 |
 | Suma | | 0.10361 | 1 |
 
-$$\Pr(\theta\ge3\mid y=1)=0.4744+0.0720=\mathbf{0.5464}$$
+$$\boxed{\po{\Pr(\theta\ge3\mid y=1)}=0.4744+0.0720=\mathbf{0.5464}}$$
 
 > [!note] La hoja dice 0.6424, que no puede ser: $y=1$ está más cerca de $\theta=2$ que de 3 o 4, así que los datos bajan la probabilidad de $\theta\ge3$ respecto de la priori (0.6). Conviene consultarlo con el profesor.
 
-**Paso 5 (c). Predictiva, escenario: una observación nueva.** Misma fundamental, con $\tilde y$, sumada contra la posterior:
-
-$$f(\tilde y\mid y=1)=\sum_{\theta=2}^4 f(\tilde y\mid\theta)\,f(\theta\mid y=1)$$
-
-$$\boxed{f(\tilde y\mid y=1)=0.4536f(\tilde y\mid2)+0.4744f(\tilde y\mid3)+0.0720f(\tilde y\mid4)}$$
+:::paso r Paso 5 (c). Predictiva: una observación nueva
+? cómo será una observación **nueva** $\tilde y$.
++ Partimos de la fórmula (parámetro discreto: sumatoria)
+$$\pr{f(\tilde y\mid y)}=\sum_{\theta}\fu{f(\tilde y\mid \theta)}\,\po{f(\theta\mid y)}$$
++ Reemplazamos la fundamental con $\tilde y$
+$$\pr{f(\tilde y\mid y)}=\sum_{\theta=2}^4\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid y=1)}$$
++ Reemplazamos la posterior de la tabla, término por término
+$$\pr{f(\tilde y\mid y)}=\fu{f(\tilde y\mid2)}\po{(0.4536)}+\fu{f(\tilde y\mid3)}\po{(0.4744)}+\fu{f(\tilde y\mid4)}\po{(0.0720)}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid y=1)=0.4536f(\tilde y\mid2)+0.4744f(\tilde y\mid3)+0.0720f(\tilde y\mid4)}}$$
+:::
 
 ### 6. Pregunta 6: Laplace con μ discreto
 
@@ -294,23 +452,36 @@ Fundamental @ La @ y\mid\mu @ \mu @ 2
 
 **Solución**
 
-**Variable:** $y$: observación, $y\in\mathbb R$. **Parámetro:** $\mu\in\{1,2,3\}$
+**Variable:** $y$: observación. **Parámetro:** $\mu\in\{1,2,3\}$
 
-**Paso 1. Dist. fundamental** con $\sigma=2$ (una observación, así que es también la verosimilitud):
+:::paso f Paso 1. Dist. fundamental
+? la Laplace con σ = 2. Hay una sola observación, así que es también la verosimilitud.
++ Partimos de
+$$\fu{f(y\mid\mu)=\frac14\exp\left\{-\frac{|y-\mu|}{2}\right\}},\qquad y\in\mathbb R$$
+:::
 
-$$f(y\mid\mu)=\frac{1}{4}\exp\left\{-\frac{|y-\mu|}{2}\right\}$$
+:::paso a Paso 2. Dist. a priori
+? lo que se sabe de μ antes del dato.
++ Partimos del enunciado
+$$\ap{f(\mu)=0.5,\;0.2,\;0.3}\quad\text{para }\mu=1,2,3$$
+:::
 
-**Paso 2. Dist. a priori:** $f(\mu)=0.5,\;0.2,\;0.3$
+:::paso v Paso 3 (a). Marginal
+? $f(y)$: la probabilidad del dato sin saber $\mu$.
++ Partimos de fundamental × priori, sumando sobre los valores del parámetro
+$$f(y)=\sum_{\mu}\fu{f(y\mid \mu)}\,\ap{f(\mu)}$$
++ Reemplazamos
+$$f(y)=\fu{\tfrac14e^{-|y-1|/2}}\ap{(0.5)}+\fu{\tfrac14e^{-|y-2|/2}}\ap{(0.2)}+\fu{\tfrac14e^{-|y-3|/2}}\ap{(0.3)}$$
++ Queda
+$$\boxed{f(y)=\frac14\left[0.5e^{-|y-1|/2}+0.2e^{-|y-2|/2}+0.3e^{-|y-3|/2}\right]}$$
+:::
 
-**Paso 3 (a). Marginal:** fundamental × priori, sumando.
-
-$$f(y)=\frac14\left[0.5e^{-|y-1|/2}+0.2e^{-|y-2|/2}+0.3e^{-|y-3|/2}\right]$$
-
-**Paso 4 (b). Dist. posterior:** cada sumando entre la marginal.
-
-$$f(\mu\mid y)=\frac{f(y\mid\mu)f(\mu)}{f(y)},\qquad\mu=1,2,3$$
-
-**Paso 5 (c).** En $y=3$:
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\mu\mid y)}$: cuánto vale cada valor de $\mu$ después del dato.
++ Partimos de Bayes: cada sumando de la marginal entre la marginal
+$$\po{f(\mu\mid y)}=\frac{\fu{f(y\mid \mu)}\,\ap{f(\mu)}}{f(y)}$$
++ Reemplazamos $y=3$ y ordenamos en una tabla: **× priori** y luego **÷ suma**
+:::
 
 | μ | f(y=3∣μ) | × priori | posterior |
 |---|---|---|---|
@@ -319,11 +490,21 @@ $$f(\mu\mid y)=\frac{f(y\mid\mu)f(\mu)}{f(y)},\qquad\mu=1,2,3$$
 | 3 | 0.25000 | 0.07500 | 0.4957 |
 | Suma | | 0.15131 | 1 |
 
-$$\Pr(\mu\ge2\mid y=3)=0.2004+0.4957=\mathbf{0.6961}$$
+**c.** De la tabla:
 
-**Paso 6 (d). Predictiva, escenario: una observación nueva.** Misma fundamental, con $\tilde y$, sumada contra la posterior:
+$$\boxed{\po{\Pr(\mu\ge2\mid y=3)}=0.2004+0.4957=\mathbf{0.6961}}$$
 
-$$\boxed{f(\tilde y\mid y)=\sum_{\mu=1}^3\frac14 e^{-|\tilde y-\mu|/2}\,f(\mu\mid y)}$$
+:::paso r Paso 5 (d). Predictiva: una observación nueva
+? cómo será una observación **nueva** $\tilde y$.
++ Partimos de la fórmula (parámetro discreto: sumatoria)
+$$\pr{f(\tilde y\mid y)}=\sum_{\mu}\fu{f(\tilde y\mid \mu)}\,\po{f(\mu\mid y)}$$
++ Reemplazamos la fundamental con $\tilde y$
+$$\pr{f(\tilde y\mid y)}=\sum_{\mu=1}^3\fu{\tfrac14e^{-|\tilde y-\mu|/2}}\,\po{f(\mu\mid y=3)}$$
++ Reemplazamos la posterior de la tabla, término por término
+$$\pr{f(\tilde y\mid y)}=\fu{\tfrac14e^{-|\tilde y-1|/2}}\po{(0.3039)}+\fu{\tfrac14e^{-|\tilde y-2|/2}}\po{(0.2004)}+\fu{\tfrac14e^{-|\tilde y-3|/2}}\po{(0.4957)}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid y=3)=\frac14\left[0.3039e^{-|\tilde y-1|/2}+0.2004e^{-|\tilde y-2|/2}+0.4957e^{-|\tilde y-3|/2}\right]}}$$
+:::
 
 ### 7. Pregunta 7: Weibull con α discreto
 
@@ -347,19 +528,36 @@ Fundamental @ W @ y\mid\alpha @ \alpha @ 2
 
 > [!note] La hoja llama a $\alpha$ «parámetro de locación», pero en la Weibull es el de **forma**. Se usa la parametrización de Gelman, con escala $\beta=2$.
 
-**Variable:** $y$: tiempo de vida, $y>0$. **Parámetro:** $\alpha\in\{3,5,7\}$
+**Variable:** $y$: tiempo de vida. **Parámetro:** $\alpha\in\{3,5,7\}$
 
-**Paso 1. Dist. fundamental** (una observación, así que es también la verosimilitud):
+:::paso f Paso 1. Dist. fundamental
+? la Weibull con escala 2. Hay una sola observación, así que es también la verosimilitud.
++ Partimos de
+$$\fu{f(y\mid\alpha)=\frac{\alpha}{2^\alpha}y^{\alpha-1}\exp\left\{-\left(\frac y2\right)^\alpha\right\}},\qquad y>0$$
+:::
 
-$$f(y\mid\alpha)=\frac{\alpha}{2^\alpha}y^{\alpha-1}\exp\left\{-\left(\frac y2\right)^\alpha\right\}$$
+:::paso a Paso 2. Dist. a priori
+? lo que se sabe de α antes del dato.
++ Partimos del enunciado
+$$\ap{f(\alpha)=0.1,\;0.4,\;0.5}\quad\text{para }\alpha=3,5,7$$
+:::
 
-**Paso 2. Dist. a priori:** $f(\alpha)=0.1,\;0.4,\;0.5$
+:::paso v Paso 3 (a). Marginal
+? $f(y)$: la probabilidad del dato sin saber $\alpha$.
++ Partimos de fundamental × priori, sumando sobre los valores del parámetro
+$$f(y)=\sum_{\alpha}\fu{f(y\mid \alpha)}\,\ap{f(\alpha)}$$
++ Reemplazamos
+$$f(y)=\fu{f(y\mid3)}\ap{(0.1)}+\fu{f(y\mid5)}\ap{(0.4)}+\fu{f(y\mid7)}\ap{(0.5)}$$
++ Queda
+$$\boxed{f(y)=0.1f(y\mid3)+0.4f(y\mid5)+0.5f(y\mid7)}$$
+:::
 
-**Paso 3 (a). Marginal:** fundamental × priori, sumando.
-
-$$f(y)=0.1f(y\mid3)+0.4f(y\mid5)+0.5f(y\mid7)$$
-
-**Paso 4 (b). Dist. posterior:** cada sumando entre la marginal. En $y=1$:
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\alpha\mid y)}$: cuánto vale cada valor de $\alpha$ después del dato.
++ Partimos de Bayes: cada sumando de la marginal entre la marginal
+$$\po{f(\alpha\mid y)}=\frac{\fu{f(y\mid \alpha)}\,\ap{f(\alpha)}}{f(y)}$$
++ Reemplazamos $y=1$ y ordenamos en una tabla: **× priori** y luego **÷ suma**
+:::
 
 | α | f(y=1∣α) | × priori | posterior |
 |---|---|---|---|
@@ -368,13 +566,21 @@ $$f(y)=0.1f(y\mid3)+0.4f(y\mid5)+0.5f(y\mid7)$$
 | 7 | 0.05426 | 0.02713 | 0.2246 |
 | Suma | | 0.12080 | 1 |
 
-**Paso 5 (c).** De los valores de α, entre 3 y 6 están 3 y 5:
+**c.** Entre 3 y 6 están los valores 3 y 5:
 
-$$\Pr(3\le\alpha\le6\mid y=1)=0.2740+0.5015=\mathbf{0.7754}$$
+$$\boxed{\po{\Pr(3\le\alpha\le6\mid y=1)}=0.2740+0.5015=\mathbf{0.7754}}$$
 
-**Paso 6 (d). Predictiva, escenario: una observación nueva.** Misma fundamental, con $\tilde y$, sumada contra la posterior:
-
-$$\boxed{f(\tilde y\mid y)=\sum_{\alpha\in\{3,5,7\}}f(\tilde y\mid\alpha)\,f(\alpha\mid y)}$$
+:::paso r Paso 5 (d). Predictiva: una observación nueva
+? cómo será una observación **nueva** $\tilde y$.
++ Partimos de la fórmula (parámetro discreto: sumatoria)
+$$\pr{f(\tilde y\mid y)}=\sum_{\alpha}\fu{f(\tilde y\mid \alpha)}\,\po{f(\alpha\mid y)}$$
++ Reemplazamos la fundamental con $\tilde y$
+$$\pr{f(\tilde y\mid y)}=\sum_{\alpha}\fu{\frac{\alpha}{2^\alpha}\tilde y^{\alpha-1}e^{-(\tilde y/2)^\alpha}}\,\po{f(\alpha\mid y=1)}$$
++ Reemplazamos la posterior de la tabla, término por término
+$$\pr{f(\tilde y\mid y)}=\fu{f(\tilde y\mid3)}\po{(0.2740)}+\fu{f(\tilde y\mid5)}\po{(0.5015)}+\fu{f(\tilde y\mid7)}\po{(0.2246)}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid y=1)=0.2740f(\tilde y\mid3)+0.5015f(\tilde y\mid5)+0.2246f(\tilde y\mid7)}}$$
+:::
 
 ### 8. Pregunta 8: exponencial con priori gamma inversa
 
@@ -401,53 +607,85 @@ Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 
 **Variable:** $y$: tiempo hasta un evento, $y>0$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
 
-**Paso 1. Dist. fundamental** de una observación:
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\theta)=\frac1\theta e^{-y/\theta}},\qquad y>0$$
+:::
 
-$$f(y\mid\theta)=\dfrac1\theta e^{-y/\theta}$$
+:::paso v Paso 2 (a). Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\frac1\theta e^{-y_1/\theta}}\cdot\fu{\frac1\theta e^{-y_2/\theta}}\cdots\fu{\frac1\theta e^{-y_n/\theta}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\underbrace{\frac1\theta\cdot\frac1\theta\cdots\frac1\theta}_{n\text{ veces}}\cdot e^{-y_1/\theta-y_2/\theta-\dots-y_n/\theta}$$
++ Tachamos: **nada**, todos los términos dependen del parámetro
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)=\theta^{-n}e^{-\sum y_i/\theta}}}$$
+:::
 
-**Paso 2 (a). De la fundamental a la verosimilitud.** Las observaciones son independientes: se multiplican las $n$.
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la gamma inversa completa
+$$\ap{f(\theta)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\theta^{-(\alpha+1)}e^{-\beta/\theta}}\qquad \theta>0$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{-(\alpha+1)}e^{-\beta/\theta}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\frac1\theta e^{-y_1/\theta}\cdot\frac1\theta e^{-y_2/\theta}\cdots\frac1\theta e^{-y_n/\theta}$$
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{-n}e^{-\sum y_i/\theta}}\cdot\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{-\ve{n}-(\ap{\alpha}+1)}\,e^{-\ve{\sum y_i}/\theta-\ap{\beta}/\theta}$$
+$$\po{f(\theta\mid\y)}\propto \theta^{-(\ap{\alpha}+\ve{n}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{\sum y_i}}{\theta}\right\}$$
++ Queda: se compara con la forma de la gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, y se lee $a$ y $b$
+$$\boxed{\po{\theta\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{n},\;\beta_n=\ap{\beta}+\ve{\textstyle\sum y_i})}}$$
+$$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}$$
+:::
 
-Hay $n$ veces $\frac1\theta$, y en las exponenciales se suman los exponentes:
+:::paso r Paso 5 (c). Predictiva: una observación nueva
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac1\theta e^{-\tilde y/\theta}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}\,d\theta$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\theta^{-1}e^{-\tilde y/\theta}}\,\po{\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}\,d\theta$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\theta^{-(\alpha_n+2)}\,e^{-(\fu{\tilde y}+\po{\beta_n})/\theta}\,d\theta$$
++ La integral: adentro quedó la forma de una gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, con $a=\alpha_n+1$ y $b=\tilde y+\beta_n$, y se sabe que
+$$\int_0^\infty \theta^{-(a+1)}e^{-b/\theta}\,d\theta=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+1)}{(\tilde y+\beta_n)^{\alpha_n+1}}$$
++ Reemplazamos $\Gamma(\alpha_n+1)=\alpha_n\,\Gamma(\alpha_n)$
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\alpha_n\Gamma(\alpha_n)}{(\tilde y+\beta_n)^{\alpha_n+1}}$$
++ Tachamos lo que está **arriba y abajo** (se simplifica, el = se mantiene)
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{\cancel{\Gamma(\alpha_n)}}\cdot\frac{\alpha_n\,\cancel{\Gamma(\alpha_n)}}{(\tilde y+\beta_n)^{\alpha_n+1}}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\,\beta_n^{\alpha_n}}{(\tilde y+\beta_n)^{\alpha_n+1}}}},\quad\tilde y>0$$
+:::
 
-$$L(\theta\mid\underline{y})=\theta^{-n}\exp\left\{-\frac{\sum y_i}{\theta}\right\}$$
-
-**Paso 3. Dist. a priori:** $\theta\sim\mathcal{GI}(\alpha,\beta)$
-
-$$f(\theta)=\frac{\beta^\alpha}{\Gamma(\alpha)}\theta^{-(\alpha+1)}e^{-\beta/\theta}\propto\theta^{-(\alpha+1)}e^{-\beta/\theta}$$
-
-**Paso 4 (b). Posterior = verosimilitud × priori.**
-
-$$f(\theta\mid\underline{y})\propto L(\theta\mid\underline{y})\,f(\theta)=\theta^{-n}e^{-\sum y_i/\theta}\cdot\theta^{-(\alpha+1)}e^{-\beta/\theta}$$
-
-Se juntan las potencias de θ y las exponenciales:
-
-$$f(\theta\mid\underline{y})\propto\theta^{-(\alpha+n+1)}\exp\left\{-\frac{\beta+\sum y_i}{\theta}\right\}$$
-
-Tiene la forma $\theta^{-(a+1)}e^{-b/\theta}$: es el núcleo de una gamma inversa. Se lee $a$ y $b$:
-
-$$\boxed{\theta\mid\underline{y}\sim\mathcal{GI}\left(\alpha_n=\alpha+n,\;\;\beta_n=\beta+\sum y_i\right)}$$
-
-**Paso 5 (c). Predictiva, escenario: una observación nueva** $\tilde y=\tilde y_i$. Su fundamental es la misma, y como θ es continuo la fórmula es una **integral**:
-
-$$f(\tilde y\mid\underline{y})=\int f(\tilde y\mid\theta)\,f(\theta\mid\underline{y})\,d\theta$$
-
-Se reemplazan las dos distribuciones:
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac1\theta e^{-\tilde y/\theta}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}\,d\theta$$
-
-Sale de la integral lo que no tiene θ, y adentro se juntan bases:
-
-$$f(\tilde y\mid\underline{y})=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{-(\alpha_n+2)}e^{-(\tilde y+\beta_n)/\theta}\,d\theta$$
-
-Adentro quedó el núcleo de una $\mathcal{GI}(\alpha_n+1,\;\tilde y+\beta_n)$. Un núcleo integra el inverso de su constante, $\Gamma(\alpha_n+1)/(\tilde y+\beta_n)^{\alpha_n+1}$. Con $\Gamma(\alpha_n+1)=\alpha_n\Gamma(\alpha_n)$:
-
-$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde y+\beta_n)^{\alpha_n+1}},\qquad\tilde y>0}$$
-
-**Paso 6 (d). Cambio de variable.** Con $\tilde w=\tilde y+\beta_n$ se tiene $\tilde y=\tilde w-\beta_n$ y $d\tilde y/d\tilde w=1$. Como $\tilde y>0$, entonces $\tilde w>\beta_n$:
-
-$$f(\tilde w\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}}\qquad\Rightarrow\qquad\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)\qquad\blacksquare$$
+:::paso r Paso 6 (d). Cambio de variable
+? la distribución de $\tilde w$, una transformación de $\tilde y$.
++ Partimos de la fórmula del cambio de variable
+$$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
++ Reemplazamos: primero se despeja $\tilde y$ y se deriva
+$$\tilde y=\tilde w-\beta_n,\qquad \frac{d\tilde y}{d\tilde w}=1$$
+$$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde w-\beta_n+\beta_n)^{\alpha_n+1}}}\cdot1$$
++ Tachamos lo que se anula o se simplifica
+$$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde w\,\cancel{-\beta_n}\,\cancel{+\beta_n})^{\alpha_n+1}}}$$
++ Queda. Como $\tilde y>0$, entonces $\tilde w>\beta_n$
+$$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}}}},\;\tilde w>\beta_n\;\Rightarrow\;\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}\;\;\blacksquare$$
+:::
 
 ### 9. Pregunta 9: modelo Erlang
 
@@ -476,51 +714,86 @@ Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2k @ 2\alpha_n
 
 **Solución**
 
-**Variable:** $y$: tiempo hasta el evento número $k$, $y>0$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $k$ conocido
+**Variable:** $y$: tiempo hasta el evento número $k$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $k$ conocido
 
-**Paso 1. Dist. fundamental** de una observación:
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\theta)=\frac{\theta^k y^{k-1}e^{-\theta y}}{(k-1)!}},\qquad y>0$$
+:::
 
-$$f(y\mid\theta)=\dfrac{\theta^k y^{k-1}e^{-\theta y}}{(k-1)!}$$
+:::paso v Paso 2 (a). Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\frac{\theta^k y_1^{k-1}e^{-\theta y_1}}{(k-1)!}}\cdot\fu{\frac{\theta^k y_2^{k-1}e^{-\theta y_2}}{(k-1)!}}\cdots\fu{\frac{\theta^k y_n^{k-1}e^{-\theta y_n}}{(k-1)!}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\frac{\theta^{nk}\left(\prod y_i\right)^{k-1}e^{-\theta\sum y_i}}{[(k-1)!]^n}$$
++ Tachamos lo que **no depende de** $\theta$ (los datos y factoriales), y el = pasa a ∝
+$$\ve{L(\theta\mid\y)}=\frac{\ve{\theta^{nk}}\,\cancel{\left(\prod y_i\right)^{k-1}}\,\ve{e^{-\theta\sum y_i}}}{\cancel{[(k-1)!]^n}}$$
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)\propto\theta^{nk}e^{-\theta\sum y_i}}}$$
+:::
 
-**Paso 2 (a). De la fundamental a la verosimilitud.** Se multiplican las $n$:
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la Gamma completa
+$$\ap{f(\theta)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\theta^{\alpha-1}e^{-\beta\theta}}\qquad \theta>0$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\theta^{\alpha-1}e^{-\beta\theta}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{\alpha-1}e^{-\beta\theta}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\frac{\theta^k y_1^{k-1}e^{-\theta y_1}}{(k-1)!}\cdots\frac{\theta^k y_n^{k-1}e^{-\theta y_n}}{(k-1)!}=\frac{\theta^{nk}\left(\prod y_i\right)^{k-1}e^{-\theta\sum y_i}}{[(k-1)!]^n}$$
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{nk}e^{-\theta\sum y_i}}\cdot\ap{\theta^{\alpha-1}e^{-\beta\theta}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{\ve{nk}+\ap{\alpha}-1}\,e^{-\ve{\sum y_i}\,\theta-\ap{\beta}\theta}$$
+$$\po{f(\theta\mid\y)}\propto \theta^{(\ap{\alpha}+\ve{nk})-1}\,e^{-(\ap{\beta}+\ve{\sum y_i})\theta}$$
++ Queda: se compara con la forma de la Gamma, $\theta^{a-1}e^{-b\theta}$, y se lee $a$ y $b$
+$$\boxed{\po{\theta\mid\y\sim \mathcal G(\alpha_n=\ap{\alpha}+\ve{nk},\;\beta_n=\ap{\beta}+\ve{\textstyle\sum y_i})}}$$
+$$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}$$
+:::
 
-Se quita lo que no tiene θ:
+:::paso r Paso 5 (c). Predictiva: una observación nueva
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{\theta^k\tilde y^{k-1}e^{-\theta\tilde y}}{\Gamma(k)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}\,d\theta$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\frac{\fu{\tilde y^{k-1}}}{\fu{\Gamma(k)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\theta^{k}e^{-\theta\tilde y}}\,\po{\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\frac{\fu{\tilde y^{k-1}}}{\fu{\Gamma(k)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\theta^{(\alpha_n+k)-1}\,e^{-(\fu{\tilde y}+\po{\beta_n})\theta}\,d\theta$$
++ La integral: adentro quedó la forma de una Gamma, $\theta^{a-1}e^{-b\theta}$, con $a=\alpha_n+k$ y $b=\tilde y+\beta_n$, y se sabe que
+$$\int_0^\infty \theta^{a-1}e^{-b\theta}\,d\theta=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\frac{\tilde y^{k-1}\beta_n^{\alpha_n}}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+k)}{(\tilde y+\beta_n)^{\alpha_n+k}}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\tilde y^{k-1}}{(\tilde y+\beta_n)^{\alpha_n+k}}}},\quad\tilde y>0$$
+:::
 
-$$L(\theta\mid\underline{y})\propto\theta^{nk}e^{-\theta\sum y_i}$$
-
-**Paso 3. Dist. a priori:** $\theta\sim\mathcal G(\alpha,\beta)$, con núcleo $\theta^{\alpha-1}e^{-\beta\theta}$
-
-**Paso 4 (b). Posterior = verosimilitud × priori.**
-
-$$f(\theta\mid\underline{y})\propto\theta^{nk}e^{-\theta\sum y_i}\cdot\theta^{\alpha-1}e^{-\beta\theta}=\theta^{\alpha+nk-1}e^{-(\beta+\sum y_i)\theta}$$
-
-Es el núcleo de una Gamma:
-
-$$\boxed{\theta\mid\underline{y}\sim\mathcal G\left(\alpha_n=\alpha+nk,\;\;\beta_n=\beta+\sum y_i\right)}$$
-
-**Paso 5 (c). Predictiva, escenario: una observación nueva** $\tilde y=\tilde y_i$, θ continuo:
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{\theta^k\tilde y^{k-1}e^{-\theta\tilde y}}{\Gamma(k)}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}\,d\theta$$
-
-Fuera lo que no tiene θ:
-
-$$f(\tilde y\mid\underline{y})=\frac{\tilde y^{k-1}\beta_n^{\alpha_n}}{\Gamma(k)\Gamma(\alpha_n)}\int_0^\infty\theta^{\alpha_n+k-1}e^{-(\tilde y+\beta_n)\theta}\,d\theta$$
-
-Adentro hay un núcleo $\mathcal G(\alpha_n+k,\;\tilde y+\beta_n)$, que integra $\Gamma(\alpha_n+k)/(\tilde y+\beta_n)^{\alpha_n+k}$:
-
-$$\boxed{f(\tilde y\mid\underline{y})=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{k-1}}{(\tilde y+\beta_n)^{\alpha_n+k}},\qquad\tilde y>0}$$
-
-**Paso 6 (d). Cambio de variable.** Con $\tilde w=\dfrac{\alpha_n}{k\beta_n}\tilde y$ se despeja $\tilde y=\dfrac{k\beta_n}{\alpha_n}\tilde w$ y $\dfrac{d\tilde y}{d\tilde w}=\dfrac{k\beta_n}{\alpha_n}$. Se reemplaza y se multiplica por la derivada:
-
-$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\left(\frac{k\beta_n}{\alpha_n}\tilde w\right)^{k-1}}{\beta_n^{\alpha_n+k}\left(1+\frac{k}{\alpha_n}\tilde w\right)^{\alpha_n+k}}\cdot\frac{k\beta_n}{\alpha_n}$$
-
-Los $\beta_n$ se cancelan y $\frac{k}{\alpha_n}=\frac{2k}{2\alpha_n}$:
-
-$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\left(\frac{2k}{2\alpha_n}\right)^{k}\tilde w^{k-1}\left(1+\frac{2k}{2\alpha_n}\tilde w\right)^{-(\alpha_n+k)}$$
-
-Es la densidad $\boxed{\tilde w\mid\underline{y}\sim F(2k,\,2\alpha_n)}\qquad\blacksquare$
+:::paso r Paso 6 (d). Cambio de variable
+? la distribución de $\tilde w$, una transformación de $\tilde y$.
++ Partimos de la fórmula del cambio de variable
+$$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
++ Reemplazamos: primero se despeja $\tilde y$ y se deriva
+$$\tilde y=\frac{k\beta_n}{\alpha_n}\tilde w,\qquad \frac{d\tilde y}{d\tilde w}=\frac{k\beta_n}{\alpha_n}$$
+$$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\left(\frac{k\beta_n}{\alpha_n}\tilde w\right)^{k-1}}{\beta_n^{\alpha_n+k}\left(1+\frac{k}{\alpha_n}\tilde w\right)^{\alpha_n+k}}\cdot\frac{k\beta_n}{\alpha_n}$$
++ Tachamos las potencias de $\beta_n$ que están arriba y abajo
+$$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\cancel{\beta_n^{\alpha_n}}\,\cancel{\beta_n^{k-1}}\left(\frac{k}{\alpha_n}\right)^{k-1}\tilde w^{k-1}}{\cancel{\beta_n^{\alpha_n+k}}\left(1+\frac{k}{\alpha_n}\tilde w\right)^{\alpha_n+k}}\cdot\frac{k\,\cancel{\beta_n}}{\alpha_n}$$
++ Juntamos
+$$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\left(\frac{2k}{2\alpha_n}\right)^{k}\tilde w^{k-1}\left(1+\frac{2k}{2\alpha_n}\tilde w\right)^{-(\alpha_n+k)}$$
++ Queda: es la densidad de Fisher del recordatorio
+$$\boxed{\tilde w\mid\y\sim F(2k,\,2\alpha_n)}\qquad\blacksquare$$
+:::
 
 ### 10. Pregunta 10: modelo de Maxwell
 
@@ -548,43 +821,88 @@ Resultado a probar @ F @ \tilde w\mid\underline{y} @ 3 @ 2\alpha_n
 
 **Solución**
 
-**Variable:** $y$: rapidez de una partícula, $y>0$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
+**Variable:** $y$: rapidez de una partícula. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
 
-**Paso 1. Dist. fundamental:** $f(y\mid\theta)=\sqrt{2/\pi}\;\theta^{3/2}y^2e^{-\theta y^2/2}$
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\theta)=\sqrt{\frac2\pi}\,\theta^{3/2}y^2e^{-\theta y^2/2}},\qquad y>0$$
+:::
 
-**Paso 2 (a). Verosimilitud:** se multiplican las $n$ y se quita lo que no tiene θ.
+:::paso v Paso 2 (a). Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\sqrt{\tfrac2\pi}\,\theta^{3/2}y_1^2e^{-\theta y_1^2/2}}\cdot\fu{\sqrt{\tfrac2\pi}\,\theta^{3/2}y_2^2e^{-\theta y_2^2/2}}\cdots\fu{\sqrt{\tfrac2\pi}\,\theta^{3/2}y_n^2e^{-\theta y_n^2/2}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\left(\tfrac2\pi\right)^{n/2}\theta^{3n/2}\prod y_i^2\;e^{-\theta\sum y_i^2/2}$$
++ Tachamos lo que **no depende de** $\theta$ (la constante y los datos sueltos), y el = pasa a ∝
+$$\ve{L(\theta\mid\y)}=\cancel{\left(\tfrac2\pi\right)^{n/2}}\,\ve{\theta^{3n/2}}\,\cancel{\prod y_i^2}\;\ve{e^{-\theta\sum y_i^2/2}}$$
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)\propto\theta^{3n/2}e^{-\theta\sum y_i^2/2}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\sqrt{\tfrac2\pi}\,\theta^{3/2}y_i^2e^{-\theta y_i^2/2}\propto\theta^{3n/2}\exp\left\{-\frac\theta2\sum y_i^2\right\}$$
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la Gamma completa
+$$\ap{f(\theta)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\theta^{\alpha-1}e^{-\beta\theta}}\qquad \theta>0$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\theta^{\alpha-1}e^{-\beta\theta}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{\alpha-1}e^{-\beta\theta}}}$$
+:::
 
-**Paso 3. Dist. a priori:** $\theta\sim\mathcal G(\alpha,\beta)$, con núcleo $\theta^{\alpha-1}e^{-\beta\theta}$
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{3n/2}e^{-\theta\sum y_i^2/2}}\cdot\ap{\theta^{\alpha-1}e^{-\beta\theta}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{\ve{3n/2}+\ap{\alpha}-1}\,e^{-\ve{\sum y_i^2/2}\,\theta-\ap{\beta}\theta}$$
+$$\po{f(\theta\mid\y)}\propto \theta^{(\ap{\alpha}+\ve{3n/2})-1}\,e^{-(\ap{\beta}+\ve{\sum y_i^2/2})\theta}$$
++ Queda: se compara con la forma de la Gamma, $\theta^{a-1}e^{-b\theta}$, y se lee $a$ y $b$
+$$\boxed{\po{\theta\mid\y\sim \mathcal G(\alpha_n=\ap{\alpha}+\ve{\tfrac{3n}{2}},\;\beta_n=\ap{\beta}+\ve{\tfrac12\textstyle\sum y_i^2})}}$$
+$$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}$$
+:::
 
-**Paso 4 (b). Posterior = verosimilitud × priori.**
+:::paso r Paso 5 (c). Predictiva: una observación nueva
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\sqrt{\tfrac2\pi}\,\theta^{3/2}\tilde y^2e^{-\theta\tilde y^2/2}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}\,d\theta$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\fu{\sqrt{\tfrac2\pi}\,\tilde y^2}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\theta^{3/2}e^{-\theta\tilde y^2/2}}\,\po{\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\fu{\sqrt{\tfrac2\pi}\,\tilde y^2}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\theta^{(\alpha_n+\frac32)-1}\,e^{-(\po{\beta_n}+\fu{\tilde y^2/2})\theta}\,d\theta$$
++ La integral: adentro quedó la forma de una Gamma, $\theta^{a-1}e^{-b\theta}$, con $a=\alpha_n+\tfrac32$ y $b=\beta_n+\tilde y^2/2$, y se sabe que
+$$\int_0^\infty \theta^{a-1}e^{-b\theta}\,d\theta=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\sqrt{\tfrac2\pi}\,\tilde y^2\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+\frac32)}{(\beta_n+\tilde y^2/2)^{\alpha_n+3/2}}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\sqrt{\tfrac2\pi}\,\tilde y^2\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}}{(\beta_n+\tilde y^2/2)^{\alpha_n+3/2}}}},\quad\tilde y>0$$
+:::
 
-$$f(\theta\mid\underline{y})\propto\theta^{3n/2}e^{-\theta\sum y_i^2/2}\cdot\theta^{\alpha-1}e^{-\beta\theta}=\theta^{\alpha+3n/2-1}\exp\left\{-\left(\beta+\tfrac12\sum y_i^2\right)\theta\right\}$$
-
-Es el núcleo de una Gamma:
-
-$$\boxed{\theta\mid\underline{y}\sim\mathcal G\left(\alpha_n=\alpha+\tfrac{3n}{2},\;\;\beta_n=\beta+\tfrac12\sum y_i^2\right)}$$
-
-**Paso 5 (c). Predictiva, escenario: una observación nueva**, θ continuo:
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\sqrt{\tfrac2\pi}\,\theta^{3/2}\tilde y^2e^{-\theta\tilde y^2/2}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}\,d\theta$$
-
-$$=\sqrt{\tfrac2\pi}\,\tilde y^2\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{\alpha_n+3/2-1}e^{-(\beta_n+\tilde y^2/2)\theta}\,d\theta$$
-
-Adentro hay un núcleo $\mathcal G(\alpha_n+\tfrac32,\;\beta_n+\tilde y^2/2)$:
-
-$$\boxed{f(\tilde y\mid\underline{y})=\sqrt{\tfrac2\pi}\,\tilde y^2\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}}{(\beta_n+\tilde y^2/2)^{\alpha_n+3/2}},\qquad\tilde y>0}$$
-
-**Paso 6 (d). Cambio de variable.** Con $\tilde w=\dfrac{\alpha_n}{3\beta_n}\tilde y^2$: $\;\tilde y=\sqrt{3\beta_n\tilde w/\alpha_n}$ y $\dfrac{d\tilde y}{d\tilde w}=\dfrac{3\beta_n}{2\alpha_n\tilde y}$. Entonces:
-
-$$\tilde y^2\,\frac{d\tilde y}{d\tilde w}=\frac12\left(\frac{3\beta_n}{\alpha_n}\right)^{3/2}\tilde w^{1/2},\qquad\beta_n+\frac{\tilde y^2}{2}=\beta_n\left(1+\frac{3\tilde w}{2\alpha_n}\right)$$
-
-Se reemplaza, se cancelan los $\beta_n$ y se usa $\Gamma(\tfrac32)=\sqrt\pi/2$, con lo que $\dfrac{3^{3/2}}{\sqrt{2\pi}}=\dfrac{(3/2)^{3/2}}{\Gamma(3/2)}$:
-
-$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\frac32)\Gamma(\alpha_n)}\left(\frac{3}{2\alpha_n}\right)^{3/2}\tilde w^{1/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{-(\alpha_n+3/2)}$$
-
-$$\boxed{\tilde w\mid\underline{y}\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
+:::paso r Paso 6 (d). Cambio de variable
+? la distribución de $\tilde w$, una transformación de $\tilde y$.
++ Partimos de la fórmula del cambio de variable
+$$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
++ Reemplazamos: primero se despeja $\tilde y$ y se deriva
+$$\tilde y=\sqrt{3\beta_n\tilde w/\alpha_n},\qquad \frac{d\tilde y}{d\tilde w}=\frac{3\beta_n}{2\alpha_n\tilde y}$$
+$$f(\tilde w\mid\y)=\sqrt{\tfrac2\pi}\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}}{\beta_n^{\alpha_n+3/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{\alpha_n+3/2}}\cdot\tilde y^2\,\frac{3\beta_n}{2\alpha_n\tilde y}$$
++ Tachamos lo que está arriba y abajo
+$$f(\tilde w\mid\y)=\sqrt{\tfrac2\pi}\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\cdot\frac{\cancel{\beta_n^{\alpha_n}}}{\cancel{\beta_n^{\alpha_n}}\,\beta_n^{3/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{\alpha_n+3/2}}\cdot\tilde y^{\cancel2}\,\frac{3\beta_n}{2\alpha_n\cancel{\tilde y}}$$
++ Juntamos
+$$f(\tilde w\mid\y)=\frac{1}{\sqrt{2\pi}}\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\left(\frac{3}{\alpha_n}\right)^{3/2}\tilde w^{1/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{-(\alpha_n+3/2)}$$
++ Juntamos
+$$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\frac32)\Gamma(\alpha_n)}\left(\frac{3}{2\alpha_n}\right)^{3/2}\tilde w^{1/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{-(\alpha_n+3/2)}\qquad\text{usando }\Gamma(\tfrac32)=\tfrac{\sqrt\pi}{2}$$
++ Queda: es la densidad de Fisher del recordatorio
+$$\boxed{\tilde w\mid\y\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
+:::
 
 ### 11. Pregunta 11: modelo Laplace centrado en cero
 
@@ -613,37 +931,86 @@ Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 
 **Solución**
 
-**Variable:** $y$: desviación alrededor de cero, $y\in\mathbb R$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
+**Variable:** $y$: desviación alrededor de cero. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
 
-**Paso 1. Dist. fundamental:** $f(y\mid\theta)=\dfrac{1}{2\theta}e^{-|y|/\theta}$
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\theta)=\frac{1}{2\theta}e^{-|y|/\theta}},\qquad y\in\mathbb R$$
+:::
 
-**Paso 2 (a). Verosimilitud:** se multiplican las $n$, se suman los exponentes y se quita el $2^{-n}$.
+:::paso v Paso 2 (a). Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\frac{1}{2\theta}e^{-|y_1|/\theta}}\cdot\fu{\frac{1}{2\theta}e^{-|y_2|/\theta}}\cdots\fu{\frac{1}{2\theta}e^{-|y_n|/\theta}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=2^{-n}\,\theta^{-n}e^{-\sum|y_i|/\theta}$$
++ Tachamos lo que **no depende de** $\theta$ (la constante $2^{-n}$), y el = pasa a ∝
+$$\ve{L(\theta\mid\y)}=\cancel{2^{-n}}\,\ve{\theta^{-n}e^{-\sum|y_i|/\theta}}$$
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)\propto\theta^{-n}e^{-\sum|y_i|/\theta}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{1}{2\theta}e^{-|y_i|/\theta}\propto\theta^{-n}\exp\left\{-\frac{\sum|y_i|}{\theta}\right\}$$
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la gamma inversa completa
+$$\ap{f(\theta)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\theta^{-(\alpha+1)}e^{-\beta/\theta}}\qquad \theta>0$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{-(\alpha+1)}e^{-\beta/\theta}}}$$
+:::
 
-**Paso 3. Dist. a priori:** $\theta\sim\mathcal{GI}(\alpha,\beta)$, con núcleo $\theta^{-(\alpha+1)}e^{-\beta/\theta}$
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{-n}e^{-\sum|y_i|/\theta}}\cdot\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{-(\ap{\alpha}+\ve{n}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{\sum|y_i|}}{\theta}\right\}$$
++ Queda: se compara con la forma de la gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, y se lee $a$ y $b$
+$$\boxed{\po{\theta\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{n},\;\beta_n=\ap{\beta}+\ve{\textstyle\sum|y_i|})}}$$
+$$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}$$
+:::
 
-**Paso 4 (b). Posterior = verosimilitud × priori.**
+:::paso r Paso 5 (c). Predictiva: una observación nueva
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{1}{2\theta}e^{-|\tilde y|/\theta}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}\,d\theta$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\fu{\tfrac12}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\theta^{-1}e^{-|\tilde y|/\theta}}\,\po{\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}\,d\theta$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\fu{\tfrac12}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\theta^{-(\alpha_n+2)}\,e^{-(\fu{|\tilde y|}+\po{\beta_n})/\theta}\,d\theta$$
++ La integral: adentro quedó la forma de una gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, con $a=\alpha_n+1$ y $b=|\tilde y|+\beta_n$, y se sabe que
+$$\int_0^\infty \theta^{-(a+1)}e^{-b/\theta}\,d\theta=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\frac12\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+1)}{(|\tilde y|+\beta_n)^{\alpha_n+1}}$$
++ Reemplazamos $\Gamma(\alpha_n+1)=\alpha_n\,\Gamma(\alpha_n)$
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{2\Gamma(\alpha_n)}\cdot\frac{\alpha_n\Gamma(\alpha_n)}{(|\tilde y|+\beta_n)^{\alpha_n+1}}$$
++ Tachamos lo que está **arriba y abajo** (se simplifica, el = se mantiene)
+$$\pr{f(\tilde y\mid\y)}=\frac{\beta_n^{\alpha_n}}{2\cancel{\Gamma(\alpha_n)}}\cdot\frac{\alpha_n\cancel{\Gamma(\alpha_n)}}{(|\tilde y|+\beta_n)^{\alpha_n+1}}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{2(|\tilde y|+\beta_n)^{\alpha_n+1}}}},\quad\tilde y\in\mathbb R$$
+:::
 
-$$f(\theta\mid\underline{y})\propto\theta^{-n}e^{-\sum|y_i|/\theta}\cdot\theta^{-(\alpha+1)}e^{-\beta/\theta}=\theta^{-(\alpha+n+1)}e^{-(\beta+\sum|y_i|)/\theta}$$
-
-$$\boxed{\theta\mid\underline{y}\sim\mathcal{GI}\left(\alpha_n=\alpha+n,\;\;\beta_n=\beta+\sum|y_i|\right)}$$
-
-**Paso 5 (c). Predictiva, escenario: una observación nueva**, θ continuo:
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{1}{2\theta}e^{-|\tilde y|/\theta}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}\,d\theta$$
-
-$$=\frac{\beta_n^{\alpha_n}}{2\,\Gamma(\alpha_n)}\int_0^\infty\theta^{-(\alpha_n+2)}e^{-(|\tilde y|+\beta_n)/\theta}\,d\theta$$
-
-Adentro hay un núcleo $\mathcal{GI}(\alpha_n+1,\;|\tilde y|+\beta_n)$:
-
-$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{2\,(|\tilde y|+\beta_n)^{\alpha_n+1}},\qquad\tilde y\in\mathbb R}$$
-
-**Paso 6 (d). Cambio de variable.** $\tilde w=|\tilde y|+\beta_n$ **no es uno a uno**: $\tilde y$ y $-\tilde y$ dan el mismo $\tilde w$. Se suman las dos ramas, cada una con jacobiano 1, y eso cancela el 2:
-
-$$f(\tilde w\mid\underline{y})=2\cdot\frac{\alpha_n\beta_n^{\alpha_n}}{2\,\tilde w^{\alpha_n+1}}=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n$$
-
-$$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}\qquad\blacksquare$$
+:::paso r Paso 6 (d). Cambio de variable
+? la distribución de $\tilde w=|\tilde y|+\beta_n$.
++ Partimos de que **no es uno a uno**: $\tilde y$ y $-\tilde y$ dan el mismo $\tilde w$, así que se suman las dos ramas
+$$f(\tilde w\mid\y)=f_{\tilde y}(\tilde w-\beta_n)\cdot|1|+f_{\tilde y}\big(-(\tilde w-\beta_n)\big)\cdot|-1|$$
++ Reemplazamos: las dos ramas valen lo mismo
+$$f(\tilde w\mid\y)=2\cdot\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{2\,\tilde w^{\alpha_n+1}}}$$
++ Tachamos el 2 con el 2
+$$f(\tilde w\mid\y)=\cancel2\cdot\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{\cancel2\,\tilde w^{\alpha_n+1}}}$$
++ Queda
+$$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}}}},\;\tilde w>\beta_n\;\Rightarrow\;\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}\;\;\blacksquare$$
+:::
 
 ### 12. Pregunta 12: modelo de Rayleigh
 
@@ -675,41 +1042,102 @@ Resultado a probar @ F @ \tilde z\mid\underline{y} @ 2 @ 2\alpha_n
 
 **Solución**
 
-**Variable:** $y$: magnitud positiva, $y>0$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\sigma>0$
+**Variable:** $y$: magnitud positiva. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\sigma>0$
 
-**Paso 1. Dist. fundamental:** $f(y\mid\sigma)=\dfrac y\sigma e^{-y^2/(2\sigma)}$
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\sigma)=\frac y\sigma e^{-y^2/(2\sigma)}},\qquad y>0$$
+:::
 
-**Paso 2 (a). Verosimilitud:** se multiplican las $n$ y se quita $\prod y_i$, que no tiene σ.
+:::paso v Paso 2 (a). Verosimilitud
+? la información de **toda** la muestra sobre $\sigma$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\sigma\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \sigma)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\sigma\mid\y)}=\fu{\frac{y_1}{\sigma}e^{-y_1^2/(2\sigma)}}\cdot\fu{\frac{y_2}{\sigma}e^{-y_2^2/(2\sigma)}}\cdots\fu{\frac{y_n}{\sigma}e^{-y_n^2/(2\sigma)}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\sigma\mid\y)}=\prod y_i\;\sigma^{-n}\,e^{-\sum y_i^2/(2\sigma)}$$
++ Tachamos lo que **no depende de** $\sigma$ (los datos sueltos), y el = pasa a ∝
+$$\ve{L(\sigma\mid\y)}=\cancel{\prod y_i}\;\ve{\sigma^{-n}e^{-\sum y_i^2/(2\sigma)}}$$
++ Queda
+$$\boxed{\ve{L(\sigma\mid\y)\propto\sigma^{-n}e^{-\sum y_i^2/(2\sigma)}}}$$
+:::
 
-$$L(\sigma\mid\underline{y})=\prod_{i=1}^n\frac{y_i}{\sigma}e^{-y_i^2/(2\sigma)}\propto\sigma^{-n}\exp\left\{-\frac{\sum y_i^2}{2\sigma}\right\}$$
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\sigma$ antes de ver los datos. Solo importa la parte que tiene $\sigma$.
++ Partimos de la gamma inversa completa
+$$\ap{f(\sigma)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\sigma^{-(\alpha+1)}e^{-\beta/\sigma}}\qquad \sigma>0$$
++ Tachamos la constante: **no depende de** $\sigma$
+$$\ap{f(\sigma)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\sigma^{-(\alpha+1)}e^{-\beta/\sigma}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\sigma)\propto \sigma^{-(\alpha+1)}e^{-\beta/\sigma}}}$$
+:::
 
-**Paso 3. Dist. a priori:** $\sigma\sim\mathcal{GI}(\alpha,\beta)$, con núcleo $\sigma^{-(\alpha+1)}e^{-\beta/\sigma}$
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\sigma\mid\y)}$, que todavía no conocemos: lo que se sabe de $\sigma$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\sigma\mid\y)}=\frac{\ve{L(\sigma\mid\y)}\;\ap{f(\sigma)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\sigma$
+$$\po{f(\sigma\mid\y)}=\frac{\ve{L(\sigma\mid\y)}\;\ap{f(\sigma)}}{\cancel{f(\y)}}$$
+$$\po{f(\sigma\mid\y)}\propto\ve{L(\sigma\mid\y)}\cdot\ap{f(\sigma)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\sigma\mid\y)}\propto\ve{\sigma^{-n}e^{-\sum y_i^2/(2\sigma)}}\cdot\ap{\sigma^{-(\alpha+1)}e^{-\beta/\sigma}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\sigma\mid\y)}\propto \sigma^{-(\ap{\alpha}+\ve{n}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{\sum y_i^2/2}}{\sigma}\right\}$$
++ Queda: se compara con la forma de la gamma inversa, $\sigma^{-(a+1)}e^{-b/\sigma}$, y se lee $a$ y $b$
+$$\boxed{\po{\sigma\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{n},\;\beta_n=\ap{\beta}+\ve{\tfrac12\textstyle\sum y_i^2})}}$$
+$$\po{f(\sigma\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\sigma^{-(\alpha_n+1)}e^{-\beta_n/\sigma}}$$
+:::
 
-**Paso 4 (b). Posterior = verosimilitud × priori.**
+:::paso r Paso 5 (c). Predictiva: una observación nueva
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \sigma)}\;\po{f(\sigma\mid\y)}\;d\sigma$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{\tilde y}{\sigma}e^{-\tilde y^2/(2\sigma)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\sigma^{-(\alpha_n+1)}e^{-\beta_n/\sigma}}\,d\sigma$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\fu{\tilde y}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\sigma^{-1}e^{-\tilde y^2/(2\sigma)}}\,\po{\sigma^{-(\alpha_n+1)}e^{-\beta_n/\sigma}}\,d\sigma$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\fu{\tilde y}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\sigma^{-(\alpha_n+2)}\,e^{-(\fu{\tilde y^2/2}+\po{\beta_n})/\sigma}\,d\sigma$$
++ La integral: adentro quedó la forma de una gamma inversa, $\sigma^{-(a+1)}e^{-b/\sigma}$, con $a=\alpha_n+1$ y $b=\tilde y^2/2+\beta_n$, y se sabe que
+$$\int_0^\infty \sigma^{-(a+1)}e^{-b/\sigma}\,d\sigma=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\tilde y\,\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+1)}{(\tilde y^2/2+\beta_n)^{\alpha_n+1}}$$
++ Reemplazamos $\Gamma(\alpha_n+1)=\alpha_n\,\Gamma(\alpha_n)$
+$$\pr{f(\tilde y\mid\y)}=\tilde y\,\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\alpha_n\Gamma(\alpha_n)}{(\tilde y^2/2+\beta_n)^{\alpha_n+1}}$$
++ Tachamos lo que está **arriba y abajo** (se simplifica, el = se mantiene)
+$$\pr{f(\tilde y\mid\y)}=\tilde y\,\frac{\beta_n^{\alpha_n}}{\cancel{\Gamma(\alpha_n)}}\cdot\frac{\alpha_n\cancel{\Gamma(\alpha_n)}}{(\tilde y^2/2+\beta_n)^{\alpha_n+1}}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}\tilde y}{(\tilde y^2/2+\beta_n)^{\alpha_n+1}}}},\quad\tilde y>0$$
+:::
 
-$$f(\sigma\mid\underline{y})\propto\sigma^{-(\alpha+n+1)}\exp\left\{-\frac{\beta+\frac12\sum y_i^2}{\sigma}\right\}$$
+:::paso r Paso 6 (d). Cambio de variable
+? la distribución de $\tilde w$, una transformación de $\tilde y$.
++ Partimos de la fórmula del cambio de variable
+$$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
++ Reemplazamos: primero se despeja $\tilde y$ y se deriva
+$$\tilde y=\sqrt{2(\tilde w-\beta_n)},\qquad \frac{d\tilde y}{d\tilde w}=\frac1{\tilde y}$$
+$$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}\,\tilde y}{\tilde w^{\alpha_n+1}}}\cdot\frac{1}{\tilde y}$$
++ Tachamos $\tilde y$ con $\tilde y$
+$$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}\,\cancel{\tilde y}}{\tilde w^{\alpha_n+1}}}\cdot\frac{1}{\cancel{\tilde y}}$$
++ Queda
+$$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}}}},\;\tilde w>\beta_n\;\Rightarrow\;\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}\;\;\blacksquare$$
+:::
 
-$$\boxed{\sigma\mid\underline{y}\sim\mathcal{GI}\left(\alpha_n=\alpha+n,\;\;\beta_n=\beta+\tfrac12\sum y_i^2\right)}$$
-
-**Paso 5 (c). Predictiva, escenario: una observación nueva**, σ continuo:
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{\tilde y}{\sigma}e^{-\tilde y^2/(2\sigma)}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\sigma^{-(\alpha_n+1)}e^{-\beta_n/\sigma}\,d\sigma$$
-
-$$=\tilde y\,\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\sigma^{-(\alpha_n+2)}e^{-(\tilde y^2/2+\beta_n)/\sigma}\,d\sigma$$
-
-Adentro hay un núcleo gamma inversa:
-
-$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}\,\tilde y}{(\tilde y^2/2+\beta_n)^{\alpha_n+1}},\qquad\tilde y>0}$$
-
-**Paso 6 (d). Primer cambio de variable.** Con $\tilde w=\tilde y^2/2+\beta_n$ se tiene $d\tilde w=\tilde y\,d\tilde y$, así que $\dfrac{d\tilde y}{d\tilde w}=\dfrac1{\tilde y}$, y la $\tilde y$ se cancela:
-
-$$f(\tilde w\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n\qquad\Rightarrow\qquad\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)\qquad\blacksquare$$
-
-**Paso 7 (e). Segundo cambio de variable.** Con $\tilde z=\dfrac{\alpha_n}{2\beta_n}\tilde y^2$ se tiene $\tilde y^2/2=\beta_n\tilde z/\alpha_n$, y $\dfrac{d\tilde y}{d\tilde z}=\dfrac{\beta_n}{\alpha_n\tilde y}$:
-
-$$f(\tilde z\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\beta_n^{\alpha_n+1}(1+\tilde z/\alpha_n)^{\alpha_n+1}}\cdot\frac{\beta_n}{\alpha_n}=\left(1+\frac{2\tilde z}{2\alpha_n}\right)^{-(\alpha_n+1)}$$
-
-Es la densidad $\boxed{\tilde z\mid\underline{y}\sim F(2,\,2\alpha_n)}\qquad\blacksquare$
+:::paso r Paso 7 (e). Segundo cambio de variable
+? la distribución de $\tilde z$, una transformación de $\tilde y$.
++ Partimos de la fórmula del cambio de variable
+$$f(\tilde z\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde z)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde z}\right|$$
++ Reemplazamos: primero se despeja $\tilde y$ y se deriva
+$$\frac{\tilde y^2}{2}=\frac{\beta_n\tilde z}{\alpha_n},\qquad \frac{d\tilde y}{d\tilde z}=\frac{\beta_n}{\alpha_n\tilde y}$$
+$$f(\tilde z\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}\,\tilde y}{\beta_n^{\alpha_n+1}(1+\tilde z/\alpha_n)^{\alpha_n+1}}\cdot\frac{\beta_n}{\alpha_n\tilde y}$$
++ Tachamos todo lo que está arriba y abajo
+$$f(\tilde z\mid\y)=\frac{\cancel{\alpha_n}\,\cancel{\beta_n^{\alpha_n}}\,\cancel{\tilde y}}{\cancel{\beta_n^{\alpha_n+1}}(1+\tilde z/\alpha_n)^{\alpha_n+1}}\cdot\frac{\cancel{\beta_n}}{\cancel{\alpha_n}\,\cancel{\tilde y}}$$
++ Juntamos
+$$f(\tilde z\mid\y)=\left(1+\frac{2}{2\alpha_n}\tilde z\right)^{-(\alpha_n+1)}$$
++ Queda: es la densidad de Fisher del recordatorio
+$$\boxed{\tilde z\mid\y\sim F(2,\,2\alpha_n)}\qquad\blacksquare$$
+:::
 
 ### 13. Pregunta 13: modelo de Nakagami
 
@@ -737,35 +1165,85 @@ Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2m @ 2\alpha_n
 
 **Solución**
 
-**Variable:** $y$: amplitud de una señal, $y>0$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
+**Variable:** $y$: amplitud de una señal. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
 
-**Paso 1. Dist. fundamental:** $f(y\mid\theta)=\dfrac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}e^{-my^2/\theta}$
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\theta)=\frac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}e^{-my^2/\theta}},\qquad y>0$$
+:::
 
-**Paso 2 (a). Verosimilitud:** se multiplican las $n$ y se quitan las constantes.
+:::paso v Paso 2 (a). Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\frac{2m^m}{\Gamma(m)\theta^m}y_1^{2m-1}e^{-my_1^2/\theta}}\cdot\fu{\frac{2m^m}{\Gamma(m)\theta^m}y_2^{2m-1}e^{-my_2^2/\theta}}\cdots\fu{\frac{2m^m}{\Gamma(m)\theta^m}y_n^{2m-1}e^{-my_n^2/\theta}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\left(\frac{2m^m}{\Gamma(m)}\right)^{n}\prod y_i^{2m-1}\;\theta^{-nm}e^{-m\sum y_i^2/\theta}$$
++ Tachamos lo que **no depende de** $\theta$ (las constantes y los datos sueltos), y el = pasa a ∝
+$$\ve{L(\theta\mid\y)}=\cancel{\left(\tfrac{2m^m}{\Gamma(m)}\right)^{n}\prod y_i^{2m-1}}\;\ve{\theta^{-nm}e^{-m\sum y_i^2/\theta}}$$
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)\propto\theta^{-nm}e^{-m\sum y_i^2/\theta}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{2m^m}{\Gamma(m)\theta^m}y_i^{2m-1}e^{-my_i^2/\theta}\propto\theta^{-nm}\exp\left\{-\frac{m\sum y_i^2}{\theta}\right\}$$
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la gamma inversa completa
+$$\ap{f(\theta)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\theta^{-(\alpha+1)}e^{-\beta/\theta}}\qquad \theta>0$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{-(\alpha+1)}e^{-\beta/\theta}}}$$
+:::
 
-**Paso 3. Dist. a priori:** $\theta\sim\mathcal{GI}(\alpha,\beta)$, con núcleo $\theta^{-(\alpha+1)}e^{-\beta/\theta}$
+:::paso p Paso 4 (b). Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{-nm}e^{-m\sum y_i^2/\theta}}\cdot\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{-(\ap{\alpha}+\ve{nm}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{m\sum y_i^2}}{\theta}\right\}$$
++ Queda: se compara con la forma de la gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, y se lee $a$ y $b$
+$$\boxed{\po{\theta\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{nm},\;\beta_n=\ap{\beta}+\ve{m\textstyle\sum y_i^2})}}$$
+$$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}$$
+:::
 
-**Paso 4 (b). Posterior = verosimilitud × priori.**
+:::paso r Paso 5 (c). Predictiva: una observación nueva
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{2m^m}{\Gamma(m)\theta^m}\tilde y^{2m-1}e^{-m\tilde y^2/\theta}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}\,d\theta$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\fu{\frac{2m^m\tilde y^{2m-1}}{\Gamma(m)}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\theta^{-m}e^{-m\tilde y^2/\theta}}\,\po{\theta^{-(\alpha_n+1)}e^{-\beta_n/\theta}}\,d\theta$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\fu{\frac{2m^m\tilde y^{2m-1}}{\Gamma(m)}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\theta^{-(\alpha_n+m+1)}\,e^{-(\fu{m\tilde y^2}+\po{\beta_n})/\theta}\,d\theta$$
++ La integral: adentro quedó la forma de una gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, con $a=\alpha_n+m$ y $b=m\tilde y^2+\beta_n$, y se sabe que
+$$\int_0^\infty \theta^{-(a+1)}e^{-b/\theta}\,d\theta=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\frac{2m^m\tilde y^{2m-1}}{\Gamma(m)}\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+m)}{(m\tilde y^2+\beta_n)^{\alpha_n+m}}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{2m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\tilde y^{2m-1}}{(m\tilde y^2+\beta_n)^{\alpha_n+m}}}},\quad\tilde y>0$$
+:::
 
-$$f(\theta\mid\underline{y})\propto\theta^{-(\alpha+nm+1)}\exp\left\{-\frac{\beta+m\sum y_i^2}{\theta}\right\}$$
-
-$$\boxed{\theta\mid\underline{y}\sim\mathcal{GI}\left(\alpha_n=\alpha+nm,\;\;\beta_n=\beta+m\sum y_i^2\right)}$$
-
-**Paso 5 (c). Predictiva, escenario: una observación nueva**, θ continuo:
-
-$$f(\tilde y\mid\underline{y})=\frac{2m^m\tilde y^{2m-1}}{\Gamma(m)}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{-(\alpha_n+m+1)}e^{-(m\tilde y^2+\beta_n)/\theta}\,d\theta$$
-
-Adentro hay un núcleo $\mathcal{GI}(\alpha_n+m,\;m\tilde y^2+\beta_n)$:
-
-$$\boxed{f(\tilde y\mid\underline{y})=\frac{2m^m\,\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{2m-1}}{(m\tilde y^2+\beta_n)^{\alpha_n+m}},\qquad\tilde y>0}$$
-
-**Paso 6 (d). Cambio de variable.** Con $\tilde w=\dfrac{\alpha_n}{\beta_n}\tilde y^2$: $\;m\tilde y^2=m\beta_n\tilde w/\alpha_n$, $\dfrac{d\tilde y}{d\tilde w}=\dfrac{\beta_n}{2\alpha_n\tilde y}$ y $\tilde y^{2m-1}\dfrac{d\tilde y}{d\tilde w}=\dfrac12\left(\dfrac{\beta_n}{\alpha_n}\right)^m\tilde w^{m-1}$. Al reemplazar, los $\beta_n$ y el 2 se cancelan:
-
-$$f(\tilde w\mid\underline{y})=\frac{\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\left(\frac{2m}{2\alpha_n}\right)^m\tilde w^{m-1}\left(1+\frac{2m}{2\alpha_n}\tilde w\right)^{-(\alpha_n+m)}$$
-
-$$\boxed{\tilde w\mid\underline{y}\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
+:::paso r Paso 6 (d). Cambio de variable
+? la distribución de $\tilde w$, una transformación de $\tilde y$.
++ Partimos de la fórmula del cambio de variable
+$$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
++ Reemplazamos: primero se despeja $\tilde y$ y se deriva
+$$m\tilde y^2=\frac{m\beta_n\tilde w}{\alpha_n},\qquad \frac{d\tilde y}{d\tilde w}=\frac{\beta_n}{2\alpha_n\tilde y}$$
+$$f(\tilde w\mid\y)=\frac{2m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{2m-1}}{\beta_n^{\alpha_n+m}\left(1+\frac{m\tilde w}{\alpha_n}\right)^{\alpha_n+m}}\cdot\frac{\beta_n}{2\alpha_n\tilde y}=\frac{2m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{2m-2}}{\beta_n^{\alpha_n+m}\left(1+\frac{m\tilde w}{\alpha_n}\right)^{\alpha_n+m}}\cdot\frac{\beta_n}{2\alpha_n}$$
++ Tachamos lo que está arriba y abajo
+$$f(\tilde w\mid\y)=\frac{\cancel2 m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\cancel{\beta_n^{\alpha_n}}\,\tilde y^{2m-2}}{\cancel{\beta_n^{\alpha_n}}\,\beta_n^{m}\left(1+\frac{m\tilde w}{\alpha_n}\right)^{\alpha_n+m}}\cdot\frac{\beta_n}{\cancel2\alpha_n}$$
++ Juntamos
+$$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\left(\frac{2m}{2\alpha_n}\right)^m\tilde w^{m-1}\left(1+\frac{2m}{2\alpha_n}\tilde w\right)^{-(\alpha_n+m)}\qquad\text{con }\tilde y^2=\tfrac{\beta_n\tilde w}{\alpha_n}$$
++ Queda: es la densidad de Fisher del recordatorio
+$$\boxed{\tilde w\mid\y\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
+:::
 
 ### 14. Pregunta 14: Poisson con exposición
 
@@ -781,23 +1259,53 @@ Posterior @ G @ \theta\mid\underline{y} @ \alpha+\sum y_i @ \beta+\sum t_i
 
 **Solución**
 
-**Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$; $y_i\in\{0,1,2,\dots\}$. **Parámetro:** $\theta>0$, tasa
+**Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$. **Parámetro:** $\theta>0$, tasa
 
-**Paso 1. Dist. fundamental:** $y_i\mid\theta\sim\mathcal P(t_i\theta)$. Cada unidad tiene su propia media $t_i\theta$.
+:::paso f Paso 1. Dist. fundamental
+? cómo se genera cada unidad: Poisson con media propia $t_i\theta$.
++ Partimos de
+$$\fu{f(y_i\mid\theta)=\frac{(t_i\theta)^{y_i}e^{-t_i\theta}}{y_i!}},\qquad y_i=0,1,2,\dots$$
+:::
 
-$$f(y_i\mid\theta)=\frac{(t_i\theta)^{y_i}e^{-t_i\theta}}{y_i!}$$
+:::paso v Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\frac{(t_1\theta)^{y_1}e^{-t_1\theta}}{y_1!}}\cdot\fu{\frac{(t_2\theta)^{y_2}e^{-t_2\theta}}{y_2!}}\cdots\fu{\frac{(t_n\theta)^{y_n}e^{-t_n\theta}}{y_n!}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\frac{\prod t_i^{y_i}\;\theta^{\sum y_i}\,e^{-\theta\sum t_i}}{\prod y_i!}$$
++ Tachamos lo que **no depende de** $\theta$ (los $t_i$ sueltos y los factoriales), y el = pasa a ∝
+$$\ve{L(\theta\mid\y)}=\frac{\cancel{\prod t_i^{y_i}}\;\ve{\theta^{\sum y_i}\,e^{-\theta\sum t_i}}}{\cancel{\prod y_i!}}$$
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)\propto\theta^{\sum y_i}e^{-\theta\sum t_i}}}$$
+:::
 
-**Paso 2. Verosimilitud:** se multiplican las $n$; se suman los exponentes y se quita lo que no tiene θ.
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la Gamma completa
+$$\ap{f(\theta)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,\theta^{\alpha-1}e^{-\beta\theta}}\qquad \theta>0$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{\theta^{\alpha-1}e^{-\beta\theta}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{\alpha-1}e^{-\beta\theta}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{(t_i\theta)^{y_i}e^{-t_i\theta}}{y_i!}\propto\theta^{\sum y_i}e^{-\theta\sum t_i}$$
-
-**Paso 3. Dist. a priori:** $\theta\sim\mathcal G(\alpha,\beta)$, con núcleo $\theta^{\alpha-1}e^{-\beta\theta}$
-
-**Paso 4. Posterior = verosimilitud × priori.**
-
-$$f(\theta\mid\underline{y})\propto\theta^{\sum y_i}e^{-\theta\sum t_i}\cdot\theta^{\alpha-1}e^{-\beta\theta}=\theta^{\alpha+\sum y_i-1}e^{-(\beta+\sum t_i)\theta}$$
-
-$$\boxed{\theta\mid\underline{y}\sim\mathcal G\left(\alpha+\sum y_i,\;\;\beta+\sum t_i\right)}$$
+:::paso p Paso 4. Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{\sum y_i}e^{-\theta\sum t_i}}\cdot\ap{\theta^{\alpha-1}e^{-\beta\theta}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{(\ap{\alpha}+\ve{\sum y_i})-1}\,e^{-(\ap{\beta}+\ve{\sum t_i})\theta}$$
++ Queda: se compara con la forma de la Gamma, $\theta^{a-1}e^{-b\theta}$, y se lee $a$ y $b$
+$$\boxed{\po{\theta\mid\y\sim \mathcal G(\alpha_n=\ap{\alpha}+\ve{\textstyle\sum y_i},\;\beta_n=\ap{\beta}+\ve{\textstyle\sum t_i})}}$$
+$$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}$$
+:::
 
 ### 15. Pregunta 15: binomial con tamaños distintos
 
@@ -813,23 +1321,53 @@ Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 
 **Solución**
 
-**Variable:** $y_i$: número de éxitos en $N_i$ ensayos; $y_i\in\{0,1,\dots,N_i\}$. **Parámetro:** $0\le\theta\le1$
+**Variable:** $y_i$: número de éxitos en $N_i$ ensayos. **Parámetro:** $0\le\theta\le1$
 
-**Paso 1. Dist. fundamental:** $y_i\mid\theta\sim\mathcal{BI}(N_i,\theta)$
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y_i\mid\theta)=\binom{N_i}{y_i}\theta^{y_i}(1-\theta)^{N_i-y_i}},\qquad y_i=0,1,\dots,N_i$$
+:::
 
-$$f(y_i\mid\theta)=\binom{N_i}{y_i}\theta^{y_i}(1-\theta)^{N_i-y_i}$$
+:::paso v Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\theta$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \theta)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\theta\mid\y)}=\fu{\binom{N_1}{y_1}\theta^{y_1}(1-\theta)^{N_1-y_1}}\cdot\fu{\binom{N_2}{y_2}\theta^{y_2}(1-\theta)^{N_2-y_2}}\cdots\fu{\binom{N_n}{y_n}\theta^{y_n}(1-\theta)^{N_n-y_n}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\theta\mid\y)}=\prod\binom{N_i}{y_i}\;\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}$$
++ Tachamos lo que **no depende de** $\theta$ (los combinatorios), y el = pasa a ∝
+$$\ve{L(\theta\mid\y)}=\cancel{\prod\binom{N_i}{y_i}}\;\ve{\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}}$$
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)\propto\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}}}$$
+:::
 
-**Paso 2. Verosimilitud:** se multiplican las $n$ y se quitan los combinatorios.
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\theta$ antes de ver los datos. Solo importa la parte que tiene $\theta$.
++ Partimos de la Beta completa
+$$\ap{f(\theta)=\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}\,\theta^{\alpha-1}(1-\theta)^{\beta-1}}\qquad 0\le\theta\le1$$
++ Tachamos la constante: **no depende de** $\theta$
+$$\ap{f(\theta)}=\cancel{\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}}\;\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\theta)\propto \theta^{\alpha-1}(1-\theta)^{\beta-1}}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\binom{N_i}{y_i}\theta^{y_i}(1-\theta)^{N_i-y_i}\propto\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}$$
-
-**Paso 3. Dist. a priori:** $\theta\sim\mathcal{BE}(\alpha,\beta)$, con núcleo $\theta^{\alpha-1}(1-\theta)^{\beta-1}$
-
-**Paso 4. Posterior = verosimilitud × priori.**
-
-$$f(\theta\mid\underline{y})\propto\theta^{\alpha+\sum y_i-1}(1-\theta)^{\beta+\sum(N_i-y_i)-1}$$
-
-$$\boxed{\theta\mid\underline{y}\sim\mathcal{BE}\left(\alpha+\sum y_i,\;\;\beta+\sum(N_i-y_i)\right)}$$
+:::paso p Paso 4. Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}}\cdot\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{(\ap{\alpha}+\ve{\sum y_i})-1}(1-\theta)^{(\ap{\beta}+\ve{\sum(N_i-y_i)})-1}$$
++ Queda: se compara con la forma de la Beta, $\theta^{a-1}(1-\theta)^{b-1}$, y se lee $a$ y $b$
+$$\boxed{\po{\theta\mid\y\sim \mathcal{BE}(\alpha_n=\ap{\alpha}+\ve{\textstyle\sum y_i},\;\beta_n=\ap{\beta}+\ve{\textstyle\sum(N_i-y_i)})}}$$
+$$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\,\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}$$
+:::
 
 ### 16. Pregunta 16: normal con media conocida
 
@@ -852,49 +1390,86 @@ Resultado a probar @ T @ \tilde y\mid\underline{y} @ 2\alpha_n @ \theta @ \sqrt{
 
 **Solución**
 
-**Variable:** $y$: medición, $y\in\mathbb R$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\sigma^2>0$, con la media $\theta$ conocida
+**Variable:** $y$: medición. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\sigma^2>0$, con la media $\theta$ conocida
 
-**Paso 1. Dist. fundamental:** $y\mid\sigma^2\sim\mathcal N(\theta,\sigma^2)$
+:::paso f Paso 1. Dist. fundamental
+? saber cómo se genera **una** observación.
++ Partimos de
+$$\fu{f(y\mid\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}e^{-(y-\theta)^2/(2\sigma^2)}},\qquad y\in\mathbb R$$
+:::
 
-$$f(y\mid\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}e^{-(y-\theta)^2/(2\sigma^2)}$$
+:::paso v Paso 2. Verosimilitud
+? la información de **toda** la muestra sobre $\sigma^2$.
++ Partimos del producto de las fundamentales (las observaciones son independientes)
+$$\ve{L(\sigma^2\mid\y)}=\prod_{i=1}^n\fu{f(y_i\mid \sigma^2)}$$
++ Reemplazamos la fundamental, una vez por observación
+$$\ve{L(\sigma^2\mid\y)}=\fu{(2\pi\sigma^2)^{-1/2}e^{-(y_1-\theta)^2/(2\sigma^2)}}\cdot\fu{(2\pi\sigma^2)^{-1/2}e^{-(y_2-\theta)^2/(2\sigma^2)}}\cdots\fu{(2\pi\sigma^2)^{-1/2}e^{-(y_n-\theta)^2/(2\sigma^2)}}$$
++ Juntamos las bases iguales (se suman los exponentes)
+$$\ve{L(\sigma^2\mid\y)}=(2\pi)^{-n/2}(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}$$
++ Tachamos lo que **no depende de** $\sigma^2$ (la constante $(2\pi)^{-n/2}$), y el = pasa a ∝
+$$\ve{L(\sigma^2\mid\y)}=\cancel{(2\pi)^{-n/2}}\,\ve{(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}$$
++ Queda
+$$\boxed{\ve{L(\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}}$$
+:::
 
-**Paso 2. Verosimilitud:** se multiplican las $n$.
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de $\sigma^2$ antes de ver los datos. Solo importa la parte que tiene $\sigma^2$.
++ Partimos de la gamma inversa completa
+$$\ap{f(\sigma^2)=\frac{\beta^\alpha}{\Gamma(\alpha)}\,(\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}}\qquad \sigma^2>0$$
++ Tachamos la constante: **no depende de** $\sigma^2$
+$$\ap{f(\sigma^2)}=\cancel{\frac{\beta^\alpha}{\Gamma(\alpha)}}\;\ap{(\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}}$$
++ Queda (al quitar la constante, el = pasa a ∝)
+$$\boxed{\ap{f(\sigma^2)\propto (\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}}}$$
+:::
 
-$$L(\sigma^2\mid\underline{y})=\prod_{i=1}^n\frac{1}{\sqrt{2\pi\sigma^2}}e^{-(y_i-\theta)^2/(2\sigma^2)}\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{\sum(y_i-\theta)^2}{2\sigma^2}\right\}$$
+:::paso p Paso 4 (a). Dist. posterior
+? $\po{f(\sigma^2\mid\y)}$, que todavía no conocemos: lo que se sabe de $\sigma^2$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\sigma^2\mid\y)}=\frac{\ve{L(\sigma^2\mid\y)}\;\ap{f(\sigma^2)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\sigma^2$
+$$\po{f(\sigma^2\mid\y)}=\frac{\ve{L(\sigma^2\mid\y)}\;\ap{f(\sigma^2)}}{\cancel{f(\y)}}$$
+$$\po{f(\sigma^2\mid\y)}\propto\ve{L(\sigma^2\mid\y)}\cdot\ap{f(\sigma^2)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\sigma^2\mid\y)}\propto\ve{(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}\cdot\ap{(\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\sigma^2\mid\y)}\propto (\sigma^2)^{-(\ap{\alpha}+\ve{n/2}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{\frac12\sum(y_i-\theta)^2}}{\sigma^2}\right\}$$
++ Queda: se compara con la forma de la gamma inversa, $(\sigma^2)^{-(a+1)}e^{-b/(\sigma^2)}$, y se lee $a$ y $b$
+$$\boxed{\po{\sigma^2\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{\tfrac n2},\;\beta_n=\ap{\beta}+\ve{\tfrac12\textstyle\sum(y_i-\theta)^2})}}$$
+$$\po{f(\sigma^2\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}}$$
+:::
 
-**Paso 3. Dist. a priori:** $\sigma^2\sim\mathcal{GI}(\alpha,\beta)$, con núcleo $(\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}$
+:::paso r Paso 5 (b). Predictiva: una observación nueva
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
++ Partimos de la fórmula (parámetro continuo: integral)
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \sigma^2)}\;\po{f(\sigma^2\mid\y)}\;d\sigma^2$$
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{1}{\sqrt{2\pi\sigma^2}}e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}}\,d\sigma^2$$
++ Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
+$$\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi}}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{(\sigma^2)^{-1/2}e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\,\po{(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}}\,d\sigma^2$$
++ Juntamos lo que quedó adentro
+$$\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi}}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty(\sigma^2)^{-(\alpha_n+\frac12+1)}\exp\left\{-\frac{\po{\beta_n}+\fu{(\tilde y-\theta)^2/2}}{\sigma^2}\right\}\,d\sigma^2$$
++ La integral: adentro quedó la forma de una gamma inversa, $(\sigma^2)^{-(a+1)}e^{-b/(\sigma^2)}$, con $a=\alpha_n+\tfrac12$ y $b=\beta_n+(\tilde y-\theta)^2/2$, y se sabe que
+$$\int_0^\infty (\sigma^2)^{-(a+1)}e^{-b/(\sigma^2)}\,d(\sigma^2)=\frac{\Gamma(a)}{b^a}$$
+$$\pr{f(\tilde y\mid\y)}=\frac{1}{\sqrt{2\pi}}\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+\frac12)}{(\beta_n+(\tilde y-\theta)^2/2)^{\alpha_n+1/2}}$$
++ Para darle forma de $t$, llamamos $\nu=2\alpha_n$ y $s^2=\beta_n/\alpha_n$ (así $\beta_n=\nu s^2/2$) y sacamos $\beta_n$ del paréntesis
+$$\pr{f(\tilde y\mid\y)}=\frac{\Gamma(\frac{\nu+1}{2})}{\sqrt{2\pi}\,\Gamma(\frac\nu2)}\cdot\frac{\beta_n^{\nu/2}}{\beta_n^{(\nu+1)/2}}\left(1+\frac{(\tilde y-\theta)^2}{\nu s^2}\right)^{-(\nu+1)/2}$$
++ Tachamos la potencia de $\beta_n$ repetida
+$$\frac{\cancel{\beta_n^{\nu/2}}}{\cancel{\beta_n^{\nu/2}}\,\beta_n^{1/2}}=\frac{1}{\sqrt{\beta_n}}=\frac{\sqrt2}{\sqrt\nu\,s}$$
++ Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\Gamma(\frac{\nu+1}{2})}{\Gamma(\frac\nu2)\sqrt{\nu\pi}\,s}\left(1+\frac{(\tilde y-\theta)^2}{\nu s^2}\right)^{-(\nu+1)/2}}}$$
+:::
 
-**Paso 4 (a). Posterior = verosimilitud × priori.**
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(\theta,\;\frac{\beta_n}{\alpha_n}\right)}}\qquad\blacksquare$$
 
-$$f(\sigma^2\mid\underline{y})\propto(\sigma^2)^{-(\alpha+n/2+1)}\exp\left\{-\frac{\beta+\frac12\sum(y_i-\theta)^2}{\sigma^2}\right\}$$
-
-$$\boxed{\sigma^2\mid\underline{y}\sim\mathcal{GI}\left(\alpha_n=\alpha+\tfrac n2,\;\;\beta_n=\beta+\tfrac12\sum(y_i-\theta)^2\right)}\qquad\blacksquare$$
-
-**Paso 5 (b). Predictiva, escenario: una observación nueva** $\tilde y=\tilde y_i$:
-
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{e^{-(\tilde y-\theta)^2/(2\sigma^2)}}{\sqrt{2\pi\sigma^2}}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}\,d\sigma^2$$
-
-Fuera las constantes, y adentro se juntan bases:
-
-$$=\frac{\beta_n^{\alpha_n}}{\sqrt{2\pi}\,\Gamma(\alpha_n)}\int_0^\infty(\sigma^2)^{-(\alpha_n+\frac12+1)}\exp\left\{-\frac{\beta_n+(\tilde y-\theta)^2/2}{\sigma^2}\right\}d\sigma^2$$
-
-Adentro hay un núcleo gamma inversa:
-
-$$f(\tilde y\mid\underline{y})=\frac{\Gamma(\alpha_n+\frac12)}{\sqrt{2\pi}\,\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}}{\left(\beta_n+(\tilde y-\theta)^2/2\right)^{\alpha_n+1/2}}$$
-
-Falta darle forma de $t$. Se saca $\beta_n$ del paréntesis y se llama $\nu=2\alpha_n$, $s^2=\beta_n/\alpha_n$ (así $2\beta_n=\nu s^2$):
-
-$$f(\tilde y\mid\underline{y})=\frac{\Gamma(\frac{\nu+1}{2})}{\Gamma(\frac\nu2)\sqrt{\nu\pi}\,s}\left(1+\frac{(\tilde y-\theta)^2}{\nu s^2}\right)^{-(\nu+1)/2}$$
-
-$$\boxed{\tilde y\mid\underline{y}\sim\mathcal T_{2\alpha_n}\left(\theta,\;\frac{\beta_n}{\alpha_n}\right)}\qquad\blacksquare$$
-
-**Paso 6 (c). Predictiva, escenario: la suma** $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental:** la suma de $m$ normales independientes es normal, con medias y varianzas sumadas.
-
-$$\tilde y\mid\sigma^2\sim\mathcal N(m\theta,\;m\sigma^2)$$
-
-Se repite el paso 5 con media $m\theta$ y varianza $m\sigma^2$:
-
-$$\boxed{\tilde y\mid\underline{y}\sim\mathcal T_{2\alpha_n}\left(m\theta,\;\frac{m\beta_n}{\alpha_n}\right)}\qquad\blacksquare$$
+:::paso r Paso 6 (c). Predictiva: la suma de m observaciones
+? la distribución de $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental**.
++ Partimos de la fundamental de la suma: se suman las medias y las varianzas
+$$\fu{\tilde y\mid\sigma^2\sim\mathcal N(m\theta,\;m\sigma^2)}$$
++ Reemplazamos en la misma integral, con media $m\theta$ y varianza $m\sigma^2$
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{e^{-(\tilde y-m\theta)^2/(2m\sigma^2)}}{\sqrt{2\pi m\sigma^2}}}\,\po{f(\sigma^2\mid\y)}\,d\sigma^2$$
++ Los mismos pasos 3 a 5 dan la $t$ con $\theta\to m\theta$ y $s^2\to ms^2$
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(m\theta,\;\frac{m\beta_n}{\alpha_n}\right)}}\qquad\blacksquare$$
+:::
 
 ### 17. Pregunta 17: uniforme con priori Pareto
 
@@ -922,39 +1497,75 @@ Posterior @ PA @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 
 **Solución**
 
-**Variable:** $y$: valor entre cero y un máximo desconocido, $0<y<\theta$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
+**Variable:** $y$: valor entre cero y un máximo desconocido. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
 
-**Paso 1. Dist. fundamental:** $f(y\mid\theta)=\dfrac1\theta\,I_{(0,\theta)}(y)$. El indicador vale 1 si $0<y<\theta$ y 0 si no.
+:::paso f Paso 1. Dist. fundamental
+? una observación. El indicador $I$ vale 1 si $0<y<\theta$ y 0 si no.
++ Partimos de
+$$\fu{f(y\mid\theta)=\frac1\theta\,I_{(0,\theta)}(y)}$$
+:::
 
-**Paso 2. Verosimilitud:** se multiplican las $n$. Todos los indicadores valen 1 solo si **todas** las observaciones son menores que θ, o sea si el máximo $\omega_n$ lo es:
+:::paso v Paso 2. Verosimilitud
+? la información de toda la muestra sobre θ.
++ Partimos del producto
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^n\fu{\frac1\theta I_{(0,\theta)}(y_i)}$$
++ Reemplazamos una vez por observación
+$$\ve{L}=\fu{\frac1\theta I(y_1<\theta)}\cdot\fu{\frac1\theta I(y_2<\theta)}\cdots\fu{\frac1\theta I(y_n<\theta)}$$
++ Juntamos: todos los indicadores valen 1 solo si **todas** las observaciones son menores que θ, o sea si el máximo $\omega_n$ lo es
+$$\ve{L}=\theta^{-n}\,I(\omega_n<\theta),\qquad\omega_n=\max\{y_1,\dots,y_n\}$$
++ Queda
+$$\boxed{\ve{L(\theta\mid\y)=\theta^{-n}I_{(\omega_n,\infty)}(\theta)}}$$
+:::
 
-$$L(\theta\mid\underline{y})=\theta^{-n}\,I_{(\omega_n,\infty)}(\theta),\qquad\omega_n=\max\{y_1,\dots,y_n\}$$
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de θ antes de ver los datos.
++ Partimos de la Pareto completa
+$$\ap{f(\theta)=\frac{\alpha\beta^\alpha}{\theta^{\alpha+1}}I_{(\beta,\infty)}(\theta)}$$
++ Tachamos la constante: **no depende de** θ
+$$\ap{f(\theta)}=\cancel{\alpha\beta^\alpha}\;\ap{\theta^{-(\alpha+1)}I_{(\beta,\infty)}(\theta)}$$
++ Queda
+$$\boxed{\ap{f(\theta)\propto\theta^{-(\alpha+1)}I_{(\beta,\infty)}(\theta)}}$$
+:::
 
-**Paso 3. Dist. a priori:** $f(\theta)=\dfrac{\alpha\beta^\alpha}{\theta^{\alpha+1}}\,I_{(\beta,\infty)}(\theta)$
+:::paso p Paso 4 (a). Dist. posterior
+? $\po{f(\theta\mid\y)}$, que todavía no conocemos: lo que se sabe de $\theta$ después de ver los datos.
++ Partimos del teorema de Bayes
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{f(\y)}$$
++ Tachamos el denominador: **no depende de** $\theta$
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta\mid\y)}\;\ap{f(\theta)}}{\cancel{f(\y)}}$$
+$$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
++ Reemplazamos con lo que salió de los pasos 2 y 3
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{-n}I_{(\omega_n,\infty)}(\theta)}\cdot\ap{\theta^{-(\alpha+1)}I_{(\beta,\infty)}(\theta)}$$
++ Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{-(\ap{\alpha}+\ve{n}+1)}\,\ve{I(\theta>\omega_n)}\,\ap{I(\theta>\beta)}$$
+$$\po{f(\theta\mid\y)}\propto \theta^{-(\ap{\alpha}+\ve{n}+1)}\,I(\theta>\max\{\ap{\beta},\ve{\omega_n}\})$$
++ Queda: es la forma de una Pareto
+$$\boxed{\po{\theta\mid\y\sim \text{Pareto}(\alpha_n=\ap{\alpha}+\ve{n},\;\beta_n=\max\{\ap{\beta},\ve{\omega_n}\})}}$$
+$$\po{f(\theta\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\theta^{\alpha_n+1}}I_{(\beta_n,\infty)}(\theta)}$$
+:::
 
-**Paso 4 (a). Posterior = verosimilitud × priori.**
+:::paso r Paso 5 (b). Predictiva: una observación nueva
+? $\pr{f(\tilde y\mid\y)}$, sin θ.
++ Partimos de la fórmula
+$$\pr{f(\tilde y\mid\y)}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
++ Reemplazamos las dos, **con sus indicadores**
+$$\pr{f(\tilde y\mid\y)}=\int\fu{\frac1\theta I(\theta>\tilde y)}\cdot\po{\frac{\alpha_n\beta_n^{\alpha_n}}{\theta^{\alpha_n+1}}I(\theta>\beta_n)}\,d\theta$$
++ Juntamos: las potencias, y los dos indicadores dan el límite inferior de la integral
+$$\pr{f(\tilde y\mid\y)}=\alpha_n\beta_n^{\alpha_n}\int_{\max\{\beta_n,\tilde y\}}^\infty\theta^{-(\alpha_n+2)}\,d\theta$$
++ La integral de una potencia
+$$\pr{f(\tilde y\mid\y)}=\alpha_n\beta_n^{\alpha_n}\cdot\frac{\max\{\beta_n,\tilde y\}^{-(\alpha_n+1)}}{\alpha_n+1}$$
++ Caso $\tilde y<\beta_n$: el máximo es $\beta_n$. Tachamos las potencias repetidas
+$$\frac{\alpha_n\,\cancel{\beta_n^{\alpha_n}}}{(\alpha_n+1)\,\cancel{\beta_n^{\alpha_n}}\,\beta_n}=\frac{\alpha_n}{(\alpha_n+1)\beta_n}$$
++ Caso $\tilde y>\beta_n$: el máximo es $\tilde y$, y no se cancela nada
+$$\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\,\tilde y^{\alpha_n+1}}$$
++ Queda juntando los dos casos
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)}}\qquad\blacksquare$$
+:::
 
-$$f(\theta\mid\underline{y})\propto\theta^{-(\alpha+n+1)}\,I_{(\omega_n,\infty)}(\theta)\,I_{(\beta,\infty)}(\theta)$$
-
-Los dos indicadores juntos exigen $\theta>\max\{\beta,\omega_n\}$. Es el núcleo de una Pareto:
-
-$$\boxed{\theta\mid\underline{y}\sim\text{Pareto}\left(\alpha_n=\alpha+n,\;\beta_n=\max\{\beta,\omega_n\}\right)}\qquad\blacksquare$$
-
-**Paso 5 (b). Predictiva, escenario: una observación nueva**, θ continuo:
-
-$$f(\tilde y\mid\underline{y})=\int f(\tilde y\mid\theta)\,f(\theta\mid\underline{y})\,d\theta$$
-
-Hay que integrar solo donde las dos densidades no son cero: $\theta>\beta_n$ (posterior) **y** $\theta>\tilde y$ (fundamental).
-
-$$f(\tilde y\mid\underline{y})=\int_{\max\{\beta_n,\tilde y\}}^\infty\frac1\theta\cdot\frac{\alpha_n\beta_n^{\alpha_n}}{\theta^{\alpha_n+1}}\,d\theta=\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\,\max\{\beta_n,\tilde y\}^{\alpha_n+1}}$$
-
-El límite inferior depende de cuál sea mayor:
-
-- Si $0<\tilde y<\beta_n$, el límite es $\beta_n$ y queda $\dfrac{\alpha_n}{(\alpha_n+1)\beta_n}$
-- Si $\tilde y>\beta_n$, el límite es $\tilde y$ y queda $\dfrac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\,\tilde y^{\alpha_n+1}}$
-
-$$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)}\qquad\blacksquare$$
-
-**Paso 6 (c). Marginal.** Es la misma integral, pero antes de ver datos: se usa la priori en lugar de la posterior, es decir $\alpha$ y $\beta$.
-
+:::paso v Paso 6 (c). Marginal
+? $f(y)$: la distribución del dato **antes** de tener muestra.
++ Partimos de la misma integral, con la priori en lugar de la posterior
+$$f(y)=\int\fu{f(y\mid\theta)}\,\ap{f(\theta)}\,d\theta$$
++ Reemplazamos: la priori es una Pareto$(\alpha,\beta)$, así que se cambia $\alpha_n\to\alpha$ y $\beta_n\to\beta$ en el resultado anterior
 $$\boxed{f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)}\qquad\blacksquare$$
+:::

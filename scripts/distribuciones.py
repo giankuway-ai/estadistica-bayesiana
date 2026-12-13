@@ -57,5 +57,20 @@ def _bloque(cuerpo):
             out.append(f'${_poner(mom, v, ps)}$')
     return '\n'.join(('> ' + p).rstrip() for p in '\n\n'.join(out).split('\n'))
 
+def _paso(m):
+    """:::paso <color> <título>, con líneas «? qué queremos» y «+ renglón»."""
+    color, titulo, cuerpo = m[1], m[2], m[3]
+    out, k = [f'**§{color} {titulo}**'], 0
+    for linea in cuerpo.strip().split('\n'):
+        if linea.startswith('? '):
+            out.append('**Qué queremos:** ' + linea[2:])
+        elif linea.startswith('+ '):
+            out.append(f'{"①②③④⑤⑥⑦⑧⑨⑩⑪⑫"[k]} {linea[2:]}')
+            k += 1
+        elif linea:
+            out.append(linea)
+    return '\n'.join(('> ' + p).rstrip() for p in '\n\n'.join(out).split('\n'))
+
 def expandir(texto):
+    texto = re.sub(r'(?ms)^:::paso (\w) ([^\n]+)\n(.*?)\n:::$', _paso, texto)
     return re.sub(r'(?ms)^:::dist\n(.*?)\n:::$', lambda m: _bloque(m[1]), texto)
