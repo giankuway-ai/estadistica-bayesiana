@@ -94,7 +94,17 @@ $$y\mid\theta\sim\text{Bernoulli}(\theta),\qquad f(y\mid\theta)=\theta^{y}(1-\th
 
 **F.V.** (función de verosimilitud), con $\underline{y}=(y_1,y_2,\dots,y_n)$
 
-$$L(\theta\mid\underline{y})=\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}$$
+Como las observaciones son independientes, es el producto de las $n$ distribuciones:
+
+$$L(\theta\mid\underline{y})=\prod_{i=1}^n f(y_i\mid\theta)$$
+
+$$L(\theta\mid\underline{y})=\theta^{y_1}(1-\theta)^{1-y_1}\cdot\theta^{y_2}(1-\theta)^{1-y_2}\cdots\theta^{y_n}(1-\theta)^{1-y_n}$$
+
+Se juntan las bases iguales, sumando exponentes:
+
+$$L(\theta\mid\underline{y})=\theta^{y_1+y_2+\dots+y_n}\,(1-\theta)^{(1-y_1)+(1-y_2)+\dots+(1-y_n)}$$
+
+$$L(\theta\mid\underline{y})=\theta^{\sum_{i=1}^n y_i}\,(1-\theta)^{n-\sum_{i=1}^n y_i}$$
 
 **Dist. a priori:** $\theta\sim\text{Beta}(\alpha,\beta)$
 
@@ -104,7 +114,13 @@ La fracción de gammas es la constante; lo demás es el núcleo (*kernel*).
 
 **Dist. posterior**
 
-$$f(\theta\mid\underline{y})\propto L(\theta\mid\underline{y})\,f(\theta)\propto\theta^{\sum y_i+\alpha-1}(1-\theta)^{n-\sum y_i+\beta-1}$$
+$$f(\theta\mid\underline{y})\propto L(\theta\mid\underline{y})\,f(\theta)$$
+
+$$f(\theta\mid\underline{y})\propto\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}\cdot\theta^{\alpha-1}(1-\theta)^{\beta-1}$$
+
+$$f(\theta\mid\underline{y})\propto\theta^{\left(\alpha+\sum y_i\right)-1}\,(1-\theta)^{\left(\beta+n-\sum y_i\right)-1}$$
+
+Es el núcleo de una Beta: basta leer los parámetros en los exponentes.
 
 $$\boxed{\theta\mid\underline{y}\sim\text{Beta}\left(\alpha_n=\alpha+\sum y_i,\;\;\beta_n=\beta+n-\sum y_i\right)}$$
 
@@ -126,7 +142,15 @@ $$y\mid\lambda\sim\text{Poisson}(\lambda),\qquad f(y\mid\lambda)=\frac{e^{-\lamb
 
 **F.V.**, con $\underline{y}=(y_1,y_2,\dots,y_n)$
 
-$$L(\lambda\mid\underline{y})=\prod_{i=1}^n\frac{e^{-\lambda}\lambda^{y_i}}{y_i!}=\frac{e^{-n\lambda}\lambda^{\sum y_i}}{\prod y_i!}\propto e^{-n\lambda}\,\lambda^{\sum y_i}$$
+$$L(\lambda\mid\underline{y})=\prod_{i=1}^n f(y_i\mid\lambda)=\frac{e^{-\lambda}\lambda^{y_1}}{y_1!}\cdot\frac{e^{-\lambda}\lambda^{y_2}}{y_2!}\cdots\frac{e^{-\lambda}\lambda^{y_n}}{y_n!}$$
+
+Se multiplican las $n$ exponenciales y se suman los exponentes de $\lambda$:
+
+$$L(\lambda\mid\underline{y})=\frac{e^{-n\lambda}\,\lambda^{\sum y_i}}{\prod y_i!}$$
+
+Los factoriales no dependen de $\lambda$, así que pasan a la constante:
+
+$$L(\lambda\mid\underline{y})\propto e^{-n\lambda}\,\lambda^{\sum y_i}$$
 
 **Dist. a priori:** $\lambda\sim\text{Gamma}(\alpha,\beta)$
 
@@ -134,7 +158,13 @@ $$f(\lambda)=\frac{\beta^{\alpha}}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\beta\la
 
 **Dist. posterior**
 
-$$f(\lambda\mid\underline{y})\propto L(\lambda\mid\underline{y})\,f(\lambda)\propto\lambda^{\sum y_i+\alpha-1}e^{-(n+\beta)\lambda}$$
+$$f(\lambda\mid\underline{y})\propto L(\lambda\mid\underline{y})\,f(\lambda)$$
+
+$$f(\lambda\mid\underline{y})\propto e^{-n\lambda}\lambda^{\sum y_i}\cdot\lambda^{\alpha-1}e^{-\beta\lambda}$$
+
+$$f(\lambda\mid\underline{y})\propto\lambda^{\left(\alpha+\sum y_i\right)-1}\,e^{-(\beta+n)\lambda}$$
+
+Es el núcleo de una Gamma.
 
 $$\boxed{\lambda\mid\underline{y}\sim\text{Gamma}\left(\alpha_n=\alpha+\sum y_i,\;\;\beta_n=\beta+n\right)}$$
 
