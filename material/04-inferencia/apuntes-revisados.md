@@ -30,32 +30,87 @@ Variable → Dist. fundamental → F.V. → Priori → Posterior → estimador s
 
 Hipótesis → probabilidades a priori y odds → probabilidades posteriores y odds → **factor de Bayes** → interpretación.
 
+### 2. De dónde sale cada estimador
+
+> [!note] Derivaciones de la pizarra. En todas se minimiza la pérdida esperada posterior $\rho(a,y)=\int_\Theta L(\theta,a)f(\theta\mid y)\,d\theta$.
+
+**Cuadrática**, $L=(\theta-a)^2$. Derivando e igualando a cero:
+
+$$\int_\Theta -2(\theta-a)f(\theta\mid y)\,d\theta=0\;\Rightarrow\;-2E[\theta\mid y]+2a=0\;\Rightarrow\;\hat\theta=E[\theta\mid y]$$
+
+**Valor absoluto**, $L=|\theta-a|$. Se parte la integral en $\theta\ge a$ y $\theta<a$:
+
+$$-\left(1-F_{\theta\mid y}(a)\right)+F_{\theta\mid y}(a)=0\;\Rightarrow\;F_{\theta\mid y}(a)=0.5\;\Rightarrow\;\hat\theta=\text{Med}[\theta\mid y]$$
+
+**0-1**, $L=0$ si $|a-\theta|\le\epsilon$ y $1$ si no:
+
+$$\rho(a,y)=1-\Pr(a-\epsilon\le\theta\le a+\epsilon\mid y)$$
+
+Para minimizarla hay que poner el intervalo donde hay más probabilidad: $\hat\theta=\text{Moda}[\theta\mid y]$.
+
 ## Teoría de decisión
 
-### 2. Ejemplo 18: política de vacunación
+### 3. Ejemplo 18: política de vacunación
 
-> [!note] Resuelto en la revisión con los datos de la diapositiva.
+![foto 3](fotos-revisados/13-261210-WA0039.jpg)
 
-**Estados:** $\theta_1$ = inmune, $\theta_2$ = vulnerable. **Observación:** $y$ = reacción a la prueba. **Acciones:** $a_1$ = no vacunar, $a_2$ = vacunar.
+**Estados:** $\theta_1$ = inmune, $\theta_2$ = vulnerable. **Observación:** $y$ = reacción a la prueba. **Acciones:** $a_1$ = vacunar, $a_2$ = no vacunar.
 
 **Dist. a priori:** $\Pr(\theta_1)=0.6$, $\Pr(\theta_2)=0.4$
 
-**Pérdidas:** no vacunar a un vulnerable cuesta 20; vacunar a un inmune cuesta 8.
+**Pérdidas:** vacunar a un inmune cuesta 8; no vacunar a un vulnerable cuesta 20.
+
+| $f(y\mid\theta)$ | Insignificante | Suave | Moderada | Fuerte |
+|---|---|---|---|---|
+| $\theta_1$ | 0.35 | 0.30 | 0.21 | 0.14 |
+| $\theta_2$ | 0.09 | 0.17 | 0.25 | 0.49 |
 
 | | Insignificante | Suave | Moderada | Fuerte |
 |---|---|---|---|---|
 | $f(y)$ | 0.246 | 0.248 | 0.226 | 0.280 |
 | $f(\theta_1\mid y)$ | 0.854 | 0.726 | 0.558 | 0.300 |
 | $f(\theta_2\mid y)$ | 0.146 | 0.274 | 0.442 | 0.700 |
-| $\rho(a_1,y)$ | **2.93** | **5.48** | 8.85 | 14.00 |
-| $\rho(a_2,y)$ | 6.83 | 5.81 | **4.46** | **2.40** |
-| Regla $d(y)$ | no vacunar | no vacunar | vacunar | vacunar |
+| $\rho(a_1,y)$ | 6.83 | 5.81 | **4.46** | **2.40** |
+| $\rho(a_2,y)$ | **2.93** | **5.48** | 8.85 | 14.00 |
+| Regla $d(y)$ | $a_2$ | $a_2$ | $a_1$ | $a_1$ |
 
 $$RB(d)=3.76\text{ soles}$$
 
-### 3. Práctica 4, ejercicio 1: polvo atmosférico
+### 4. Ejemplo 19: clasificación de un material
 
-![foto 3](fotos-revisados/01-261203-WA0218.jpg)
+![foto 4](fotos-revisados/15-261210-WA0062.jpg)
+
+**Variable:** $y$: resultado de someter el material a una prueba. **Dominio:** $y>\theta$
+
+**Dist. fundamental:** $f(y\mid\theta)=\exp\{-(y-\theta)\},\;y>\theta$
+
+**Dist. a priori:** $\theta\sim E(1)$, $f(\theta)=\exp\{-\theta\},\;\theta>0$
+
+**Dist. posterior:** $f(\theta\mid y)\propto\exp\{-(y-\theta)\}\exp\{-\theta\}=\exp\{-y\}$, que no depende de $\theta$:
+
+$$\theta\mid y\sim U(0,\,y)$$
+
+### 5. Ejemplo 19: decisión con $y=4$
+
+![foto 5](fotos-revisados/16-261210-WA0058.jpg)
+
+**Estados:** $\theta_1$ = tipo A $(0<\theta\le1)$, $\theta_2$ = tipo B $(1<\theta\le2)$, $\theta_3$ = tipo C $(\theta>2)$. **Acciones:** $a_1,a_2,a_3$ = clasificarlo como A, B o C.
+
+| $L(\theta,a)$ | $a_1$ | $a_2$ | $a_3$ |
+|---|---|---|---|
+| $\theta_1$ | 0 | 2 | 4 |
+| $\theta_2$ | 1 | 0 | 1 |
+| $\theta_3$ | 2 | 1 | 0 |
+
+Con $\theta\mid y=4\sim U(0,4)$, las probabilidades de los tres estados son $\frac14,\frac14,\frac12$:
+
+$$\rho(a_1,4)=1.25,\qquad\rho(a_2,4)=1.00,\qquad\rho(a_3,4)=1.25$$
+
+El material se clasifica como **tipo B**. ✅ Recalculado.
+
+### 6. Práctica 4, ejercicio 1: polvo atmosférico
+
+![foto 6](fotos-revisados/01-261203-WA0218.jpg)
 
 **Estados:** $\theta_1$ = el distrito supera el estándar, $\theta_2$ = no lo supera. **Observación:** concentración baja ($y_1$), media ($y_2$) o alta ($y_3$). **Acciones:** $a_1$ = invertir en la campaña, $a_2$ = no invertir.
 
@@ -72,9 +127,31 @@ $$RB(d)=5.81(0.403)+16.94(0.186)+12.77(0.411)=10.74\text{ soles}$$
 
 > [!note] La columna $y_2$ estaba mal transcrita. La tabla se recalculó y reproduce el riesgo 10.74 de la práctica.
 
-### 4. Desgaste de máquinas (examen)
+### 7. Práctica 4, ejercicio 4: concentración de linfocitos
 
-![foto 4](fotos-revisados/12-260615-WA0107.jpg)
+![foto 7](fotos-revisados/18-261210-WA0057.jpg)
+
+**Variable:** $y$: concentración de linfocitos por microlitro. **Dominio:** $y>0$
+
+**Dist. fundamental:** $y\mid\theta\sim E(\theta)$. **Dist. a priori:** $\theta\sim G(1,\;0.004)$
+
+**Dist. posterior:** $\theta\mid y\sim G(\alpha+1,\;\beta+y)=G(2,\;0.009)$, con $y=0.005$.
+
+**Estados:** crítica $(\theta\le200)$, moderada $(200<\theta\le400)$, inicial $(\theta>400)$.
+
+| $L(\theta,a)$ | crítica | moderada | inicial |
+|---|---|---|---|
+| $\theta_1$ | 0 | 1 | 2 |
+| $\theta_2$ | 1 | 0 | 2 |
+| $\theta_3$ | 3 | 2 | 0 |
+
+$$\rho(a_1,y)=0.714,\qquad\rho(a_2,y)=0.789,\qquad\rho(a_3,y)=1.749$$
+
+Se clasifica en etapa **crítica**. ✅ Recalculado (la foto muestra $\rho(a_1,y)=0.7142151$).
+
+### 8. Desgaste de máquinas (examen)
+
+![foto 8](fotos-revisados/12-260615-WA0107.jpg)
 
 **Estados:** $\theta$ = desgaste alto, medio o bajo. **Observación:** antigüedad menor de 5 años ($y_1$), de 5 a 10 ($y_2$), más de 10 ($y_3$). **Acciones:** $a_1$ = no hacer mantenimiento, $a_2$ = hacerlo.
 
@@ -98,9 +175,9 @@ $$RB(d)=5.81(0.403)+16.94(0.186)+12.77(0.411)=10.74\text{ soles}$$
 
 > [!note] ✅ Puntaje completo (3.0 de 3.0).
 
-### 5. Desgaste de máquinas: riesgo de Bayes
+### 9. Desgaste de máquinas: riesgo de Bayes
 
-![foto 5](fotos-revisados/11-260615-WA0106.jpg)
+![foto 9](fotos-revisados/11-260615-WA0106.jpg)
 
 **b.** Distribución marginal: $f(y)=(0.2775,\;0.3425,\;0.38)$
 
@@ -108,9 +185,9 @@ $$RB(d)=5.892(0.2775)+4.686(0.3425)+4.658(0.38)=5.01\text{ soles}$$
 
 > [!note] ✅ Puntaje completo (2.0 de 2.0).
 
-### 6. Problema con tres estados (examen)
+### 10. Problema con tres estados (examen)
 
-![foto 6](fotos-revisados/02-261203-WA0267.jpg)
+![foto 10](fotos-revisados/02-261203-WA0267.jpg)
 
 **Estados:** $\theta_1$ óptimo, $\theta_2$ degradado, $\theta_3$ crítico. **Observación:** $y_1$ normal, $y_2$ restringido, $y_3$ bloqueado. **Acciones:** $a_1$ implementar, $a_2$ no implementar.
 
@@ -124,9 +201,9 @@ $$RB(d)=9.9\text{ soles}$$
 
 > [!note] No verificado: el enunciado no está en el material.
 
-### 7. Clasificación de pacientes: parámetro continuo
+### 11. Clasificación de pacientes: parámetro continuo
 
-![foto 7](fotos-revisados/08-260615-WA0099.jpg)
+![foto 11](fotos-revisados/08-260615-WA0099.jpg)
 
 **Variable:** $y$: lectura del dispositivo de filtración glomerular; $\theta$: valor verdadero. **Dominio:** $y,\theta\in\mathbb{R}$
 
@@ -150,7 +227,7 @@ Se clasifica como **moderada**.
 
 ## Estimación puntual e intervalos
 
-### 8. Ejemplo 20: incendios semanales
+### 12. Ejemplo 20: incendios semanales
 
 > [!note] Resuelto en la revisión con los datos de la diapositiva y el código R.
 
@@ -166,11 +243,15 @@ Se clasifica como **moderada**.
 | Valor absoluto (mediana) | 0.5155 |
 | 0-1 (moda) | 0.4545 |
 
+![foto 12](fotos-revisados/17-261210-WA0048.jpg)
+
+**Intervalo central:** deja la misma probabilidad en cada cola (0.01 para un 98 %). **De máxima densidad posterior (HPD):** contiene los valores con mayor densidad, y es el más corto.
+
 **Intervalos del 98 %:** central (0.162, 1.192); de máxima densidad posterior (0.126, 1.117).
 
-### 9. Calidad con priori gamma inversa (examen)
+### 13. Calidad con priori gamma inversa (examen)
 
-![foto 9](fotos-revisados/07-260615-WA0098.jpg)
+![foto 13](fotos-revisados/07-260615-WA0098.jpg)
 
 **Variable:** $y$: medida de calidad, $\underline{y}=(1.31,\,2.16,\,1.82,\,3.21,\,2.81)$. **Dominio:** $y>0$
 
@@ -190,9 +271,9 @@ $$\frac{\beta}{\alpha-1}=3,\qquad\frac{\beta^2}{(\alpha-1)^2(\alpha-2)}=9\quad\R
 
 > [!note] ✅ Las partes a y b de este examen tienen puntaje completo. ❌ La parte c (en la página siguiente) está mal: dio (0.036, 0.074), tachado por el corrector. El intervalo de arriba se calculó en la revisión.
 
-### 10. Tiempo de respuesta de un microservicio (práctica 4, ejercicio 15)
+### 14. Tiempo de respuesta de un microservicio (práctica 4, ejercicio 15)
 
-![foto 10](fotos-revisados/05-261210-WA0003.jpg)
+![foto 14](fotos-revisados/05-261210-WA0003.jpg)
 
 **Variable:** $y$: tiempo de respuesta (segundos), $n=5$, $\sum y_i^2=28.50$. **Dominio:** $y>0$
 
@@ -212,9 +293,9 @@ $$\frac{\beta}{\alpha-1}=3,\qquad\frac{\beta^2}{(\alpha-1)^2(\alpha-2)}=9\quad\R
 
 > [!note] La transcripción tenía $\beta_n=\beta+\sum y_i^2$ (falta dividir entre 2) y $\beta_5=27.25$. La práctica y el cálculo dan 22.25.
 
-### 11. Función pérdida lineal (práctica 4, ejercicio 8)
+### 15. Función pérdida lineal (práctica 4, ejercicio 8)
 
-![foto 11](fotos-revisados/09-260615-WA0100.jpg)
+![foto 15](fotos-revisados/09-260615-WA0100.jpg)
 
 $$L(\theta,a)=\begin{cases}k_0(\theta-a)&\theta\ge a\\k_1(a-\theta)&\theta<a\end{cases}$$
 
@@ -234,9 +315,9 @@ Es un cuantil de la posterior. Con $k_0=k_1$ sale la mediana.
 
 ## Pruebas de hipótesis
 
-### 12. Odds y factor de Bayes
+### 16. Odds y factor de Bayes
 
-![foto 12](fotos-revisados/03-261203-WA0268.jpg)
+![foto 16](fotos-revisados/03-261203-WA0268.jpg)
 
 $$H_0:\theta\in\Omega_0,\qquad H_1:\theta\in\Omega_1$$
 
@@ -261,9 +342,9 @@ Por debajo de 1 la evidencia favorece a $H_0$, con la escala invertida (0.3, 0.1
 
 Odds a priori 0.359, odds posterior 25.65, $B=71.43$: evidencia **muy fuerte** a favor de $H_1$.
 
-### 13. Lubricante: hipótesis y estimador (examen)
+### 17. Lubricante: hipótesis y estimador (examen)
 
-![foto 13](fotos-revisados/10-260615-WA0101.jpg)
+![foto 17](fotos-revisados/10-260615-WA0101.jpg)
 
 **Variable:** $y$ = 1 si el vehículo rinde por encima del promedio, 0 si no. $n=20$, $\sum y_i=12$. **Dominio:** $y\in\{0,1\}$
 
@@ -285,11 +366,67 @@ Odds a priori 0.201, odds posterior 1.958, $B=9.75$: evidencia moderada a favor 
 
 $$\hat\theta=\frac{E[\theta^{-5}\mid\underline{y}]}{E[\theta^{-6}\mid\underline{y}]}=\frac{11}{29}=0.3793$$
 
+### 18. Desempeño de un sistema automatizado (examen)
+
+![foto 18](fotos-revisados/19-261211-WA0017.jpg)
+
+> [!note] Continúa la pregunta del modelo Nakagami (capítulo 2), con $\theta\mid\underline{y}\sim GI(28,\;1908.16)$.
+
+**Hipótesis:** $H_0:\theta\le50$ (insuficiente) contra $H_1:50<\theta<80$ (adecuado).
+
+$$\alpha_0=0.0368,\qquad\alpha_1=0.7403,\qquad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}=20.12$$
+
+Después de ver los datos, el desempeño adecuado es unas 20 veces más probable que el insuficiente. ✅ Recalculado; la foto deja la conclusión sin escribir.
+
+### 19. Riesgo de infección posoperatoria (examen)
+
+![foto 19](fotos-revisados/20-261211-WA0019.jpg)
+
+**Variable:** $y$: resultados positivos en 10 pruebas. **Dominio:** $y\in\{0,1,\dots,10\}$
+
+**Dist. fundamental:** $y\mid\theta\sim\text{Binomial}(10,\theta)$. **Dist. a priori:** $\theta\sim\text{Beta}(5,2)$
+
+**a. Dist. posterior** con $y=4$: $\theta\mid y\sim\text{Beta}(9,8)$
+
+**Estados:** bajo $(\theta<0.30)$, moderado $(0.30\le\theta<0.50)$, alto $(\theta\ge0.50)$.
+
+| Verdadero \ clasificado como | Bajo | Moderado | Alto |
+|---|---|---|---|
+| Bajo | 0 | 2 | 3 |
+| Moderado | 1 | 0 | 1 |
+| Alto | 3 | 4 | 0 |
+
+**b.** $\rho(a_1)=2.171$, $\rho(a_2)=2.444$, $\rho(a_3)=0.453$. Se clasifica como **riesgo alto**. ✅ Recalculado.
+
+### 20. Transacciones fallidas: parámetro discreto (examen)
+
+**Variable:** $y$: transacciones fallidas registradas; $N$: total del día. **Dominio:** $y\in\{0,\dots,N\}$
+
+**Dist. fundamental:** $y\mid N\sim\text{Binomial}(N,0.6)$. **Dist. a priori:** $N\sim\text{Poisson}(5)$
+
+**Dist. posterior** (está en la misma foto anterior):
+
+$$f(N\mid y)\propto\frac{N!}{(N-y)!}(0.4)^N\cdot\frac{5^N}{N!}=\frac{2^N}{(N-y)!},\qquad N\ge y$$
+
+Con $y=3$ la constante es $1/k$ con $k=59.11245$:
+
+$$f(N\mid y=3)=0.016917\,\frac{2^N}{(N-3)!},\qquad N\ge3$$
+
+✅ Recalculado. Equivale a que $N-3\sim\text{Poisson}(2)$.
+
+### 21. Intervalo en el modelo uniforme (examen)
+
+![foto 21](fotos-revisados/21-261211-WA0008.jpg)
+
+**Pregunta:** probar que $\Pr(\theta\in C\mid\underline{y})=(1+y_{(1)}-y_{(n)})^{-1}\int_C I_A(\theta)\,d\theta$, con $A=\left(y_{(n)}-\tfrac12,\;y_{(1)}+\tfrac12\right)$.
+
+> [!note] Demostración añadida en la revisión; la foto solo trae el enunciado. La posterior es $U(A)$ (ver capítulo 5, donde está la parte a), y $A$ mide $\left(y_{(1)}+\tfrac12\right)-\left(y_{(n)}-\tfrac12\right)=1+y_{(1)}-y_{(n)}$. Entonces $f(\theta\mid\underline{y})=(1+y_{(1)}-y_{(n)})^{-1}I_A(\theta)$, y basta integrar sobre $C$.
+
 ## Ejercicios con modelo normal
 
-### 14. Bolsas de arroz (práctica 4, ejercicio 14)
+### 22. Bolsas de arroz (práctica 4, ejercicio 14)
 
-![foto 14](fotos-revisados/04-261203-WA0150.jpg)
+![foto 22](fotos-revisados/04-261203-WA0150.jpg)
 
 **Variable:** $y$: peso de una bolsa de arroz (gramos), $\underline{y}=(y_1,\dots,y_{10})$. **Dominio:** $y>0$ (se modela con una normal)
 
@@ -303,9 +440,9 @@ $$\hat\theta=\frac{E[\theta^{-5}\mid\underline{y}]}{E[\theta^{-6}\mid\underline{
 
 $$\Pr\left(\tfrac15\tilde y>1005\right)=\Pr(\tilde y>5025\mid\underline{y})=0.5867$$
 
-### 15. Longitud de tornillos
+### 23. Longitud de tornillos
 
-![foto 15](fotos-revisados/06-261210-WA0015.jpg)
+![foto 23](fotos-revisados/06-261210-WA0015.jpg)
 
 **Variable:** $y$: longitud de un tornillo (cm), $\underline{y}=(y_1,\dots,y_{12})$. **Dominio:** $y>0$
 

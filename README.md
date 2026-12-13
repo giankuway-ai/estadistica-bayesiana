@@ -15,7 +15,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 - [x] Material del profesor ordenado por capítulo
 - [x] 215 de 215 fotos transcritas y ubicadas en su capítulo
-- [ ] Actualizar los apuntes revisados con las fotos nuevas (capítulo 5 hecho)
+- [ ] Actualizar los apuntes revisados con las fotos nuevas (capítulos 4 y 5 hechos; faltan 1, 2, 3 y 6)
 - [ ] Revisar el orden dentro de cada capítulo
 - [x] Apuntes revisados de los 6 capítulos, con los patrones del profesor
 - [ ] Revisar las fórmulas contra las fotos
