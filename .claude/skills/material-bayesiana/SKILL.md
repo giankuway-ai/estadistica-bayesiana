@@ -71,3 +71,11 @@ Terminar uno (celular incluido) antes de pasar al siguiente. Commit con mensaje 
 ## Aprender de cada capítulo
 
 Cuando el usuario corrija algo o aparezca un patrón nuevo del profesor, anótalo **en el momento** en `lecciones.md` (fecha, qué y por qué). Si una lección se vuelve regla general, pásala a este archivo y bórrala de allí. Dile al usuario en una línea qué se anotó.
+
+## Publicar los archivos para descargar
+
+Están en el Release `material` del repositorio privado. Tras regenerarlos, y con el visto bueno del usuario:
+
+```bash
+gh release upload material compartir/*.html --clobber
+```
