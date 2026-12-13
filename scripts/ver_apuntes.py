@@ -53,8 +53,8 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
 .esq{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;background:#fbfaf7;border:1px solid var(--borde);border-radius:14px;padding:16px;margin:0 0 16px}
 .esq>span{display:flex;align-items:center;gap:8px}.esq>span:not(:last-child):after{content:"→";color:var(--suave);font-size:18px}
 .esq b{display:block;background:color-mix(in srgb,var(--c) 10%,white);border:2px solid var(--c);color:var(--c);border-radius:10px;padding:6px 12px;font-size:13px;line-height:1.35;max-width:210px}
-article[data-n="0"] :is(.dist,.pistas,.esq,.sol),article[data-n="1"] :is(.esq,.sol),article[data-n="2"] .sol{display:none}
-article[data-n="3"] .sol>:not(.paso,.intro),article[data-n="3"] .resto{display:none}
+article[data-n="0"] :is(.dist,.esq,.pistas,.sol),article[data-n="1"] :is(.esq,.pistas,.sol),article[data-n="2"] :is(.pistas,.sol),article[data-n="3"] .sol{display:none}
+article[data-n="4"] .sol>:not(.paso,.intro),article[data-n="4"] .resto{display:none}
 @media print{article[data-n] :is(.dist,.pistas,.esq,.sol,.resto),article[data-n] .sol>*{display:revert!important}.boton{display:none}
 body{display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.sube{display:none}article,header{box-shadow:none;break-inside:auto}.txt blockquote{break-inside:avoid}}
 </style>
@@ -80,8 +80,8 @@ for(const sec of datos){
   }
 }
 document.getElementById('n').innerHTML=nav; document.getElementById('m').innerHTML=main;
-// un solo botón por pregunta: enunciado → pistas → esquema → cómo empieza cada paso → solución
-const NIVELES=['💡 Ver pistas','🗺️ Ver el esquema','✏️ Ver cómo empieza cada paso','✅ Ver la solución completa','🙈 Ocultar todo'];
+// un solo botón por pregunta: enunciado → recordatorio → esquema → pistas → cómo empieza cada paso → solución
+const NIVELES=['📌 Ver el recordatorio','🗺️ Ver el esquema','💡 Ver pistas','✏️ Ver cómo empieza cada paso','✅ Ver la solución completa','🙈 Ocultar todo'];
 document.querySelectorAll('article').forEach(art=>{
   const txt=art.querySelector('.txt'); if(!txt.querySelector('.enun')) return;
   const marca=[...txt.children].find(e=>e.tagName==='P'&&e.textContent.trim()==='Solución'); if(!marca) return;
@@ -93,13 +93,14 @@ document.querySelectorAll('article').forEach(art=>{
   const esq=document.createElement('div'); esq.className='esq';
   esq.innerHTML=pasos.map(p=>`<span><b class="${p.classList[1]}">${p.querySelector('strong').innerHTML}</b></span>`).join('');
   const caja=document.createElement('div'); caja.className='boton';
-  caja.innerHTML='<button type="button"></button><em aria-hidden="true"><i></i><i></i><i></i><i></i></em>';
+  caja.innerHTML='<button type="button"></button><em aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></em>';
   const boton=caja.firstChild;
   const pon=n=>{ art.dataset.n=n; boton.textContent=NIVELES[n]; caja.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('ya',i<n)); };
-  boton.addEventListener('click',()=>{ const n=(+art.dataset.n+1)%5; pon(n); if(n===0) art.scrollIntoView(); });
+  boton.addEventListener('click',()=>{ const n=(+art.dataset.n+1)%NIVELES.length; pon(n); if(n===0) art.scrollIntoView(); });
   txt.classList.add('ej');
   txt.querySelector('.enun').after(caja);
-  marca.replaceWith(esq,sol);
+  const pistas=txt.querySelector(':scope>.pistas');
+  marca.replaceWith(esq,...(pistas?[pistas]:[]),sol);
   pon(0);
 });
 const vista=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting){ document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.hash==='#'+e.target.id)); const on=document.querySelector('nav a.on'); if(on) on.scrollIntoView({block:'nearest'}); } },{rootMargin:'0px 0px -85% 0px'});
