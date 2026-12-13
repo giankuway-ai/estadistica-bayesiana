@@ -43,7 +43,10 @@ figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:12p
 .aviso{background:#fff4d6;color:#7a5600;border-radius:10px;padding:6px 12px;font-size:13px;margin-bottom:14px}
 .sube{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--acento);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px #0003}
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog img{max-width:96vw;max-height:94vh;cursor:zoom-out}dialog::backdrop{background:#000d}
-@media(max-width:900px){body{display:block}nav{position:static;height:auto;max-height:38vh}.par{grid-template-columns:1fr}figure{position:static}article,header{padding:20px 16px}}
+@media(max-width:900px){body{display:block}nav{position:static;height:auto;max-height:38vh}.par{grid-template-columns:minmax(0,1fr)}figure{position:static}article,header{padding:20px 16px}
+*{min-width:0}.txt{overflow-wrap:break-word}.txt table{display:block;max-width:100%;overflow-x:auto}
+mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}
+.txt blockquote{padding-left:12px!important;padding-right:12px!important}.opcion{overflow-x:auto}}
 .txt.ej{overflow:visible}
 .txt blockquote.pistas{background:#fffbe8;border:1px solid #f0e2a8;font-size:15px;padding:14px 20px}.txt blockquote.pistas ul{margin:6px 0 0;padding-left:20px}
 .boton{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:14px;margin:4px 0 16px}

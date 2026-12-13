@@ -31,3 +31,6 @@ inicio.html
 !material/*/codigo.R
 !material/00-curso/*.md
 !material/*/fotos-revisados/
+
+# archivos para enviar: se generan con scripts/compartir.py
+compartir/
