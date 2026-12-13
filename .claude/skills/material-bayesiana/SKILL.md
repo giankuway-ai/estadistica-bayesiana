@@ -17,13 +17,13 @@ Antes de empezar, lee `lecciones.md` (en esta carpeta): errores ya cometidos y p
 
 ## Qué se recuerda y qué se deduce
 
-- **Se recuerda** lo que aparece en las diapositivas del capítulo **y lo que está en la tabla de Gelman** (salvo la t, ver abajo) (`material/00-curso/distribuciones-gelman.pdf`; el profesor la deja usar), con la función completa y en la notación del profesor.
+- **Se recuerda** lo que aparece en las diapositivas del capítulo **y lo que está en la tabla de Gelman** (`material/00-curso/distribuciones-gelman.pdf`; el profesor la deja usar; la t es un caso aparte, ver abajo), con la función completa y en la notación del profesor.
 - **Se deduce** dentro de la solución todo lo demás. Pareto, F y beta prima no están en ninguna de las dos. La t de Student está en Gelman, pero no se sabe con certeza cuándo el profesor deja usarla: **si no está en las diapositivas del capítulo, va como 💡 pista** (la forma que hay que reconocer), no en el recordatorio, y que el resultado es una t se demuestra.
 - Aunque un resultado esté en las diapositivas (posterior conjugada, beta-binomial, binomial negativa), **cada solución lo desarrolla**: priori × verosimilitud para la posterior y la integral resuelta para la predictiva. Nunca «por ser conjugada» ni «la integral es…». También se demuestra en la teoría.
 - Los ejemplos de clase de `apuntes-revisados.md` se desarrollan igual que la práctica (fue un olvido en el cap. 2).
 - El recordatorio no lleva lo que solo sale en los apuntes ni resultados fuera de diapositivas y Gelman; el paso que los obtiene dice «No está en las diapositivas: se deduce».
 - Las demostraciones de la teoría van completas, como en sus pizarras. Las transcripciones pueden traer signos o símbolos mal: rehacer el álgebra, no copiarla.
-- Jeffreys se puede pedir como demostración: fundamental → log → primera derivada → segunda derivada → J = −E (diciendo qué esperanza se usa) → √J → ¿propia o impropia?
+- **Jeffreys se pide desarrollada**, sobre todo con varios parámetros: fundamental → log → cada primera y segunda derivada (también la cruzada) → la esperanza que se usa → J → determinante abierto → raíz → ¿propia o impropia? Nunca saltar de la primera derivada a J. Distinguir la de la matriz de la que asume independencia.
 
 ## Código R
 
@@ -62,6 +62,7 @@ uv run scripts/diagramas.py            # si cambiaron los diagramas
 uv run python scripts/armar_super.py
 uv run python scripts/ver_apuntes.py
 uv run scripts/compartir.py            # archivo único en compartir/
+uv run python scripts/hacer_inicio.py  # página de inicio local
 uv run --with playwright scripts/comprobar.py
 ```
 
