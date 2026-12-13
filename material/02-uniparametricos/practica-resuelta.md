@@ -1929,12 +1929,15 @@ e @ E @ y\mid\lambda @ \lambda
 $$\fu{f=\theta^y(1-\theta)^{1-y}}$$
 + Logaritmo
 $$\log f=y\log\theta+(1-y)\log(1-\theta)$$
++ Primera derivada
+$$\frac{y}{\theta}-\frac{1-y}{1-\theta}$$
 + Segunda derivada
 $$-\frac{y}{\theta^2}-\frac{1-y}{(1-\theta)^2}$$
 + Información de Fisher: $J=-E[\text{segunda derivada}]$
 $$E[y]=\theta\Rightarrow J=\frac{\theta}{\theta^2}+\frac{1-\theta}{(1-\theta)^2}=\frac1{\theta(1-\theta)}$$
 + Queda (la raíz de J, sin constantes)
 $$\boxed{\ap{f(\theta)\propto \theta^{-1/2}(1-\theta)^{-1/2}}}$$
+Es una $\mathcal{BE}(\frac12,\frac12)$: **propia** (integra 1).
 :::
 
 :::paso a Paso (b). Poisson
@@ -1943,12 +1946,15 @@ $$\boxed{\ap{f(\theta)\propto \theta^{-1/2}(1-\theta)^{-1/2}}}$$
 $$\fu{f=\theta^ye^{-\theta}/y!}$$
 + Logaritmo
 $$\log f=y\log\theta-\theta-\cancel{\log y!}$$
++ Primera derivada
+$$\frac{y}{\theta}-1$$
 + Segunda derivada
 $$-\frac{y}{\theta^2}$$
 + Información de Fisher: $J=-E[\text{segunda derivada}]$
 $$E[y]=\theta\Rightarrow J=\frac{\theta}{\theta^2}=\frac1\theta$$
 + Queda (la raíz de J, sin constantes)
 $$\boxed{\ap{f(\theta)\propto \theta^{-1/2}}}$$
+Es **impropia** (su integral no converge); sirve porque la posterior sí es una densidad.
 :::
 
 :::paso a Paso (c). Normal, media
@@ -1957,12 +1963,15 @@ $$\boxed{\ap{f(\theta)\propto \theta^{-1/2}}}$$
 $$\fu{f\propto e^{-(y-\mu)^2/(2\sigma^2)}}$$
 + Logaritmo
 $$\log f=\text{cte}-\frac{(y-\mu)^2}{2\sigma^2}$$
++ Primera derivada
+$$\frac{y-\mu}{\sigma^2}$$
 + Segunda derivada
 $$-\frac1{\sigma^2}$$
 + Información de Fisher: $J=-E[\text{segunda derivada}]$
 $$J=\frac1{\sigma^2}\text{ (no depende de }\mu)$$
 + Queda (la raíz de J, sin constantes)
 $$\boxed{\ap{f(\mu)\propto 1}}$$
+Es **impropia** (su integral no converge); sirve porque la posterior sí es una densidad.
 :::
 
 :::paso a Paso (d). Normal, varianza
@@ -1971,12 +1980,15 @@ $$\boxed{\ap{f(\mu)\propto 1}}$$
 $$\fu{f\propto(\sigma^2)^{-1/2}e^{-(y-\mu)^2/(2\sigma^2)}}$$
 + Logaritmo
 $$\log f=-\tfrac12\log\sigma^2-\frac{(y-\mu)^2}{2\sigma^2}$$
++ Primera derivada
+$$-\frac{1}{2\sigma^2}+\frac{(y-\mu)^2}{2(\sigma^2)^2}$$
 + Segunda derivada
 $$\frac{1}{2(\sigma^2)^2}-\frac{(y-\mu)^2}{(\sigma^2)^3}$$
 + Información de Fisher: $J=-E[\text{segunda derivada}]$
 $$E[(y-\mu)^2]=\sigma^2\Rightarrow J=-\frac1{2\sigma^4}+\frac1{\sigma^4}=\frac1{2\sigma^4}$$
 + Queda (la raíz de J, sin constantes)
 $$\boxed{\ap{f(\sigma^2)\propto \sigma^{-2}}}$$
+Es **impropia** (su integral no converge); sirve porque la posterior sí es una densidad.
 :::
 
 :::paso a Paso (e). Exponencial
@@ -1985,12 +1997,15 @@ $$\boxed{\ap{f(\sigma^2)\propto \sigma^{-2}}}$$
 $$\fu{f=\lambda e^{-\lambda y}}$$
 + Logaritmo
 $$\log f=\log\lambda-\lambda y$$
++ Primera derivada
+$$\frac1\lambda-y$$
 + Segunda derivada
 $$-\frac1{\lambda^2}$$
 + Información de Fisher: $J=-E[\text{segunda derivada}]$
 $$J=\frac1{\lambda^2}$$
 + Queda (la raíz de J, sin constantes)
 $$\boxed{\ap{f(\lambda)\propto \lambda^{-1}}}$$
+Es **impropia** (su integral no converge); sirve porque la posterior sí es una densidad.
 :::
 
 :::paso a Paso (f). Maxwell
@@ -1999,12 +2014,15 @@ $$\boxed{\ap{f(\lambda)\propto \lambda^{-1}}}$$
 $$\fu{f=\sqrt{2/\pi}\,\alpha^{3/2}y^2e^{-\alpha y^2/2}}$$
 + Logaritmo
 $$\log f=\text{cte}+\tfrac32\log\alpha-\frac{\alpha y^2}{2}$$
++ Primera derivada
+$$\frac{3}{2\alpha}-\frac{y^2}{2}$$
 + Segunda derivada
 $$-\frac{3}{2\alpha^2}$$
 + Información de Fisher: $J=-E[\text{segunda derivada}]$
 $$J=\frac3{2\alpha^2}$$
 + Queda (la raíz de J, sin constantes)
 $$\boxed{\ap{f(\alpha)\propto \alpha^{-1}}}$$
+Es **impropia** (su integral no converge); sirve porque la posterior sí es una densidad.
 :::
 
 ### 17. Pregunta 17: Jeffreys para Rayleigh
@@ -2043,12 +2061,15 @@ $$\fu{w\mid\theta\sim\mathcal E\left(\tfrac1{2\theta^2}\right)}\;\Rightarrow\;E[
 $$\fu{f=\theta^{-2}ye^{-y^2/(2\theta^2)}}$$
 + Logaritmo
 $$\log f=-2\log\theta+\log y-\frac{y^2}{2\theta^2}$$
++ Primera derivada
+$$-\frac{2}{\theta}+\frac{y^2}{\theta^3}$$
 + Segunda derivada
 $$\frac{2}{\theta^2}-\frac{3y^2}{\theta^4}$$
 + Información de Fisher: $J=-E[\text{segunda derivada}]$
 $$J=-\frac2{\theta^2}+\frac{3\cdot2\theta^2}{\theta^4}=\frac{4}{\theta^2}$$
 + Queda (la raíz de J, sin constantes)
 $$\boxed{\ap{f(\theta)\propto \theta^{-1}}}$$
+Es **impropia** (su integral no converge); sirve porque la posterior sí es una densidad.
 :::
 
 ### 18. Pregunta 18: defectos en tela sin información previa
