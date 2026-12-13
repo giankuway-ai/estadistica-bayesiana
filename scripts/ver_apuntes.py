@@ -44,7 +44,19 @@ figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:12p
 .sube{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--acento);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px #0003}
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog img{max-width:96vw;max-height:94vh;cursor:zoom-out}dialog::backdrop{background:#000d}
 @media(max-width:900px){body{display:block}nav{position:static;height:auto;max-height:38vh}.par{grid-template-columns:1fr}figure{position:static}article,header{padding:20px 16px}}
-@media print{body{display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.sube{display:none}article,header{box-shadow:none;break-inside:auto}.txt blockquote{break-inside:avoid}}
+.txt.ej{overflow:visible}
+.txt blockquote.pistas{background:#fffbe8;border:1px solid #f0e2a8;font-size:15px;padding:14px 20px}.txt blockquote.pistas ul{margin:6px 0 0;padding-left:20px}
+.boton{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.boton button{font:650 14px Inter,system-ui,sans-serif;color:#fff;background:var(--acento);border:0;border-radius:99px;padding:10px 20px;cursor:pointer;box-shadow:0 6px 16px #2d314233}
+.boton button:hover{filter:brightness(1.25)}.boton button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.boton em{font-style:normal;display:flex;gap:6px}.boton em i{width:9px;height:9px;border-radius:50%;background:#d9d5ca}.boton em i.ya{background:var(--acento)}
+.esq{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;background:#fbfaf7;border:1px solid var(--borde);border-radius:14px;padding:16px;margin:0 0 16px}
+.esq>span{display:flex;align-items:center;gap:8px}.esq>span:not(:last-child):after{content:"→";color:var(--suave);font-size:18px}
+.esq b{display:block;background:color-mix(in srgb,var(--c) 10%,white);border:2px solid var(--c);color:var(--c);border-radius:10px;padding:6px 12px;font-size:13px;line-height:1.35;max-width:210px}
+article[data-n="0"] :is(.dist,.pistas,.esq,.sol),article[data-n="1"] :is(.esq,.sol),article[data-n="2"] .sol{display:none}
+article[data-n="3"] .sol>:not(.paso,.intro),article[data-n="3"] .resto{display:none}
+@media print{article[data-n] :is(.dist,.pistas,.esq,.sol,.resto),article[data-n] .sol>*{display:revert!important}.boton{display:none}
+body{display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.sube{display:none}article,header{box-shadow:none;break-inside:auto}.txt blockquote{break-inside:avoid}}
 </style>
 <nav id="n"></nav><main id="m"></main><a class="sube" href="#m" title="Subir">↑</a><dialog id="d"><img alt="foto ampliada"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
@@ -56,7 +68,7 @@ function render(src){
     m.push(x); return '@@M'+(m.length-1)+'@@';});
   // una fórmula sola en su línea se muestra grande
   const q = p.replace(/^[ \t]*@@M(\d+)@@[ \t]*$/gm, (_,i)=>{ if(!m[i].startsWith('$$')) m[i]='$'+m[i]+'$'; return '\n@@M'+i+'@@\n';});
-  return marked.parse(q,{breaks:true}).replace(/\[\[([fvapr]) ([^\]]+)\]\]/g,'<span class=\"chip $1\">$2</span>').replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvaprn]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
+  return marked.parse(q,{breaks:true}).replace(/\[\[([fvapr]) ([^\]]+)\]\]/g,'<span class=\"chip $1\">$2</span>').replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>💡/g,'<blockquote class="pistas"><p><strong>💡').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvaprn]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
 }
 const flujo=__FLUJO__?'<div class="flujo"><span class="chip f">Fundamental</span><u>→</u><span class="chip v">Verosimilitud</span><u>×</u><span class="chip a">A priori</span><u>→</u><span class="chip p">Posterior</span><u>→</u><span class="chip r">Predictiva</span></div>':'';
 let nav='<strong>__TITULO__</strong>', main='<header><h1>__TITULO__</h1><p class="nota">Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.</p>'+flujo+'</header>', k=0;
@@ -68,6 +80,28 @@ for(const sec of datos){
   }
 }
 document.getElementById('n').innerHTML=nav; document.getElementById('m').innerHTML=main;
+// un solo botón por pregunta: enunciado → pistas → esquema → cómo empieza cada paso → solución
+const NIVELES=['💡 Ver pistas','🗺️ Ver el esquema','✏️ Ver cómo empieza cada paso','✅ Ver la solución completa','🙈 Ocultar todo'];
+document.querySelectorAll('article').forEach(art=>{
+  const txt=art.querySelector('.txt'); if(!txt.querySelector('.enun')) return;
+  const marca=[...txt.children].find(e=>e.tagName==='P'&&e.textContent.trim()==='Solución'); if(!marca) return;
+  const sol=document.createElement('div'); sol.className='sol';
+  while(marca.nextSibling) sol.appendChild(marca.nextSibling);
+  if(sol.firstElementChild&&sol.firstElementChild.tagName==='P') sol.firstElementChild.classList.add('intro');
+  const pasos=[...sol.querySelectorAll(':scope>.paso')];
+  for(const p of pasos){ let tapa=false; for(const h of p.children){ if(h.textContent.trim().startsWith('②')) tapa=true; if(tapa) h.classList.add('resto'); } }
+  const esq=document.createElement('div'); esq.className='esq';
+  esq.innerHTML=pasos.map(p=>`<span><b class="${p.classList[1]}">${p.querySelector('strong').innerHTML}</b></span>`).join('');
+  const caja=document.createElement('div'); caja.className='boton';
+  caja.innerHTML='<button type="button"></button><em aria-hidden="true"><i></i><i></i><i></i><i></i></em>';
+  const boton=caja.firstChild;
+  const pon=n=>{ art.dataset.n=n; boton.textContent=NIVELES[n]; caja.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('ya',i<n)); };
+  boton.addEventListener('click',()=>{ const n=(+art.dataset.n+1)%5; pon(n); if(n===0) art.scrollIntoView(); });
+  txt.classList.add('ej');
+  txt.querySelector('.enun').after(caja);
+  marca.replaceWith(esq,sol);
+  pon(0);
+});
 const vista=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting){ document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.hash==='#'+e.target.id)); const on=document.querySelector('nav a.on'); if(on) on.scrollIntoView({block:'nearest'}); } },{rootMargin:'0px 0px -85% 0px'});
 document.querySelectorAll('article').forEach(x=>vista.observe(x));
 const d=document.getElementById('d');

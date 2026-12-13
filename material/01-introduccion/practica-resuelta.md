@@ -17,6 +17,12 @@ Fundamental @ B @ y\mid\theta @ p_\theta
 A priori @ B @ \theta @ \tfrac12
 :::
 
+> **💡 Pistas**
+>
+> - ¿Qué sabes de Dolores **antes** de mirar a sus hijos? Fíjate en su hermano.
+> - Define θ = portadora o no. Cada hijo sano es un dato.
+> - Si es portadora, un hijo sale sano con probabilidad ½; si no lo es, siempre.
+
 **Solución**
 
 **Variable:** $y_i=1$ si el hijo $i$ está enfermo y $0$ si está sano. **Parámetro:** $\theta=1$ si Dolores es portadora y $\theta=0$ si no.
@@ -81,6 +87,12 @@ Fundamental b @ P @ y\mid\lambda @ \lambda
 Fundamental c @ E @ y\mid\lambda @ \lambda
 Fundamental d @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
 :::
+
+> **💡 Pistas**
+>
+> - La muestra es aleatoria: las observaciones son independientes.
+> - Escribe la función de **una** observación y multiplícala n veces.
+> - En la normal, suma y resta ȳ dentro del cuadrado.
 
 **Solución**
 
@@ -196,6 +208,12 @@ $$\boxed{\ve{L(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 :::
 
+> **💡 Pistas**
+>
+> - θ solo toma dos valores: todo es con sumas, sin integrales.
+> - La marginal es el denominador de Bayes.
+> - Para el apartado c, simplifica las constantes y mira qué pasa con el exponente cuando σ crece.
+
 **Solución**
 
 **Variable:** $y$: observación. **Parámetro:** $\theta\in\{1,2\}$
@@ -281,6 +299,12 @@ for s in [0.25, 0.5, 1, 2, 4, 10]:
 Fundamental @ E @ y\mid\theta @ \theta
 Suma de m exponenciales @ G @ \tilde y\mid\theta @ m @ \theta
 :::
+
+> **💡 Pistas**
+>
+> - θ es discreto: marginal y predictiva son **sumatorias**.
+> - La posterior se arma en una tabla: fundamental × priori ÷ suma.
+> - En el apartado e cambia la fundamental: ¿qué distribución tiene una suma de exponenciales?
 
 **Solución**
 
@@ -376,6 +400,12 @@ $$\boxed{\pr{f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)}\left[0.6479e^{
 Fundamental @ Lo @ y\mid\theta @ \theta @ 2
 :::
 
+> **💡 Pistas**
+>
+> - Mismo esquema que la pregunta 4, cambiando la fundamental.
+> - Calcula f(y=1∣θ) para cada θ antes de multiplicar por la priori.
+> - Comprueba el sentido del resultado: con y = 1, ¿qué θ salen favorecidos?
+
 **Solución**
 
 **Variable:** $y$: observación. **Parámetro:** $\theta\in\{2,3,4\}$
@@ -450,6 +480,12 @@ $$\boxed{\pr{f(\tilde y\mid y=1)=0.4536f(\tilde y\mid2)+0.4744f(\tilde y\mid3)+0
 Fundamental @ La @ y\mid\mu @ \mu @ 2
 :::
 
+> **💡 Pistas**
+>
+> - Mismo esquema que la pregunta 4.
+> - Ojo con el valor absoluto en el exponente.
+> - Para μ ≥ 2 se suman dos filas de la posterior.
+
 **Solución**
 
 **Variable:** $y$: observación. **Parámetro:** $\mu\in\{1,2,3\}$
@@ -523,6 +559,12 @@ $$\boxed{\pr{f(\tilde y\mid y=3)=\frac14\left[0.3039e^{-|\tilde y-1|/2}+0.2004e^
 :::dist
 Fundamental @ W @ y\mid\alpha @ \alpha @ 2
 :::
+
+> **💡 Pistas**
+>
+> - α es la forma de la Weibull, y la escala es 2.
+> - Mismo esquema de tabla: fundamental × priori ÷ suma.
+> - En el apartado c, ¿qué valores posibles de α caen entre 3 y 6?
 
 **Solución**
 
@@ -602,6 +644,13 @@ A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 :::
+
+> **💡 Pistas**
+>
+> - La fundamental es una exponencial escrita con la **media** θ.
+> - En la posterior, junta potencias de θ con potencias de θ y exponenciales con exponenciales.
+> - En la predictiva, lo que queda dentro de la integral es otra gamma inversa.
+> - El cambio de variable es solo un desplazamiento.
 
 **Solución**
 
@@ -712,6 +761,13 @@ Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2k @ 2\alpha_n
 :::
 
+> **💡 Pistas**
+>
+> - Como k es conocido, los factoriales y las potencias de y no dependen de θ.
+> - La posterior es de la misma familia que la priori.
+> - En la predictiva, busca un núcleo Gamma dentro de la integral.
+> - En el apartado d, los βₙ deben desaparecer.
+
 **Solución**
 
 **Variable:** $y$: tiempo hasta el evento número $k$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $k$ conocido
@@ -818,6 +874,12 @@ A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ F @ \tilde w\mid\underline{y} @ 3 @ 2\alpha_n
 :::
+
+> **💡 Pistas**
+>
+> - En la verosimilitud importa la potencia de θ: cada observación aporta 3/2.
+> - La priori es Gamma: compara con esa forma.
+> - Para la F usa la ayuda: Γ(3/2) = √π/2.
 
 **Solución**
 
@@ -929,6 +991,12 @@ Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
+> **💡 Pistas**
+>
+> - Solo aparece el valor absoluto de cada dato.
+> - La predictiva se parece a la de la pregunta 8, con un factor ½.
+> - En el apartado d, dos valores de ỹ dan el mismo w̃.
+
 **Solución**
 
 **Variable:** $y$: desviación alrededor de cero. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
@@ -1039,6 +1107,12 @@ Posterior @ GI @ \sigma\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ F @ \tilde z\mid\underline{y} @ 2 @ 2\alpha_n
 :::
+
+> **💡 Pistas**
+>
+> - La y suelta de la fundamental no depende de σ.
+> - Compara con la gamma inversa para leer αₙ y βₙ.
+> - En el cambio de variable, la ỹ del numerador se cancela.
 
 **Solución**
 
@@ -1163,6 +1237,12 @@ Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2m @ 2\alpha_n
 :::
 
+> **💡 Pistas**
+>
+> - Es el mismo camino que la pregunta 8; ahora aparece m.
+> - Cada observación aporta θ^(−m).
+> - Para la F, despeja mỹ² en función de w̃.
+
 **Solución**
 
 **Variable:** $y$: amplitud de una señal. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
@@ -1257,6 +1337,11 @@ A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha+\sum y_i @ \beta+\sum t_i
 :::
 
+> **💡 Pistas**
+>
+> - Cada unidad tiene su propia media: tᵢθ.
+> - Lo que no tiene θ, incluidos los tᵢ sueltos, se descarta.
+
 **Solución**
 
 **Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$. **Parámetro:** $\theta>0$, tasa
@@ -1318,6 +1403,11 @@ Fundamental @ BI @ y_i\mid\theta @ N_i @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 :::
+
+> **💡 Pistas**
+>
+> - Los Nᵢ son distintos, así que no puedes usar un solo n: suma.
+> - Compara con la forma de la Beta.
 
 **Solución**
 
@@ -1387,6 +1477,13 @@ A priori @ GI @ \sigma^2 @ \alpha @ \beta
 Posterior @ GI @ \sigma^2\mid\underline{y} @ \alpha_n @ \beta_n
 Resultado a probar @ T @ \tilde y\mid\underline{y} @ 2\alpha_n @ \theta @ \sqrt{\beta_n/\alpha_n}
 :::
+
+> **💡 Pistas**
+>
+> - El parámetro es σ², no θ: trátalo como una sola variable.
+> - La priori es gamma inversa; lee αₙ y βₙ en los exponentes.
+> - Para la t, al final hay que sacar βₙ del paréntesis.
+> - Para la suma cambia la media y la varianza de la fundamental.
 
 **Solución**
 
@@ -1494,6 +1591,12 @@ Fundamental @ U @ y\mid\theta @ 0 @ \theta
 A priori @ PA @ \theta @ \alpha @ \beta
 Posterior @ PA @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 :::
+
+> **💡 Pistas**
+>
+> - El soporte depende de θ: escribe los indicadores.
+> - Todos los datos son menores que θ, así que importa el máximo.
+> - En la predictiva hay dos casos según ỹ sea menor o mayor que βₙ.
 
 **Solución**
 
