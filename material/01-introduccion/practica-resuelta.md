@@ -642,7 +642,6 @@ $$\boxed{\pr{f(\tilde y\mid y=1)=0.2740f(\tilde y\mid3)+0.5015f(\tilde y\mid5)+0
 Fundamental (aquí la tasa es 1/θ) @ E @ y\mid\theta @ \frac{1}{\theta}
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
 > **💡 Pistas**
@@ -724,7 +723,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\,\beta_n^{\alpha_n}}{(\tilde y+\be
 :::
 
 :::paso r Paso 6 (d). Cambio de variable
-? la distribución de $\tilde w$, una transformación de $\tilde y$.
+? la distribución de $\tilde w$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -758,7 +757,6 @@ $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alph
 Fundamental (Erlang es una Gamma con forma entera) @ G @ y\mid\theta @ k @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2k @ 2\alpha_n
 :::
 
 > **💡 Pistas**
@@ -837,7 +835,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_
 :::
 
 :::paso r Paso 6 (d). Cambio de variable
-? la distribución de $\tilde w$, una transformación de $\tilde y$.
+? la distribución de $\tilde w$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -872,7 +870,6 @@ $$\boxed{\tilde w\mid\y\sim F(2k,\,2\alpha_n)}\qquad\blacksquare$$
 :::dist
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ F @ \tilde w\mid\underline{y} @ 3 @ 2\alpha_n
 :::
 
 > **💡 Pistas**
@@ -950,7 +947,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\sqrt{\tfrac2\pi}\,\tilde y^2\frac{\Gamma(\alpha_
 :::
 
 :::paso r Paso 6 (d). Cambio de variable
-? la distribución de $\tilde w$, una transformación de $\tilde y$.
+? la distribución de $\tilde w$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -988,7 +985,6 @@ $$\boxed{\tilde w\mid\y\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
 Fundamental @ La @ y\mid\theta @ 0 @ \theta
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
 > **💡 Pistas**
@@ -1069,7 +1065,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{2(|\tilde y|+\b
 :::
 
 :::paso r Paso 6 (d). Cambio de variable
-? la distribución de $\tilde w=|\tilde y|+\beta_n$.
+? la distribución de $\tilde w=|\tilde y|+\beta_n$. No está en las diapositivas: se deduce.
 + Partimos de que **no es uno a uno**: $\tilde y$ y $-\tilde y$ dan el mismo $\tilde w$, así que se suman las dos ramas
 $$f(\tilde w\mid\y)=f_{\tilde y}(\tilde w-\beta_n)\cdot|1|+f_{\tilde y}\big(-(\tilde w-\beta_n)\big)\cdot|-1|$$
 + Reemplazamos: las dos ramas valen lo mismo
@@ -1104,8 +1100,6 @@ $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alph
 Fundamental (es la de Rayleigh) @ W @ y\mid\sigma @ 2 @ \sqrt{2\sigma}
 A priori @ GI @ \sigma @ \alpha @ \beta
 Posterior @ GI @ \sigma\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ F @ \tilde z\mid\underline{y} @ 2 @ 2\alpha_n
 :::
 
 > **💡 Pistas**
@@ -1186,7 +1180,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}\tilde y}{(\tilde
 :::
 
 :::paso r Paso 6 (d). Cambio de variable
-? la distribución de $\tilde w$, una transformación de $\tilde y$.
+? la distribución de $\tilde w$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -1199,7 +1193,7 @@ $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alph
 :::
 
 :::paso r Paso 7 (e). Segundo cambio de variable
-? la distribución de $\tilde z$, una transformación de $\tilde y$.
+? la distribución de $\tilde z$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde z\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde z)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde z}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -1234,7 +1228,6 @@ $$\boxed{\tilde z\mid\y\sim F(2,\,2\alpha_n)}\qquad\blacksquare$$
 :::dist
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2m @ 2\alpha_n
 :::
 
 > **💡 Pistas**
@@ -1311,7 +1304,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{2m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\al
 :::
 
 :::paso r Paso 6 (d). Cambio de variable
-? la distribución de $\tilde w$, una transformación de $\tilde y$.
+? la distribución de $\tilde w$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -1475,7 +1468,6 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\be
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ GI @ \sigma^2 @ \alpha @ \beta
 Posterior @ GI @ \sigma^2\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado a probar @ T @ \tilde y\mid\underline{y} @ 2\alpha_n @ \theta @ \sqrt{\beta_n/\alpha_n}
 :::
 
 > **💡 Pistas**
@@ -1559,7 +1551,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\Gamma(\frac{\nu+1}{2})}{\Gamma(\frac\nu2)\
 $$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(\theta,\;\frac{\beta_n}{\alpha_n}\right)}}\qquad\blacksquare$$
 
 :::paso r Paso 6 (c). Predictiva: la suma de m observaciones
-? la distribución de $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental**.
+? la distribución de $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental**. No está en las diapositivas: se deduce.
 + Partimos de la fundamental de la suma: se suman las medias y las varianzas
 $$\fu{\tilde y\mid\sigma^2\sim\mathcal N(m\theta,\;m\sigma^2)}$$
 + Reemplazamos en la misma integral, con media $m\theta$ y varianza $m\sigma^2$

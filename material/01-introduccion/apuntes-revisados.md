@@ -330,7 +330,6 @@ $$\boxed{\pr{\tilde y\mid\y\sim\mathcal{BN}\left(\alpha_n,\;\frac{\beta_n}{m}\ri
 :::dist
 Fundamental @ E @ \tilde y\mid\theta @ \theta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
-Resultado @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
 **Variable**
@@ -375,7 +374,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde y+\beta
 :::
 
 :::paso r Paso 4. Cambio de variable
-? la distribución de $\tilde w$, una transformación de $\tilde y$.
+? la distribución de $\tilde w$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -452,7 +451,6 @@ $$\boxed{L(\theta\mid\underline{y})\propto\theta^{-n}\exp\left\{-\frac{\sum|y_i|
 
 :::dist
 A priori @ GI @ \sigma @ \alpha @ \beta
-Resultado @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
 **Variable**

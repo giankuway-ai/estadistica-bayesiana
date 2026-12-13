@@ -20,6 +20,7 @@ Antes de empezar, lee `lecciones.md` (en esta carpeta): errores ya cometidos y p
 - **Se recuerda** solo lo que aparece en las diapositivas del capítulo (`teoria.pdf`), con la función completa al estilo de la tabla de Gelman y en la notación del profesor.
 - **Se deduce** dentro de la solución todo lo demás, partiendo de lo que sí está en su material. En el cap. 2: t de Student, Pareto, beta prima y F. Aunque una esté en Gelman, si no está en las diapositivas, se deduce.
 - Aunque un resultado esté en las diapositivas (posterior conjugada, beta-binomial, binomial negativa), **cada solución lo desarrolla**: priori × verosimilitud para la posterior y la integral resuelta para la predictiva. Nunca «por ser conjugada» ni «la integral es…». También se demuestra en la teoría.
+- El recordatorio lleva solo lo de las diapositivas (no lo de los apuntes ni el resultado al que hay que llegar); el paso que obtiene lo demás dice «No está en las diapositivas: se deduce». El usuario confirmó que así queda bien.
 - Las demostraciones de la teoría van completas, como en sus pizarras. Las transcripciones pueden traer signos o símbolos mal: rehacer el álgebra, no copiarla.
 - Jeffreys se puede pedir como demostración: fundamental → log → primera derivada → segunda derivada → J = −E (diciendo qué esperanza se usa) → √J → ¿propia o impropia?
 

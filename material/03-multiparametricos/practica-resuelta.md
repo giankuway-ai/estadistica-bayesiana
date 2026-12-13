@@ -997,7 +997,7 @@ mean(theta[, 1] > theta[, 2] + theta[, 3])
 :::
 
 :::paso p Paso 7. Comprobación exacta
-? saber cuánto es error de simulación.
+? saber cuánto es error de simulación. La marginal de la Dirichlet no está en las diapositivas: se deduce.
 + Como $\sum\theta_j=1$, el evento es $\theta_1>0.5$. Falta la marginal de $\theta_1$: se integra $\theta_2$, con $\theta_3=1-\theta_1-\theta_2$
 $$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}\int_0^{1-\theta_1}\theta_2^{\alpha_2^*-1}(1-\theta_1-\theta_2)^{\alpha_3^*-1}d\theta_2}$$
 + Con $b=1-\theta_1$ y
@@ -1252,7 +1252,7 @@ Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*
 **Variable:** $\alpha\in(0,1)$, $\beta\in(0,1)$
 
 :::paso p Paso 1. Marginal posterior de partida
-? las tres categorías.
+? las tres categorías. La marginal de la Dirichlet no está en las diapositivas: se deduce.
 + Partimos de la posterior Dirichlet. Se integran las categorías 3 a $k$ de a dos, con
 $$\int_0^b t^{p-1}(b-t)^{q-1}dt=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\,b^{p+q-1}$$
 + Cada integral deja una Dirichlet con una categoría menos y suma los dos parámetros. Al final, con $a=y_1+\alpha_1$, $b=y_2+\alpha_2$, $c=y^*+\alpha^*$
