@@ -68,7 +68,27 @@ article.reto :is(.dist,.esq,.pistas,.sol,.boton,.pistas){display:none}
 .opcion:hover:enabled{border-color:var(--c)}.opcion:disabled{cursor:default;color:inherit}.opcion.bien{border-color:#15803d;background:#eef8ee}.opcion.bien:after{content:" ✅"}.opcion.mal{border-color:#b91c1c;background:#fdeeee}.opcion.mal:after{content:" ❌"}
 .porque{margin:8px 0 0;font-size:14px}
 .txt pre,.txt pre code{white-space:pre-wrap;overflow-wrap:anywhere}
-@media print{.resolver,.reto-caja{display:none}article[data-n] :is(.dist,.pistas,.esq,.sol,.resto),article[data-n] .sol>*{display:revert!important}.boton{display:none}
+.indice{display:none}
+@media(max-width:700px){
+body{padding-top:48px;font-size:15.5px}
+.indice{display:block;position:fixed;top:0;left:0;right:0;height:48px;z-index:20;border:0;border-bottom:1px solid var(--borde);background:#fbfaf7;font:700 15px Inter,system-ui,sans-serif;color:var(--tinta);text-align:left;padding:0 16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+nav{display:none}nav.abierto{display:block;position:fixed;top:48px;left:0;right:0;bottom:0;max-height:none;height:auto;z-index:19;font-size:15px}nav.abierto a{padding:11px 10px}
+main{padding:12px 8px 80px}header,article{padding:14px 10px;border-radius:14px;margin-left:0;margin-right:0}article{scroll-margin-top:56px}
+h2{margin:28px 4px 12px}h3{font-size:17px;gap:8px}
+.txt blockquote{padding:10px 8px!important;margin-left:0;margin-right:0}.txt blockquote.paso{border-left-width:4px}
+.txt ul,.txt ol{padding-left:20px}
+.boton{top:48px;background:#fff;padding:8px 0;margin-bottom:12px;gap:10px}.boton button{padding:9px 14px}
+.esq{padding:10px;flex-direction:column;align-items:flex-start}.esq b{max-width:none}.esq>span:not(:last-child):after{display:none}
+.turno{padding:12px 10px}.opcion{padding:10px 8px}
+.sube{right:10px;bottom:10px;width:38px;height:38px;opacity:.75}
+.txt th,.txt td{padding:7px 8px;font-size:13px}
+.txt table.fichas,.txt table.fichas tbody,.txt table.fichas tr,.txt table.fichas td{display:block;width:100%;box-sizing:border-box}
+.txt table.fichas thead{display:none}.txt table.fichas tr{border-bottom:3px solid var(--borde);padding:6px 0}.txt table.fichas td{border:0;padding:3px 8px}
+.txt table.fichas td[data-l]:before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+mjx-container.desliza{background:linear-gradient(90deg,#0000 88%,#00000012)}
+pre{font-size:12px}
+}
+@media print{.indice{display:none}.resolver,.reto-caja{display:none}article[data-n] :is(.dist,.pistas,.esq,.sol,.resto),article[data-n] .sol>*{display:revert!important}.boton{display:none}
 body{display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.sube{display:none}article,header{box-shadow:none;break-inside:auto}.txt blockquote{break-inside:avoid}}
 </style>
 <nav id="n"></nav><main id="m"></main><a class="sube" href="#m" title="Subir">↑</a><dialog id="d"><img alt="foto ampliada"></dialog>
@@ -159,6 +179,82 @@ const vista=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersectin
 document.querySelectorAll('article').forEach(x=>vista.observe(x));
 const d=document.getElementById('d');
 document.addEventListener('click',e=>{ if(e.target.closest('figure img')){d.firstChild.src=e.target.src; d.showModal();} else if(d.open) d.close(); });
+// ---- celular: índice plegable, fórmulas largas en varias líneas y tablas en fichas
+if(matchMedia('(max-width:700px)').matches) (function(){
+  const nav=document.getElementById('n'), idx=document.createElement('button');
+  idx.type='button'; idx.className='indice'; idx.textContent='☰ Índice · __TITULO__'; document.body.prepend(idx);
+  idx.onclick=()=>nav.classList.toggle('abierto');
+  nav.addEventListener('click',e=>{ if(e.target.closest('a')) nav.classList.remove('abierto'); });
+
+  // corta una fórmula en los signos de nivel superior (fuera de llaves, \left…\right y entornos)
+  function trozos(t,marcas){
+    const out=[]; let d=0,ini=0,i=0;
+    while(i<t.length){
+      const resto=t.slice(i);
+      const m=d===0&&i>ini&&resto.match(marcas);
+      if(m){ out.push(t.slice(ini,i)); ini=i; i+=m[0].length; continue; }
+      const c=resto.match(/^\\(left|right|begin|end)(?![A-Za-z])/);
+      if(c){ d+=(c[1]==='left'||c[1]==='begin')?1:-1; i+=c[0].length+1; continue; }
+      if(t[i]==='\\'){ const w=resto.match(/^\\([A-Za-z]+|.)/); i+=w[0].length; continue; }
+      if(t[i]==='{'||t[i]==='('||t[i]==='[') d++; else if(t[i]==='}'||t[i]===')'||t[i]===']') d--;
+      i++;
+    }
+    out.push(t.slice(ini)); return out.map(x=>x.trim()).filter(Boolean);
+  }
+  // si toda la fórmula va dentro de \boxed{} o de un color, se corta por dentro
+  function envuelta(t){
+    const m=t.match(/^\\(boxed|fu|ve|ap|po|pr)\{/); if(!m||!t.endsWith('}')) return null;
+    let n=1;
+    for(let i=m[0].length;i<t.length;i++){ if(t[i]==='\\'){i++;continue;} if(t[i]==='{') n++; else if(t[i]==='}'&&--n===0) return i===t.length-1?[m[1],t.slice(m[0].length,-1)]:null; }
+    return null;
+  }
+  // niveles de corte: 1 entre fórmulas (\quad), 2 en las igualdades, 3 también en productos y sumas
+  const QUAD=/^\\q?quad(?![A-Za-z])/, REL=/^(=|\\propto|\\approx|\\Rightarrow|\\to(?![A-Za-z]))/,
+        SUMA=/^(=|\\propto|\\approx|\\Rightarrow|\\to(?![A-Za-z])|\\cdot(?![A-Za-z])|\;(?=\\[a-z]{2}\{)|\+|-)/;
+  const largo=x=>x.replace(/\\(fu|ve|ap|po|pr|underline|boxed|textstyle|displaystyle|cancel|left|right)(?![A-Za-z])/g,'').replace(/\\[A-Za-z]+/g,'x').replace(/[{}^_&\s]/g,'').length;
+  function lineas(t,nivel){
+    t=t.trim();
+    const e=envuelta(t); if(e){ const d=lineas(e[1],nivel); return [`\\${e[0]}{${junta(d)}}`]; }
+    const partes=trozos(t,QUAD).map(x=>x.replace(/^\\q?quad\s*/,''));
+    if(partes.length>1) return partes.flatMap(x=>lineas(x,nivel));
+    if(nivel<2||largo(t)<22) return [t];
+    let p=trozos(t,nivel>2?SUMA:REL);
+    p=p.map(x=>{ const w=envuelta(x); return w?`\\${w[0]}{${junta(lineas(w[1],nivel))}}`:x; });
+    if(p.length>1&&largo(p[0])<12) p.splice(0,2,p[0]+' '+p[1]);
+    return p.map((x,i)=>i?'\\quad '+x:x);
+  }
+  const junta=d=>d.length>1?'\\begin{aligned}&'+d.join('\\\\&')+'\\end{aligned}':d[0];
+  const ancha=el=>el.scrollWidth>el.clientWidth+2;
+  const fuente=el=>{ for(const it of MathJax.startup.document.math) if(it.typesetRoot===el) return it.math; return null; };
+  async function ajusta(el){
+    if(!el.isConnected||!el.clientWidth||!ancha(el)) return;
+    const tex=fuente(el), grande=el.getAttribute('display')==='true';
+    if(tex&&(grande||el.closest('.opcion'))){
+      for(const nivel of [1,2,3]){
+        const nuevo=junta(lineas(tex,nivel)); if(nuevo===tex) continue;
+        const n=await (MathJax.tex2svgPromise||MathJax.tex2chtmlPromise)(nuevo,{display:true});
+        el.innerHTML=n.innerHTML; el.setAttribute('display','true'); el.setAttribute('jax',n.getAttribute('jax'));
+        if(!MathJax.tex2svgPromise){ MathJax.startup.document.clear(); MathJax.startup.document.updateDocument(); }
+        if(!ancha(el)) return;
+      }
+    }
+    let f=1;
+    for(let i=0;i<4&&ancha(el)&&f>.62;i++){ f=Math.max(.62,f*el.clientWidth/el.scrollWidth*.97); el.style.fontSize=f*100+'%'; }
+    if(ancha(el)) el.classList.add('desliza');
+  }
+  function tabla(t){
+    if(!t.clientWidth||t.classList.contains('fichas')||!ancha(t)) return;
+    const cab=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(f=>[...f.children].forEach((c,i)=>{ if(cab[i]) c.dataset.l=cab[i]; }));
+    t.classList.add('fichas');
+  }
+  // se ajusta cada cosa cuando aparece en pantalla (también lo que estaba oculto)
+  const vistos=new WeakSet();
+  const ver=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ver.unobserve(e.target); (e.target.tagName==='TABLE'?tabla:ajusta)(e.target); }),{rootMargin:'600px 0px'});
+  const mira=()=>document.querySelectorAll('main mjx-container, main .txt table').forEach(x=>{ if(!vistos.has(x)){ vistos.add(x); ver.observe(x); } });
+  const espera=setInterval(()=>{ if(!(window.MathJax&&MathJax.startup&&MathJax.startup.promise)) return; clearInterval(espera);
+    MathJax.startup.promise.then(()=>{ mira(); new MutationObserver(mira).observe(document.getElementById('m'),{childList:true,subtree:true}); }); },200);
+})();
 window.MathJax={tex:{inlineMath:[['$','$']],macros:{fu:['\\textcolor[RGB]{29,78,216}{#1}',1],ve:['\\textcolor[RGB]{8,145,178}{#1}',1],ap:['\\textcolor[RGB]{194,65,12}{#1}',1],po:['\\textcolor[RGB]{21,128,61}{#1}',1],pr:['\\textcolor[RGB]{126,34,206}{#1}',1],y:'\\underline{y}'}}};
 const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'; document.body.appendChild(s);
 </script></html>'''
