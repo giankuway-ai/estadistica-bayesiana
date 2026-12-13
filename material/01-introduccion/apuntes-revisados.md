@@ -208,6 +208,8 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $\tilde y\in\{0,1\}$
 
+**Escenario: una observación nueva** ($\tilde y=\tilde y_i$).
+
 **Dist. muestral** del nuevo ensayo: $\tilde y\mid\theta\sim\text{Bernoulli}(\theta)$
 
 **Dist. posterior** (ejemplo 2): $\theta\mid\underline{y}\sim\text{Beta}(\alpha_n,\beta_n)$
@@ -237,6 +239,8 @@ $$\underline{y}=(y_1,y_2,\dots,y_n),\qquad \tilde y=\sum_{i=1}^m\tilde y_i$$
 **Dominio:** $\tilde y\in\{0,1,2,\dots\}$
 
 Se quiere el total $\tilde y=\sum_{i=1}^m\tilde y_i$.
+
+**Escenario: la suma** ($\tilde y=\sum\tilde y_i$): cambia la fundamental.
 
 **Dist. muestral** del total: $\tilde y\mid\lambda\sim\text{Poisson}(m\lambda)$
 

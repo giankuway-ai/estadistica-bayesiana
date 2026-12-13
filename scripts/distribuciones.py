@@ -46,12 +46,15 @@ def _bloque(cuerpo):
     out = ['**📌 Recordatorio: distribuciones que se usan**']
     for linea in cuerpo.strip().split('\n'):
         rol, clave, izq, *ps = [c.strip() for c in linea.split(' @ ')]
+        momentos = rol.endswith('+E')  # esperanza, varianza y moda solo si el profesor las pide
+        rol = rol.removesuffix('+E').strip()
         nombre, nota, dens, dom, mom, gelman = D[clave]
         v = izq.split(r'\mid')[0].strip()
         fuera = '' if gelman else ' · *no está en la lista de Gelman*'
         out.append(f'**{rol}:** ${izq}\\sim {_poner(nota, v, ps)}$ · {nombre}{fuera}')
         out.append(f'$$f({izq})={_poner(dens, v, ps)},\\qquad {_poner(dom, v, ps)}$$')
-        out.append(f'${_poner(mom, v, ps)}$')
+        if momentos:
+            out.append(f'${_poner(mom, v, ps)}$')
     return '\n'.join(('> ' + p).rstrip() for p in '\n\n'.join(out).split('\n'))
 
 def expandir(texto):
