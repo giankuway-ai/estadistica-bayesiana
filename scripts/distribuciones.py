@@ -27,6 +27,7 @@ D = {
  'La': ('Laplace (doble exponencial)', r'\text{Laplace}(«a»,\,«b»)', r'\frac{1}{2\,«b»}\exp\left\{-\frac{|«v»-«a»|}{«b»}\right\}', r'«v»\in\mathbb R', r'E=Moda=«a»,\;\;Var=2\,«(b)»^2', True),
  'Lo': ('Logística', r'\text{Logística}(«a»,\,«b»)', r'\frac{\exp\left\{-\frac{«v»-«a»}{«b»}\right\}}{«b»\left(1+\exp\left\{-\frac{«v»-«a»}{«b»}\right\}\right)^2}', r'«v»\in\mathbb R', r'E=Moda=«a»,\;\;Var=\tfrac13«(b)»^2\pi^2', True),
  'W':  ('Weibull (forma, escala)', r'\text{Weibull}(«a»,\,«b»)', r'\frac{«a»}{«(b)»^{«a»}}\,«v»^{«a»-1}\exp\left\{-\left(\frac{«v»}{«b»}\right)^{«a»}\right\}', r'«v»>0', r'E=«b»\,\Gamma\left(1+\frac{1}{«a»}\right)', True),
+ 'CI': ('Chi-cuadrado inversa escalada (grados de libertad, escala)', r'\chi^2\text{-inv}(«a»,\,«b»)', r'\frac{(«a»/2)^{«a»/2}}{\Gamma(«a»/2)}\,(«b»)^{«a»/2}\,«v»^{-(«a»/2+1)}\,e^{-«a»\,«b»/(2\,«v»)}', r'«v»>0', r'E=\frac{«a»}{«a»-2}«b»', True),
  'PA': ('Pareto', r'\text{Pareto}(«a»,\,«b»)', r'\frac{«a»\,«(b)»^{«a»}}{«v»^{«a»+1}}', r'«v»>«b»', r'E=\frac{«a»\,«b»}{«a»-1}\;(«a»>1),\;\;Moda=«b»', False),
  'F':  ('Fisher', r'F(«a»,\,«b»)', r'\frac{\Gamma\left(\frac{«a»+«b»}{2}\right)}{\Gamma\left(\frac{«a»}{2}\right)\Gamma\left(\frac{«b»}{2}\right)}\left(\frac{«a»}{«b»}\right)^{«a»/2}«v»^{«a»/2-1}\left(1+\frac{«a»}{«b»}«v»\right)^{-(«a»+«b»)/2}', r'«v»>0', r'E=\frac{«b»}{«b»-2}\;(«b»>2)', False),
 }
@@ -60,9 +61,13 @@ def _bloque(cuerpo):
 def _paso(m):
     """:::paso <color> <título>, con líneas «? qué queremos» y «+ renglón»."""
     color, titulo, cuerpo = m[1], m[2], m[3]
-    out, k = [f'**§{color} {titulo}**'], 0
+    out, k, codigo = [f'**§{color} {titulo}**'], 0, None
     for linea in cuerpo.strip().split('\n'):
-        if linea.startswith('? '):
+        if linea.startswith('```') or codigo is not None:
+            codigo = [linea] if codigo is None else codigo + [linea]
+            if len(codigo) > 1 and linea.startswith('```'):
+                out.append('\n'.join(codigo)); codigo = None
+        elif linea.startswith('? '):
             out.append('**Qué queremos:** ' + linea[2:])
         elif linea.startswith('+ '):
             out.append(f'{"①②③④⑤⑥⑦⑧⑨⑩⑪⑫"[k]} {linea[2:]}')

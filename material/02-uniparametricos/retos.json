@@ -1,0 +1,2612 @@
+{
+ "Pregunta 1:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera una observación (0 o 1)?",
+   "$\\theta^{y}(1-\\theta)^{1-y}$",
+   [
+    [
+     "$\\binom{n}{y}\\theta^{y}(1-\\theta)^{n-y}$",
+     "Esa es la Binomial del total; aquí es una sola observación."
+    ],
+    [
+     "$\\theta e^{-\\theta y}$",
+     "Esa es la exponencial, y la variable aquí solo toma 0 o 1."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\theta^{13}(1-\\theta)^{7}$",
+   [
+    [
+     "$\\theta^{13}(1-\\theta)^{20}$",
+     "El segundo exponente cuenta los fracasos: n − Σy."
+    ],
+    [
+     "$\\theta^{7}(1-\\theta)^{13}$",
+     "Los éxitos van con θ."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori con sus parámetros?",
+   "$\\mathcal{BE}(1,\\,3)$",
+   [
+    [
+     "$\\mathcal{BE}(3,\\,1)$",
+     "El primer parámetro es α."
+    ],
+    [
+     "$\\mathcal G(1,\\,3)$",
+     "θ es una proporción: está entre 0 y 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza la priori con los datos.",
+   "$\\mathcal{BE}(14,\\,10)$",
+   [
+    [
+     "$\\mathcal{BE}(14,\\,23)$",
+     "Al segundo parámetro se suman los fracasos, no n."
+    ],
+    [
+     "$\\mathcal{BE}(13,\\,7)$",
+     "Falta sumar los parámetros de la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.4437",
+   [
+    [
+     "0.5563",
+     "Ese es el complemento."
+    ],
+    [
+     "0.0078",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "Nueva muestra de 10: ¿qué distribución tiene el número de éxitos?",
+   "$\\mathcal{BB}(10,\\,14,\\,10)$",
+   [
+    [
+     "$\\mathcal{BI}(10,\\,14/24)$",
+     "Eso ignora la incertidumbre de θ."
+    ],
+    [
+     "$\\mathcal{BE}(14,\\,10)$",
+     "Esa es la posterior de θ, no de datos nuevos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.5808",
+   [
+    [
+     "0.4192",
+     "Ese es el complemento."
+    ],
+    [
+     "0.1452",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 2:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera una observación (0 o 1)?",
+   "$\\theta^{y}(1-\\theta)^{1-y}$",
+   [
+    [
+     "$\\binom{n}{y}\\theta^{y}(1-\\theta)^{n-y}$",
+     "Esa es la Binomial del total; aquí es una sola observación."
+    ],
+    [
+     "$\\theta e^{-\\theta y}$",
+     "Esa es la exponencial, y la variable aquí solo toma 0 o 1."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\theta^{4}(1-\\theta)^{12}$",
+   [
+    [
+     "$\\theta^{4}(1-\\theta)^{16}$",
+     "El segundo exponente cuenta los fracasos: n − Σy."
+    ],
+    [
+     "$\\theta^{12}(1-\\theta)^{4}$",
+     "Los éxitos van con θ."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori con sus parámetros?",
+   "$\\mathcal{BE}(2,\\,48)$",
+   [
+    [
+     "$\\mathcal{BE}(48,\\,2)$",
+     "El primer parámetro es α."
+    ],
+    [
+     "$\\mathcal G(2,\\,48)$",
+     "θ es una proporción: está entre 0 y 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza la priori con los datos.",
+   "$\\mathcal{BE}(6,\\,60)$",
+   [
+    [
+     "$\\mathcal{BE}(6,\\,64)$",
+     "Al segundo parámetro se suman los fracasos, no n."
+    ],
+    [
+     "$\\mathcal{BE}(4,\\,12)$",
+     "Falta sumar los parámetros de la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.8941",
+   [
+    [
+     "0.1059",
+     "Ese es el complemento."
+    ],
+    [
+     "0.1843",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "Nueva muestra de 6: ¿qué distribución tiene el número de éxitos?",
+   "$\\mathcal{BB}(6,\\,6,\\,60)$",
+   [
+    [
+     "$\\mathcal{BI}(6,\\,6/66)$",
+     "Eso ignora la incertidumbre de θ."
+    ],
+    [
+     "$\\mathcal{BE}(6,\\,60)$",
+     "Esa es la posterior de θ, no de datos nuevos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.1038",
+   [
+    [
+     "0.8962",
+     "Ese es el complemento."
+    ],
+    [
+     "0.0897",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 3:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera una observación (0 o 1)?",
+   "$\\theta^{y}(1-\\theta)^{1-y}$",
+   [
+    [
+     "$\\binom{n}{y}\\theta^{y}(1-\\theta)^{n-y}$",
+     "Esa es la Binomial del total; aquí es una sola observación."
+    ],
+    [
+     "$\\theta e^{-\\theta y}$",
+     "Esa es la exponencial, y la variable aquí solo toma 0 o 1."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\theta^{437}(1-\\theta)^{543}$",
+   [
+    [
+     "$\\theta^{437}(1-\\theta)^{980}$",
+     "El segundo exponente cuenta los fracasos: n − Σy."
+    ],
+    [
+     "$\\theta^{543}(1-\\theta)^{437}$",
+     "Los éxitos van con θ."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori con sus parámetros?",
+   "$\\mathcal{BE}(2,\\,23)$",
+   [
+    [
+     "$\\mathcal{BE}(23,\\,2)$",
+     "El primer parámetro es α."
+    ],
+    [
+     "$\\mathcal G(2,\\,23)$",
+     "θ es una proporción: está entre 0 y 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza la priori con los datos.",
+   "$\\mathcal{BE}(439,\\,566)$",
+   [
+    [
+     "$\\mathcal{BE}(439,\\,1003)$",
+     "Al segundo parámetro se suman los fracasos, no n."
+    ],
+    [
+     "$\\mathcal{BE}(437,\\,543)$",
+     "Falta sumar los parámetros de la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.1995",
+   [
+    [
+     "0.8005",
+     "Ese es el complemento."
+    ],
+    [
+     "0.0000",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "Nueva muestra de 8: ¿qué distribución tiene el número de éxitos?",
+   "$\\mathcal{BB}(8,\\,439,\\,566)$",
+   [
+    [
+     "$\\mathcal{BI}(8,\\,439/1005)$",
+     "Eso ignora la incertidumbre de θ."
+    ],
+    [
+     "$\\mathcal{BE}(439,\\,566)$",
+     "Esa es la posterior de θ, no de datos nuevos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.2366",
+   [
+    [
+     "0.7634",
+     "Ese es el complemento."
+    ],
+    [
+     "nan",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Qué distribución tiene una observación?",
+   "$\\mathcal N(\\theta,\\sigma^2)$",
+   [
+    [
+     "$\\mathcal N(\\mu_0,\\tau_0^2)$",
+     "Esa es la priori de θ."
+    ],
+    [
+     "$\\mathcal N(\\theta,\\tau_0^2)$",
+     "La varianza de los datos es σ²."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\exp\\left\\{-\\dfrac{n}{2\\sigma^2}(\\theta^2-2\\theta\\bar y)\\right\\}$",
+   [
+    [
+     "$\\exp\\left\\{-\\dfrac{1}{2\\sigma^2}(\\theta^2-2\\theta\\bar y)\\right\\}$",
+     "Falta la n."
+    ],
+    [
+     "$\\exp\\left\\{-\\dfrac{n}{2\\sigma^2}(\\theta^2-\\theta\\bar y)\\right\\}$",
+     "El doble producto lleva un 2."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori?",
+   "$\\mathcal N(1000,\\,100)$",
+   [
+    [
+     "$\\mathcal N(1000,\\,10)$",
+     "El segundo parámetro es la varianza, no la desviación."
+    ],
+    [
+     "$\\mathcal N(1006.8,\\,100)$",
+     "Esos son los datos."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Combina priori y datos.",
+   "$\\mathcal N(1006.18182,\\,9.090909)$",
+   [
+    [
+     "$\\mathcal N(1006.8,\\,10)$",
+     "Eso ignora la priori."
+    ],
+    [
+     "$\\mathcal N(1006.18182,\\,110)$",
+     "Las precisiones se suman, no las varianzas."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Pr(θ < 1008).",
+   "0.7268",
+   [
+    [
+     "0.2732",
+     "Ese es el complemento."
+    ],
+    [
+     "0.7881",
+     "Esa usa la priori."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Cuál es la varianza de la predictiva?",
+   "$29.090909$",
+   [
+    [
+     "$109.090909$",
+     "Esa es la de una sola observación; el promedio divide σ² entre m."
+    ],
+    [
+     "$58.181818$",
+     "Revisa qué varianzas se suman."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.5867",
+   [
+    [
+     "0.4133",
+     "Ese es el complemento."
+    ],
+    [
+     "0.5436",
+     "Revisa la varianza."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 5:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Qué distribución tiene una observación?",
+   "$\\mathcal N(\\theta,\\sigma^2)$",
+   [
+    [
+     "$\\mathcal N(\\mu_0,\\tau_0^2)$",
+     "Esa es la priori de θ."
+    ],
+    [
+     "$\\mathcal N(\\theta,\\tau_0^2)$",
+     "La varianza de los datos es σ²."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\exp\\left\\{-\\dfrac{n}{2\\sigma^2}(\\theta^2-2\\theta\\bar y)\\right\\}$",
+   [
+    [
+     "$\\exp\\left\\{-\\dfrac{1}{2\\sigma^2}(\\theta^2-2\\theta\\bar y)\\right\\}$",
+     "Falta la n."
+    ],
+    [
+     "$\\exp\\left\\{-\\dfrac{n}{2\\sigma^2}(\\theta^2-\\theta\\bar y)\\right\\}$",
+     "El doble producto lleva un 2."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori?",
+   "$\\mathcal N(0,\\,9.0000\\times10^{-4})$",
+   [
+    [
+     "$\\mathcal N(0,\\,0.03)$",
+     "El segundo parámetro es la varianza, no la desviación."
+    ],
+    [
+     "$\\mathcal N(-0.0062,\\,6.2500\\times10^{-4})$",
+     "Esos son los datos."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Combina priori y datos.",
+   "$\\mathcal N(-0.00583,\\,4.9234\\times10^{-5})$",
+   [
+    [
+     "$\\mathcal N(-0.00617,\\,5.2083\\times10^{-5})$",
+     "Eso ignora la priori."
+    ],
+    [
+     "$\\mathcal N(-0.00583,\\,9.5208\\times10^{-4})$",
+     "Las precisiones se suman, no las varianzas."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Fuera de 0 ± 0.01.",
+   "0.2882",
+   [
+    [
+     "0.7118",
+     "Esa es la de estar dentro."
+    ],
+    [
+     "0.1441",
+     "Son dos colas."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Cuál es la varianza de la predictiva?",
+   "$6.7423\\times10^{-4}$",
+   [
+    [
+     "$4.9234\\times10^{-5}$",
+     "Esa es la de θ; a la predictiva se le suma σ²."
+    ],
+    [
+     "$0.001348$",
+     "Revisa qué varianzas se suman."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.2927",
+   [
+    [
+     "0.7073",
+     "Ese es el complemento."
+    ],
+    [
+     "0.1517",
+     "Revisa la varianza."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 6:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cuál es la fundamental y qué se desconoce?",
+   "$\\mathcal N(2,\\,\\sigma^2)$, se desconoce $\\sigma^2$",
+   [
+    [
+     "$\\mathcal N(\\theta,\\sigma^2)$, se desconoce $\\theta$",
+     "La media está dada."
+    ],
+    [
+     "$\\mathcal E(1/2)$",
+     "Las medidas son normales."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$(\\sigma^2)^{-12/2}e^{-4.25715/(2\\sigma^2)}$",
+   [
+    [
+     "$(\\sigma^2)^{-12}e^{-4.25715/(2\\sigma^2)}$",
+     "Cada dato aporta σ² a la −½."
+    ],
+    [
+     "$(\\sigma^2)^{-12/2}e^{-4.25715/\\sigma^2}$",
+     "Falta el 2 del exponente."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori?",
+   "$\\chi^2\\text{-inv}(2,\\,4)$",
+   [
+    [
+     "$\\mathcal G(2,\\,4)$",
+     "Para una varianza con media conocida la conjugada es la chi-cuadrado inversa."
+    ],
+    [
+     "$\\chi^2\\text{-inv}(4,\\,2)$",
+     "Primero van los grados de libertad."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza.",
+   "$\\chi^2\\text{-inv}(14,\\,0.87551)$",
+   [
+    [
+     "$\\chi^2\\text{-inv}(14,\\,0.354762)$",
+     "Falta promediar con la priori."
+    ],
+    [
+     "$\\chi^2\\text{-inv}(12,\\,0.87551)$",
+     "Los grados de libertad son ν₀ + n."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.8610",
+   [
+    [
+     "0.1390",
+     "Al invertir σ² la desigualdad cambia de sentido."
+    ],
+    [
+     "0.7464",
+     "La condición es sobre σ: hay que elevarla al cuadrado."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tiene una observación nueva?",
+   "$\\mathcal T_{14}(2,\\,0.87551)$",
+   [
+    [
+     "$\\mathcal N(2,\\,0.87551)$",
+     "Al integrar la varianza las colas son más pesadas."
+    ],
+    [
+     "$\\chi^2\\text{-inv}(14,\\,0.87551)$",
+     "Esa es la posterior de σ²."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad.",
+   "0.3007",
+   [
+    [
+     "0.6993",
+     "Ese es el complemento."
+    ],
+    [
+     "0.2885",
+     "Se divide entre σₙ, la raíz."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 7:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cuál es la fundamental y qué se desconoce?",
+   "$\\mathcal N(5,\\,\\sigma^2)$, se desconoce $\\sigma^2$",
+   [
+    [
+     "$\\mathcal N(\\theta,\\sigma^2)$, se desconoce $\\theta$",
+     "La media está dada."
+    ],
+    [
+     "$\\mathcal E(1/5)$",
+     "Las medidas son normales."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$(\\sigma^2)^{-12/2}e^{-0.00249/(2\\sigma^2)}$",
+   [
+    [
+     "$(\\sigma^2)^{-12}e^{-0.00249/(2\\sigma^2)}$",
+     "Cada dato aporta σ² a la −½."
+    ],
+    [
+     "$(\\sigma^2)^{-12/2}e^{-0.00249/\\sigma^2}$",
+     "Falta el 2 del exponente."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori?",
+   "$\\chi^2\\text{-inv}(2,\\,0.065)$",
+   [
+    [
+     "$\\mathcal G(2,\\,0.065)$",
+     "Para una varianza con media conocida la conjugada es la chi-cuadrado inversa."
+    ],
+    [
+     "$\\chi^2\\text{-inv}(0.065,\\,2)$",
+     "Primero van los grados de libertad."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza.",
+   "$\\chi^2\\text{-inv}(14,\\,0.009464)$",
+   [
+    [
+     "$\\chi^2\\text{-inv}(14,\\,2.0783\\times10^{-4})$",
+     "Falta promediar con la priori."
+    ],
+    [
+     "$\\chi^2\\text{-inv}(12,\\,0.009464)$",
+     "Los grados de libertad son ν₀ + n."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.5070",
+   [
+    [
+     "0.4930",
+     "Al invertir σ² la desigualdad cambia de sentido."
+    ],
+    [
+     "1.0000",
+     "La condición es sobre σ: hay que elevarla al cuadrado."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tiene una observación nueva?",
+   "$\\mathcal T_{14}(5,\\,0.009464)$",
+   [
+    [
+     "$\\mathcal N(5,\\,0.009464)$",
+     "Al integrar la varianza las colas son más pesadas."
+    ],
+    [
+     "$\\chi^2\\text{-inv}(14,\\,0.009464)$",
+     "Esa es la posterior de σ²."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad.",
+   "0.3076",
+   [
+    [
+     "0.6924",
+     "Ese es el complemento."
+    ],
+    [
+     "0.0001",
+     "Se divide entre σₙ, la raíz."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 8:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera un conteo?",
+   "$\\dfrac{\\theta^{y}e^{-\\theta}}{y!}$",
+   [
+    [
+     "$\\theta e^{-\\theta y}$",
+     "Esa es la exponencial, para tiempos continuos."
+    ],
+    [
+     "$\\theta^{y}(1-\\theta)^{1-y}$",
+     "Esa es la Bernoulli, para 0 o 1."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\theta^{13}e^{-8\\theta}$",
+   [
+    [
+     "$\\theta^{13}e^{-\\theta}$",
+     "La exponencial se multiplica n veces."
+    ],
+    [
+     "$\\theta^{8}e^{-13\\theta}$",
+     "Están intercambiados n y Σy."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori con sus parámetros?",
+   "$\\mathcal G(12,\\,5)$",
+   [
+    [
+     "$\\mathcal G(5,\\,12)$",
+     "El primer parámetro es la forma α."
+    ],
+    [
+     "$\\mathcal{BE}(12,\\,5)$",
+     "La tasa es positiva y puede ser mayor que 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza la priori con los datos.",
+   "$\\mathcal G(25,\\,13)$",
+   [
+    [
+     "$\\mathcal G(20,\\,18)$",
+     "En la Poisson, Σy va con la forma y n con la tasa."
+    ],
+    [
+     "$\\mathcal G(13,\\,8)$",
+     "Falta sumar la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.3959",
+   [
+    [
+     "0.6041",
+     "Ese es el complemento."
+    ],
+    [
+     "0.9513",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tiene lo nuevo?",
+   "$\\mathcal{BN}(25,\\,13)$",
+   [
+    [
+     "$\\mathcal P(25/13)$",
+     "Eso ignora la incertidumbre de θ."
+    ],
+    [
+     "$\\mathcal G(25,\\,13)$",
+     "Lo nuevo es un conteo: la distribución es discreta."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.4368",
+   [
+    [
+     "0.5632",
+     "Ese es el complemento."
+    ],
+    [
+     "0.7497",
+     "Revisa la tasa de la binomial negativa."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tiene lo nuevo?",
+   "$\\mathcal{BN}(25,\\,13/10)$",
+   [
+    [
+     "$\\mathcal{BN}(25,\\,130)$",
+     "Con suma de m, la tasa es βₙ/m."
+    ],
+    [
+     "$\\mathcal G(25,\\,13/10)$",
+     "Lo nuevo es un conteo: la distribución es discreta."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.8837",
+   [
+    [
+     "0.1163",
+     "Ese es el complemento."
+    ],
+    [
+     "0.0000",
+     "Revisa la tasa de la binomial negativa."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 9:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera un conteo?",
+   "$\\dfrac{\\lambda^{y}e^{-\\lambda}}{y!}$",
+   [
+    [
+     "$\\lambda e^{-\\lambda y}$",
+     "Esa es la exponencial, para tiempos continuos."
+    ],
+    [
+     "$\\lambda^{y}(1-\\lambda)^{1-y}$",
+     "Esa es la Bernoulli, para 0 o 1."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\lambda^{167}e^{-8\\lambda}$",
+   [
+    [
+     "$\\lambda^{167}e^{-\\lambda}$",
+     "La exponencial se multiplica n veces."
+    ],
+    [
+     "$\\lambda^{8}e^{-167\\lambda}$",
+     "Están intercambiados n y Σy."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori con sus parámetros?",
+   "$\\mathcal G(12,\\,4)$",
+   [
+    [
+     "$\\mathcal G(4,\\,12)$",
+     "El primer parámetro es la forma α."
+    ],
+    [
+     "$\\mathcal{BE}(12,\\,4)$",
+     "La tasa es positiva y puede ser mayor que 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza la priori con los datos.",
+   "$\\mathcal G(179,\\,12)$",
+   [
+    [
+     "$\\mathcal G(20,\\,171)$",
+     "En la Poisson, Σy va con la forma y n con la tasa."
+    ],
+    [
+     "$\\mathcal G(167,\\,8)$",
+     "Falta sumar la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.7924",
+   [
+    [
+     "0.2076",
+     "Ese es el complemento."
+    ],
+    [
+     "1.0000",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tiene lo nuevo?",
+   "$\\mathcal{BN}(179,\\,12)$",
+   [
+    [
+     "$\\mathcal P(179/12)$",
+     "Eso ignora la incertidumbre de θ."
+    ],
+    [
+     "$\\mathcal G(179,\\,12)$",
+     "Lo nuevo es un conteo: la distribución es discreta."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.5763",
+   [
+    [
+     "0.4237",
+     "Ese es el complemento."
+    ],
+    [
+     "0.9947",
+     "Revisa la tasa de la binomial negativa."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 10:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera un conteo?",
+   "$\\dfrac{\\theta^{y}e^{-\\theta}}{y!}$",
+   [
+    [
+     "$\\theta e^{-\\theta y}$",
+     "Esa es la exponencial, para tiempos continuos."
+    ],
+    [
+     "$\\theta^{y}(1-\\theta)^{1-y}$",
+     "Esa es la Bernoulli, para 0 o 1."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\theta^{15}e^{-10\\theta}$",
+   [
+    [
+     "$\\theta^{15}e^{-\\theta}$",
+     "La exponencial se multiplica n veces."
+    ],
+    [
+     "$\\theta^{10}e^{-15\\theta}$",
+     "Están intercambiados n y Σy."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori con sus parámetros?",
+   "$\\mathcal G(10,\\,4)$",
+   [
+    [
+     "$\\mathcal G(4,\\,10)$",
+     "El primer parámetro es la forma α."
+    ],
+    [
+     "$\\mathcal{BE}(10,\\,4)$",
+     "La tasa es positiva y puede ser mayor que 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza la priori con los datos.",
+   "$\\mathcal G(25,\\,14)$",
+   [
+    [
+     "$\\mathcal G(20,\\,19)$",
+     "En la Poisson, Σy va con la forma y n con la tasa."
+    ],
+    [
+     "$\\mathcal G(15,\\,10)$",
+     "Falta sumar la priori."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tiene lo nuevo?",
+   "$\\mathcal{BN}(25,\\,14)$",
+   [
+    [
+     "$\\mathcal P(25/14)$",
+     "Eso ignora la incertidumbre de θ."
+    ],
+    [
+     "$\\mathcal G(25,\\,14)$",
+     "Lo nuevo es un conteo: la distribución es discreta."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.7326",
+   [
+    [
+     "0.2674",
+     "Ese es el complemento."
+    ],
+    [
+     "0.9352",
+     "Revisa la tasa de la binomial negativa."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tiene lo nuevo?",
+   "$\\mathcal{BN}(25,\\,14/10)$",
+   [
+    [
+     "$\\mathcal{BN}(25,\\,140)$",
+     "Con suma de m, la tasa es βₙ/m."
+    ],
+    [
+     "$\\mathcal G(25,\\,14/10)$",
+     "Lo nuevo es un conteo: la distribución es discreta."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad pedida.",
+   "0.6427",
+   [
+    [
+     "0.3573",
+     "Ese es el complemento."
+    ],
+    [
+     "0.0000",
+     "Revisa la tasa de la binomial negativa."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 11:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera un tiempo de vida?",
+   "$\\lambda e^{-\\lambda y}$",
+   [
+    [
+     "$\\dfrac{1}{\\lambda}e^{-y/\\lambda}$",
+     "Ahí el parámetro sería la media; aquí es la tasa."
+    ],
+    [
+     "$\\dfrac{\\lambda^y e^{-\\lambda}}{y!}$",
+     "Esa es la Poisson, para conteos."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\lambda^{10}e^{-50.5\\lambda}$",
+   [
+    [
+     "$\\lambda^{50.5}e^{-10\\lambda}$",
+     "En la exponencial n va con la potencia."
+    ],
+    [
+     "$\\lambda e^{-50.5\\lambda}$",
+     "El parámetro aparece n veces."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori?",
+   "$\\mathcal G(8,\\,4)$",
+   [
+    [
+     "$\\mathcal G(4,\\,8)$",
+     "Primero la forma."
+    ],
+    [
+     "$\\mathcal{GI}(8,\\,4)$",
+     "Con la tasa, la conjugada es Gamma."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza.",
+   "$\\mathcal G(18,\\,54.5)$",
+   [
+    [
+     "$\\mathcal G(58.5,\\,14)$",
+     "Así sería en Poisson. En exponencial: n a la forma, Σy a la tasa."
+    ],
+    [
+     "$\\mathcal G(10,\\,50.5)$",
+     "Falta la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.7905",
+   [
+    [
+     "0.2095",
+     "Ese es el complemento."
+    ],
+    [
+     "0.2124",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "Densidad de una observación nueva.",
+   "$\\dfrac{18\\cdot54.5^{18}}{(\\tilde y+54.5)^{19}}$",
+   [
+    [
+     "$\\dfrac{54.5^{18}}{(\\tilde y+54.5)^{18}}$",
+     "Esa es la probabilidad de superar ỹ, no la densidad."
+    ],
+    [
+     "$\\dfrac{18}{54.5}e^{-18\\tilde y/54.5}$",
+     "Eso reemplaza λ por su media."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Pr(ỹ > 6).",
+   "0.1526",
+   [
+    [
+     "0.8474",
+     "Ese es el complemento."
+    ],
+    [
+     "0.1378",
+     "No se reemplaza λ por su media."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva de la suma",
+   "Con w̃ = αₙỹ/(mβₙ), ¿qué distribución sale?",
+   "$F(10,\\,36)$",
+   [
+    [
+     "$F(5,\\,18)$",
+     "Los grados de libertad van duplicados."
+    ],
+    [
+     "$F(36,\\,10)$",
+     "Primero 2m."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad.",
+   "0.4368",
+   [
+    [
+     "0.5632",
+     "Ese es el complemento."
+    ],
+    [
+     "0.2149",
+     "Falta el factor αₙ/(mβₙ)."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 12:": [
+  [
+   "f",
+   "Dist. fundamental",
+   "¿Cómo se genera un tiempo de vida?",
+   "$\\lambda e^{-\\lambda y}$",
+   [
+    [
+     "$\\dfrac{1}{\\lambda}e^{-y/\\lambda}$",
+     "Ahí el parámetro sería la media; aquí es la tasa."
+    ],
+    [
+     "$\\dfrac{\\lambda^y e^{-\\lambda}}{y!}$",
+     "Esa es la Poisson, para conteos."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "Junta toda la muestra.",
+   "$\\lambda^{5}e^{-20.7\\lambda}$",
+   [
+    [
+     "$\\lambda^{20.7}e^{-5\\lambda}$",
+     "En la exponencial n va con la potencia."
+    ],
+    [
+     "$\\lambda e^{-20.7\\lambda}$",
+     "El parámetro aparece n veces."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "¿Cuál es la priori?",
+   "$\\mathcal G(4,\\,2)$",
+   [
+    [
+     "$\\mathcal G(2,\\,4)$",
+     "Primero la forma."
+    ],
+    [
+     "$\\mathcal{GI}(4,\\,2)$",
+     "Con la tasa, la conjugada es Gamma."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Dist. posterior",
+   "Actualiza.",
+   "$\\mathcal G(9,\\,22.7)$",
+   [
+    [
+     "$\\mathcal G(24.7,\\,7)$",
+     "Así sería en Poisson. En exponencial: n a la forma, Σy a la tasa."
+    ],
+    [
+     "$\\mathcal G(5,\\,20.7)$",
+     "Falta la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad posterior",
+   "Calcula la probabilidad pedida.",
+   "0.2024",
+   [
+    [
+     "0.7976",
+     "Ese es el complemento."
+    ],
+    [
+     "0.6528",
+     "Revisa los parámetros de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "Densidad de una observación nueva.",
+   "$\\dfrac{9\\cdot22.7^{9}}{(\\tilde y+22.7)^{10}}$",
+   [
+    [
+     "$\\dfrac{22.7^{9}}{(\\tilde y+22.7)^{9}}$",
+     "Esa es la probabilidad de superar ỹ, no la densidad."
+    ],
+    [
+     "$\\dfrac{9}{22.7}e^{-9\\tilde y/22.7}$",
+     "Eso reemplaza λ por su media."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Pr(ỹ > 4).",
+   "0.2321",
+   [
+    [
+     "0.7679",
+     "Ese es el complemento."
+    ],
+    [
+     "0.2048",
+     "No se reemplaza λ por su media."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva de la suma",
+   "Con w̃ = αₙỹ/(mβₙ), ¿qué distribución sale?",
+   "$F(16,\\,18)$",
+   [
+    [
+     "$F(8,\\,9)$",
+     "Los grados de libertad van duplicados."
+    ],
+    [
+     "$F(18,\\,16)$",
+     "Primero 2m."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Calcula la probabilidad.",
+   "0.1559",
+   [
+    [
+     "0.8441",
+     "Ese es el complemento."
+    ],
+    [
+     "0.2007",
+     "Falta el factor αₙ/(mβₙ)."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 13:": [
+  [
+   "a",
+   "CV de una Gamma",
+   "¿Cuál es su coeficiente de variación?",
+   "$1/\\sqrt\\alpha$",
+   [
+    [
+     "$\\alpha/\\beta$",
+     "Esa es la media."
+    ],
+    [
+     "$1/\\sqrt\\beta$",
+     "β se cancela."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Priori",
+   "Con CV = 0.5, ¿cuánto vale α?",
+   "4",
+   [
+    [
+     "2",
+     "Hay que elevar al cuadrado."
+    ],
+    [
+     "0.25",
+     "α es el inverso del CV al cuadrado."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Tamaño de muestra",
+   "Con CV posterior 0.1, ¿cuántos focos?",
+   "96",
+   [
+    [
+     "100",
+     "Ese es α + n."
+    ],
+    [
+     "10",
+     "La forma es α + n y va dentro de la raíz."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 14:": [
+  [
+   "f",
+   "Fundamental de la suma",
+   "Dado θ, ¿qué distribución tiene la suma?",
+   "$\\mathcal N(m\\theta,\\,m\\sigma^2)$",
+   [
+    [
+     "$\\mathcal N(m\\theta,\\,m^2\\sigma^2)$",
+     "Las varianzas de datos independientes se suman: m, no m²."
+    ],
+    [
+     "$\\mathcal N(\\theta,\\,\\sigma^2/m)$",
+     "Esa es la del promedio."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva de la suma",
+   "Quita θ.",
+   "$\\mathcal N(m\\mu_n,\\,m^2\\tau_n^2+m\\sigma^2)$",
+   [
+    [
+     "$\\mathcal N(m\\mu_n,\\,m\\tau_n^2+m\\sigma^2)$",
+     "θ es el mismo para las m: su varianza va con m²."
+    ],
+    [
+     "$\\mathcal N(m\\mu_n,\\,m\\sigma^2)$",
+     "Falta la incertidumbre de θ."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva del promedio",
+   "Divide entre m.",
+   "$\\mathcal N(\\mu_n,\\,\\tau_n^2+\\sigma^2/m)$",
+   [
+    [
+     "$\\mathcal N(\\mu_n,\\,(\\tau_n^2+\\sigma^2)/m)$",
+     "τₙ² no se divide: es incertidumbre sobre θ."
+    ],
+    [
+     "$\\mathcal N(\\mu_n/m,\\,\\tau_n^2+\\sigma^2/m)$",
+     "La media es μₙ."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 15:": [
+  [
+   "p",
+   "Posterior",
+   "Parte de la distribución conocida.",
+   "$\\chi^2\\text{-inv}(\\nu_n,\\sigma_n^2)$",
+   [
+    [
+     "$\\mathcal G(\\nu_n,\\sigma_n^2)$",
+     "Para la varianza es la inversa."
+    ],
+    [
+     "$\\mathcal T_{\\nu_n}(\\theta,\\sigma_n^2)$",
+     "Esa es la predictiva."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva",
+   "Una observación nueva.",
+   "$\\mathcal T_{\\nu_n}(\\theta,\\sigma_n^2)$",
+   [
+    [
+     "$\\mathcal N(\\theta,\\sigma_n^2)$",
+     "Al integrar σ² las colas pesan más."
+    ],
+    [
+     "$\\mathcal T_{n}(\\bar y,\\sigma_n^2)$",
+     "θ es conocido y los grados son νₙ."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Suma",
+   "Suma de m observaciones.",
+   "$\\mathcal T_{\\nu_n}(m\\theta,\\,m\\sigma_n^2)$",
+   [
+    [
+     "$\\mathcal T_{\\nu_n}(m\\theta,\\,m^2\\sigma_n^2)$",
+     "Dado σ² son independientes: m."
+    ],
+    [
+     "$\\mathcal T_{m\\nu_n}(m\\theta,\\,\\sigma_n^2)$",
+     "Los grados de libertad no cambian."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 16:": [
+  [
+   "a",
+   "La receta",
+   "¿Cuál es la priori de Jeffreys?",
+   "$f(\\theta)\\propto\\sqrt{J(\\theta)}$",
+   [
+    [
+     "$f(\\theta)\\propto J(\\theta)$",
+     "Falta la raíz."
+    ],
+    [
+     "$f(\\theta)\\propto 1$",
+     "Esa es la uniforme: no es invariante."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Bernoulli",
+   "Resultado de a.",
+   "$\\theta^{-1/2}(1-\\theta)^{-1/2}$",
+   [
+    [
+     "$1$",
+     "La uniforme no es la de Jeffreys."
+    ],
+    [
+     "$\\theta^{-1}(1-\\theta)^{-1}$",
+     "Esa es la de Haldane."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Poisson",
+   "Resultado de b.",
+   "$\\theta^{-1/2}$",
+   [
+    [
+     "$\\theta^{-1}$",
+     "J = 1/θ y falta la raíz."
+    ],
+    [
+     "$1$",
+     "J depende de θ."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Normal",
+   "Media (c) y varianza (d).",
+   "$\\mu:\\ 1\\qquad\\sigma^2:\\ \\sigma^{-2}$",
+   [
+    [
+     "$\\mu:\\ 1\\qquad\\sigma^2:\\ \\sigma^{-1}$",
+     "En σ² sale 1/σ² (en σ sería 1/σ)."
+    ],
+    [
+     "$\\mu:\\ \\mu^{-1}\\qquad\\sigma^2:\\ \\sigma^{-2}$",
+     "J de μ es constante."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Exponencial y Maxwell",
+   "Resultados de e y f.",
+   "$\\lambda^{-1}\\qquad\\alpha^{-1}$",
+   [
+    [
+     "$\\lambda^{-2}\\qquad\\alpha^{-3/2}$",
+     "Eso es J o la potencia de la densidad: toma la raíz de J."
+    ],
+    [
+     "$\\lambda^{-1/2}\\qquad\\alpha^{-1/2}$",
+     "J va como 1/parámetro²."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 17:": [
+  [
+   "f",
+   "Esperanza",
+   "¿Cuánto vale E[y²]?",
+   "$2\\theta^2$",
+   [
+    [
+     "$\\theta^2$",
+     "w es exponencial con media 2θ²."
+    ],
+    [
+     "$\\theta$",
+     "Es una potencia cuadrática."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Priori",
+   "Resultado.",
+   "$\\theta^{-1}$",
+   [
+    [
+     "$\\theta^{-2}$",
+     "Eso es J: falta la raíz."
+    ],
+    [
+     "$1$",
+     "J depende de θ."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 18:": [
+  [
+   "a",
+   "Priori",
+   "¿Cuál es la priori de Jeffreys?",
+   "$\\theta^{-1/2}$",
+   [
+    [
+     "$1$",
+     "No es la uniforme."
+    ],
+    [
+     "$\\theta^{-1}$",
+     "Esa es la de la exponencial."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Posterior",
+   "Multiplica.",
+   "$\\mathcal G(9.5,\\,7)$",
+   [
+    [
+     "$\\mathcal G(8.5,\\,7)$",
+     "El núcleo es θ^(a−1): a = 9.5."
+    ],
+    [
+     "$\\mathcal G(9,\\,7)$",
+     "Falta el aporte de la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Probabilidad",
+   "Pr(θ > 1).",
+   "0.7837",
+   [
+    [
+     "0.2163",
+     "Ese es el complemento."
+    ],
+    [
+     "0.7291",
+     "La forma es 9.5."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 19:": [
+  [
+   "v",
+   "Estimador de máxima verosimilitud",
+   "¿Cuál es?",
+   "$\\bar y$",
+   [
+    [
+     "$\\frac\\alpha\\beta$",
+     "Esa es la media a priori."
+    ],
+    [
+     "$\\frac{\\alpha+\\sum y_i}{\\beta+n}$",
+     "Esa es la media posterior."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Media posterior",
+   "¿Cuál es?",
+   "$\\frac{\\alpha+\\sum y_i}{\\beta+n}$",
+   [
+    [
+     "$\\frac\\alpha\\beta$",
+     "Falta actualizar con los datos."
+    ],
+    [
+     "$\\bar y$",
+     "Esa ignora la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "El peso",
+   "¿Cuánto vale w?",
+   "$\\dfrac{\\beta}{\\beta+n}$",
+   [
+    [
+     "$\\dfrac{n}{\\beta+n}$",
+     "Ese es el peso de los datos."
+    ],
+    [
+     "$\\dfrac{\\alpha}{\\alpha+n}$",
+     "En Poisson pesa β."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 20:": [
+  [
+   "v",
+   "Estimador de máxima verosimilitud",
+   "¿Cuál es?",
+   "$\\frac{n}{\\sum y_i}$",
+   [
+    [
+     "$\\frac\\alpha\\beta$",
+     "Esa es la media a priori."
+    ],
+    [
+     "$\\frac{\\alpha+n}{\\beta+\\sum y_i}$",
+     "Esa es la media posterior."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Media posterior",
+   "¿Cuál es?",
+   "$\\frac{\\alpha+n}{\\beta+\\sum y_i}$",
+   [
+    [
+     "$\\frac\\alpha\\beta$",
+     "Falta actualizar con los datos."
+    ],
+    [
+     "$\\frac{n}{\\sum y_i}$",
+     "Esa ignora la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Jeffreys",
+   "Posterior con la priori de Jeffreys.",
+   "$\\mathcal G(n,\\,\\sum y_i)$",
+   [
+    [
+     "$\\mathcal G(n+1,\\,\\sum y_i)$",
+     "La priori resta 1 al exponente."
+    ],
+    [
+     "$\\mathcal G(n,\\,n)$",
+     "La tasa es la suma de datos."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 21:": [
+  [
+   "v",
+   "Estimador de máxima verosimilitud",
+   "¿Cuál es?",
+   "$\\bar y$",
+   [
+    [
+     "$\\frac{\\alpha}{\\alpha+\\beta}$",
+     "Esa es la media a priori."
+    ],
+    [
+     "$\\frac{\\alpha+\\sum y_i}{\\alpha+\\beta+n}$",
+     "Esa es la media posterior."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Media posterior",
+   "¿Cuál es?",
+   "$\\frac{\\alpha+\\sum y_i}{\\alpha+\\beta+n}$",
+   [
+    [
+     "$\\frac{\\alpha}{\\alpha+\\beta}$",
+     "Falta actualizar con los datos."
+    ],
+    [
+     "$\\bar y$",
+     "Esa ignora la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "El peso",
+   "¿Cuánto vale w?",
+   "$\\dfrac{\\alpha+\\beta}{\\alpha+\\beta+n}$",
+   [
+    [
+     "$\\dfrac{n}{\\alpha+\\beta+n}$",
+     "Ese es el peso de los datos."
+    ],
+    [
+     "$\\dfrac{\\alpha}{\\alpha+\\beta+n}$",
+     "Falta β."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 22:": [
+  [
+   "v",
+   "Estimador de máxima verosimilitud",
+   "¿Cuál es?",
+   "$\\bar y$",
+   [
+    [
+     "$\\mu_0$",
+     "Esa es la media a priori."
+    ],
+    [
+     "$\\frac{\\mu_0/\\tau_0^2+n\\bar y/\\sigma^2}{1/\\tau_0^2+n/\\sigma^2}$",
+     "Esa es la media posterior."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Media posterior",
+   "¿Cuál es?",
+   "$\\frac{\\mu_0/\\tau_0^2+n\\bar y/\\sigma^2}{1/\\tau_0^2+n/\\sigma^2}$",
+   [
+    [
+     "$\\mu_0$",
+     "Falta actualizar con los datos."
+    ],
+    [
+     "$\\bar y$",
+     "Esa ignora la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "El peso",
+   "¿Qué representa w?",
+   "La precisión de la priori entre la precisión total",
+   [
+    [
+     "La varianza de la priori entre la total",
+     "Los pesos son precisiones: 1/varianza."
+    ],
+    [
+     "La proporción n/(n+1)",
+     "Depende de τ₀ y σ."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 23:": [
+  [
+   "v",
+   "Verosimilitud censurada",
+   "Solo se sabe que y ≥ 100.",
+   "$e^{-100\\theta}$",
+   [
+    [
+     "$\\theta e^{-100\\theta}$",
+     "Esa es la del dato exacto."
+    ],
+    [
+     "$1-e^{-100\\theta}$",
+     "Esa es Pr(y < 100)."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Posterior a",
+   "Con y ≥ 100.",
+   "$\\mathcal G(\\alpha,\\,\\beta+100)$",
+   [
+    [
+     "$\\mathcal G(\\alpha+1,\\,\\beta+100)$",
+     "No se observó un tiempo: la forma no sube."
+    ],
+    [
+     "$\\mathcal G(\\alpha,\\,\\beta)$",
+     "Sí informa: la tasa cambia."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Posterior b",
+   "Con y = 100.",
+   "$\\mathcal G(\\alpha+1,\\,\\beta+100)$",
+   [
+    [
+     "$\\mathcal G(\\alpha,\\,\\beta+100)$",
+     "Un dato observado suma 1 a la forma."
+    ],
+    [
+     "$\\mathcal G(\\alpha+100,\\,\\beta+1)$",
+     "Están intercambiados."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 24:": [
+  [
+   "p",
+   "Posterior",
+   "Con Haldane.",
+   "$\\mathcal{BE}(k,\\,n-k)$",
+   [
+    [
+     "$\\mathcal{BE}(k+1,\\,n-k+1)$",
+     "Eso sería con la uniforme."
+    ],
+    [
+     "$\\mathcal{BE}(k-1,\\,n-k-1)$",
+     "El −1 es parte del núcleo."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Media",
+   "Media posterior.",
+   "$k/n$",
+   [
+    [
+     "$(k+1)/(n+2)$",
+     "Esa es la de la uniforme."
+    ],
+    [
+     "$k/(n-k)$",
+     "La media de Beta(a,b) es a/(a+b)."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 25:": [
+  [
+   "v",
+   "Verosimilitud",
+   "Con σ² = 1.",
+   "$e^{-\\frac{25}{2}(\\theta-0.33)^2}$",
+   [
+    [
+     "$e^{-\\frac{1}{2}(\\theta-0.33)^2}$",
+     "Falta n."
+    ],
+    [
+     "$e^{-25(\\theta-0.33)^2}$",
+     "Falta el ½."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Forma de la posterior",
+   "¿Qué es?",
+   "Una normal N(0.33, 1/25) truncada en θ ≥ 0",
+   [
+    [
+     "Una normal N(0.33, 1/25) completa",
+     "La priori anula los negativos."
+    ],
+    [
+     "Una Gamma",
+     "El núcleo es el de una normal."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "¿Cuánto vale c?",
+   "2.0985",
+   [
+    [
+     "1.9947",
+     "Falta dividir entre Pr(θ ≥ 0)."
+    ],
+    [
+     "1",
+     "El área de la exponencial no es 1."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 26:": [
+  [
+   "a",
+   "Pesos a priori",
+   "¿Cuáles son los pesos de la priori?",
+   "0.6667, 0.3333",
+   [
+    [
+     "0.5000, 0.5000",
+     "No son iguales: revisa la proporción del enunciado."
+    ],
+    [
+     "0.3333, 0.6667",
+     "El orden está invertido."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Componentes posteriores",
+   "Actualiza cada componente.",
+   "G(16,22),  G(17,23)",
+   [
+    [
+     "G(28,10),  G(29,11)",
+     "Σy va con la forma y n con la tasa."
+    ],
+    [
+     "G(8,2),  G(9,3)",
+     "Falta actualizar."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos posteriores",
+   "¿Cuáles son los nuevos pesos?",
+   "0.3786, 0.6214",
+   [
+    [
+     "0.6667, 0.3333",
+     "Los pesos cambian con los datos."
+    ],
+    [
+     "0.6214, 0.3786",
+     "Revisa cuál componente explica mejor los datos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Resultado",
+   "Pr(θ < 0.6).",
+   "0.2374",
+   [
+    [
+     "0.7626",
+     "Ese es el complemento."
+    ],
+    [
+     "0.1899",
+     "Hay que ponderar cada componente con su peso posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 27:": [
+  [
+   "a",
+   "Pesos a priori",
+   "¿Cuáles son los pesos de la priori?",
+   "0.2000, 0.8000",
+   [
+    [
+     "0.5000, 0.5000",
+     "No son iguales: revisa la proporción del enunciado."
+    ],
+    [
+     "0.8000, 0.2000",
+     "El orden está invertido."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Componentes posteriores",
+   "Actualiza cada componente.",
+   "G(67,11),  G(56,10)",
+   [
+    [
+     "G(35,43),  G(24,42)",
+     "Σy va con la forma y n con la tasa."
+    ],
+    [
+     "G(27,3),  G(16,2)",
+     "Falta actualizar."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos posteriores",
+   "¿Cuáles son los nuevos pesos?",
+   "0.0638, 0.9362",
+   [
+    [
+     "0.2000, 0.8000",
+     "Los pesos cambian con los datos."
+    ],
+    [
+     "0.9362, 0.0638",
+     "Revisa cuál componente explica mejor los datos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Resultado",
+   "Pr(3 < θ < 6).",
+   "0.6987",
+   [
+    [
+     "0.3013",
+     "Ese es el complemento."
+    ],
+    [
+     "0.5590",
+     "Hay que ponderar cada componente con su peso posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 28:": [
+  [
+   "a",
+   "Pesos a priori",
+   "¿Cuáles son los pesos de la priori?",
+   "0.2000, 0.5000, 0.3000",
+   [
+    [
+     "0.3333, 0.3333, 0.3333",
+     "No son iguales: revisa la proporción del enunciado."
+    ],
+    [
+     "0.3000, 0.5000, 0.2000",
+     "El orden está invertido."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Componentes posteriores",
+   "Actualiza cada componente.",
+   "G(7,10),  G(9,10),  G(8,9)",
+   [
+    [
+     "G(12,5),  G(14,5),  G(13,4)",
+     "Σy va con la forma y n con la tasa."
+    ],
+    [
+     "G(4,2),  G(6,2),  G(5,1)",
+     "Falta actualizar."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos posteriores",
+   "¿Cuáles son los nuevos pesos?",
+   "0.7587, 0.2124, 0.0289",
+   [
+    [
+     "0.2000, 0.5000, 0.3000",
+     "Los pesos cambian con los datos."
+    ],
+    [
+     "0.0289, 0.2124, 0.7587",
+     "Revisa cuál componente explica mejor los datos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Resultado",
+   "Pr(θ < 1).",
+   "0.8212",
+   [
+    [
+     "0.1788",
+     "Ese es el complemento."
+    ],
+    [
+     "0.6570",
+     "Hay que ponderar cada componente con su peso posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 29:": [
+  [
+   "a",
+   "Pesos a priori",
+   "¿Cuáles son los pesos de la priori?",
+   "0.1176, 0.3529, 0.5294",
+   [
+    [
+     "0.3333, 0.3333, 0.3333",
+     "No son iguales: revisa la proporción del enunciado."
+    ],
+    [
+     "0.5294, 0.3529, 0.1176",
+     "El orden está invertido."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Componentes posteriores",
+   "Actualiza cada componente.",
+   "G(122,27),  G(130,27),  G(127,26)",
+   [
+    [
+     "G(29,120),  G(37,120),  G(34,119)",
+     "Σy va con la forma y n con la tasa."
+    ],
+    [
+     "G(4,2),  G(12,2),  G(9,1)",
+     "Falta actualizar."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos posteriores",
+   "¿Cuáles son los nuevos pesos?",
+   "0.0274, 0.6895, 0.2831",
+   [
+    [
+     "0.1176, 0.3529, 0.5294",
+     "Los pesos cambian con los datos."
+    ],
+    [
+     "0.2831, 0.6895, 0.0274",
+     "Revisa cuál componente explica mejor los datos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Resultado",
+   "Pr(θ > 5).",
+   "0.3342",
+   [
+    [
+     "0.6658",
+     "Ese es el complemento."
+    ],
+    [
+     "0.2673",
+     "Hay que ponderar cada componente con su peso posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 30:": [
+  [
+   "a",
+   "Pesos a priori",
+   "¿Cuáles son los pesos de la priori?",
+   "0.6000, 0.4000",
+   [
+    [
+     "0.5000, 0.5000",
+     "No son iguales: revisa la proporción del enunciado."
+    ],
+    [
+     "0.4000, 0.6000",
+     "El orden está invertido."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Componentes posteriores",
+   "Actualiza cada componente.",
+   "N(1.1833, 0.00735),  N(1.0589, 0.00474)",
+   [
+    [
+     "N(1.1120, 0.00900),  N(1.1120, 0.00900)",
+     "Eso ignora la priori."
+    ],
+    [
+     "N(1.5000, 0.04000),  N(1.0000, 0.01000)",
+     "Falta actualizar."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos posteriores",
+   "¿Cuáles son los nuevos pesos?",
+   "0.2185, 0.7815",
+   [
+    [
+     "0.6000, 0.4000",
+     "Los pesos cambian con los datos."
+    ],
+    [
+     "0.7815, 0.2185",
+     "Revisa cuál componente explica mejor los datos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Resultado",
+   "Pr(θ > 1.1).",
+   "0.3976",
+   [
+    [
+     "0.6024",
+     "Ese es el complemento."
+    ],
+    [
+     "0.3180",
+     "Hay que ponderar cada componente con su peso posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 31:": [
+  [
+   "p",
+   "Posterior",
+   "¿Qué forma tiene?",
+   "$w_1^*\\mathcal{BE}(\\alpha_1+k,\\beta_1+n-k)+w_2^*\\mathcal{BE}(\\alpha_2+k,\\beta_2+n-k)$",
+   [
+    [
+     "$w_1\\mathcal{BE}(\\alpha_1+k,\\beta_1+n-k)+w_2\\mathcal{BE}(\\alpha_2+k,\\beta_2+n-k)$",
+     "Los pesos también se actualizan."
+    ],
+    [
+     "$\\mathcal{BE}(\\alpha_1+\\alpha_2+k,\\beta_1+\\beta_2+n-k)$",
+     "Una mixtura no suma parámetros."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos",
+   "¿Cuánto vale w₁*?",
+   "$\\dfrac{L_1}{L_1+L_2}$",
+   [
+    [
+     "$w_1$",
+     "El peso cambia con los datos."
+    ],
+    [
+     "$\\dfrac{L_1}{L_2}$",
+     "Los pesos deben sumar 1."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva",
+   "¿Qué forma tiene?",
+   "$w_1^*\\mathcal{BB}_1+w_2^*\\mathcal{BB}_2$",
+   [
+    [
+     "$w_1\\mathcal{BB}_1+w_2\\mathcal{BB}_2$",
+     "Van los pesos posteriores."
+    ],
+    [
+     "$w_1^*\\mathcal{BI}_1+w_2^*\\mathcal{BI}_2$",
+     "Al integrar θ la binomial pasa a Beta-binomial."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 32:": [
+  [
+   "p",
+   "Posterior",
+   "¿Qué forma tiene?",
+   "$w_1^*\\mathcal G(\\alpha_1+k,\\beta_1+n)+w_2^*\\mathcal G(\\alpha_2+k,\\beta_2+n)$",
+   [
+    [
+     "$w_1^*\\mathcal G(\\alpha_1+n,\\beta_1+k)+w_2^*\\mathcal G(\\alpha_2+n,\\beta_2+k)$",
+     "En Poisson k va con la forma."
+    ],
+    [
+     "$\\mathcal G(\\alpha_1+\\alpha_2+k,\\beta_1+\\beta_2+n)$",
+     "No se suman los componentes."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos",
+   "¿Cuánto vale w₁*?",
+   "$\\dfrac{L_1}{L_1+L_2}$",
+   [
+    [
+     "$w_1$",
+     "El peso cambia con los datos."
+    ],
+    [
+     "$\\dfrac{L_1}{L_2}$",
+     "Los pesos deben sumar 1."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva",
+   "¿Qué forma tiene?",
+   "$w_1^*\\mathcal{BN}(\\alpha_1+k,\\frac{\\beta_1+n}{m})+w_2^*\\mathcal{BN}(\\alpha_2+k,\\frac{\\beta_2+n}{m})$",
+   [
+    [
+     "$w_1^*\\mathcal{BN}(\\alpha_1+k,m(\\beta_1+n))+w_2^*\\mathcal{BN}(\\alpha_2+k,m(\\beta_2+n))$",
+     "Con la suma, la tasa se divide entre m."
+    ],
+    [
+     "$w_1^*\\mathcal P+w_2^*\\mathcal P$",
+     "Al integrar θ sale binomial negativa."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 33:": [
+  [
+   "p",
+   "Posterior",
+   "¿Qué forma tiene?",
+   "$w_1^*\\mathcal G(\\alpha_1+n,\\beta_1+k)+w_2^*\\mathcal G(\\alpha_2+n,\\beta_2+k)$",
+   [
+    [
+     "$w_1^*\\mathcal G(\\alpha_1+k,\\beta_1+n)+w_2^*\\mathcal G(\\alpha_2+k,\\beta_2+n)$",
+     "En exponencial n va con la forma."
+    ],
+    [
+     "$\\mathcal G(\\alpha_1+\\alpha_2+n,\\beta_1+\\beta_2+k)$",
+     "No se suman los componentes."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Pesos",
+   "¿Cuánto vale w₁*?",
+   "$\\dfrac{L_1}{L_1+L_2}$",
+   [
+    [
+     "$w_1$",
+     "El peso cambia con los datos."
+    ],
+    [
+     "$\\dfrac{L_1}{L_2}$",
+     "Los pesos deben sumar 1."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva",
+   "¿Qué forma tiene?",
+   "$\\sum_i w_i^*\\dfrac{\\Gamma(a_i+m)\\,b_i^{a_i}\\,\\tilde y^{m-1}}{\\Gamma(m)\\Gamma(a_i)(\\tilde y+b_i)^{a_i+m}}$",
+   [
+    [
+     "$\\sum_i w_i\\dfrac{\\Gamma(a_i+m)\\,b_i^{a_i}\\,\\tilde y^{m-1}}{\\Gamma(m)\\Gamma(a_i)(\\tilde y+b_i)^{a_i+m}}$",
+     "Van los pesos posteriores."
+    ],
+    [
+     "$\\sum_i w_i^*\\dfrac{a_i\\,b_i^{a_i}}{(\\tilde y+b_i)^{a_i+1}}$",
+     "Esa es la de una sola observación."
+    ]
+   ]
+  ]
+ ]
+}

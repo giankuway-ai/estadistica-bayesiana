@@ -1,7 +1,6 @@
 """Genera apuntes.html (vista bonita) en cada capítulo a partir de apuntes-clase.md."""
 import glob, json, os, re
 from distribuciones import expandir
-from retos import RETOS
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PLANTILLA = r'''<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITULO__</title>
 <style>
@@ -65,6 +64,7 @@ article.reto :is(.dist,.esq,.pistas,.sol,.boton,.pistas){display:none}
 .opcion{display:block;width:100%;text-align:left;font:15px Inter,system-ui,sans-serif;color:var(--tinta);background:#fff;border:1.5px solid var(--borde);border-radius:10px;padding:12px 16px;margin:8px 0;cursor:pointer}
 .opcion:hover:enabled{border-color:var(--c)}.opcion:disabled{cursor:default;color:inherit}.opcion.bien{border-color:#15803d;background:#eef8ee}.opcion.bien:after{content:" ✅"}.opcion.mal{border-color:#b91c1c;background:#fdeeee}.opcion.mal:after{content:" ❌"}
 .porque{margin:8px 0 0;font-size:14px}
+.txt pre,.txt pre code{white-space:pre-wrap;overflow-wrap:anywhere}
 @media print{.resolver,.reto-caja{display:none}article[data-n] :is(.dist,.pistas,.esq,.sol,.resto),article[data-n] .sol>*{display:revert!important}.boton{display:none}
 body{display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.sube{display:none}article,header{box-shadow:none;break-inside:auto}.txt blockquote{break-inside:avoid}}
 </style>
@@ -79,7 +79,7 @@ function render(src){
     m.push(x); return '@@M'+(m.length-1)+'@@';});
   // una fórmula sola en su línea se muestra grande
   const q = p.replace(/^[ \t]*@@M(\d+)@@[ \t]*$/gm, (_,i)=>{ if(!m[i].startsWith('$$')) m[i]='$'+m[i]+'$'; return '\n@@M'+i+'@@\n';});
-  return marked.parse(q,{breaks:true}).replace(/\[\[([fvapr]) ([^\]]+)\]\]/g,'<span class=\"chip $1\">$2</span>').replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>💡/g,'<blockquote class="pistas"><p><strong>💡').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvaprn]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
+  return marked.parse(q,{breaks:true}).replace(/&amp;(lt|amp|gt);/g,'&$1;').replace(/\[\[([fvapr]) ([^\]]+)\]\]/g,'<span class=\"chip $1\">$2</span>').replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>💡/g,'<blockquote class="pistas"><p><strong>💡').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvaprn]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
 }
 const flujo=__FLUJO__?'<div class="flujo"><span class="chip f">Fundamental</span><u>→</u><span class="chip v">Verosimilitud</span><u>×</u><span class="chip a">A priori</span><u>→</u><span class="chip p">Posterior</span><u>→</u><span class="chip r">Predictiva</span></div>':'';
 let nav='<strong>__TITULO__</strong>', main='<header><h1>__TITULO__</h1><p class="nota">Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.</p>'+flujo+'</header>', k=0;
@@ -175,7 +175,7 @@ for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/
         if m['sec']: secciones.append({'nombre': m['sec'], 'apuntes': []})
         secciones[-1]['apuntes'].append({'titulo': m['tit'], 'foto': m['foto'], 'texto': texto, 'aviso': aviso})
     print(len(ms), end=' ')
-    html = PLANTILLA.replace('__RETOS__', json.dumps(RETOS if 'super' in md else {}).replace('</', '<\\/')).replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
+    html = PLANTILLA.replace('__RETOS__', json.dumps(json.load(open(os.path.join(os.path.dirname(md), 'retos.json'))) if 'super' in md and os.path.exists(os.path.join(os.path.dirname(md), 'retos.json')) else {}).replace('</', '<\\/')).replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
     rev = 'revisados' in md or 'super' in md
     html = html.replace('__FLUJO__', 'true' if rev else 'false')
     if rev:

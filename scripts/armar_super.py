@@ -13,7 +13,14 @@ for practica in sorted(glob.glob('material/*/practica-resuelta.md')):
     d = os.path.dirname(practica)
     titulo = open(practica).readline().lstrip('# ').split(':')[0]
     # los ejercicios de práctica de los apuntes se omiten: van completos al final
-    clase = [s for s in secciones(f'{d}/apuntes-revisados.md') if not s.startswith('## Práctica')]
+    clase = []
+    for sec in secciones(f'{d}/apuntes-revisados.md'):
+        if sec.startswith(('## Práctica', '## Ejercicios')):
+            continue
+        # apartados que repiten preguntas de la práctica o la tabla de teoría
+        trozos = [t for t in re.split(r'(?m)^(?=### )', sec) if '<!-- en-practica -->' not in t]
+        if any(t.startswith('### ') for t in trozos):
+            clase.append(''.join(trozos).strip())
     partes = secciones(f'{d}/teoria-complemento.md') + clase + secciones(practica)
     texto = '\n\n'.join(partes)
     n = 0
