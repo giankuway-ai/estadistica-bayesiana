@@ -1468,6 +1468,7 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\be
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ GI @ \sigma^2 @ \alpha @ \beta
 Posterior @ GI @ \sigma^2\mid\underline{y} @ \alpha_n @ \beta_n
+Para reconocer el resultado (en Gelman) @ T @ \tilde y\mid\underline{y} @ 2\alpha_n @ \theta @ \sqrt{\beta_n/\alpha_n}
 :::
 
 > **💡 Pistas**

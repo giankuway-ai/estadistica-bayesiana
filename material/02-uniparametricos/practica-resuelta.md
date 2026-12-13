@@ -743,6 +743,7 @@ $$\boxed{\pr{\Pr(-0.01<\tilde y<0.01\mid\y)}=0.2927461}$$
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 ```r
  # código del profesor (Ejemplo 8)
  # Pregunta 1: Distribucion posterior
@@ -839,7 +840,7 @@ $$\boxed{\po{\Pr(\sigma<1.2\mid\y)=\Pr(\sigma^2<1.44\mid\y)}=0.8609911}$$
 :::
 
 :::paso r Paso 6. Predictiva posterior
-? el monto de **una** nueva muestra de aire. La t de Student no está en las diapositivas: se deduce.
+? el monto de **una** nueva muestra de aire. El resultado no está en las diapositivas: se deduce (la función de la t sí está en Gelman).
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\sigma^2)}\,\po{f(\sigma^2\mid\y)}\,d\sigma^2$$
 + Reemplazamos la normal y la posterior, con $\nu_n=14$ y $\sigma_n^2=0.8755105$
@@ -882,6 +883,7 @@ $$\boxed{\pr{\Pr(\tilde y>2.5\mid\y)}=0.3007357}$$
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 ```r
  # código del profesor (Ejemplo 8)
  # Pregunta 1: Distribucion posterior
@@ -978,7 +980,7 @@ $$\boxed{\po{\Pr(\sigma<0.1\mid\y)=\Pr(\sigma^2<0.01\mid\y)}=0.5069865}$$
 :::
 
 :::paso r Paso 6. Predictiva posterior
-? la longitud de **un** nuevo tornillo. La t de Student no está en las diapositivas: se deduce.
+? la longitud de **un** nuevo tornillo. El resultado no está en las diapositivas: se deduce (la función de la t sí está en Gelman).
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\sigma^2)}\,\po{f(\sigma^2\mid\y)}\,d\sigma^2$$
 + Reemplazamos la normal y la posterior, con $\nu_n=14$ y $\sigma_n^2=0.0094639$
@@ -1973,6 +1975,7 @@ $$\boxed{\pr{\bar{\tilde y}\mid\y\sim\mathcal N\left(\mu_n,\;\tau_n^2+\frac{\sig
 :::dist
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 :::
 
 > **💡 Pistas**

@@ -1291,6 +1291,7 @@ $$\boxed{\po{\alpha\mid\y\sim\mathcal{BE}(a,\,b),\qquad\beta\mid\y\sim\mathcal{B
 :::dist
 Fundamental @ N @ y\mid\theta,\sigma^2 @ \theta @ \sigma^2
 A priori de σ² @ GI @ \sigma^2 @ \alpha @ \beta
+Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 :::
 
 > **💡 Pistas**
@@ -1357,6 +1358,7 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal T_{2\alpha^*}\left(\mu^*,\;\frac{\beta^*\t
 
 :::dist
 A priori de φ @ G @ \phi @ \alpha @ \beta
+Para reconocer el resultado (en Gelman) @ T @ x @ \nu @ \mu @ \sigma
 :::
 
 > **💡 Pistas**

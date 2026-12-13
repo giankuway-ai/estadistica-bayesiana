@@ -17,10 +17,11 @@ Antes de empezar, lee `lecciones.md` (en esta carpeta): errores ya cometidos y p
 
 ## Qué se recuerda y qué se deduce
 
-- **Se recuerda** solo lo que aparece en las diapositivas del capítulo (`teoria.pdf`), con la función completa al estilo de la tabla de Gelman y en la notación del profesor.
-- **Se deduce** dentro de la solución todo lo demás, partiendo de lo que sí está en su material. En el cap. 2: t de Student, Pareto, beta prima y F. Aunque una esté en Gelman, si no está en las diapositivas, se deduce.
+- **Se recuerda** lo que aparece en las diapositivas del capítulo **y lo que está en la tabla de Gelman** (salvo la t, ver abajo) (`material/00-curso/distribuciones-gelman.pdf`; el profesor la deja usar), con la función completa y en la notación del profesor.
+- **Se deduce** dentro de la solución todo lo demás. Pareto, F y beta prima no están en ninguna de las dos. La t de Student está en Gelman, pero no se sabe con certeza cuándo el profesor deja usarla: **si no está en las diapositivas del capítulo, va como 💡 pista** (la forma que hay que reconocer), no en el recordatorio, y que el resultado es una t se demuestra.
 - Aunque un resultado esté en las diapositivas (posterior conjugada, beta-binomial, binomial negativa), **cada solución lo desarrolla**: priori × verosimilitud para la posterior y la integral resuelta para la predictiva. Nunca «por ser conjugada» ni «la integral es…». También se demuestra en la teoría.
-- El recordatorio lleva solo lo de las diapositivas (no lo de los apuntes ni el resultado al que hay que llegar); el paso que obtiene lo demás dice «No está en las diapositivas: se deduce». El usuario confirmó que así queda bien.
+- Los ejemplos de clase de `apuntes-revisados.md` se desarrollan igual que la práctica (fue un olvido en el cap. 2).
+- El recordatorio no lleva lo que solo sale en los apuntes ni resultados fuera de diapositivas y Gelman; el paso que los obtiene dice «No está en las diapositivas: se deduce».
 - Las demostraciones de la teoría van completas, como en sus pizarras. Las transcripciones pueden traer signos o símbolos mal: rehacer el álgebra, no copiarla.
 - Jeffreys se puede pedir como demostración: fundamental → log → primera derivada → segunda derivada → J = −E (diciendo qué esperanza se usa) → √J → ¿propia o impropia?
 
