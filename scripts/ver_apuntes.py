@@ -1,6 +1,7 @@
 """Genera apuntes.html (vista bonita) en cada capítulo a partir de apuntes-clase.md."""
 import glob, json, os, re
 from distribuciones import expandir
+from retos import RETOS
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PLANTILLA = r'''<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITULO__</title>
 <style>
@@ -55,13 +56,23 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
 .esq b{display:block;background:color-mix(in srgb,var(--c) 10%,white);border:2px solid var(--c);color:var(--c);border-radius:10px;padding:6px 12px;font-size:13px;line-height:1.35;max-width:210px}
 article[data-n="0"] :is(.dist,.esq,.pistas,.sol),article[data-n="1"] :is(.esq,.pistas,.sol),article[data-n="2"] :is(.pistas,.sol),article[data-n="3"] .sol{display:none}
 article[data-n="4"] .sol>:not(.paso,.intro),article[data-n="4"] .resto{display:none}
-@media print{article[data-n] :is(.dist,.pistas,.esq,.sol,.resto),article[data-n] .sol>*{display:revert!important}.boton{display:none}
+article.reto :is(.dist,.esq,.pistas,.sol,.boton,.pistas){display:none}
+.resolver{font:650 14px Inter,system-ui,sans-serif;background:#fff;color:var(--acento);border:2px solid var(--acento);border-radius:99px;padding:8px 18px;cursor:pointer;margin:0 0 16px}
+.reto-caja{margin:0 0 16px}.reto-caja .cab{display:flex;justify-content:space-between;gap:12px;color:var(--gris);font-size:13px;margin-bottom:12px}
+.reto-caja .cab button,.reto-caja .otra{font:600 13px Inter,system-ui,sans-serif;background:none;border:1px solid var(--borde);border-radius:99px;padding:4px 14px;cursor:pointer;color:var(--tinta)}
+.turno{border:1px solid color-mix(in srgb,var(--c) 25%,white);border-left:5px solid var(--c);border-radius:14px;padding:14px 20px;margin-bottom:14px}
+.turno h4{margin:0 0 8px;color:var(--c);font-size:14px}
+.opcion{display:block;width:100%;text-align:left;font:15px Inter,system-ui,sans-serif;color:var(--tinta);background:#fff;border:1.5px solid var(--borde);border-radius:10px;padding:12px 16px;margin:8px 0;cursor:pointer}
+.opcion:hover:enabled{border-color:var(--c)}.opcion:disabled{cursor:default;color:inherit}.opcion.bien{border-color:#15803d;background:#eef8ee}.opcion.bien:after{content:" ✅"}.opcion.mal{border-color:#b91c1c;background:#fdeeee}.opcion.mal:after{content:" ❌"}
+.porque{margin:8px 0 0;font-size:14px}
+@media print{.resolver,.reto-caja{display:none}article[data-n] :is(.dist,.pistas,.esq,.sol,.resto),article[data-n] .sol>*{display:revert!important}.boton{display:none}
 body{display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.sube{display:none}article,header{box-shadow:none;break-inside:auto}.txt blockquote{break-inside:avoid}}
 </style>
 <nav id="n"></nav><main id="m"></main><a class="sube" href="#m" title="Subir">↑</a><dialog id="d"><img alt="foto ampliada"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script>
 const datos = __DATOS__;
+const RETOS = __RETOS__;
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function render(src){
   const m=[]; const p = esc(src).replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, x=>{
@@ -80,6 +91,43 @@ for(const sec of datos){
   }
 }
 document.getElementById('n').innerHTML=nav; document.getElementById('m').innerHTML=main;
+// resolver uno mismo: se elige cada pieza; un error obliga a empezar de nuevo
+function ponReto(art,txt){
+  const titulo=art.querySelector('h3 span').nextSibling.textContent;
+  const clave=Object.keys(RETOS).find(k=>titulo.startsWith(k)); if(!clave) return;
+  const pasos=RETOS[clave];
+  const abre=document.createElement('button'); abre.type='button'; abre.className='resolver'; abre.textContent='✍️ Resolverla yo';
+  const caja=document.createElement('div'); caja.className='reto-caja'; caja.hidden=true;
+  txt.querySelector('.enun').after(abre,caja);
+  let intento=1;
+  const mezcla=v=>v.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const pinta=el=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]);
+  function empieza(){
+    caja.innerHTML=`<div class="cab"><span>Intento ${intento} · ${pasos.length} pasos; si fallas uno, se empieza de nuevo</span><button type="button">Salir</button></div>`;
+    caja.querySelector('button').onclick=()=>{ caja.hidden=true; abre.hidden=false; art.classList.remove('reto'); };
+    turno(0);
+  }
+  function turno(i){
+    if(i===pasos.length){ const fin=document.createElement('p'); fin.innerHTML=`<strong>🎉 ¡Completa! La resolviste en el intento ${intento}.</strong>`; caja.appendChild(fin); return; }
+    const [color,nombre,consigna,bien,malas]=pasos[i];
+    const t=document.createElement('div'); t.className='turno '+color;
+    t.innerHTML=`<h4>Paso ${i+1}. ${nombre}</h4><p>${consigna}</p>`;
+    for(const [formula,porque,ok] of mezcla([[bien,'',true],...malas.map(m=>[m[0],m[1],false])])){
+      const b=document.createElement('button'); b.type='button'; b.className='opcion'; b.innerHTML=formula;
+      b.onclick=()=>{
+        t.querySelectorAll('.opcion').forEach(x=>x.disabled=true); b.classList.add(ok?'bien':'mal');
+        if(ok){ turno(i+1); return; }
+        const p=document.createElement('p'); p.className='porque'; p.textContent=porque+' ';
+        const otra=document.createElement('button'); otra.type='button'; otra.className='otra'; otra.textContent='🔁 Empezar de nuevo';
+        otra.onclick=()=>{ intento++; empieza(); caja.scrollIntoView(); };
+        p.appendChild(otra); t.appendChild(p);
+      };
+      t.appendChild(b);
+    }
+    caja.appendChild(t); pinta(t);
+  }
+  abre.onclick=()=>{ art.classList.add('reto'); abre.hidden=true; caja.hidden=false; empieza(); };
+}
 // un solo botón por pregunta: enunciado → recordatorio → esquema → pistas → cómo empieza cada paso → solución
 const NIVELES=['📌 Ver el recordatorio','🗺️ Ver el esquema','💡 Ver pistas','✏️ Ver cómo empieza cada paso','✅ Ver la solución completa','🙈 Ocultar todo'];
 document.querySelectorAll('article').forEach(art=>{
@@ -98,6 +146,7 @@ document.querySelectorAll('article').forEach(art=>{
   const pon=n=>{ art.dataset.n=n; boton.textContent=NIVELES[n]; caja.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('ya',i<n)); };
   boton.addEventListener('click',()=>{ const n=(+art.dataset.n+1)%NIVELES.length; pon(n); if(n===0) art.scrollIntoView(); });
   txt.classList.add('ej');
+  ponReto(art,txt);
   txt.querySelector('.enun').after(caja);
   const pistas=txt.querySelector(':scope>.pistas');
   marca.replaceWith(esq,...(pistas?[pistas]:[]),sol);
@@ -126,7 +175,7 @@ for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/
         if m['sec']: secciones.append({'nombre': m['sec'], 'apuntes': []})
         secciones[-1]['apuntes'].append({'titulo': m['tit'], 'foto': m['foto'], 'texto': texto, 'aviso': aviso})
     print(len(ms), end=' ')
-    html = PLANTILLA.replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
+    html = PLANTILLA.replace('__RETOS__', json.dumps(RETOS if 'super' in md else {}).replace('</', '<\\/')).replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
     rev = 'revisados' in md or 'super' in md
     html = html.replace('__FLUJO__', 'true' if rev else 'false')
     if rev:
