@@ -15,7 +15,7 @@ h2{font:700 22px Georgia,serif;margin:48px 0 16px;padding-bottom:8px;border-bott
 article{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:24px 28px;margin-bottom:22px;box-shadow:0 2px 10px #0000000a}
 h3{margin:0 0 16px;font-size:17px}h3 span{display:inline-block;background:var(--azul);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:10px;vertical-align:2px}
 .par{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-.par>.txt:only-child{grid-column:1/-1}.txt{overflow-x:auto}.txt p{margin:0 0 12px}.txt mjx-container[display="true"]{background:#f3f6ff;border-left:3px solid var(--azul);border-radius:6px;padding:10px 14px;text-align:left!important;overflow-x:auto}
+.txt blockquote.enun{background:#f4f2ea;border-left:3px solid #9a8f6a;font-size:15px}.par>.txt:only-child{grid-column:1/-1}.txt{overflow-x:auto}.txt p{margin:0 0 12px}.txt mjx-container[display="true"]{background:#f3f6ff;border-left:3px solid var(--azul);border-radius:6px;padding:10px 14px;text-align:left!important;overflow-x:auto}
 .txt blockquote{margin:0 0 12px;background:#eef8ee;border-radius:8px;padding:8px 14px;font-size:14px}.txt table{border-collapse:collapse;margin-bottom:12px}.txt td,.txt th{border:1px solid var(--borde);padding:4px 12px}.txt pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
 figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:10px;cursor:zoom-in}figcaption{font-size:11px;color:var(--gris);text-align:center}
 .aviso{background:#fff4d6;color:#7a5600;border-radius:8px;padding:6px 12px;font-size:13px;margin-bottom:14px}
@@ -32,7 +32,7 @@ function render(src){
     m.push(x); return '@@M'+(m.length-1)+'@@';});
   // una fórmula sola en su línea se muestra grande
   const q = p.replace(/^[ \t]*@@M(\d+)@@[ \t]*$/gm, (_,i)=>{ if(!m[i].startsWith('$$')) m[i]='$'+m[i]+'$'; return '\n@@M'+i+'@@\n';});
-  return marked.parse(q,{breaks:true}).replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
+  return marked.parse(q,{breaks:true}).replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
 }
 let nav='<strong>__TITULO__</strong>', main='<h1>__TITULO__</h1><p class="nota">Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.</p>', k=0;
 for(const sec of datos){

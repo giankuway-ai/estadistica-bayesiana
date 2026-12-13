@@ -4,6 +4,16 @@
 
 ### 1. Pregunta 1: hemofilia
 
+> **Enunciado**
+>
+> La hemofilia es heredada mediante un gen recesivo ligado al cromosoma X, lo cual significa que un hombre que hereda el gen en su cromosoma X es afectado por la enfermedad, mientras que una mujer que hereda este gen en solo uno de sus cromosomas X no es afectada. La enfermedad es generalmente fatal para las mujeres que heredan dos de tales genes, aunque esto es muy raro, ya que la ocurrencia de este gen es baja en poblaciones humanas. Suponga que Dolores tiene un hermano enfermo cuyos padres no tienen la enfermedad.
+>
+> **a.** Se sabe que el primer hijo de Dolores no se encuentra afectado por la enfermedad. ¿Cuál es la probabilidad que Dolores sea portadora de la enfermedad? *Respuesta:* 0.3333
+>
+> **b.** ¿Cuál es la probabilidad que Dolores sea portadora si se sabe que su segundo hijo tampoco se encuentra afectado por la enfermedad? *Respuesta:* 0.20
+
+**Solución**
+
 **Variable:** $y_i$: estado del hijo $i$ de Dolores (1 = enfermo, 0 = sano). **Dominio:** $y_i\in\{0,1\}$. **Parámetro:** $\theta$: 1 si Dolores es portadora, 0 si no.
 
 **Dist. a priori.** El hermano de Dolores está enfermo y sus padres no. El hermano heredó su único cromosoma X de la madre, así que la madre es portadora y le pasó el gen a Dolores con probabilidad $\tfrac12$:
@@ -23,6 +33,16 @@ $$\Pr(\theta=1\mid y_1=0)=\frac{(\tfrac12)(\tfrac12)}{(\tfrac12)(\tfrac12)+(1)(\
 $$\Pr(\theta=1\mid y_1=0,y_2=0)=\frac{(\tfrac12)^2(\tfrac12)}{(\tfrac12)^2(\tfrac12)+(1)^2(\tfrac12)}=\frac15=\mathbf{0.20}$$
 
 ### 2. Pregunta 2: funciones de verosimilitud
+
+> **Enunciado**
+>
+> Hallar la función de verosimilitud, considerando una muestra aleatoria de tamaño $n$, obtenida de las siguientes distribuciones:
+>
+> **a.** Bernoulli$(\theta)$. **b.** Poisson$(\lambda)$. **c.** Exponencial$(\lambda)$.
+>
+> **d.** Normal$(\mu,\sigma^2)$. Expresar la función de verosimilitud en términos de la media y la varianza muestral.
+
+**Solución**
 
 En los cuatro casos, $\underline{y}=(y_1,y_2,\dots,y_n)$ es una muestra aleatoria, y por independencia:
 
@@ -56,6 +76,18 @@ $$\boxed{L(\mu,\sigma^2\mid\underline{y})\propto(\sigma^2)^{-n/2}\exp\left\{-\fr
 
 ### 3. Pregunta 3: mezcla de dos normales
 
+> **Enunciado**
+>
+> Suponga que si $\theta=1$, entonces $y$ tiene distribución normal con media uno y desviación estándar $\sigma$, y si $\theta=2$ entonces $y$ tiene distribución normal con media 2 y desviación estándar $\sigma$. Además, se sabe que $\Pr(\theta=1)=\Pr(\theta=2)=0.5$.
+>
+> **a.** Hallar la distribución marginal para $y$ cuando $\sigma=2$.
+>
+> **b.** Calcular $\Pr(\theta=1\mid y=1)$ considerando nuevamente que $\sigma=2$. *Respuesta:* 0.531
+>
+> **c.** Describir como la distribución posterior de $\theta\mid y=1$ cambia de forma cuando $\sigma$ aumenta o disminuye. Usar R o Python para el cálculo de las probabilidades.
+
+**Solución**
+
 **Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta\in\{1,2\}$
 
 **Dist. fundamental:** $y\mid\theta\sim N(\theta,\sigma^2)$. **Dist. a priori:** $\Pr(\theta=1)=\Pr(\theta=2)=0.5$
@@ -87,6 +119,22 @@ for s in [0.25, 0.5, 1, 2, 4, 10]:
 ```
 
 ### 4. Pregunta 4: exponencial con θ discreto
+
+> **Enunciado**
+>
+> Suponga que $y$ tiene distribución exponencial con parámetro $\theta$. Además, se sabe que $\theta$ solo puede tomar los valores 1, 2 y 3 con probabilidades iguales a 0.2, 0.3 y 0.5 respectivamente.
+>
+> **a.** Hallar la distribución marginal de $y$.
+>
+> **b.** Obtener la distribución posterior para $\theta$.
+>
+> **c.** Calcular $\Pr(\theta>1\mid y=2)$. *Respuesta:* 0.3521
+>
+> **d.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$ y luego calcular $\Pr(\tilde y\le3\mid y=2)$. *Respuesta:* 0.9670783
+>
+> **e.** Hallar la distribución predictiva posterior para $\tilde y=\sum_{i=1}^m\tilde y_i$.
+
+**Solución**
 
 **Variable:** $y$: tiempo hasta un evento. **Dominio:** $y>0$. **Parámetro:** $\theta\in\{1,2,3\}$
 
@@ -122,6 +170,18 @@ $$\boxed{f(\tilde y\mid y)=\sum_{\theta=1}^3\frac{\theta^m}{\Gamma(m)}\tilde y^{
 
 ### 5. Pregunta 5: logística con θ discreto
 
+> **Enunciado**
+>
+> Suponga que $y$ tiene distribución logística con parámetro de locación $\theta$ y parámetro de escala $\sigma=2$. Además, se sabe que $\theta$ solo puede tomar los valores 2, 3 y 4 con probabilidades iguales a 0.4, 0.5 y 0.1 respectivamente.
+>
+> **a.** Hallar la distribución marginal de $y$.
+>
+> **b.** Calcular $\Pr(\theta\ge3\mid y=1)$. *Respuesta:* 0.6424
+>
+> **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+
+**Solución**
+
 **Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta\in\{2,3,4\}$
 
 **Dist. fundamental** con $\sigma=2$:
@@ -149,6 +209,20 @@ $$\Pr(\theta\ge3\mid y=1)=\mathbf{0.5464}$$
 $$f(\tilde y\mid y=1)=\sum_{\theta=2}^4 f(\tilde y\mid\theta)\,f(\theta\mid y=1)$$
 
 ### 6. Pregunta 6: Laplace con μ discreto
+
+> **Enunciado**
+>
+> Suponga que $y$ tiene distribución de Laplace con parámetro de locación $\mu$ y parámetro de escala $\sigma=2$. Además, se sabe que $\mu$ solo puede tomar los valores 1, 2 y 3 con probabilidades iguales a 0.5, 0.2 y 0.3 respectivamente.
+>
+> **a.** Hallar la distribución marginal de $y$.
+>
+> **b.** Hallar la distribución posterior para $\mu$.
+>
+> **c.** Calcular $\Pr(\mu\ge2\mid y=3)$. *Respuesta:* 0.69609
+>
+> **d.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+
+**Solución**
 
 **Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\mu\in\{1,2,3\}$
 
@@ -179,6 +253,20 @@ $$\Pr(\mu\ge2\mid y=3)=\mathbf{0.69609}$$
 $$f(\tilde y\mid y)=\sum_{\mu=1}^3\frac14 e^{-|\tilde y-\mu|/2}\,f(\mu\mid y)$$
 
 ### 7. Pregunta 7: Weibull con α discreto
+
+> **Enunciado**
+>
+> Suponga que $y$ tiene distribución de Weibull con parámetro de locación $\alpha$ y parámetro de escala $\beta=2$. Además, se sabe que $\alpha$ solo puede tomar los valores 3, 5 y 7 con probabilidades iguales a 0.1, 0.4 y 0.5 respectivamente.
+>
+> **a.** Hallar la distribución marginal de $y$.
+>
+> **b.** Hallar la distribución posterior para $\alpha$.
+>
+> **c.** Calcular $\Pr(3\le\alpha\le6\mid y=1)$.
+>
+> **d.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+
+**Solución**
 
 **Variable:** $y$: tiempo de vida. **Dominio:** $y>0$. **Parámetro:** $\alpha\in\{3,5,7\}$
 
@@ -211,6 +299,20 @@ $$f(\tilde y\mid y)=\sum_{\alpha\in\{3,5,7\}}f(\tilde y\mid\alpha)\,f(\alpha\mid
 
 ### 8. Pregunta 8: exponencial con priori gamma inversa
 
+> **Enunciado**
+>
+> Suponga que $f(y\mid\theta)=\frac1\theta\exp\left\{-\frac y\theta\right\}$, para $y>0$, y que la distribución a priori de $\theta$ es gamma inversa $(\alpha,\beta)$.
+>
+> **a.** Hallar la función de verosimilitud considerando $n$ observaciones obtenidas al azar desde la distribución fundamental.
+>
+> **b.** Obtener la distribución posterior.
+>
+> **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+>
+> **d.** Sea $\tilde w=\tilde y+\beta_n$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Pareto$(\alpha_n,\beta_n)$.
+
+**Solución**
+
 **Variable:** $y$: tiempo hasta un evento. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta$, media, $\theta>0$
 
 **Dist. fundamental:** $f(y\mid\theta)=\dfrac1\theta e^{-y/\theta}$
@@ -242,6 +344,24 @@ $$\boxed{f(\tilde y\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde 
 $$f(\tilde w\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n\qquad\Rightarrow\qquad\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)\qquad\blacksquare$$
 
 ### 9. Pregunta 9: modelo Erlang
+
+> **Enunciado**
+>
+> Sea la distribución de Erlang definida por:
+>
+> $$f(y\mid\theta)=\theta\exp\{-\theta y\}\frac{(\theta y)^{k-1}}{(k-1)!}$$
+>
+> para $y>0$ y $k$ conocido. Suponga que la distribución a priori de $\theta$ es gamma$(\alpha,\beta)$.
+>
+> **a.** Hallar la función de verosimilitud considerando $n$ observaciones obtenidas al azar desde la distribución fundamental.
+>
+> **b.** Obtener la distribución posterior.
+>
+> **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+>
+> **d.** Sea $\tilde w=\frac{\alpha_n}{k\beta_n}\tilde y$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(2k,2\alpha_n)$.
+
+**Solución**
 
 **Variable:** $y$: tiempo hasta el evento número $k$. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$, con $k$ conocido
 
@@ -279,6 +399,24 @@ Es la densidad $\boxed{\tilde w\mid\underline{y}\sim F(2k,\,2\alpha_n)}\qquad\bl
 
 ### 10. Pregunta 10: modelo de Maxwell
 
+> **Enunciado**
+>
+> Suponga que se toma una muestra aleatoria de tamaño $n$ desde la distribución de Maxwell:
+>
+> $$f(y\mid\theta)=\sqrt{\frac2\pi}\,\theta^{3/2}y^2\exp\left\{-\frac\theta2y^2\right\}$$
+>
+> para $y>0$ y que la distribución a priori de $\theta$ es gamma$(\alpha,\beta)$.
+>
+> **a.** Hallar la función de verosimilitud.
+>
+> **b.** Obtener la distribución posterior.
+>
+> **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+>
+> **d.** Sea $\tilde w=\frac{\alpha_n}{3\beta_n}\tilde y^2$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(3,2\alpha_n)$. *Ayuda:* considerar que $\Gamma\left(\frac32\right)=\frac{\sqrt\pi}2$.
+
+**Solución**
+
 **Variable:** $y$: rapidez de una partícula. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$
 
 **Dist. fundamental:** $f(y\mid\theta)=\sqrt{2/\pi}\;\theta^{3/2}y^2e^{-\theta y^2/2}$
@@ -311,6 +449,24 @@ $$\boxed{\tilde w\mid\underline{y}\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
 
 ### 11. Pregunta 11: modelo Laplace centrado en cero
 
+> **Enunciado**
+>
+> Suponga que se toma una muestra aleatoria de tamaño $n$ desde la distribución:
+>
+> $$f(y\mid\theta)=\frac1{2\theta}\exp\left\{-\frac{|y|}\theta\right\},\quad y\in\mathbb R$$
+>
+> y que la distribución a priori de $\theta$ es gamma inversa$(\alpha,\beta)$.
+>
+> **a.** Hallar la función de verosimilitud.
+>
+> **b.** Obtener la distribución posterior.
+>
+> **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+>
+> **d.** Sea $\tilde w=|\tilde y|+\beta_n$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Pareto$(\alpha_n,\beta_n)$.
+
+**Solución**
+
 **Variable:** $y$: error o desviación alrededor de cero. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta>0$
 
 **Dist. fundamental:** $f(y\mid\theta)=\dfrac{1}{2\theta}e^{-|y|/\theta}$
@@ -338,6 +494,26 @@ $$f(\tilde w\mid\underline{y})=2\cdot\frac{\alpha_n\beta_n^{\alpha_n}}{2\,\tilde
 $$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}\qquad\blacksquare$$
 
 ### 12. Pregunta 12: modelo de Rayleigh
+
+> **Enunciado**
+>
+> Suponga que se toma una muestra aleatoria de tamaño $n$ desde la distribución:
+>
+> $$f(y\mid\sigma)=\frac y\sigma\exp\left\{-\frac{y^2}{2\sigma}\right\},\quad y>0$$
+>
+> y que la distribución a priori de $\sigma$ es gamma inversa$(\alpha,\beta)$.
+>
+> **a.** Hallar la función de verosimilitud.
+>
+> **b.** Obtener la distribución posterior.
+>
+> **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+>
+> **d.** Sea $\tilde w=\frac{\tilde y^2}2+\beta_n$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Pareto$(\alpha_n,\beta_n)$.
+>
+> **e.** Sea $\tilde z=\frac{\alpha_n}{2\beta_n}\tilde y^2$. Probar que $\tilde z\mid\underline{y}$ tiene distribución de Fisher$(2,2\alpha_n)$.
+
+**Solución**
 
 **Variable:** $y$: magnitud positiva. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\sigma>0$
 
@@ -371,6 +547,24 @@ Es la densidad $\boxed{\tilde z\mid\underline{y}\sim F(2,\,2\alpha_n)}\qquad\bla
 
 ### 13. Pregunta 13: modelo de Nakagami
 
+> **Enunciado**
+>
+> Sea la distribución de Nakagami definida por:
+>
+> $$f(y\mid\theta)=\frac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}\exp\left\{-\frac{my^2}\theta\right\}$$
+>
+> para $y>0$, $\theta>0$ y $m>1/2$ es conocido. Suponga que la distribución a priori de $\theta$ es gamma inversa$(\alpha,\beta)$.
+>
+> **a.** Hallar la función de verosimilitud considerando $n$ observaciones obtenidas al azar desde la distribución fundamental.
+>
+> **b.** Obtener la distribución posterior.
+>
+> **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+>
+> **d.** Sea $\tilde w=\frac{\alpha_n}{\beta_n}\tilde y^2$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(2m,2\alpha_n)$.
+
+**Solución**
+
 **Variable:** $y$: amplitud de una señal. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
 
 **Dist. fundamental:** $f(y\mid\theta)=\dfrac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}e^{-my^2/\theta}$
@@ -399,6 +593,12 @@ $$\boxed{\tilde w\mid\underline{y}\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
 
 ### 14. Pregunta 14: Poisson con exposición
 
+> **Enunciado**
+>
+> Sean $y_1,y_2,\dots,y_n$ observaciones independientes tales que $y_i\mid\theta\sim\mathcal P(t_i\theta)$, donde los $t_i$ son valores positivos y conocidos de una variable explicativa $t$ y $\theta$ es el parámetro desconocido de interés. En epidemiología, el parámetro $\theta$ es llamado tasa y $t_i$ es llamado la exposición de la $i$-ésima unidad. Hallar la distribución posterior para $\theta$, considerando que su distribución a priori es $\mathcal G(\alpha,\beta)$.
+
+**Solución**
+
 **Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y_i\in\{0,1,2,\dots\}$. **Parámetro:** $\theta>0$, tasa
 
 **Dist. fundamental:** $y_i\mid\theta\sim\text{Poisson}(t_i\theta)$
@@ -415,6 +615,12 @@ $$f(\theta\mid\underline{y})\propto\theta^{\alpha+\sum y_i-1}e^{-(\beta+\sum t_i
 
 ### 15. Pregunta 15: binomial con tamaños distintos
 
+> **Enunciado**
+>
+> Sean $y_1,y_2,\dots,y_n$ observaciones independientes tales que $y_i\mid\theta\sim\mathcal{BI}(N_i,\theta)$, donde los $N_i$ son valores conocidos y $\theta$ es el parámetro desconocido de interés. Hallar la distribución posterior para $\theta$, considerando que su distribución a priori es $\mathcal{BE}(\alpha,\beta)$.
+
+**Solución**
+
 **Variable:** $y_i$: número de éxitos en $N_i$ ensayos. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y_i\in\{0,1,\dots,N_i\}$. **Parámetro:** $0\le\theta\le1$
 
 **Dist. fundamental:** $y_i\mid\theta\sim\text{Binomial}(N_i,\theta)$
@@ -430,6 +636,18 @@ $$L(\theta\mid\underline{y})=\prod_{i=1}^n\binom{N_i}{y_i}\theta^{y_i}(1-\theta)
 $$\boxed{\theta\mid\underline{y}\sim\text{Beta}\left(\alpha+\sum y_i,\;\;\beta+\sum(N_i-y_i)\right)}$$
 
 ### 16. Pregunta 16: normal con media conocida
+
+> **Enunciado**
+>
+> Suponga que $\underline{y}=(y_1,\dots,y_n)$ es una muestra aleatoria de la distribución normal$(\theta,\sigma^2)$, donde $\theta$ es un valor conocido, y que $\sigma^2\sim\mathcal{GI}(\alpha,\beta)$.
+>
+> **a.** Probar que la distribución posterior es $\mathcal{GI}\left(\alpha_n=\frac n2+\alpha,\;\beta_n=\beta+\frac12\sum_{i=1}^n(y_i-\theta)^2\right)$.
+>
+> **b.** Probar que la distribución predictiva posterior para $\tilde y=\tilde y_i$ es $\mathcal T_{2\alpha_n}\left(\theta,\frac{\beta_n}{\alpha_n}\right)$.
+>
+> **c.** Probar que la distribución predictiva posterior para $\tilde y=\sum_{i=1}^m\tilde y_i$ es $\mathcal T_{2\alpha_n}\left(m\theta,\frac{m\beta_n}{\alpha_n}\right)$.
+
+**Solución**
 
 **Variable:** $y$: medición. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\sigma^2>0$, con media $\theta$ conocida
 
@@ -468,6 +686,24 @@ $$\boxed{\tilde y\mid\underline{y}\sim t_{2\alpha_n}\left(\theta,\;\frac{\beta_n
 $$\boxed{\tilde y\mid\underline{y}\sim t_{2\alpha_n}\left(m\theta,\;\frac{m\beta_n}{\alpha_n}\right)}\qquad\blacksquare$$
 
 ### 17. Pregunta 17: uniforme con priori Pareto
+
+> **Enunciado**
+>
+> Suponga que $\underline{y}=(y_1,\dots,y_n)$ es una muestra aleatoria de la distribución uniforme$(0,\theta)$ y que $\theta$ tiene distribución de Pareto$(\alpha,\beta)$, cuya función de densidad es:
+>
+> $$f(\theta)=\frac{\alpha\beta^\alpha}{\theta^{\alpha+1}}\quad\text{para }\theta>\beta$$
+>
+> **a.** Probar que la distribución posterior es Pareto$(\alpha_n=\alpha+n,\;\beta_n=\max\{\beta,\omega_n\})$, donde $\omega_n=\max\{y_1,\dots,y_n\}$.
+>
+> **b.** Probar que la distribución predictiva posterior para $\tilde y=\tilde y_i$ es:
+>
+> $$f(\tilde y\mid\underline{y})=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)$$
+>
+> **c.** Probar que la distribución marginal para $y$ es:
+>
+> $$f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)$$
+
+**Solución**
 
 **Variable:** $y$: valor entre cero y un máximo desconocido. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $0<y<\theta$. **Parámetro:** $\theta>0$
 
