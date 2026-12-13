@@ -12,6 +12,11 @@
 >
 > **b.** ¿Cuál es la probabilidad que Dolores sea portadora si se sabe que su segundo hijo tampoco se encuentra afectado por la enfermedad? *Respuesta:* 0.20
 
+:::dist
+Fundamental @ B @ y\mid\theta @ p_\theta
+A priori @ B @ \theta @ \tfrac12
+:::
+
 **Solución**
 
 **Variable:** $y_i$: estado del hijo $i$ de Dolores (1 = enfermo, 0 = sano). **Dominio:** $y_i\in\{0,1\}$. **Parámetro:** $\theta$: 1 si Dolores es portadora, 0 si no.
@@ -41,6 +46,13 @@ $$\Pr(\theta=1\mid y_1=0,y_2=0)=\frac{(\tfrac12)^2(\tfrac12)}{(\tfrac12)^2(\tfra
 > **a.** Bernoulli$(\theta)$. **b.** Poisson$(\lambda)$. **c.** Exponencial$(\lambda)$.
 >
 > **d.** Normal$(\mu,\sigma^2)$. Expresar la función de verosimilitud en términos de la media y la varianza muestral.
+
+:::dist
+Fundamental a @ B @ y\mid\theta @ \theta
+Fundamental b @ P @ y\mid\lambda @ \lambda
+Fundamental c @ E @ y\mid\lambda @ \lambda
+Fundamental d @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+:::
 
 **Solución**
 
@@ -85,6 +97,10 @@ $$\boxed{L(\mu,\sigma^2\mid\underline{y})\propto(\sigma^2)^{-n/2}\exp\left\{-\fr
 > **b.** Calcular $\Pr(\theta=1\mid y=1)$ considerando nuevamente que $\sigma=2$. *Respuesta:* 0.531
 >
 > **c.** Describir como la distribución posterior de $\theta\mid y=1$ cambia de forma cuando $\sigma$ aumenta o disminuye. Usar R o Python para el cálculo de las probabilidades.
+
+:::dist
+Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
+:::
 
 **Solución**
 
@@ -134,6 +150,11 @@ for s in [0.25, 0.5, 1, 2, 4, 10]:
 >
 > **e.** Hallar la distribución predictiva posterior para $\tilde y=\sum_{i=1}^m\tilde y_i$.
 
+:::dist
+Fundamental @ E @ y\mid\theta @ \theta
+Suma de m exponenciales @ G @ \tilde y\mid\theta @ m @ \theta
+:::
+
 **Solución**
 
 **Variable:** $y$: tiempo hasta un evento. **Dominio:** $y>0$. **Parámetro:** $\theta\in\{1,2,3\}$
@@ -180,6 +201,10 @@ $$\boxed{f(\tilde y\mid y)=\sum_{\theta=1}^3\frac{\theta^m}{\Gamma(m)}\tilde y^{
 >
 > **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
 
+:::dist
+Fundamental @ Lo @ y\mid\theta @ \theta @ 2
+:::
+
 **Solución**
 
 **Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta\in\{2,3,4\}$
@@ -221,6 +246,10 @@ $$f(\tilde y\mid y=1)=\sum_{\theta=2}^4 f(\tilde y\mid\theta)\,f(\theta\mid y=1)
 > **c.** Calcular $\Pr(\mu\ge2\mid y=3)$. *Respuesta:* 0.69609
 >
 > **d.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
+
+:::dist
+Fundamental @ La @ y\mid\mu @ \mu @ 2
+:::
 
 **Solución**
 
@@ -266,6 +295,10 @@ $$f(\tilde y\mid y)=\sum_{\mu=1}^3\frac14 e^{-|\tilde y-\mu|/2}\,f(\mu\mid y)$$
 >
 > **d.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
 
+:::dist
+Fundamental @ W @ y\mid\alpha @ \alpha @ 2
+:::
+
 **Solución**
 
 **Variable:** $y$: tiempo de vida. **Dominio:** $y>0$. **Parámetro:** $\alpha\in\{3,5,7\}$
@@ -310,6 +343,13 @@ $$f(\tilde y\mid y)=\sum_{\alpha\in\{3,5,7\}}f(\tilde y\mid\alpha)\,f(\alpha\mid
 > **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
 >
 > **d.** Sea $\tilde w=\tilde y+\beta_n$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Pareto$(\alpha_n,\beta_n)$.
+
+:::dist
+Fundamental (aquí la tasa es 1/θ) @ E @ y\mid\theta @ \frac{1}{\theta}
+A priori @ GI @ \theta @ \alpha @ \beta
+Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
+:::
 
 **Solución**
 
@@ -360,6 +400,13 @@ $$f(\tilde w\mid\underline{y})=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alph
 > **c.** Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$.
 >
 > **d.** Sea $\tilde w=\frac{\alpha_n}{k\beta_n}\tilde y$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(2k,2\alpha_n)$.
+
+:::dist
+Fundamental (Erlang es una Gamma con forma entera) @ G @ y\mid\theta @ k @ \theta
+A priori @ G @ \theta @ \alpha @ \beta
+Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2k @ 2\alpha_n
+:::
 
 **Solución**
 
@@ -415,6 +462,12 @@ Es la densidad $\boxed{\tilde w\mid\underline{y}\sim F(2k,\,2\alpha_n)}\qquad\bl
 >
 > **d.** Sea $\tilde w=\frac{\alpha_n}{3\beta_n}\tilde y^2$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(3,2\alpha_n)$. *Ayuda:* considerar que $\Gamma\left(\frac32\right)=\frac{\sqrt\pi}2$.
 
+:::dist
+A priori @ G @ \theta @ \alpha @ \beta
+Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ F @ \tilde w\mid\underline{y} @ 3 @ 2\alpha_n
+:::
+
 **Solución**
 
 **Variable:** $y$: rapidez de una partícula. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$
@@ -465,6 +518,13 @@ $$\boxed{\tilde w\mid\underline{y}\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
 >
 > **d.** Sea $\tilde w=|\tilde y|+\beta_n$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Pareto$(\alpha_n,\beta_n)$.
 
+:::dist
+Fundamental @ La @ y\mid\theta @ 0 @ \theta
+A priori @ GI @ \theta @ \alpha @ \beta
+Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
+:::
+
 **Solución**
 
 **Variable:** $y$: error o desviación alrededor de cero. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta>0$
@@ -512,6 +572,14 @@ $$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}\qquad\bla
 > **d.** Sea $\tilde w=\frac{\tilde y^2}2+\beta_n$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Pareto$(\alpha_n,\beta_n)$.
 >
 > **e.** Sea $\tilde z=\frac{\alpha_n}{2\beta_n}\tilde y^2$. Probar que $\tilde z\mid\underline{y}$ tiene distribución de Fisher$(2,2\alpha_n)$.
+
+:::dist
+Fundamental (es la de Rayleigh) @ W @ y\mid\sigma @ 2 @ \sqrt{2\sigma}
+A priori @ GI @ \sigma @ \alpha @ \beta
+Posterior @ GI @ \sigma\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ F @ \tilde z\mid\underline{y} @ 2 @ 2\alpha_n
+:::
 
 **Solución**
 
@@ -563,6 +631,12 @@ Es la densidad $\boxed{\tilde z\mid\underline{y}\sim F(2,\,2\alpha_n)}\qquad\bla
 >
 > **d.** Sea $\tilde w=\frac{\alpha_n}{\beta_n}\tilde y^2$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(2m,2\alpha_n)$.
 
+:::dist
+A priori @ GI @ \theta @ \alpha @ \beta
+Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ F @ \tilde w\mid\underline{y} @ 2m @ 2\alpha_n
+:::
+
 **Solución**
 
 **Variable:** $y$: amplitud de una señal. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
@@ -597,6 +671,12 @@ $$\boxed{\tilde w\mid\underline{y}\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
 >
 > Sean $y_1,y_2,\dots,y_n$ observaciones independientes tales que $y_i\mid\theta\sim\mathcal P(t_i\theta)$, donde los $t_i$ son valores positivos y conocidos de una variable explicativa $t$ y $\theta$ es el parámetro desconocido de interés. En epidemiología, el parámetro $\theta$ es llamado tasa y $t_i$ es llamado la exposición de la $i$-ésima unidad. Hallar la distribución posterior para $\theta$, considerando que su distribución a priori es $\mathcal G(\alpha,\beta)$.
 
+:::dist
+Fundamental @ P @ y_i\mid\theta @ t_i\theta
+A priori @ G @ \theta @ \alpha @ \beta
+Posterior @ G @ \theta\mid\underline{y} @ \alpha+\sum y_i @ \beta+\sum t_i
+:::
+
 **Solución**
 
 **Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y_i\in\{0,1,2,\dots\}$. **Parámetro:** $\theta>0$, tasa
@@ -618,6 +698,12 @@ $$f(\theta\mid\underline{y})\propto\theta^{\alpha+\sum y_i-1}e^{-(\beta+\sum t_i
 > **Enunciado**
 >
 > Sean $y_1,y_2,\dots,y_n$ observaciones independientes tales que $y_i\mid\theta\sim\mathcal{BI}(N_i,\theta)$, donde los $N_i$ son valores conocidos y $\theta$ es el parámetro desconocido de interés. Hallar la distribución posterior para $\theta$, considerando que su distribución a priori es $\mathcal{BE}(\alpha,\beta)$.
+
+:::dist
+Fundamental @ BI @ y_i\mid\theta @ N_i @ \theta
+A priori @ BE @ \theta @ \alpha @ \beta
+Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+:::
 
 **Solución**
 
@@ -646,6 +732,13 @@ $$\boxed{\theta\mid\underline{y}\sim\text{Beta}\left(\alpha+\sum y_i,\;\;\beta+\
 > **b.** Probar que la distribución predictiva posterior para $\tilde y=\tilde y_i$ es $\mathcal T_{2\alpha_n}\left(\theta,\frac{\beta_n}{\alpha_n}\right)$.
 >
 > **c.** Probar que la distribución predictiva posterior para $\tilde y=\sum_{i=1}^m\tilde y_i$ es $\mathcal T_{2\alpha_n}\left(m\theta,\frac{m\beta_n}{\alpha_n}\right)$.
+
+:::dist
+Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
+A priori @ GI @ \sigma^2 @ \alpha @ \beta
+Posterior @ GI @ \sigma^2\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado a probar @ T @ \tilde y\mid\underline{y} @ 2\alpha_n @ \theta @ \sqrt{\beta_n/\alpha_n}
+:::
 
 **Solución**
 
@@ -702,6 +795,12 @@ $$\boxed{\tilde y\mid\underline{y}\sim t_{2\alpha_n}\left(m\theta,\;\frac{m\beta
 > **c.** Probar que la distribución marginal para $y$ es:
 >
 > $$f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)$$
+
+:::dist
+Fundamental @ U @ y\mid\theta @ 0 @ \theta
+A priori @ PA @ \theta @ \alpha @ \beta
+Posterior @ PA @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+:::
 
 **Solución**
 

@@ -80,6 +80,12 @@ Todos los ejercicios siguen el mismo orden:
 
 ![foto 4](fotos-revisados/05-261203-WA0137.jpg)
 
+:::dist
+Fundamental @ B @ y\mid\theta @ \theta
+A priori @ BE @ \theta @ \alpha @ \beta
+Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+:::
+
 **Variable**
 
 $y$: resultado de un ensayo (1 = éxito, 0 = fracaso).
@@ -127,6 +133,12 @@ $$\boxed{\theta\mid\underline{y}\sim\text{Beta}\left(\alpha_n=\alpha+\sum y_i,\;
 ### 6. Ejemplo 3: Poisson con priori Gamma
 
 ![foto 5](fotos-revisados/08-261203-WA0132.jpg)
+
+:::dist
+Fundamental @ P @ y\mid\lambda @ \lambda
+A priori @ G @ \lambda @ \alpha @ \beta
+Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
+:::
 
 **Variable**
 
@@ -180,6 +192,12 @@ $$f(\tilde y\mid\underline{y})=\begin{cases}\sum_{\theta} f(\tilde y\mid\theta)f
 
 ### 8. Ejemplo 4: predictiva del modelo Bernoulli
 
+:::dist
+Fundamental @ B @ \tilde y\mid\theta @ \theta
+Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Predictiva @ B @ \tilde y\mid\underline{y} @ \frac{\alpha_n}{\alpha_n+\beta_n}
+:::
+
 > [!note] Desarrollo añadido en la revisión: no apareció en las fotos transcritas.
 
 **Variable**
@@ -203,6 +221,12 @@ $$\boxed{\tilde y\mid\underline{y}\sim\text{Bernoulli}\left(\frac{\alpha_n}{\alp
 ### 9. Ejemplo 5: predictiva del modelo Poisson (binomial negativa)
 
 ![foto 8](fotos-revisados/11-261203-WA0134.jpg)
+
+:::dist
+Fundamental @ P @ \tilde y\mid\lambda @ m\lambda
+Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
+Predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_n @ \beta_n/m
+:::
 
 **Variable**
 
@@ -234,6 +258,12 @@ $$\boxed{\tilde y\mid\underline{y}\sim\text{BinNeg}\left(\alpha_n,\;\frac{\beta_
 
 ![foto 9](fotos-revisados/09-261210-WA0017.jpg)
 
+:::dist
+Fundamental @ E @ \tilde y\mid\theta @ \theta
+Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Resultado @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
+:::
+
 **Variable**
 
 $\tilde y$: nueva observación del tiempo hasta que ocurre un evento.
@@ -264,6 +294,11 @@ $$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)},\qquad\ti
 
 ![foto 10](fotos-revisados/17-261203-WA0121.jpg)
 
+:::dist
+Fundamental @ E @ y\mid\theta @ \theta
+Suma de m exponenciales @ G @ \tilde y\mid\theta @ m @ \theta
+:::
+
 **Variable**
 
 $y$: observación con distribución exponencial.
@@ -290,6 +325,10 @@ $$f(\tilde y\mid y)=\sum_{\theta=1}^{3}f(\tilde y\mid\theta)\,f(\theta\mid y)$$
 
 ![foto 11](fotos-revisados/13-261210-WA0013.jpg)
 
+:::dist
+Fundamental @ La @ y\mid\theta @ 0 @ \theta
+:::
+
 **Variable**
 
 $y$: observación con distribución de Laplace centrada en cero.
@@ -311,6 +350,11 @@ $$\boxed{L(\theta\mid\underline{y})\propto\theta^{-n}\exp\left\{-\frac{\sum|y_i|
 ### 13. Ejercicio 12: variable transformada con distribución Pareto
 
 ![foto 12](fotos-revisados/12-261203-WA0091.jpg)
+
+:::dist
+A priori @ GI @ \sigma @ \alpha @ \beta
+Resultado @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
+:::
 
 **Variable**
 
@@ -337,6 +381,12 @@ $$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}$$
 ### 14. Ejercicio 14: Poisson con exposición
 
 ![foto 13](fotos-revisados/16-261203-WA0241.jpg)
+
+:::dist
+Fundamental @ P @ y_i\mid\theta @ t_i\theta
+A priori @ G @ \theta @ \alpha @ \beta
+Posterior @ G @ \theta\mid\underline{y} @ \alpha+\sum y_i @ \beta+\sum t_i
+:::
 
 **Variable**
 
@@ -375,6 +425,12 @@ $$f(\tilde y\mid\underline{y})=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\
 ### 15. Ejercicio 15: Binomial con priori Beta
 
 ![foto 14](fotos-revisados/15-261203-WA0142.jpg)
+
+:::dist
+Fundamental @ BI @ y_i\mid\theta @ N_i @ \theta
+A priori @ BE @ \theta @ \alpha @ \beta
+Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+:::
 
 **Variable**
 

@@ -1,5 +1,6 @@
 """Une teoría, apuntes revisados y práctica resuelta en super.md, por capítulo."""
 import glob, os, re
+from distribuciones import expandir
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def secciones(ruta):
@@ -21,5 +22,5 @@ for practica in sorted(glob.glob('material/*/practica-resuelta.md')):
         n += 1
         return f'### {n}. '
     texto = re.sub(r'(?m)^### \d+\. ', numerar, texto)
-    open(f'{d}/super.md', 'w').write(f'# {titulo}: material completo\n\n{texto}\n')
+    open(f'{d}/super.md', 'w').write(f'# {titulo}: material completo\n\n{expandir(texto)}\n')
     print(d, n, 'apartados')

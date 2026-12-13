@@ -1,0 +1,58 @@
+r"""Recordatorios de distribuciones (tabla de Gelman, con la notación del profesor).
+
+En los .md se escribe un bloque así, y aquí se convierte en el recuadro:
+
+    :::dist
+    Fundamental @ P @ y\mid\lambda @ \lambda
+    A priori @ G @ \lambda @ \alpha @ \beta
+    :::
+"""
+import re
+
+# clave: (nombre, notación, densidad, dominio, momentos, en_gelman)
+# «v» es la variable; «a», «b», «c» los parámetros y «(a)» el parámetro como base de potencia
+D = {
+ 'B':  ('Bernoulli (es la Binomial con n = 1)', r'\mathcal B(«a»)', r'«(a)»^{«v»}\,(1-«a»)^{1-«v»}', r'«v»\in\{0,1\}', r'E=«a»,\;\;Var=«a»(1-«a»)', True),
+ 'BI': ('Binomial', r'\mathcal{BI}(«a»,\,«b»)', r'\binom{«a»}{«v»}«(b)»^{«v»}(1-«b»)^{«a»-«v»}', r'«v»=0,1,\dots,«a»', r'E=«a»\,«b»,\;\;Var=«a»\,«b»(1-«b»)', True),
+ 'P':  ('Poisson', r'\mathcal P(«a»)', r'\frac{«(a)»^{«v»}\,e^{-«a»}}{«v»!}', r'«v»=0,1,2,\dots', r'E=«a»,\;\;Var=«a»', True),
+ 'E':  ('Exponencial', r'\mathcal E(«a»)', r'«a»\,e^{-«a»\,«v»}', r'«v»>0', r'E=\frac{1}{«a»},\;\;Var=\frac{1}{«(a)»^2},\;\;Moda=0', True),
+ 'G':  ('Gamma', r'\mathcal G(«a»,\,«b»)', r'\frac{«(b)»^{«a»}}{\Gamma(«a»)}\,«v»^{«a»-1}e^{-«b»\,«v»}', r'«v»>0', r'E=\frac{«a»}{«b»},\;\;Var=\frac{«a»}{«(b)»^2},\;\;Moda=\frac{«a»-1}{«b»}', True),
+ 'GI': ('Gamma inversa', r'\mathcal{GI}(«a»,\,«b»)', r'\frac{«(b)»^{«a»}}{\Gamma(«a»)}\,«v»^{-(«a»+1)}e^{-«b»/«v»}', r'«v»>0', r'E=\frac{«b»}{«a»-1},\;\;Var=\frac{«(b)»^2}{(«a»-1)^2(«a»-2)},\;\;Moda=\frac{«b»}{«a»+1}', True),
+ 'BE': ('Beta', r'\mathcal{BE}(«a»,\,«b»)', r'\frac{\Gamma(«a»+«b»)}{\Gamma(«a»)\Gamma(«b»)}\,«v»^{«a»-1}(1-«v»)^{«b»-1}', r'0\le«v»\le1', r'E=\frac{«a»}{«a»+«b»},\;\;Var=\frac{«a»\,«b»}{(«a»+«b»)^2(«a»+«b»+1)},\;\;Moda=\frac{«a»-1}{«a»+«b»-2}', True),
+ 'N':  ('Normal (el segundo parámetro es la varianza)', r'\mathcal N(«a»,\,«b»)', r'\frac{1}{\sqrt{2\pi\,«b»}}\exp\left\{-\frac{(«v»-«a»)^2}{2\,«b»}\right\}', r'«v»\in\mathbb R', r'E=Moda=«a»,\;\;Var=«b»', True),
+ 'T':  ('t de Student (el último parámetro es la escala al cuadrado)', r'\mathcal T_{«a»}(«b»,\,«c»^2)', r'\frac{\Gamma\left(\frac{«a»+1}{2}\right)}{\Gamma\left(\frac{«a»}{2}\right)\sqrt{«a»\pi}\;«c»}\left(1+\frac{1}{«a»}\left(\frac{«v»-«b»}{«c»}\right)^2\right)^{-(«a»+1)/2}', r'«v»\in\mathbb R', r'E=Moda=«b»,\;\;Var=\frac{«a»}{«a»-2}«(c)»^2', True),
+ 'U':  ('Uniforme', r'\mathcal U(«a»,\,«b»)', r'\frac{1}{«b»-«a»}', r'«a»\le«v»\le«b»', r'E=\frac{«a»+«b»}{2},\;\;Var=\frac{(«b»-«a»)^2}{12}', True),
+ 'BN': ('Binomial negativa', r'\mathcal{BN}(«a»,\,«b»)', r'\binom{«v»+«a»-1}{«a»-1}\left(\frac{«b»}{«b»+1}\right)^{«a»}\left(\frac{1}{«b»+1}\right)^{«v»}', r'«v»=0,1,2,\dots', r'E=\frac{«a»}{«b»},\;\;Var=\frac{«a»}{«(b)»^2}(«b»+1)', True),
+ 'BB': ('Beta-binomial', r'\mathcal{BB}(«a»,\,«b»,\,«c»)', r'\frac{\Gamma(«a»+1)}{\Gamma(«v»+1)\Gamma(«a»-«v»+1)}\cdot\frac{\Gamma(«b»+«v»)\Gamma(«a»+«c»-«v»)}{\Gamma(«b»+«c»+«a»)}\cdot\frac{\Gamma(«b»+«c»)}{\Gamma(«b»)\Gamma(«c»)}', r'«v»=0,1,\dots,«a»', r'E=«a»\frac{«b»}{«b»+«c»}', True),
+ 'La': ('Laplace (doble exponencial)', r'\text{Laplace}(«a»,\,«b»)', r'\frac{1}{2\,«b»}\exp\left\{-\frac{|«v»-«a»|}{«b»}\right\}', r'«v»\in\mathbb R', r'E=Moda=«a»,\;\;Var=2\,«(b)»^2', True),
+ 'Lo': ('Logística', r'\text{Logística}(«a»,\,«b»)', r'\frac{\exp\left\{-\frac{«v»-«a»}{«b»}\right\}}{«b»\left(1+\exp\left\{-\frac{«v»-«a»}{«b»}\right\}\right)^2}', r'«v»\in\mathbb R', r'E=Moda=«a»,\;\;Var=\tfrac13«(b)»^2\pi^2', True),
+ 'W':  ('Weibull (forma, escala)', r'\text{Weibull}(«a»,\,«b»)', r'\frac{«a»}{«(b)»^{«a»}}\,«v»^{«a»-1}\exp\left\{-\left(\frac{«v»}{«b»}\right)^{«a»}\right\}', r'«v»>0', r'E=«b»\,\Gamma\left(1+\frac{1}{«a»}\right)', True),
+ 'PA': ('Pareto', r'\text{Pareto}(«a»,\,«b»)', r'\frac{«a»\,«(b)»^{«a»}}{«v»^{«a»+1}}', r'«v»>«b»', r'E=\frac{«a»\,«b»}{«a»-1}\;(«a»>1),\;\;Moda=«b»', False),
+ 'F':  ('Fisher', r'F(«a»,\,«b»)', r'\frac{\Gamma\left(\frac{«a»+«b»}{2}\right)}{\Gamma\left(\frac{«a»}{2}\right)\Gamma\left(\frac{«b»}{2}\right)}\left(\frac{«a»}{«b»}\right)^{«a»/2}«v»^{«a»/2-1}\left(1+\frac{«a»}{«b»}«v»\right)^{-(«a»+«b»)/2}', r'«v»>0', r'E=\frac{«b»}{«b»-2}\;(«b»>2)', False),
+}
+
+def _poner(plantilla, v, ps):
+    for letra, x in zip('abc', ps):
+        base = rf'\left({x}\right)' if re.search(r'[+\-/ ]', x) else x
+        plantilla = plantilla.replace(f'«({letra})»', base).replace(f'«{letra}»', x)
+    if '^' in v:  # p. ej. sigma al cuadrado: al elevarla va entre paréntesis
+        plantilla = plantilla.replace('«v»^', rf'\left({v}\right)^')
+    plantilla = plantilla.replace('«v»', v)
+    # el cuadrado de una raíz se escribe sin raíz
+    plantilla = re.sub(r'\\left\(\\sqrt\{([^{}]+)\}\\right\)\^2|\\sqrt\{([^{}]+)\}\^2', lambda m: m[1] or m[2], plantilla)
+    return plantilla
+
+def _bloque(cuerpo):
+    out = ['**📌 Recordatorio: distribuciones que se usan**']
+    for linea in cuerpo.strip().split('\n'):
+        rol, clave, izq, *ps = [c.strip() for c in linea.split(' @ ')]
+        nombre, nota, dens, dom, mom, gelman = D[clave]
+        v = izq.split(r'\mid')[0].strip()
+        fuera = '' if gelman else ' · *no está en la lista de Gelman*'
+        out.append(f'**{rol}:** ${izq}\\sim {_poner(nota, v, ps)}$ · {nombre}{fuera}')
+        out.append(f'$$f({izq})={_poner(dens, v, ps)},\\qquad {_poner(dom, v, ps)}$$')
+        out.append(f'${_poner(mom, v, ps)}$')
+    return '\n'.join(('> ' + p).rstrip() for p in '\n\n'.join(out).split('\n'))
+
+def expandir(texto):
+    return re.sub(r'(?ms)^:::dist\n(.*?)\n:::$', lambda m: _bloque(m[1]), texto)
