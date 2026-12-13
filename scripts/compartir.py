@@ -17,8 +17,14 @@ def lib(nombre):
         urllib.request.urlretrieve(LIBS[nombre], ruta)
     return open(ruta).read().replace('</script', '<\\/script')
 
+# fotos donde salen compañeros: en la copia para enviar solo va la parte de arriba
+RECORTAR = {'09-261210-WA0017.jpg': 0.5}
+
 def foto(ruta):
     im = ImageOps.exif_transpose(Image.open(ruta)).convert('RGB')
+    alto = RECORTAR.get(os.path.basename(ruta))
+    if alto:
+        im = im.crop((0, 0, im.width, int(im.height * alto)))
     im.thumbnail((1400, 1400))
     b = io.BytesIO()
     im.save(b, 'JPEG', quality=70)
