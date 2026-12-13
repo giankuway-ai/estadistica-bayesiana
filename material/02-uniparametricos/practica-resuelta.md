@@ -83,12 +83,16 @@ $$\boxed{\ap{f(\theta)\propto \theta^{0}(1-\theta)^{2}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\theta\mid\y)}$: lo que se sabe de $\theta$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}\;\ve{\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}$$
++ Se juntan las bases iguales: es el núcleo de una Beta
+$$\po{=\theta^{(\alpha+\sum y_i)-1}(1-\theta)^{(\beta+n-\sum y_i)-1}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal{BE}(\alpha+\textstyle\sum y_i,\;\beta+n-\sum y_i)}$$
 + Identificamos las partes: $\ap{\alpha=1,\ \beta=3}$, $\ve{n=20,\ \sum y_i=13}$
 + Reemplazamos
 $$\alpha_n=\ap{1}+\ve{13}=14,\qquad\beta_n=\ap{3}+\ve{20-13}=10$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\theta\mid\y)=\frac{\Gamma(24)}{\Gamma(14)\Gamma(10)}\theta^{13}(1-\theta)^{9}}$$
 :::
 
@@ -117,9 +121,15 @@ $$\boxed{\po{\Pr(0.6<\theta<0.9\mid\y)=\int_{0.6}^{0.9}f(\theta\mid\y)\,d\theta}
 $$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + La fundamental de lo nuevo es la suma de 10 Bernoulli
 $$\fu{\tilde y=\sum_{i=1}^{10}\tilde y_i\mid\theta\sim\mathcal{BI}(10,\theta)}$$
-+ Con posterior Beta, esa integral es una Beta-binomial
-$$\pr{\tilde y\mid\y\sim\mathcal{BB}(10,\,14,\,10)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{\binom{10}{\tilde y}\theta^{\tilde y}(1-\theta)^{10-\tilde y}}\;\po{\frac{\theta^{14-1}(1-\theta)^{10-1}}{B(14,10)}}\,d\theta$$
++ Salen las constantes y se juntan las bases iguales
+$$=\binom{10}{\tilde y}\frac{1}{B(14,10)}\int_0^1\theta^{14+\tilde y-1}(1-\theta)^{10+10-\tilde y-1}\,d\theta$$
++ La integral es el núcleo de una Beta
+$$=B(14+\tilde y,\;10+10-\tilde y)$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BB}(10,\,14,\,10)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{10}{\tilde y}\frac{B(14+\tilde y,\;10+10-\tilde y)}{B(14,\,10)}},\quad\tilde y=0,\dots,10$$
 :::
 
@@ -218,12 +228,16 @@ $$\boxed{\ap{f(\theta)\propto \theta^{1}(1-\theta)^{47}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\theta\mid\y)}$: lo que se sabe de $\theta$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}\;\ve{\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}$$
++ Se juntan las bases iguales: es el núcleo de una Beta
+$$\po{=\theta^{(\alpha+\sum y_i)-1}(1-\theta)^{(\beta+n-\sum y_i)-1}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal{BE}(\alpha+\textstyle\sum y_i,\;\beta+n-\sum y_i)}$$
 + Identificamos las partes: $\ap{\alpha=2,\ \beta=48}$, $\ve{n=16,\ \sum y_i=4}$
 + Reemplazamos
 $$\alpha_n=\ap{2}+\ve{4}=6,\qquad\beta_n=\ap{48}+\ve{16-4}=60$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\theta\mid\y)=\frac{\Gamma(66)}{\Gamma(6)\Gamma(60)}\theta^{5}(1-\theta)^{59}}$$
 :::
 
@@ -251,9 +265,15 @@ $$\boxed{\po{\Pr(\theta>0.05\mid\y)=\int_{0.05}^{1}f(\theta\mid\y)\,d\theta}=0.8
 $$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + La fundamental de lo nuevo es la suma de 6 Bernoulli
 $$\fu{\tilde y=\sum_{i=1}^{6}\tilde y_i\mid\theta\sim\mathcal{BI}(6,\theta)}$$
-+ Con posterior Beta, esa integral es una Beta-binomial
-$$\pr{\tilde y\mid\y\sim\mathcal{BB}(6,\,6,\,60)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{\binom{6}{\tilde y}\theta^{\tilde y}(1-\theta)^{6-\tilde y}}\;\po{\frac{\theta^{6-1}(1-\theta)^{60-1}}{B(6,60)}}\,d\theta$$
++ Salen las constantes y se juntan las bases iguales
+$$=\binom{6}{\tilde y}\frac{1}{B(6,60)}\int_0^1\theta^{6+\tilde y-1}(1-\theta)^{60+6-\tilde y-1}\,d\theta$$
++ La integral es el núcleo de una Beta
+$$=B(6+\tilde y,\;60+6-\tilde y)$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BB}(6,\,6,\,60)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{6}{\tilde y}\frac{B(6+\tilde y,\;60+6-\tilde y)}{B(6,\,60)}},\quad\tilde y=0,\dots,6$$
 :::
 
@@ -352,12 +372,16 @@ $$\boxed{\ap{f(\theta)\propto \theta^{1}(1-\theta)^{22}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\theta\mid\y)}$: lo que se sabe de $\theta$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}\;\ve{\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}$$
++ Se juntan las bases iguales: es el núcleo de una Beta
+$$\po{=\theta^{(\alpha+\sum y_i)-1}(1-\theta)^{(\beta+n-\sum y_i)-1}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal{BE}(\alpha+\textstyle\sum y_i,\;\beta+n-\sum y_i)}$$
 + Identificamos las partes: $\ap{\alpha=2,\ \beta=23}$, $\ve{n=980,\ \sum y_i=437}$
 + Reemplazamos
 $$\alpha_n=\ap{2}+\ve{437}=439,\qquad\beta_n=\ap{23}+\ve{980-437}=566$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\theta\mid\y)=\frac{\Gamma(1005)}{\Gamma(439)\Gamma(566)}\theta^{438}(1-\theta)^{565}}$$
 :::
 
@@ -385,9 +409,15 @@ $$\boxed{\po{\Pr(\theta>0.45\mid\y)=\int_{0.45}^{1}f(\theta\mid\y)\,d\theta}=0.1
 $$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + La fundamental de lo nuevo es la suma de 8 Bernoulli
 $$\fu{\tilde y=\sum_{i=1}^{8}\tilde y_i\mid\theta\sim\mathcal{BI}(8,\theta)}$$
-+ Con posterior Beta, esa integral es una Beta-binomial
-$$\pr{\tilde y\mid\y\sim\mathcal{BB}(8,\,439,\,566)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{\binom{8}{\tilde y}\theta^{\tilde y}(1-\theta)^{8-\tilde y}}\;\po{\frac{\theta^{439-1}(1-\theta)^{566-1}}{B(439,566)}}\,d\theta$$
++ Salen las constantes y se juntan las bases iguales
+$$=\binom{8}{\tilde y}\frac{1}{B(439,566)}\int_0^1\theta^{439+\tilde y-1}(1-\theta)^{566+8-\tilde y-1}\,d\theta$$
++ La integral es el núcleo de una Beta
+$$=B(439+\tilde y,\;566+8-\tilde y)$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BB}(8,\,439,\,566)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{8}{\tilde y}\frac{B(439+\tilde y,\;566+8-\tilde y)}{B(439,\,566)}},\quad\tilde y=0,\dots,8$$
 :::
 
@@ -484,12 +514,18 @@ $$\boxed{\ap{f(\theta)\propto \exp\left\{-\frac{(\theta-(1000))^2}{2\cdot 100}\r
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\theta\mid\y)}$: lo que se sabe de $\theta$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud
+$$\po{f(\theta\mid\y)}\propto\ap{\exp\left\{-\tfrac{(\theta-\mu_0)^2}{2\tau_0^2}\right\}}\;\ve{\exp\left\{-\tfrac{\sum(y_i-\theta)^2}{2\sigma^2}\right\}}$$
++ Se desarrollan los cuadrados y se tacha lo que no tiene $\theta$
+$$\po{\propto\exp\left\{-\tfrac12\left[\theta^2\left(\tfrac{1}{\tau_0^2}+\tfrac{n}{\sigma^2}\right)-2\theta\left(\tfrac{\mu_0}{\tau_0^2}+\tfrac{n\bar y}{\sigma^2}\right)\right]\right\}}$$
++ Se completa el cuadrado: es el núcleo de una normal
+$$\po{\propto\exp\left\{-\frac{(\theta-\mu_n)^2}{2\tau_n^2}\right\}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2),\quad \tau_n^2=\left(\frac1{\tau_0^2}+\frac{n}{\sigma^2}\right)^{-1},\;\;\mu_n=\tau_n^2\left(\frac{\mu_0}{\tau_0^2}+\frac{n\bar y}{\sigma^2}\right)}$$
 + Identificamos las partes: $\ap{\mu_0=1000,\ \tau_0^2=100}$, $\ve{n=10,\ \bar y=1006.8}$, $\fu{\sigma^2=100}$
 + Reemplazamos
 $$\tau_n^2=\left(\frac{1}{\ap{100}}+\frac{\ve{10}}{\fu{100}}\right)^{-1}=9.09090909,\qquad\mu_n=1006.1818182$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\theta\mid\y)=\frac{1}{\sqrt{2\pi\cdot9.09090909}}\exp\left\{-\frac{(\theta-(1006.1818182))^2}{2\cdot9.09090909}\right\}}$$
 :::
 
@@ -517,9 +553,15 @@ $$\boxed{\po{\Pr(\theta<1008\mid\y)}=0.7267532}$$
 $$\pr{f(\tilde y\mid\y)}=\int_{-\infty}^{\infty}\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + Fundamental de lo nuevo
 $$\fu{\bar{\tilde y}\mid\theta\sim\mathcal N(\theta,\sigma^2/5)}$$
-+ La integral de normal por normal es otra normal
-$$\pr{\tilde y\mid\y\sim\mathcal N(\mu_n,\;\tau_n^2+\sigma^2/m)}$$
++ Reemplazamos las dos normales en la integral (sin constantes)
+$$\pr{f(\tilde y\mid\y)}\propto\int_{-\infty}^{\infty}\fu{e^{-(\tilde y-\theta)^2/(2\sigma^2/m)}}\;\po{e^{-(\theta-\mu_n)^2/(2\tau_n^2)}}\,d\theta$$
++ Se completa el cuadrado en $\theta$ y se separa lo que no lo tiene
+$$\frac{(\tilde y-\theta)^2}{\sigma^2/m}+\frac{(\theta-\mu_n)^2}{\tau_n^2}=\left(\tfrac1{\sigma^2/m}+\tfrac1{\tau_n^2}\right)(\theta-\hat\theta)^2+\frac{(\tilde y-\mu_n)^2}{\sigma^2/m+\tau_n^2}$$
++ La integral en $\theta$ es una constante (núcleo normal) y se tacha. Queda el núcleo de una normal
+$$\pr{f(\tilde y\mid\y)\propto\exp\left\{-\frac{(\tilde y-\mu_n)^2}{2(\sigma^2/m+\tau_n^2)}\right\}}$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal N(\mu_n,\;\tau_n^2+\sigma^2/m)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\frac{1}{\sqrt{2\pi\cdot29.0909091}}\exp\left\{-\frac{(\tilde y-(1006.1818182))^2}{2\cdot29.0909091}\right\}}$$
 :::
 
@@ -618,12 +660,18 @@ $$\boxed{\ap{f(\theta)\propto \exp\left\{-\frac{(\theta-(0))^2}{2\cdot 9.0000\ti
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\theta\mid\y)}$: lo que se sabe de $\theta$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud
+$$\po{f(\theta\mid\y)}\propto\ap{\exp\left\{-\tfrac{(\theta-\mu_0)^2}{2\tau_0^2}\right\}}\;\ve{\exp\left\{-\tfrac{\sum(y_i-\theta)^2}{2\sigma^2}\right\}}$$
++ Se desarrollan los cuadrados y se tacha lo que no tiene $\theta$
+$$\po{\propto\exp\left\{-\tfrac12\left[\theta^2\left(\tfrac{1}{\tau_0^2}+\tfrac{n}{\sigma^2}\right)-2\theta\left(\tfrac{\mu_0}{\tau_0^2}+\tfrac{n\bar y}{\sigma^2}\right)\right]\right\}}$$
++ Se completa el cuadrado: es el núcleo de una normal
+$$\po{\propto\exp\left\{-\frac{(\theta-\mu_n)^2}{2\tau_n^2}\right\}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2),\quad \tau_n^2=\left(\frac1{\tau_0^2}+\frac{n}{\sigma^2}\right)^{-1},\;\;\mu_n=\tau_n^2\left(\frac{\mu_0}{\tau_0^2}+\frac{n\bar y}{\sigma^2}\right)}$$
 + Identificamos las partes: $\ap{\mu_0=0,\ \tau_0^2=9.0000\times10^{-4}}$, $\ve{n=12,\ \bar y=-0.006167}$, $\fu{\sigma^2=6.2500\times10^{-4}}$
 + Reemplazamos
 $$\tau_n^2=\left(\frac{1}{\ap{9.0000\times10^{-4}}}+\frac{\ve{12}}{\fu{6.2500\times10^{-4}}}\right)^{-1}=4.9234\times10^{-5},\qquad\mu_n=-0.0058293$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\theta\mid\y)=\frac{1}{\sqrt{2\pi\cdot4.9234\times10^{-5}}}\exp\left\{-\frac{(\theta-(-0.0058293))^2}{2\cdot4.9234\times10^{-5}}\right\}}$$
 :::
 
@@ -654,9 +702,15 @@ $$\boxed{\po{\Pr(\theta<-0.01\mid\y)+\Pr(\theta>0.01\mid\y)}=0.2881616}$$
 $$\pr{f(\tilde y\mid\y)}=\int_{-\infty}^{\infty}\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + Fundamental de lo nuevo
 $$\fu{\tilde y\mid\theta\sim\mathcal N(\theta,\sigma^2)}$$
-+ La integral de normal por normal es otra normal
-$$\pr{\tilde y\mid\y\sim\mathcal N(\mu_n,\;\tau_n^2+\sigma^2)}$$
++ Reemplazamos las dos normales en la integral (sin constantes)
+$$\pr{f(\tilde y\mid\y)}\propto\int_{-\infty}^{\infty}\fu{e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\;\po{e^{-(\theta-\mu_n)^2/(2\tau_n^2)}}\,d\theta$$
++ Se completa el cuadrado en $\theta$ y se separa lo que no lo tiene
+$$\frac{(\tilde y-\theta)^2}{\sigma^2}+\frac{(\theta-\mu_n)^2}{\tau_n^2}=\left(\tfrac1{\sigma^2}+\tfrac1{\tau_n^2}\right)(\theta-\hat\theta)^2+\frac{(\tilde y-\mu_n)^2}{\sigma^2+\tau_n^2}$$
++ La integral en $\theta$ es una constante (núcleo normal) y se tacha. Queda el núcleo de una normal
+$$\pr{f(\tilde y\mid\y)\propto\exp\left\{-\frac{(\tilde y-\mu_n)^2}{2(\sigma^2+\tau_n^2)}\right\}}$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal N(\mu_n,\;\tau_n^2+\sigma^2)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\frac{1}{\sqrt{2\pi\cdot6.7423\times10^{-4}}}\exp\left\{-\frac{(\tilde y-(-0.0058293))^2}{2\cdot6.7423\times10^{-4}}\right\}}$$
 :::
 
@@ -752,12 +806,16 @@ $$\boxed{\ap{f(\sigma^2)\propto (\sigma^2)^{-(2/2+1)}\exp\left\{-\frac{2\cdot4}{
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\sigma^2\mid\y)}$: lo que se sabe de $\sigma^2$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud
+$$\po{f(\sigma^2\mid\y)}\propto\ap{(\sigma^2)^{-(\nu_0/2+1)}e^{-\nu_0\sigma_0^2/(2\sigma^2)}}\;\ve{(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}$$
++ Se juntan las bases iguales: es el núcleo de una chi-cuadrado inversa
+$$\po{=(\sigma^2)^{-\left(\frac{\nu_0+n}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{2\sigma^2}\right\}}$$
++ Queda
 $$\po{\sigma^2\mid\y\sim\chi^2\text{-inv}\left(\nu_n=\nu_0+n,\;\sigma_n^2=\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{\nu_n}\right)}$$
 + Identificamos las partes: $\ap{\nu_0=2,\ \sigma_0^2=4}$, $\ve{n=12,\ \sum(y_i-\theta)^2=4.257147}$
 + Reemplazamos
 $$\nu_n=\ap{2}+\ve{12}=14,\qquad\sigma_n^2=\frac{\ap{2\cdot4}+\ve{4.257147}}{14}=0.8755105$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\sigma^2\mid\y)=\frac{(14/2)^{14/2}}{\Gamma(14/2)}(0.8755105)^{14/2}(\sigma^2)^{-(14/2+1)}e^{-\frac{14\cdot0.8755105}{2\sigma^2}}}$$
 :::
 
@@ -887,12 +945,16 @@ $$\boxed{\ap{f(\sigma^2)\propto (\sigma^2)^{-(2/2+1)}\exp\left\{-\frac{2\cdot0.0
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\sigma^2\mid\y)}$: lo que se sabe de $\sigma^2$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud
+$$\po{f(\sigma^2\mid\y)}\propto\ap{(\sigma^2)^{-(\nu_0/2+1)}e^{-\nu_0\sigma_0^2/(2\sigma^2)}}\;\ve{(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}$$
++ Se juntan las bases iguales: es el núcleo de una chi-cuadrado inversa
+$$\po{=(\sigma^2)^{-\left(\frac{\nu_0+n}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{2\sigma^2}\right\}}$$
++ Queda
 $$\po{\sigma^2\mid\y\sim\chi^2\text{-inv}\left(\nu_n=\nu_0+n,\;\sigma_n^2=\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{\nu_n}\right)}$$
 + Identificamos las partes: $\ap{\nu_0=2,\ \sigma_0^2=0.065}$, $\ve{n=12,\ \sum(y_i-\theta)^2=0.002494}$
 + Reemplazamos
 $$\nu_n=\ap{2}+\ve{12}=14,\qquad\sigma_n^2=\frac{\ap{2\cdot0.065}+\ve{0.002494}}{14}=0.0094639$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\sigma^2\mid\y)=\frac{(14/2)^{14/2}}{\Gamma(14/2)}(0.0094639)^{14/2}(\sigma^2)^{-(14/2+1)}e^{-\frac{14\cdot0.0094639}{2\sigma^2}}}$$
 :::
 
@@ -1025,12 +1087,16 @@ $$\boxed{\ap{f(\theta)\propto \theta^{11}e^{-5\theta}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\theta\mid\y)}$: lo que se sabe de $\theta$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}e^{-\beta \theta}}\;\ve{\theta^{\sum y_i}e^{-n\theta}}$$
++ Se juntan las bases iguales: es el núcleo de una Gamma
+$$\po{=\theta^{(\alpha+\sum y_i)-1}e^{-(\beta+n)\theta}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal G(\alpha+\textstyle\sum y_i,\;\beta+n)}$$
 + Identificamos las partes: $\ap{\alpha=12,\ \beta=5}$, $\ve{n=8,\ \sum y_i=13}$
 + Reemplazamos
 $$\alpha_n=\ap{12}+\ve{13}=25,\qquad\beta_n=\ap{5}+\ve{8}=13$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\theta\mid\y)=\frac{13^{25}}{\Gamma(25)}\theta^{24}e^{-13\theta}}$$
 :::
 
@@ -1058,9 +1124,17 @@ $$\boxed{\po{\Pr(\theta>2\mid\y)}=0.3959266}$$
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + Fundamental de lo nuevo
 $$\fu{\tilde y\mid\theta\sim\mathcal P(\theta)}$$
-+ Con posterior Gamma, la integral es una binomial negativa
-$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,13)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{\theta^{\tilde y}e^{-\theta}}{\tilde y!}}\;\po{\frac{13^{25}}{\Gamma(25)}\theta^{25-1}e^{-13\theta}}\,d\theta$$
++ Salen las constantes y se juntan las bases iguales
+$$=\frac{13^{25}}{\Gamma(25)\,\tilde y!}\int_0^\infty \theta^{25+\tilde y-1}e^{-(13+1)\theta}\,d\theta$$
++ Núcleo de una Gamma: la integral vale
+$$\frac{\Gamma(25+\tilde y)}{(13+1)^{25+\tilde y}}$$
++ Como $\Gamma(a+\tilde y)/(\Gamma(a)\,\tilde y!)=\binom{\tilde y+a-1}{a-1}$ con $a$ entero, se ordena en dos potencias
+$$\pr{f(\tilde y\mid\y)}=\binom{\tilde y+25-1}{25-1}\left(\frac{13}{13+1}\right)^{25}\left(\frac{1}{13+1}\right)^{\tilde y}$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,13)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{13}{13+1}\right)^{25}\left(\frac{1}{13+1}\right)^{\tilde y}}$$
 :::
 
@@ -1083,9 +1157,17 @@ $$\boxed{\pr{\Pr(\tilde y<2\mid\y)=\Pr(\tilde y\le1\mid\y)}=0.4368371}$$
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + Fundamental de lo nuevo
 $$\fu{\tilde y=\sum_{i=1}^{10}\tilde y_i\mid\theta\sim\mathcal P(10\theta)}$$
-+ Con posterior Gamma, la integral es una binomial negativa
-$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,13/10)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{(10\theta)^{\tilde y}e^{-10\theta}}{\tilde y!}}\;\po{\frac{13^{25}}{\Gamma(25)}\theta^{25-1}e^{-13\theta}}\,d\theta$$
++ Salen las constantes y se juntan las bases iguales
+$$=\frac{13^{25}\;10^{\tilde y}}{\Gamma(25)\,\tilde y!}\int_0^\infty \theta^{25+\tilde y-1}e^{-(13+10)\theta}\,d\theta$$
++ Núcleo de una Gamma: la integral vale
+$$\frac{\Gamma(25+\tilde y)}{(13+10)^{25+\tilde y}}$$
++ Como $\Gamma(a+\tilde y)/(\Gamma(a)\,\tilde y!)=\binom{\tilde y+a-1}{a-1}$ con $a$ entero, se ordena en dos potencias
+$$\pr{f(\tilde y\mid\y)}=\binom{\tilde y+25-1}{25-1}\left(\frac{13}{13+10}\right)^{25}\left(\frac{10}{13+10}\right)^{\tilde y}$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,13/10)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{13/10}{13/10+1}\right)^{25}\left(\frac{1}{13/10+1}\right)^{\tilde y}}$$
 :::
 
@@ -1182,12 +1264,16 @@ $$\boxed{\ap{f(\lambda)\propto \lambda^{11}e^{-4\lambda}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\lambda\mid\y)}$: lo que se sabe de $\lambda$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\lambda\mid\y)}\propto\ap{\lambda^{\alpha-1}e^{-\beta \lambda}}\;\ve{\lambda^{\sum y_i}e^{-n\lambda}}$$
++ Se juntan las bases iguales: es el núcleo de una Gamma
+$$\po{=\lambda^{(\alpha+\sum y_i)-1}e^{-(\beta+n)\lambda}}$$
++ Queda
 $$\po{\lambda\mid\y\sim\mathcal G(\alpha+\textstyle\sum y_i,\;\beta+n)}$$
 + Identificamos las partes: $\ap{\alpha=12,\ \beta=4}$, $\ve{n=8,\ \sum y_i=167}$
 + Reemplazamos
 $$\alpha_n=\ap{12}+\ve{167}=179,\qquad\beta_n=\ap{4}+\ve{8}=12$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\lambda\mid\y)=\frac{12^{179}}{\Gamma(179)}\lambda^{178}e^{-12\lambda}}$$
 :::
 
@@ -1215,9 +1301,17 @@ $$\boxed{\po{\Pr(\lambda>14\mid\y)}=0.7923503}$$
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\lambda)}\,\po{f(\lambda\mid\y)}\,d\lambda$$
 + Fundamental de lo nuevo
 $$\fu{\tilde y\mid\lambda\sim\mathcal P(\lambda)}$$
-+ Con posterior Gamma, la integral es una binomial negativa
-$$\pr{\tilde y\mid\y\sim\mathcal{BN}(179,\,12)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{\lambda^{\tilde y}e^{-\lambda}}{\tilde y!}}\;\po{\frac{12^{179}}{\Gamma(179)}\lambda^{179-1}e^{-12\lambda}}\,d\lambda$$
++ Salen las constantes y se juntan las bases iguales
+$$=\frac{12^{179}}{\Gamma(179)\,\tilde y!}\int_0^\infty \lambda^{179+\tilde y-1}e^{-(12+1)\lambda}\,d\lambda$$
++ Núcleo de una Gamma: la integral vale
+$$\frac{\Gamma(179+\tilde y)}{(12+1)^{179+\tilde y}}$$
++ Como $\Gamma(a+\tilde y)/(\Gamma(a)\,\tilde y!)=\binom{\tilde y+a-1}{a-1}$ con $a$ entero, se ordena en dos potencias
+$$\pr{f(\tilde y\mid\y)}=\binom{\tilde y+179-1}{179-1}\left(\frac{12}{12+1}\right)^{179}\left(\frac{1}{12+1}\right)^{\tilde y}$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BN}(179,\,12)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+179-1}{179-1}\left(\frac{12}{12+1}\right)^{179}\left(\frac{1}{12+1}\right)^{\tilde y}}$$
 :::
 
@@ -1315,12 +1409,16 @@ $$\boxed{\ap{f(\theta)\propto \theta^{9}e^{-4\theta}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\theta\mid\y)}$: lo que se sabe de $\theta$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}e^{-\beta \theta}}\;\ve{\theta^{\sum y_i}e^{-n\theta}}$$
++ Se juntan las bases iguales: es el núcleo de una Gamma
+$$\po{=\theta^{(\alpha+\sum y_i)-1}e^{-(\beta+n)\theta}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal G(\alpha+\textstyle\sum y_i,\;\beta+n)}$$
 + Identificamos las partes: $\ap{\alpha=10,\ \beta=4}$, $\ve{n=10,\ \sum y_i=15}$
 + Reemplazamos
 $$\alpha_n=\ap{10}+\ve{15}=25,\qquad\beta_n=\ap{4}+\ve{10}=14$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\theta\mid\y)=\frac{14^{25}}{\Gamma(25)}\theta^{24}e^{-14\theta}}$$
 :::
 
@@ -1330,9 +1428,17 @@ $$\po{f(\theta\mid\y)=\frac{14^{25}}{\Gamma(25)}\theta^{24}e^{-14\theta}}$$
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + Fundamental de lo nuevo
 $$\fu{\tilde y\mid\theta\sim\mathcal P(\theta)}$$
-+ Con posterior Gamma, la integral es una binomial negativa
-$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,14)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{\theta^{\tilde y}e^{-\theta}}{\tilde y!}}\;\po{\frac{14^{25}}{\Gamma(25)}\theta^{25-1}e^{-14\theta}}\,d\theta$$
++ Salen las constantes y se juntan las bases iguales
+$$=\frac{14^{25}}{\Gamma(25)\,\tilde y!}\int_0^\infty \theta^{25+\tilde y-1}e^{-(14+1)\theta}\,d\theta$$
++ Núcleo de una Gamma: la integral vale
+$$\frac{\Gamma(25+\tilde y)}{(14+1)^{25+\tilde y}}$$
++ Como $\Gamma(a+\tilde y)/(\Gamma(a)\,\tilde y!)=\binom{\tilde y+a-1}{a-1}$ con $a$ entero, se ordena en dos potencias
+$$\pr{f(\tilde y\mid\y)}=\binom{\tilde y+25-1}{25-1}\left(\frac{14}{14+1}\right)^{25}\left(\frac{1}{14+1}\right)^{\tilde y}$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,14)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{14}{14+1}\right)^{25}\left(\frac{1}{14+1}\right)^{\tilde y}}$$
 :::
 
@@ -1360,9 +1466,17 @@ $$\boxed{\pr{\Pr(\tilde y<3\mid\y)=\Pr(\tilde y\le2\mid\y)}=0.7326198}$$
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
 + Fundamental de lo nuevo
 $$\fu{\tilde y=\sum_{i=1}^{10}\tilde y_i\mid\theta\sim\mathcal P(10\theta)}$$
-+ Con posterior Gamma, la integral es una binomial negativa
-$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,14/10)}$$
++ Reemplazamos las dos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{(10\theta)^{\tilde y}e^{-10\theta}}{\tilde y!}}\;\po{\frac{14^{25}}{\Gamma(25)}\theta^{25-1}e^{-14\theta}}\,d\theta$$
++ Salen las constantes y se juntan las bases iguales
+$$=\frac{14^{25}\;10^{\tilde y}}{\Gamma(25)\,\tilde y!}\int_0^\infty \theta^{25+\tilde y-1}e^{-(14+10)\theta}\,d\theta$$
++ Núcleo de una Gamma: la integral vale
+$$\frac{\Gamma(25+\tilde y)}{(14+10)^{25+\tilde y}}$$
++ Como $\Gamma(a+\tilde y)/(\Gamma(a)\,\tilde y!)=\binom{\tilde y+a-1}{a-1}$ con $a$ entero, se ordena en dos potencias
+$$\pr{f(\tilde y\mid\y)}=\binom{\tilde y+25-1}{25-1}\left(\frac{14}{14+10}\right)^{25}\left(\frac{10}{14+10}\right)^{\tilde y}$$
 + Queda
+$$\pr{\tilde y\mid\y\sim\mathcal{BN}(25,\,14/10)}$$
++ Con su función completa
 $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{14/10}{14/10+1}\right)^{25}\left(\frac{1}{14/10+1}\right)^{\tilde y}}$$
 :::
 
@@ -1462,12 +1576,16 @@ $$\boxed{\ap{f(\lambda)\propto \lambda^{7}e^{-4\lambda}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\lambda\mid\y)}$: lo que se sabe de $\lambda$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\lambda\mid\y)}\propto\ap{\lambda^{\alpha-1}e^{-\beta \lambda}}\;\ve{\lambda^{n}e^{-\lambda\sum y_i}}$$
++ Se juntan las bases iguales: es el núcleo de una Gamma
+$$\po{=\lambda^{(\alpha+n)-1}e^{-(\beta+\sum y_i)\lambda}}$$
++ Queda
 $$\po{\lambda\mid\y\sim\mathcal G(\alpha+n,\;\beta+\textstyle\sum y_i)}$$
 + Identificamos las partes: $\ap{\alpha=8,\ \beta=4}$, $\ve{n=10,\ \sum y_i=50.5}$
 + Reemplazamos
 $$\alpha_n=\ap{8}+\ve{10}=18,\qquad\beta_n=\ap{4}+\ve{50.5}=54.5$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\lambda\mid\y)=\frac{54.5^{18}}{\Gamma(18)}\lambda^{17}e^{-54.5\lambda}}$$
 :::
 
@@ -1634,12 +1752,16 @@ $$\boxed{\ap{f(\lambda)\propto \lambda^{3}e^{-2\lambda}}}$$
 
 :::paso p Paso 4. Dist. posterior
 ? $\po{f(\lambda\mid\y)}$: lo que se sabe de $\lambda$ después de los datos.
-+ Partimos de la familia conjugada: priori × verosimilitud da la misma familia de la priori
++ Partimos de priori × verosimilitud (sin constantes)
+$$\po{f(\lambda\mid\y)}\propto\ap{\lambda^{\alpha-1}e^{-\beta \lambda}}\;\ve{\lambda^{n}e^{-\lambda\sum y_i}}$$
++ Se juntan las bases iguales: es el núcleo de una Gamma
+$$\po{=\lambda^{(\alpha+n)-1}e^{-(\beta+\sum y_i)\lambda}}$$
++ Queda
 $$\po{\lambda\mid\y\sim\mathcal G(\alpha+n,\;\beta+\textstyle\sum y_i)}$$
 + Identificamos las partes: $\ap{\alpha=4,\ \beta=2}$, $\ve{n=5,\ \sum y_i=20.7}$
 + Reemplazamos
 $$\alpha_n=\ap{4}+\ve{5}=9,\qquad\beta_n=\ap{2}+\ve{20.7}=22.7$$
-+ Queda, con su función completa
++ Con su función completa
 $$\po{f(\lambda\mid\y)=\frac{22.7^{9}}{\Gamma(9)}\lambda^{8}e^{-22.7\lambda}}$$
 :::
 
@@ -1794,7 +1916,13 @@ Posterior @ N @ \theta\mid\underline{y} @ \mu_n @ \tau_n^2
 
 :::paso p Paso 1. Dist. posterior
 ? partir de lo ya conocido.
-+ Partimos de la familia conjugada normal
++ Partimos de priori × verosimilitud
+$$\po{f(\theta\mid\y)}\propto\ap{\exp\left\{-\tfrac{(\theta-\mu_0)^2}{2\tau_0^2}\right\}}\;\ve{\exp\left\{-\tfrac{\sum(y_i-\theta)^2}{2\sigma^2}\right\}}$$
++ Se desarrollan los cuadrados y se tacha lo que no tiene $\theta$
+$$\po{\propto\exp\left\{-\tfrac12\left[\theta^2\left(\tfrac{1}{\tau_0^2}+\tfrac{n}{\sigma^2}\right)-2\theta\left(\tfrac{\mu_0}{\tau_0^2}+\tfrac{n\bar y}{\sigma^2}\right)\right]\right\}}$$
++ Se completa el cuadrado: es el núcleo de una normal
+$$\po{\propto\exp\left\{-\frac{(\theta-\mu_n)^2}{2\tau_n^2}\right\}}$$
++ Queda
 $$\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2)}$$
 + Con
 $$\tau_n^2=\left(\frac1{\tau_0^2}+\frac n{\sigma^2}\right)^{-1},\qquad\mu_n=\tau_n^2\left(\frac{\mu_0}{\tau_0^2}+\frac{n\bar y}{\sigma^2}\right)$$
@@ -1810,11 +1938,14 @@ $$\fu{\tilde y=\sum_{i=1}^m\tilde y_i\mid\theta\sim\mathcal N(m\theta,\;m\sigma^
 ? quitar θ.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
-+ La integral de normal por normal es normal: basta hallar su media y varianza
-+ Media
-$$E[\tilde y\mid\y]=E\big[\fu{m\theta}\mid\y\big]=m\,\po{\mu_n}$$
-+ Varianza
-$$Var(\tilde y\mid\y)=E[\fu{m\sigma^2}]+Var(\fu{m\theta}\mid\y)=m\sigma^2+m^2\po{\tau_n^2}$$
++ Fundamental de lo nuevo: la suma de $m$ normales
+$$\fu{\tilde y\mid\theta\sim\mathcal N(m\theta,\;m\sigma^2)}$$
++ Reemplazamos las dos normales (sin constantes)
+$$\pr{f(\tilde y\mid\y)}\propto\int\fu{e^{-(\tilde y-m\theta)^2/(2m\sigma^2)}}\;\po{e^{-(\theta-\mu_n)^2/(2\tau_n^2)}}\,d\theta$$
++ Se escribe $(\tilde y-m\theta)^2/m\sigma^2=(\theta-\tilde y/m)^2/(\sigma^2/m)$ y se completa el cuadrado en $\theta$
+$$\left(\tfrac{m}{\sigma^2}+\tfrac1{\tau_n^2}\right)(\theta-\hat\theta)^2+\frac{(\tilde y/m-\mu_n)^2}{\sigma^2/m+\tau_n^2}$$
++ La integral en $\theta$ es constante. Se multiplica arriba y abajo por $m^2$
+$$\pr{f(\tilde y\mid\y)\propto\exp\left\{-\frac{(\tilde y-m\mu_n)^2}{2(m\sigma^2+m^2\tau_n^2)}\right\}}$$
 + Queda
 $$\boxed{\pr{\tilde y\mid\y\sim\mathcal N(m\mu_n,\;m^2\tau_n^2+m\sigma^2)}}$$
 :::
@@ -1856,7 +1987,11 @@ Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
 
 :::paso p Paso 1. Dist. posterior
 ? partir de lo ya conocido.
-+ Partimos de la familia conjugada
++ Partimos de priori × verosimilitud
+$$\po{f(\sigma^2\mid\y)}\propto\ap{(\sigma^2)^{-(\nu_0/2+1)}e^{-\nu_0\sigma_0^2/(2\sigma^2)}}\;\ve{(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}$$
++ Se juntan las bases iguales: es el núcleo de una chi-cuadrado inversa
+$$\po{=(\sigma^2)^{-\left(\frac{\nu_0+n}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{2\sigma^2}\right\}}$$
++ Queda
 $$\po{\sigma^2\mid\y\sim\chi^2\text{-inv}(\nu_n,\sigma_n^2)}$$
 + Solo la parte con σ²
 $$\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-(\nu_n/2+1)}e^{-\nu_n\sigma_n^2/(2\sigma^2)}}$$
@@ -2691,6 +2826,10 @@ $$\ap{f(\theta)=0.6667\;G(8,2) + 0.3333\;G(9,3)}$$
 $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{\sum_j w_jL_j}$$
 + Cada componente se actualiza con la regla conjugada
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
++ De dónde sale cada componente: priori $i$ × verosimilitud, con $s=\sum y_i$ en $t$ periodos
+$$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
++ De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
+$$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
 library(LearnBayes)
@@ -2732,7 +2871,11 @@ $$\boxed{\po{\Pr(\theta<0.6\mid\y)}=0.2373705}$$
 ? los accidentes de **una** nueva semana.
 + Partimos de la predictiva de una mixtura: la mezcla de las predictivas
 $$\pr{f(\tilde y\mid\y)=\sum_i w_i^*\,f_i(\tilde y\mid\y)}$$
-+ Cada una es una binomial negativa. Queda
++ Cada componente es una integral Poisson × Gamma$(a,b)$
+$$f_i(\tilde y\mid\y)=\int_0^\infty\fu{\frac{\theta^{\tilde y}e^{-\theta}}{\tilde y!}}\;\po{\frac{b^a}{\Gamma(a)}\theta^{a-1}e^{-b\theta}}\,d\theta$$
++ Se juntan las bases y el núcleo Gamma da
+$$=\frac{\Gamma(a+\tilde y)}{\Gamma(a)\,\tilde y!}\left(\frac{b}{b+1}\right)^{a}\left(\frac{1}{b+1}\right)^{\tilde y}$$
++ Cada una es entonces una binomial negativa. Queda
 $$\pr{\tilde y\mid\y\sim 0.3786\;\mathcal{BN}(16,22) + 0.6214\;\mathcal{BN}(17,23)}$$
 :::
 
@@ -2854,6 +2997,10 @@ $$\ap{f(\theta)=0.2000\;G(27,3) + 0.8000\;G(16,2)}$$
 $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{\sum_j w_jL_j}$$
 + Cada componente se actualiza con la regla conjugada
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
++ De dónde sale cada componente: priori $i$ × verosimilitud, con $s=\sum y_i$ en $t$ periodos
+$$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
++ De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
+$$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
 library(LearnBayes)
@@ -2895,7 +3042,11 @@ $$\boxed{\po{\Pr(3<\theta<6\mid\y)}=0.6987234}$$
 ? el total de 5 períodos nuevos (la hoja dice «semanas»; los datos son por día).
 + Partimos de la predictiva de una mixtura: la mezcla de las predictivas
 $$\pr{f(\tilde y\mid\y)=\sum_i w_i^*\,f_i(\tilde y\mid\y)}$$
-+ Cada una es una binomial negativa. Queda
++ Cada componente es una integral Poisson × Gamma$(a,b)$ con $m=5$
+$$f_i(\tilde y\mid\y)=\int_0^\infty\fu{\frac{(m\theta)^{\tilde y}e^{-m\theta}}{\tilde y!}}\;\po{\frac{b^a}{\Gamma(a)}\theta^{a-1}e^{-b\theta}}\,d\theta$$
++ Se juntan las bases y el núcleo Gamma da
+$$=\frac{\Gamma(a+\tilde y)}{\Gamma(a)\,\tilde y!}\left(\frac{b}{b+m}\right)^{a}\left(\frac{m}{b+m}\right)^{\tilde y}$$
++ Cada una es entonces una binomial negativa. Queda
 $$\pr{\tilde y\mid\y\sim 0.0638\;\mathcal{BN}(67,11/5) + 0.9362\;\mathcal{BN}(56,10/5)}$$
 :::
 
@@ -3023,6 +3174,10 @@ $$\ap{f(\theta)=0.2000\;G(4,2) + 0.5000\;G(6,2) + 0.3000\;G(5,1)}$$
 $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{\sum_j w_jL_j}$$
 + Cada componente se actualiza con la regla conjugada
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
++ De dónde sale cada componente: priori $i$ × verosimilitud, con $s=\sum y_i$ en $t$ periodos
+$$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
++ De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
+$$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
 library(LearnBayes)
@@ -3171,6 +3326,10 @@ $$\ap{f(\theta)=0.1176\;G(4,2) + 0.3529\;G(12,2) + 0.5294\;G(9,1)}$$
 $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{\sum_j w_jL_j}$$
 + Cada componente se actualiza con la regla conjugada
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
++ De dónde sale cada componente: priori $i$ × verosimilitud, con $s=\sum y_i$ en $t$ periodos
+$$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
++ De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
+$$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
 library(LearnBayes)
@@ -3312,6 +3471,10 @@ $$\ap{f(\theta)=0.6000\;N(1.5,\,0.2^2) + 0.4000\;N(1.0,\,0.1^2)}$$
 $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{\sum_j w_jL_j}$$
 + Cada componente se actualiza con la regla conjugada
 $$\tau_i^{2*}=\left(\frac1{\tau_i^2}+\frac{n}{\sigma^2}\right)^{-1},\qquad\mu_i^*=\tau_i^{2*}\left(\frac{\mu_i}{\tau_i^2}+\frac{n\bar y}{\sigma^2}\right)$$
++ De dónde sale cada componente: priori $i$ × verosimilitud, completando el cuadrado en $\theta$
+$$\po{f_i(\theta\mid\y)}\propto\ap{e^{-(\theta-\mu_i)^2/(2\tau_i^2)}}\;\ve{e^{-n(\theta-\bar y)^2/(2\sigma^2)}}\propto e^{-(\theta-\mu_i^*)^2/(2\tau_i^{2*})}$$
++ De dónde sale $L_i$: al integrar $\theta$ solo queda lo que no lo tiene
+$$L_i=\int\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\mathcal N\left(\bar y\;\Big|\;\mu_i,\;\tau_i^2+\tfrac{\sigma^2}{n}\right)$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
 library(LearnBayes)
@@ -3419,7 +3582,10 @@ $$\boxed{\po{f(\theta\mid\y)=w_1^*\mathcal{BE}_1(\alpha_1+k,\,\beta_1+n-k)+w_2^*
 $$\pr{f(\tilde y\mid\y)}=\int\fu{f(\tilde y\mid\theta)}\,\po{\big[w_1^*f_1(\theta\mid\y)+w_2^*f_2(\theta\mid\y)\big]}\,d\theta$$
 + La integral se separa en dos, una por componente
 $$=w_1^*\int\fu{f(\tilde y\mid\theta)}\po{f_1(\theta\mid\y)}d\theta+w_2^*\int\fu{f(\tilde y\mid\theta)}\po{f_2(\theta\mid\y)}d\theta$$
-+ Lo nuevo: $\tilde y\mid\theta\sim\mathcal{BI}(m,\theta)$. Cada integral ya se conoce. Queda
++ Lo nuevo: $\tilde y\mid\theta\sim\mathcal{BI}(m,\theta)$
++ Resolvemos la del componente $i$, con Beta$(a_i,b_i)$
+$$\int_0^1\fu{\binom{m}{\tilde y}\theta^{\tilde y}(1-\theta)^{m-\tilde y}}\po{\frac{\theta^{a_i-1}(1-\theta)^{b_i-1}}{B(a_i,b_i)}}d\theta=\binom{m}{\tilde y}\frac{B(a_i+\tilde y,\;b_i+m-\tilde y)}{B(a_i,b_i)}$$
++ Queda
 $$\boxed{\pr{f(\tilde y\mid\y)=w_1^*\mathcal{BB}_1(m,\alpha_1+k,\beta_1+n-k)+w_2^*\mathcal{BB}_2(m,\alpha_2+k,\beta_2+n-k)}}\;\;\blacksquare$$
 :::
 
@@ -3494,7 +3660,10 @@ $$\boxed{\po{f(\theta\mid\y)=w_1^*\mathcal G_1(\alpha_1+k,\,\beta_1+n)+w_2^*\mat
 $$\pr{f(\tilde y\mid\y)}=\int\fu{f(\tilde y\mid\theta)}\,\po{\big[w_1^*f_1(\theta\mid\y)+w_2^*f_2(\theta\mid\y)\big]}\,d\theta$$
 + La integral se separa en dos, una por componente
 $$=w_1^*\int\fu{f(\tilde y\mid\theta)}\po{f_1(\theta\mid\y)}d\theta+w_2^*\int\fu{f(\tilde y\mid\theta)}\po{f_2(\theta\mid\y)}d\theta$$
-+ Lo nuevo: $\tilde y\mid\theta\sim\mathcal P(\theta)$. Cada integral ya se conoce. Queda
++ Lo nuevo: $\tilde y\mid\theta\sim\mathcal P(\theta)$
++ Resolvemos la del componente $i$, con Gamma$(a_i,b_i)$
+$$\int_0^\infty\fu{\frac{\theta^{\tilde y}e^{-\theta}}{\tilde y!}}\po{\frac{b_i^{a_i}\theta^{a_i-1}e^{-b_i\theta}}{\Gamma(a_i)}}d\theta=\frac{\Gamma(a_i+\tilde y)}{\Gamma(a_i)\,\tilde y!}\left(\frac{b_i}{b_i+1}\right)^{a_i}\left(\frac{1}{b_i+1}\right)^{\tilde y}$$
++ Queda
 $$\boxed{\pr{f(\tilde y\mid\y)=w_1^*\mathcal{BN}(\alpha_1+k,\beta_1+n)+w_2^*\mathcal{BN}(\alpha_2+k,\beta_2+n)}}\;\;\blacksquare$$
 :::
 
@@ -3504,7 +3673,10 @@ $$\boxed{\pr{f(\tilde y\mid\y)=w_1^*\mathcal{BN}(\alpha_1+k,\beta_1+n)+w_2^*\mat
 $$\pr{f(\tilde y\mid\y)}=\int\fu{f(\tilde y\mid\theta)}\,\po{\big[w_1^*f_1(\theta\mid\y)+w_2^*f_2(\theta\mid\y)\big]}\,d\theta$$
 + La integral se separa en dos, una por componente
 $$=w_1^*\int\fu{f(\tilde y\mid\theta)}\po{f_1(\theta\mid\y)}d\theta+w_2^*\int\fu{f(\tilde y\mid\theta)}\po{f_2(\theta\mid\y)}d\theta$$
-+ Lo nuevo: $\tilde y\mid\theta\sim\mathcal P(m\theta)$. Cada integral ya se conoce. Queda
++ Lo nuevo: $\tilde y\mid\theta\sim\mathcal P(m\theta)$
++ Resolvemos la del componente $i$, con Gamma$(a_i,b_i)$
+$$\int_0^\infty\fu{\frac{(m\theta)^{\tilde y}e^{-m\theta}}{\tilde y!}}\po{\frac{b_i^{a_i}\theta^{a_i-1}e^{-b_i\theta}}{\Gamma(a_i)}}d\theta=\frac{\Gamma(a_i+\tilde y)}{\Gamma(a_i)\,\tilde y!}\left(\frac{b_i}{b_i+m}\right)^{a_i}\left(\frac{m}{b_i+m}\right)^{\tilde y}$$
++ Queda
 $$\boxed{\pr{f(\tilde y\mid\y)=w_1^*\mathcal{BN}\left(\alpha_1+k,\tfrac{\beta_1+n}{m}\right)+w_2^*\mathcal{BN}\left(\alpha_2+k,\tfrac{\beta_2+n}{m}\right)}}\;\;\blacksquare$$
 :::
 
@@ -3576,6 +3748,9 @@ $$\boxed{\po{f(\theta\mid\y)=w_1^*\mathcal G(\alpha_1+n,\,\beta_1+k)+w_2^*\mathc
 $$\pr{f(\tilde y\mid\y)}=\int\fu{f(\tilde y\mid\theta)}\,\po{\big[w_1^*f_1(\theta\mid\y)+w_2^*f_2(\theta\mid\y)\big]}\,d\theta$$
 + La integral se separa en dos, una por componente
 $$=w_1^*\int\fu{f(\tilde y\mid\theta)}\po{f_1(\theta\mid\y)}d\theta+w_2^*\int\fu{f(\tilde y\mid\theta)}\po{f_2(\theta\mid\y)}d\theta$$
-+ Lo nuevo: $\tilde y\mid\theta\sim\mathcal G(m,\theta)$. Cada integral ya se conoce. Queda
++ Lo nuevo: $\tilde y\mid\theta\sim\mathcal G(m,\theta)$
++ Resolvemos la del componente $i$, con Gamma$(a_i,b_i)$
+$$\int_0^\infty\fu{\frac{\theta^{m}\tilde y^{m-1}e^{-\theta\tilde y}}{\Gamma(m)}}\po{\frac{b_i^{a_i}\theta^{a_i-1}e^{-b_i\theta}}{\Gamma(a_i)}}d\theta=\frac{\Gamma(a_i+m)}{\Gamma(m)\,\Gamma(a_i)}\cdot\frac{b_i^{a_i}\,\tilde y^{m-1}}{(\tilde y+b_i)^{a_i+m}}$$
++ Queda
 $$\boxed{\pr{f(\tilde y\mid\y)=\sum_{i=1}^2w_i^*\,\frac{\Gamma(\alpha_i+n+m)}{\Gamma(m)\Gamma(\alpha_i+n)}\cdot\frac{(\beta_i+k)^{\alpha_i+n}\,\tilde y^{m-1}}{(\tilde y+\beta_i+k)^{\alpha_i+n+m}}}}\;\;\blacksquare$$
 :::

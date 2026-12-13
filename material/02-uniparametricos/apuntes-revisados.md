@@ -18,6 +18,53 @@
 | Poisson$(\theta)$ | Gamma$(\alpha,\beta)$ | Gamma$(\alpha+\sum y_i,\;\beta+n)$ | Binomial negativa |
 | Exponencial$(\theta)$ | Gamma$(\alpha,\beta)$ | Gamma$(\alpha+n,\;\beta+\sum y_i)$ | Pareto |
 
+**De dónde sale la tabla** (las diapositivas dan estos resultados; aquí está el desarrollo, que también va en cada solución)
+
+[[a Priori]] × [[v F.V.]] → [[p Posterior]] → [[r Integrar θ]] → [[r Predictiva]]
+
+:::paso p Bernoulli–Beta: posterior
+? juntar priori y verosimilitud.
++ Partimos de
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}\,\ve{\theta^{\sum y_i}(1-\theta)^{n-\sum y_i}}$$
++ Se suman exponentes. Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(\alpha_n=\alpha+\textstyle\sum y_i,\;\beta_n=\beta+n-\sum y_i)}}$$
+:::
+
+:::paso r Bernoulli–Beta: predictiva beta-binomial
+? los éxitos en $m$ ensayos nuevos.
++ Partimos de
+$$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{\binom{m}{\tilde y}\theta^{\tilde y}(1-\theta)^{m-\tilde y}}\,\po{\frac{\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}{B(\alpha_n,\beta_n)}}\,d\theta$$
++ La integral es el núcleo de una Beta. Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\binom{m}{\tilde y}\frac{B(\alpha_n+\tilde y,\;\beta_n+m-\tilde y)}{B(\alpha_n,\beta_n)}}}$$
+:::
+
+:::paso p Poisson y exponencial con priori Gamma: posterior
+? las dos dan una Gamma.
++ Poisson
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}e^{-\beta\theta}}\,\ve{\theta^{\sum y_i}e^{-n\theta}}\;\Rightarrow\;\po{\mathcal G(\alpha+\textstyle\sum y_i,\;\beta+n)}$$
++ Exponencial
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}e^{-\beta\theta}}\,\ve{\theta^{n}e^{-\theta\sum y_i}}\;\Rightarrow\;\po{\mathcal G(\alpha+n,\;\beta+\textstyle\sum y_i)}$$
+:::
+
+:::paso r Poisson–Gamma: predictiva binomial negativa
+? una observación nueva.
++ Partimos de
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{\theta^{\tilde y}e^{-\theta}}{\tilde y!}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
++ Núcleo de una Gamma
+$$=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)\,\tilde y!}\cdot\frac{\Gamma(\alpha_n+\tilde y)}{(\beta_n+1)^{\alpha_n+\tilde y}}$$
++ Queda, con $\alpha_n$ entero
+$$\boxed{\pr{f(\tilde y\mid\y)=\binom{\tilde y+\alpha_n-1}{\alpha_n-1}\left(\frac{\beta_n}{\beta_n+1}\right)^{\alpha_n}\left(\frac{1}{\beta_n+1}\right)^{\tilde y}}}$$
+:::
+
+:::paso r Exponencial–Gamma: predictiva (Pareto desplazada)
+? no está en las diapositivas.
++ Partimos de
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\theta e^{-\theta\tilde y}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
++ Núcleo de una Gamma$(\alpha_n+1,\beta_n+\tilde y)$. Queda
+$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\,\beta_n^{\alpha_n}}{(\beta_n+\tilde y)^{\alpha_n+1}}}},\quad\tilde y>0$$
++ $\tilde w=\tilde y+\beta_n$ es Pareto$(\alpha_n,\beta_n)$
+:::
+
 ## Modelo Bernoulli
 
 ### 2. Ejemplo 6: tratamiento para el cáncer

@@ -350,6 +350,10 @@ $$\ap{f(\mu,\sigma^2)\propto\sigma^{-2}}$$
 ? quedarnos con cada parámetro por separado.
 + Partimos de priori × verosimilitud
 $$\po{f(\mu,\sigma^2\mid\y)\propto\sigma^{-n-2}\exp\left\{-\frac{(n-1)s^2+n(\mu-\bar y)^2}{2\sigma^2}\right\}}$$
++ De dónde sale $\sigma^2$: se integra $\mu$ (núcleo normal, que vale $\propto\sigma$)
+$$\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{n-1}{2}+1\right)}e^{-\frac{(n-1)s^2}{2\sigma^2}}}$$
++ De dónde sale $\mu$: se integra $\sigma^2$ (núcleo gamma inversa)
+$$\po{f(\mu\mid\y)\propto\left[(n-1)s^2+n(\mu-\bar y)^2\right]^{-n/2}\propto\left[1+\frac{(\mu-\bar y)^2}{(n-1)\,s^2/n}\right]^{-n/2}}$$
 + Identificamos $n=9$, $\bar y=77.6$, $s^2=187.69$. Las marginales ya se conocen
 $$\po{\mu\mid\y\sim t_{8}\left(77.6,\;\frac{187.69}{9}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(8,\;187.69)}$$
 :::
@@ -381,6 +385,14 @@ $$\mu_n=\frac{\ap{4\cdot75}+\ve{9\cdot77.6}}{\ap{4}+\ve{9}}=76.8,\qquad k_n=4+9=
 $$\nu_n\sigma_n^2=\ap{2\cdot8}+\ve{8\cdot187.69}+\frac{4\cdot9}{13}(77.6-75)^2$$
 + Queda
 $$\boxed{\po{\sigma_n^2=139.658}}$$
++ De dónde salen: priori × verosimilitud
+$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
++ Se completa el cuadrado en $\mu$
+$$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
++ Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
+$$\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_n}{2}+1\right)}e^{-\frac{\nu_n\sigma_n^2}{2\sigma^2}}}$$
++ Se integra $\sigma^2$ (gamma inversa) y queda la t de $\mu$
+$$\po{f(\mu\mid\y)\propto\left[1+\frac{k_n(\mu-\mu_n)^2}{\nu_n\sigma_n^2}\right]^{-\frac{\nu_n+1}{2}}}$$
 + Las marginales ya se conocen
 $$\po{\mu\mid\y\sim t_{11}\left(76.8,\;\frac{139.658}{13}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(11,\;139.658)}$$
 :::
@@ -537,6 +549,10 @@ $$\ap{f(\mu,\sigma^2)\propto\sigma^{-2}}$$
 
 :::paso p Paso 4. Marca A: marginales e intervalos
 ? 92 % para $\mu$ y 96 % para $\sigma^2$.
++ De dónde sale $\sigma^2$: se integra $\mu$ (núcleo normal, que vale $\propto\sigma$)
+$$\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{n-1}{2}+1\right)}e^{-\frac{(n-1)s^2}{2\sigma^2}}}$$
++ De dónde sale $\mu$: se integra $\sigma^2$ (núcleo gamma inversa)
+$$\po{f(\mu\mid\y)\propto\left[(n-1)s^2+n(\mu-\bar y)^2\right]^{-n/2}\propto\left[1+\frac{(\mu-\bar y)^2}{(n-1)\,s^2/n}\right]^{-n/2}}$$
 + Con $n=9$, $\bar y_A=468.1111$, $s_A^2=8593.361$
 $$\po{\mu\mid\y\sim t_8\left(468.11,\frac{8593.36}{9}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(8,\;8593.36)}$$
 ```r
@@ -567,6 +583,14 @@ $$\mu_n=\frac{\ap{6\cdot390}+\ve{9\cdot392.5556}}{\ap{6}+\ve{9}}=391.5333,\qquad
 $$\nu_n\sigma_n^2=\ap{3\cdot7}+\ve{8\cdot451.0278}+\frac{6\cdot9}{15}(392.5556-390)^2$$
 + Queda
 $$\boxed{\po{\sigma_n^2=304.3944}}$$
++ De dónde salen: priori × verosimilitud
+$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
++ Se completa el cuadrado en $\mu$
+$$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
++ Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
+$$\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_n}{2}+1\right)}e^{-\frac{\nu_n\sigma_n^2}{2\sigma^2}}}$$
++ Se integra $\sigma^2$ (gamma inversa) y queda la t de $\mu$
+$$\po{f(\mu\mid\y)\propto\left[1+\frac{k_n(\mu-\mu_n)^2}{\nu_n\sigma_n^2}\right]^{-\frac{\nu_n+1}{2}}}$$
 + Las marginales ya se conocen
 $$\po{\mu\mid\y\sim t_{12}\left(391.5333,\;\frac{304.3944}{15}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(12,\;304.3944)}$$
 :::
@@ -594,6 +618,12 @@ qinvchisq(c(0.02, 1 - 0.02), nu = vn, tau = sigma2.n)
 ? comparar la dispersión relativa de $\mu$.
 + Una t con $\nu$ grados de libertad y escala $\tau^2$ tiene media en su centro y varianza
 $$\po{\text{Var}(\mu\mid\y)=\frac{\nu}{\nu-2}\,\tau^2}$$
++ De dónde sale: la t es $\mu\mid\sigma^2\sim\mathcal N(\mu_n,\sigma^2/k_n)$ con $\sigma^2$ chi-cuadrado inversa, así que
+$$\text{Var}(\mu\mid\y)=\frac{E[\sigma^2\mid\y]}{k_n}$$
++ Con $a=\nu/2$, $b=\nu\sigma^2_{\nu}/2$ (gamma inversa)
+$$E[\sigma^2]=\frac{b^a}{\Gamma(a)}\int_0^\infty x\,x^{-(a+1)}e^{-b/x}dx=\frac{b^a}{\Gamma(a)}\cdot\frac{\Gamma(a-1)}{b^{a-1}}=\frac{b}{a-1}$$
++ Queda, y por eso la varianza es $\frac{\nu}{\nu-2}\tau^2$
+$$E[\sigma^2]=\frac{\nu\,\sigma_\nu^2}{\nu-2}$$
 + Coeficiente de variación
 $$CV=\frac{\sqrt{\text{Var}(\mu\mid\y)}}{E[\mu\mid\y]}$$
 ```r
@@ -703,6 +733,14 @@ $$\mu_n=\frac{\ap{10\cdot8.2}+\ve{14\cdot8.548571}}{\ap{10}+\ve{14}}=8.403333,\q
 $$\nu_n\sigma_n^2=\ap{5\cdot1.6}+\ve{13\cdot0.975782}+\frac{10\cdot14}{24}(8.548571-8.2)^2$$
 + Queda
 $$\boxed{\po{\sigma_n^2=1.125996}}$$
++ De dónde salen: priori × verosimilitud
+$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
++ Se completa el cuadrado en $\mu$
+$$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
++ Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
+$$\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_n}{2}+1\right)}e^{-\frac{\nu_n\sigma_n^2}{2\sigma^2}}}$$
++ Se integra $\sigma^2$ (gamma inversa) y queda la t de $\mu$
+$$\po{f(\mu\mid\y)\propto\left[1+\frac{k_n(\mu-\mu_n)^2}{\nu_n\sigma_n^2}\right]^{-\frac{\nu_n+1}{2}}}$$
 + Las marginales ya se conocen
 $$\po{\mu\mid\y\sim t_{19}\left(8.403333,\;\frac{1.125996}{24}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(19,\;1.125996)}$$
 :::
@@ -825,6 +863,14 @@ $$\mu_n=\frac{\ap{2\cdot8}+\ve{30\cdot8.5}}{\ap{2}+\ve{30}}=8.46875,\qquad k_n=2
 $$\nu_n\sigma_n^2=\ap{2\cdot5}+\ve{29\cdot0.5625}+\frac{2\cdot30}{32}(8.5-8)^2$$
 + Queda
 $$\boxed{\po{\sigma_n^2=0.836914}}$$
++ De dónde salen: priori × verosimilitud
+$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
++ Se completa el cuadrado en $\mu$
+$$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
++ Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
+$$\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_n}{2}+1\right)}e^{-\frac{\nu_n\sigma_n^2}{2\sigma^2}}}$$
++ Se integra $\sigma^2$ (gamma inversa) y queda la t de $\mu$
+$$\po{f(\mu\mid\y)\propto\left[1+\frac{k_n(\mu-\mu_n)^2}{\nu_n\sigma_n^2}\right]^{-\frac{\nu_n+1}{2}}}$$
 + Las marginales ya se conocen
 $$\po{\mu\mid\y\sim t_{32}\left(8.46875,\;\frac{0.836914}{32}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(32,\;0.836914)}$$
 :::
@@ -952,8 +998,12 @@ mean(theta[, 1] > theta[, 2] + theta[, 3])
 
 :::paso p Paso 7. Comprobación exacta
 ? saber cuánto es error de simulación.
-+ Como $\sum\theta_j=1$, el evento es $\theta_1>0.5$, y la marginal de $\theta_1$ es Beta (se demuestra en la pregunta 10)
-$$\po{\theta_1\mid\y\sim\mathcal{BE}(\alpha_1^*,\;\alpha_0^*-\alpha_1^*)}$$
++ Como $\sum\theta_j=1$, el evento es $\theta_1>0.5$. Falta la marginal de $\theta_1$: se integra $\theta_2$, con $\theta_3=1-\theta_1-\theta_2$
+$$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}\int_0^{1-\theta_1}\theta_2^{\alpha_2^*-1}(1-\theta_1-\theta_2)^{\alpha_3^*-1}d\theta_2}$$
++ Con $b=1-\theta_1$ y
+$$\int_0^b t^{p-1}(b-t)^{q-1}dt=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\,b^{p+q-1}$$
++ Queda el núcleo de una Beta
+$$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}(1-\theta_1)^{\alpha_2^*+\alpha_3^*-1}\;\Rightarrow\;\theta_1\mid\y\sim\mathcal{BE}(\alpha_1^*,\;\alpha_2^*+\alpha_3^*)}$$
 ```r
 1 - pbeta(0.5, 6, 5)
 1 - pbeta(0.5, 13, 11)
@@ -1147,8 +1197,16 @@ $$\boxed{\po{\underline\theta\mid\y\sim D(1139,\,259,\,845,\,831,\,537)}},\qquad
 
 :::paso p Paso 5 (b). Probabilidad sobre θ3
 ? usar su marginal.
-+ La marginal de una componente es Beta (pregunta 10)
-$$\po{\theta_3\mid\y\sim\mathcal{BE}(845,\;3611-845=2766)}$$
++ La marginal de $\theta_3$ no está en las diapositivas: se deduce. Se integran las demás, una por vez, con
+$$\int_0^b t^{p-1}(b-t)^{q-1}dt=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\,b^{p+q-1}$$
++ Se integra $\theta_4$ (con $\theta_5$ como lo que sobra): los parámetros de las dos se suman: $831+537=1368$
+$$\po{f\propto\theta_1^{1138}\theta_2^{258}\theta_3^{844}(1-\theta_1-\theta_2-\theta_3)^{1368-1}}$$
++ Igual con $\theta_2$: $259+1368=1627$
+$$\po{f\propto\theta_1^{1138}\theta_3^{844}(1-\theta_1-\theta_3)^{1627-1}}$$
++ Igual con $\theta_1$: $1139+1627=2766$
+$$\po{f(\theta_3\mid\y)\propto\theta_3^{845-1}(1-\theta_3)^{2766-1}}$$
++ Es el núcleo de una Beta. Queda
+$$\po{\theta_3\mid\y\sim\mathcal{BE}(845,\;2766)}$$
 ```r
 1 - pbeta(0.23, shape1 = 845, shape2 = 2766)
 #> [1] 0.7136314
@@ -1195,7 +1253,9 @@ Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*
 
 :::paso p Paso 1. Marginal posterior de partida
 ? las tres categorías.
-+ Por la pregunta 10, con $a=y_1+\alpha_1$, $b=y_2+\alpha_2$, $c=y^*+\alpha^*$
++ Partimos de la posterior Dirichlet. Se integran las categorías 3 a $k$ de a dos, con
+$$\int_0^b t^{p-1}(b-t)^{q-1}dt=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}\,b^{p+q-1}$$
++ Cada integral deja una Dirichlet con una categoría menos y suma los dos parámetros. Al final, con $a=y_1+\alpha_1$, $b=y_2+\alpha_2$, $c=y^*+\alpha^*$
 $$\po{f(\theta_1,\theta_2\mid\y)\propto\theta_1^{a-1}\theta_2^{b-1}(1-\theta_1-\theta_2)^{c-1}}$$
 :::
 
