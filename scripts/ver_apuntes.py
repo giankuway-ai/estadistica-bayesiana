@@ -4,26 +4,49 @@ from distribuciones import expandir
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PLANTILLA = r'''<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITULO__</title>
 <style>
-:root{--tinta:#1f2430;--gris:#6b7280;--azul:#2f5bea;--fondo:#f6f5f1;--borde:#e6e3da}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.7 "Inter",system-ui,sans-serif;display:grid;grid-template-columns:270px 1fr}
-nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--borde);background:#fff;font-size:13px;line-height:1.4}
-nav b{display:block;margin:18px 0 6px;color:var(--azul);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-nav a{display:block;color:var(--gris);text-decoration:none;padding:4px 0}nav a:hover{color:var(--azul)}
-main{padding:40px clamp(16px,4vw,56px);max-width:1200px;width:100%}
-h1{font:700 32px/1.2 Georgia,serif;margin:0 0 6px}.nota{color:var(--gris);font-size:13px;margin:0 0 32px}
-h2{font:700 22px Georgia,serif;margin:48px 0 16px;padding-bottom:8px;border-bottom:3px solid var(--azul)}
-article{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:24px 28px;margin-bottom:22px;box-shadow:0 2px 10px #0000000a}
-h3{margin:0 0 16px;font-size:17px}h3 span{display:inline-block;background:var(--azul);color:#fff;border-radius:6px;font-size:12px;padding:1px 8px;margin-right:10px;vertical-align:2px}
-.par{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-.txt blockquote.enun,.txt blockquote.dist{background:#f0efea;border:0;border-left:3px solid #9a9789;font-size:15px}.txt blockquote.dist mjx-container[display="true"],.txt blockquote.paso mjx-container[display="true"]{background:none;border:0;margin:6px 0;padding:2px;overflow-x:auto;overflow-y:hidden}.txt blockquote.paso{background:#fff;border:1px solid #e6e3da;border-left:7px solid var(--c);border-radius:10px;padding:10px 18px;font-size:16px}.txt blockquote.paso p>strong:first-child{display:inline-block}.txt blockquote.paso>p:first-child>strong{background:var(--c);color:#fff;border-radius:6px;padding:1px 10px;font-size:14px}.paso.f{--c:#1d4ed8}.paso.v{--c:#0891b2}.paso.a{--c:#c2410c}.paso.p{--c:#15803d}.paso.r{--c:#7e22ce}.par>.txt:only-child{grid-column:1/-1}.txt{overflow-x:auto}.txt p{margin:0 0 12px}.txt mjx-container[display="true"]{background:#f3f6ff;border-left:3px solid var(--azul);border-radius:6px;padding:10px 14px;text-align:left!important;overflow-x:auto}
-.txt blockquote{margin:0 0 12px;background:#eef8ee;border-radius:8px;padding:8px 14px;font-size:14px}.txt table{border-collapse:collapse;margin-bottom:12px}.txt td,.txt th{border:1px solid var(--borde);padding:4px 12px}.txt pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
-figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:10px;cursor:zoom-in}figcaption{font-size:11px;color:var(--gris);text-align:center}
-.aviso{background:#fff4d6;color:#7a5600;border-radius:8px;padding:6px 12px;font-size:13px;margin-bottom:14px}
+:root{--tinta:#23262f;--gris:#6a6f7c;--suave:#9aa0ab;--fondo:#f5f4f0;--papel:#fff;--borde:#e7e4dc;--acento:#2d3142;
+ --f:#1d4ed8;--v:#0891b2;--a:#c2410c;--p:#15803d;--r:#7e22ce;--titulo:"Source Serif 4","Source Serif Pro",Charter,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.75 Inter,"Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:288px minmax(0,1fr)}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 14px 40px;border-right:1px solid var(--borde);background:#fbfaf7;font-size:13px;line-height:1.4}
+nav strong{display:block;font:700 19px/1.3 var(--titulo);padding:0 10px}
+nav b{display:block;margin:22px 0 6px;padding:0 10px;color:var(--suave);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em}
+nav a{display:grid;grid-template-columns:24px 1fr;gap:6px;color:var(--gris);text-decoration:none;padding:6px 10px;border-radius:8px}
+nav a i{font-style:normal;color:var(--suave);font-variant-numeric:tabular-nums}
+nav a:hover{background:#efede6;color:var(--tinta)}nav a.on{background:var(--acento);color:#fff}nav a.on i{color:#c9ccd6}
+main{padding:36px clamp(14px,4vw,56px) 80px;max-width:1240px;width:100%;margin:0 auto}
+header{background:var(--papel);border:1px solid var(--borde);border-radius:20px;padding:30px 34px;box-shadow:0 1px 2px #0000000a,0 12px 32px #2d31420d}
+h1{font:700 clamp(26px,3.4vw,38px)/1.2 var(--titulo);margin:0 0 8px;letter-spacing:-.01em}.nota{color:var(--gris);font-size:13.5px;margin:0}
+.flujo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}.flujo u{text-decoration:none;color:var(--suave)}
+.chip{display:inline-block;background:color-mix(in srgb,var(--c) 11%,white);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,white);border-radius:99px;padding:0 11px;font-size:.86em;font-weight:650;line-height:1.75;white-space:nowrap}
+.f{--c:var(--f)}.v{--c:var(--v)}.a{--c:var(--a)}.p{--c:var(--p)}.r{--c:var(--r)}.n{--c:#6a6f7c}
+h2{display:flex;align-items:center;gap:14px;font:700 23px var(--titulo);margin:52px 0 18px}h2:after{content:"";flex:1;height:1px;background:#d9d5ca}
+article{background:var(--papel);border:1px solid var(--borde);border-radius:18px;padding:28px 32px;margin-bottom:24px;box-shadow:0 1px 2px #0000000a,0 8px 24px #2d314209}
+h3{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:700 19px/1.35 var(--titulo)}
+h3 span{flex:none;display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:#efede6;color:var(--acento);font:700 13px Inter,system-ui,sans-serif}
+.par{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:30px;align-items:start}.par>.txt:only-child{grid-column:1/-1}
+.txt{overflow-x:auto}.txt p{margin:0 0 12px}
+.txt mjx-container[display="true"]{background:#f8f7f3;border-radius:10px;padding:12px 14px;margin:8px 0 14px!important;overflow-x:auto;overflow-y:hidden}
+.txt blockquote{margin:0 0 14px;background:#eef6f0;border-radius:12px;padding:10px 16px;font-size:14px}.txt blockquote p:last-child{margin:0}
+.txt blockquote mjx-container[display="true"]{background:none;padding:2px;margin:6px 0!important}
+.txt blockquote.enun{background:#faf6ec;border:1px solid #eadfc4;font-size:15px;padding:16px 20px}
+.txt blockquote.enun>p:first-child>strong{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8a6d1f}
+.txt blockquote.dist{background:#f7f7f8;border:1px dashed #cfd0d6;font-size:14px;padding:14px 20px}
+.txt blockquote.paso{background:color-mix(in srgb,var(--c) 3%,white);border:1px solid color-mix(in srgb,var(--c) 22%,white);border-left:5px solid var(--c);border-radius:14px;padding:16px 22px;font-size:15.5px;margin-bottom:16px}
+.txt blockquote.paso>p:first-child>strong{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:1px 14px;font-size:13.5px}
+.txt table{border-collapse:separate;border-spacing:0;margin-bottom:16px;border:1px solid var(--borde);border-radius:12px;overflow:hidden;font-size:14.5px}
+.txt td,.txt th{border-bottom:1px solid var(--borde);padding:8px 14px;text-align:left;vertical-align:middle}.txt th{background:#f5f3ed;font-size:12.5px;color:var(--gris)}
+.txt tr:last-child td{border-bottom:0}.txt td mjx-container[display="true"]{background:none;padding:0}
+.txt pre{background:#23262f;color:#eceef3;padding:14px 18px;border-radius:12px;overflow-x:auto;font-size:13px}
+.txt li{margin-bottom:6px}
+figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:12px;border:1px solid var(--borde);cursor:zoom-in}figcaption{font-size:11px;color:var(--suave);text-align:center}
+.aviso{background:#fff4d6;color:#7a5600;border-radius:10px;padding:6px 12px;font-size:13px;margin-bottom:14px}
+.sube{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--acento);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px #0003}
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog img{max-width:96vw;max-height:94vh;cursor:zoom-out}dialog::backdrop{background:#000d}
-@media(max-width:900px){body{display:block}nav{position:static;height:auto;max-height:40vh}.par{grid-template-columns:1fr}figure{position:static}}
+@media(max-width:900px){body{display:block}nav{position:static;height:auto;max-height:38vh}.par{grid-template-columns:1fr}figure{position:static}article,header{padding:20px 16px}}
+@media print{body{display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.sube{display:none}article,header{box-shadow:none;break-inside:auto}.txt blockquote{break-inside:avoid}}
 </style>
-<nav id="n"></nav><main id="m"></main><dialog id="d"><img alt="foto ampliada"></dialog>
+<nav id="n"></nav><main id="m"></main><a class="sube" href="#m" title="Subir">↑</a><dialog id="d"><img alt="foto ampliada"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script>
 const datos = __DATOS__;
@@ -33,17 +56,20 @@ function render(src){
     m.push(x); return '@@M'+(m.length-1)+'@@';});
   // una fórmula sola en su línea se muestra grande
   const q = p.replace(/^[ \t]*@@M(\d+)@@[ \t]*$/gm, (_,i)=>{ if(!m[i].startsWith('$$')) m[i]='$'+m[i]+'$'; return '\n@@M'+i+'@@\n';});
-  return marked.parse(q,{breaks:true}).replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvapr]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
+  return marked.parse(q,{breaks:true}).replace(/\[\[([fvapr]) ([^\]]+)\]\]/g,'<span class=\"chip $1\">$2</span>').replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvaprn]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
 }
-let nav='<strong>__TITULO__</strong>', main='<h1>__TITULO__</h1><p class="nota">Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.</p>', k=0;
+const flujo=__FLUJO__?'<div class="flujo"><span class="chip f">Fundamental</span><u>→</u><span class="chip v">Verosimilitud</span><u>×</u><span class="chip a">A priori</span><u>→</u><span class="chip p">Posterior</span><u>→</u><span class="chip r">Predictiva</span></div>':'';
+let nav='<strong>__TITULO__</strong>', main='<header><h1>__TITULO__</h1><p class="nota">Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.</p>'+flujo+'</header>', k=0;
 for(const sec of datos){
   nav+='<b>'+esc(sec.nombre)+'</b>'; main+='<h2>'+esc(sec.nombre)+'</h2>';
   for(const a of sec.apuntes){ k++;
-    nav+=`<a href="#a${k}">${k}. ${esc(a.titulo)}</a>`;
+    nav+=`<a href="#a${k}"><i>${k}</i><span>${esc(a.titulo)}</span></a>`;
     main+=`<article id="a${k}"><h3><span>${k}</span>${esc(a.titulo)}</h3>${a.aviso?'<div class="aviso">⚠️ Hay partes ilegibles: revisa con la foto.</div>':''}<div class="par"><div class="txt">${render(a.texto)}</div>${a.foto?`<figure><img loading="lazy" src="${a.foto}" alt="pizarra ${k}"><figcaption>clic para ampliar</figcaption></figure>`:""}</div></article>`;
   }
 }
 document.getElementById('n').innerHTML=nav; document.getElementById('m').innerHTML=main;
+const vista=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting){ document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.hash==='#'+e.target.id)); const on=document.querySelector('nav a.on'); if(on) on.scrollIntoView({block:'nearest'}); } },{rootMargin:'0px 0px -85% 0px'});
+document.querySelectorAll('article').forEach(x=>vista.observe(x));
 const d=document.getElementById('d');
 document.addEventListener('click',e=>{ if(e.target.closest('figure img')){d.firstChild.src=e.target.src; d.showModal();} else if(d.open) d.close(); });
 window.MathJax={tex:{inlineMath:[['$','$']],macros:{fu:['\\textcolor[RGB]{29,78,216}{#1}',1],ve:['\\textcolor[RGB]{8,145,178}{#1}',1],ap:['\\textcolor[RGB]{194,65,12}{#1}',1],po:['\\textcolor[RGB]{21,128,61}{#1}',1],pr:['\\textcolor[RGB]{126,34,206}{#1}',1],y:'\\underline{y}'}}};
@@ -67,6 +93,7 @@ for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/
     print(len(ms), end=' ')
     html = PLANTILLA.replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
     rev = 'revisados' in md or 'super' in md
+    html = html.replace('__FLUJO__', 'true' if rev else 'false')
     if rev:
         html = html.replace('Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.', 'Versión revisada y corregida. Lo marcado con 📝 se añadió en la revisión.')
     open(os.path.join(os.path.dirname(md), 'super.html' if 'super' in md else 'apuntes-revisados.html' if rev else 'apuntes.html'), 'w').write(html)

@@ -9,30 +9,30 @@
 
 Para dos eventos $A$ y $B$ con $\Pr(B)>0$:
 
-$$\Pr(A\mid B)=\frac{\Pr(B\mid A)\,\Pr(A)}{\Pr(B)}$$
+$$\po{\Pr(A\mid B)}=\frac{\fu{\Pr(B\mid A)}\,\ap{\Pr(A)}}{\Pr(B)}$$
 
 En términos de un parámetro $\theta$ y datos $y$:
 
-$$f(\theta\mid y)=\frac{f(y\mid\theta)\,f(\theta)}{f(y)}$$
+$$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{f(y)}$$
 
 | Símbolo | Nombre | Qué representa |
 |---|---|---|
-| $f(\theta)$ | distribución a priori | lo que se sabe de $\theta$ antes de ver los datos |
-| $f(y\mid\theta)$ | distribución muestral (fundamental) | la información que aportan los datos |
-| $f(\theta\mid y)$ | distribución posterior | lo que se sabe de $\theta$ después de ver los datos |
+| $\ap{f(\theta)}$ | [[a A priori]] | lo que se sabe de $\theta$ antes de ver los datos |
+| $\fu{f(y\mid\theta)}$ | [[f Fundamental]] (muestral) | la información que aportan los datos |
+| $\po{f(\theta\mid y)}$ | [[p Posterior]] | lo que se sabe de $\theta$ después de ver los datos |
 | $f(y)$ | marginal o predictiva a priori | constante que no depende de $\theta$ |
 
 La marginal se obtiene sumando o integrando sobre $\theta$:
 
-$$f(y)=\begin{cases}\sum_{\theta} f(y\mid\theta)f(\theta) & \theta \text{ discreto}\\[4pt] \int f(y\mid\theta)f(\theta)\,d\theta & \theta \text{ continuo}\end{cases}$$
+$$f(y)=\begin{cases}\sum_{\theta} \fu{f(y\mid\theta)}\ap{f(\theta)} & \theta \text{ discreto}\\[4pt] \int \fu{f(y\mid\theta)}\ap{f(\theta)}\,d\theta & \theta \text{ continuo}\end{cases}$$
 
 Como $f(y)$ no depende de $\theta$, se trabaja con el **núcleo** de la posterior:
 
-$$f(\theta\mid y)\propto f(y\mid\theta)\,f(\theta)$$
+$$\po{f(\theta\mid y)}\propto \fu{f(y\mid\theta)}\,\ap{f(\theta)}$$
 
 Con una muestra aleatoria $\underline{y}=(y_1,y_2,\dots,y_n)$ (el guion bajo indica que es el vector con todas las observaciones) se usa la función de verosimilitud:
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^{n}f(y_i\mid\theta)\qquad\Longrightarrow\qquad f(\theta\mid\underline{y})\propto L(\theta\mid\underline{y})\,f(\theta)$$
+$$\ve{L(\theta\mid\underline{y})}=\prod_{i=1}^{n}\fu{f(y_i\mid\theta)}\qquad\Longrightarrow\qquad \po{f(\theta\mid\underline{y})}\propto \ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}$$
 
 ### 2. Estadística clásica y bayesiana
 
@@ -43,7 +43,7 @@ $$L(\theta\mid\underline{y})=\prod_{i=1}^{n}f(y_i\mid\theta)\qquad\Longrightarro
 
 El objetivo es **representar** la incertidumbre sobre $\theta$ con una distribución y **actualizarla** con los datos:
 
-$$\underbrace{f(\theta)}_{\text{a priori}}\;+\;\underbrace{L(\theta\mid\underline{y})}_{\text{datos}}\;\longrightarrow\;\underbrace{f(\theta\mid\underline{y})}_{\text{posterior}}$$
+$$\ap{\underbrace{f(\theta)}_{\text{a priori}}}\;+\;\ve{\underbrace{L(\theta\mid\underline{y})}_{\text{datos}}}\;\longrightarrow\;\po{\underbrace{f(\theta\mid\underline{y})}_{\text{posterior}}}$$
 
 ### 3. Ejemplo 1: transmisión de señales
 
@@ -55,13 +55,13 @@ Sean $A_j$: se envía $j$; $B_j$: se recibe $j$; $I_k$: el relevador $k$ inviert
 
 Se recibe algo distinto de lo enviado solo si invierte **exactamente uno**:
 
-$$\Pr(B_1\mid A_0)=\Pr(I_1)\Pr(I_2^c)+\Pr(I_1^c)\Pr(I_2)=(0.1)(0.9)+(0.9)(0.1)=0.18$$
+$$\fu{\Pr(B_1\mid A_0)}=\Pr(I_1)\Pr(I_2^c)+\Pr(I_1^c)\Pr(I_2)=(0.1)(0.9)+(0.9)(0.1)=0.18$$
 
-$$\Pr(B_1\mid A_1)=1-0.18=0.82$$
+$$\fu{\Pr(B_1\mid A_1)}=1-0.18=\fu{0.82}$$
 
 Por Bayes:
 
-$$\Pr(A_1\mid B_1)=\frac{(0.82)(0.60)}{(0.82)(0.60)+(0.18)(0.40)}=\mathbf{0.8723}$$
+$$\po{\Pr(A_1\mid B_1)}=\frac{\fu{(0.82)}\ap{(0.60)}}{\fu{(0.82)}\ap{(0.60)}+\fu{(0.18)}\ap{(0.40)}}=\po{\mathbf{0.8723}}$$
 
 ## Distribuciones posteriores
 
@@ -70,11 +70,11 @@ $$\Pr(A_1\mid B_1)=\frac{(0.82)(0.60)}{(0.82)(0.60)+(0.18)(0.40)}=\mathbf{0.8723
 Todos los ejercicios siguen el mismo orden:
 
 0. **Variable:** qué es $y$ en palabras, la muestra $\underline{y}=(y_1,y_2,\dots,y_n)$ y su **dominio**.
-1. **Dist. muestral** (fundamental): cómo se generan los datos.
-2. **F.V.** (función de verosimilitud): el producto para toda la muestra.
-3. **Dist. a priori:** lo que se sabe del parámetro.
-4. **Dist. posterior:** verosimilitud por priori, y se reconoce el núcleo.
-5. **Dist. predictiva posterior:** solo si piden predecir.
+1. [[f Dist. fundamental]] (muestral): cómo se generan los datos.
+2. [[v F.V.]] (función de verosimilitud): el producto para toda la muestra.
+3. [[a Dist. a priori]]: lo que se sabe del parámetro.
+4. [[p Dist. posterior]]: verosimilitud por priori, y se reconoce el núcleo.
+5. [[r Dist. predictiva posterior]]: solo si piden predecir.
 
 ### 5. Ejemplo 2: Bernoulli con priori Beta
 
@@ -211,7 +211,7 @@ $$\po{f(\lambda\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\lambda^{\al
 
 Sirve para predecir una observación futura $\tilde y$ (o una suma o promedio de varias):
 
-$$f(\tilde y\mid\underline{y})=\begin{cases}\sum_{\theta} f(\tilde y\mid\theta)f(\theta\mid\underline{y}) & \theta\text{ discreto}\\[4pt] \int f(\tilde y\mid\theta)f(\theta\mid\underline{y})\,d\theta & \theta\text{ continuo}\end{cases}$$
+$$\pr{f(\tilde y\mid\underline{y})}=\begin{cases}\sum_{\theta} \fu{f(\tilde y\mid\theta)}\po{f(\theta\mid\underline{y})} & \theta\text{ discreto}\\[4pt] \int \fu{f(\tilde y\mid\theta)}\po{f(\theta\mid\underline{y})}\,d\theta & \theta\text{ continuo}\end{cases}$$
 
 **Truco que se repite en todo el curso:** dentro de la integral queda el núcleo de una distribución conocida; se completa su constante para que integre 1.
 

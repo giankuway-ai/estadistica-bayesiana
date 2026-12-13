@@ -20,27 +20,27 @@ Todos los problemas son la misma cadena. Cada paso usa el anterior.
 
 | Paso | Qué se hace | Fórmula |
 |---|---|---|
-| 1. Fundamental | cómo se genera **una** observación | $f(y\mid\theta)$ |
-| 2. Verosimilitud | se multiplica la fundamental de las $n$ | $L(\theta\mid\underline{y})=\prod f(y_i\mid\theta)$ |
-| 3. A priori | lo que se sabía de θ | $f(\theta)$ |
-| 4. Posterior | verosimilitud × priori, y se reconoce el núcleo | $f(\theta\mid\underline{y})\propto L(\theta\mid\underline{y})f(\theta)$ |
-| 5. Predictiva | fundamental de lo **nuevo** × posterior, y se quita θ | $f(\tilde y\mid\underline{y})$ |
+| [[f 1. Fundamental]] | cómo se genera **una** observación | $\fu{f(y\mid\theta)}$ |
+| [[v 2. Verosimilitud]] | se multiplica la fundamental de las $n$ | $\ve{L(\theta\mid\underline{y})}=\prod \fu{f(y_i\mid\theta)}$ |
+| [[a 3. A priori]] | lo que se sabía de θ | $\ap{f(\theta)}$ |
+| [[p 4. Posterior]] | verosimilitud × priori, y se reconoce el núcleo | $\po{f(\theta\mid\underline{y})}\propto \ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}$ |
+| [[r 5. Predictiva]] | fundamental de lo **nuevo** × posterior, y se quita θ | $\pr{f(\tilde y\mid\underline{y})}$ |
 
 En el paso 5 la fórmula depende de cómo es θ:
 
-$$f(\tilde y\mid\underline{y})=\begin{cases}\displaystyle\sum_\theta f(\tilde y\mid\theta)\,f(\theta\mid\underline{y}) & \theta\text{ discreto}\\[8pt]\displaystyle\int f(\tilde y\mid\theta)\,f(\theta\mid\underline{y})\,d\theta & \theta\text{ continuo}\end{cases}$$
+$$\pr{f(\tilde y\mid\underline{y})}=\begin{cases}\displaystyle\sum_\theta \fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})} & \theta\text{ discreto}\\[8pt]\displaystyle\int \fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})}\,d\theta & \theta\text{ continuo}\end{cases}$$
 
 ### 0. Los tres escenarios de la predictiva
 
-Antes de integrar hay que ver **qué se quiere predecir**, porque cambia la fundamental de $\tilde y$. La posterior es la misma en los tres.
+Antes de integrar hay que ver **qué se quiere predecir**, porque cambia la [[f fundamental de lo nuevo]]. La [[p posterior]] es la misma en los tres.
 
 $$\tilde y=\tilde y_i\qquad\qquad\tilde y=\sum_{i=1}^m\tilde y_i\qquad\qquad\tilde y=\frac1m\sum_{i=1}^m\tilde y_i$$
 
 | Modelo de una observación | Una observación | Suma de m | Promedio de m |
 |---|---|---|---|
-| Bernoulli(θ) | $\mathcal B(\theta)$ | $\mathcal{BI}(m,\theta)$ | $m\tilde y\sim\mathcal{BI}(m,\theta)$ |
-| Poisson(λ) | $\mathcal P(\lambda)$ | $\mathcal P(m\lambda)$ | $m\tilde y\sim\mathcal P(m\lambda)$ |
-| Exponencial(θ) | $\mathcal E(\theta)$ | $\mathcal G(m,\theta)$ | $\mathcal G(m,m\theta)$ |
-| Normal(μ, σ²) | $\mathcal N(\mu,\sigma^2)$ | $\mathcal N(m\mu,m\sigma^2)$ | $\mathcal N(\mu,\sigma^2/m)$ |
+| Bernoulli(θ) | $\fu{\mathcal B(\theta)}$ | $\fu{\mathcal{BI}(m,\theta)}$ | $m\tilde y\sim\mathcal{BI}(m,\theta)$ |
+| Poisson(λ) | $\fu{\mathcal P(\lambda)}$ | $\fu{\mathcal P(m\lambda)}$ | $m\tilde y\sim\mathcal P(m\lambda)$ |
+| Exponencial(θ) | $\fu{\mathcal E(\theta)}$ | $\fu{\mathcal G(m,\theta)}$ | $\fu{\mathcal G(m,m\theta)}$ |
+| Normal(μ, σ²) | $\fu{\mathcal N(\mu,\sigma^2)}$ | $\fu{\mathcal N(m\mu,m\sigma^2)}$ | $\fu{\mathcal N(\mu,\sigma^2/m)}$ |
 
 En el promedio de Bernoulli y Poisson se predice primero la suma y luego se divide entre $m$: $\tilde y$ toma los valores $0,\frac1m,\frac2m,\dots$

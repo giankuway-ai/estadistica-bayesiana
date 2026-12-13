@@ -212,7 +212,7 @@ $$\fu{f(y\mid\theta)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\left\{-\frac{(y-\theta)^2
 $$\ap{f(\theta=1)=0.5},\qquad\ap{f(\theta=2)=0.5}$$
 :::
 
-:::paso v Paso 3 (a). Marginal
+:::paso n Paso 3 (a). Marginal
 ? $f(y)$: la probabilidad del dato sin saber $\theta$.
 + Partimos de fundamental × priori, sumando sobre los valores del parámetro
 $$f(y)=\sum_{\theta}\fu{f(y\mid \theta)}\,\ap{f(\theta)}$$
@@ -298,7 +298,7 @@ $$\fu{f(y\mid\theta)=\theta e^{-\theta y}},\qquad y>0$$
 $$\ap{f(\theta)=0.2,\;0.3,\;0.5}\quad\text{para }\theta=1,2,3$$
 :::
 
-:::paso v Paso 3 (a). Marginal
+:::paso n Paso 3 (a). Marginal
 ? $f(y)$: la probabilidad del dato sin saber $\theta$.
 + Partimos de fundamental × priori, sumando sobre los valores del parámetro
 $$f(y)=\sum_{\theta}\fu{f(y\mid \theta)}\,\ap{f(\theta)}$$
@@ -392,7 +392,7 @@ $$\fu{f(y\mid\theta)=\frac{e^{-(y-\theta)/2}}{2\left(1+e^{-(y-\theta)/2}\right)^
 $$\ap{f(\theta)=0.4,\;0.5,\;0.1}\quad\text{para }\theta=2,3,4$$
 :::
 
-:::paso v Paso 3 (a). Marginal
+:::paso n Paso 3 (a). Marginal
 ? $f(y)$: la probabilidad del dato sin saber $\theta$.
 + Partimos de fundamental × priori, sumando sobre los valores del parámetro
 $$f(y)=\sum_{\theta}\fu{f(y\mid \theta)}\,\ap{f(\theta)}$$
@@ -466,7 +466,7 @@ $$\fu{f(y\mid\mu)=\frac14\exp\left\{-\frac{|y-\mu|}{2}\right\}},\qquad y\in\math
 $$\ap{f(\mu)=0.5,\;0.2,\;0.3}\quad\text{para }\mu=1,2,3$$
 :::
 
-:::paso v Paso 3 (a). Marginal
+:::paso n Paso 3 (a). Marginal
 ? $f(y)$: la probabilidad del dato sin saber $\mu$.
 + Partimos de fundamental × priori, sumando sobre los valores del parámetro
 $$f(y)=\sum_{\mu}\fu{f(y\mid \mu)}\,\ap{f(\mu)}$$
@@ -542,7 +542,7 @@ $$\fu{f(y\mid\alpha)=\frac{\alpha}{2^\alpha}y^{\alpha-1}\exp\left\{-\left(\frac 
 $$\ap{f(\alpha)=0.1,\;0.4,\;0.5}\quad\text{para }\alpha=3,5,7$$
 :::
 
-:::paso v Paso 3 (a). Marginal
+:::paso n Paso 3 (a). Marginal
 ? $f(y)$: la probabilidad del dato sin saber $\alpha$.
 + Partimos de fundamental × priori, sumando sobre los valores del parámetro
 $$f(y)=\sum_{\alpha}\fu{f(y\mid \alpha)}\,\ap{f(\alpha)}$$
@@ -1562,7 +1562,7 @@ $$\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\,\tilde y^{\alpha_n+1}}$$
 $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)}}\qquad\blacksquare$$
 :::
 
-:::paso v Paso 6 (c). Marginal
+:::paso n Paso 6 (c). Marginal
 ? $f(y)$: la distribución del dato **antes** de tener muestra.
 + Partimos de la misma integral, con la priori en lugar de la posterior
 $$f(y)=\int\fu{f(y\mid\theta)}\,\ap{f(\theta)}\,d\theta$$
