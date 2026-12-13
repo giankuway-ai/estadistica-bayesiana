@@ -4,21 +4,15 @@
 
 ### 1. Tres tipos de ejercicio, tres recetas
 
-> [!note] Resumen añadido en la revisión. Toda la inferencia se hace sobre la distribución posterior.
+> [!note] Resumen añadido en la revisión, para estudiar. Toda la inferencia se hace sobre la distribución posterior.
 
 **A. Decisión**
 
-1. Definir los **estados** $\theta_i$, las **observaciones** $y_j$ y las **acciones** $a_k$ en palabras.
-2. Tablas de $f(y\mid\theta)$, $f(\theta)$ y la **función pérdida** $L(\theta,a)$.
-3. Conjunta $f(y,\theta)=f(y\mid\theta)f(\theta)$ y marginal $f(y)$.
-4. **Dist. posterior** $f(\theta\mid y)$.
-5. **Pérdida esperada posterior** $\rho(a,y)=\sum_\theta L(\theta,a)f(\theta\mid y)$
-6. **Regla de Bayes** $d(y)$: la acción de menor $\rho$ para cada $y$.
-7. **Riesgo de Bayes** $RB(d)=\sum_y\rho(d(y),y)\,f(y)$
+[[n Estados, observaciones y acciones]] → [[f f(y∣θ)]] → [[a f(θ)]] → [[p f(θ∣y)]] → [[n ρ(a,y)]] → [[n d(y)]] → [[r RB]]
 
 **B. Estimación**
 
-Variable → Dist. fundamental → F.V. → Priori → Posterior → estimador según la función pérdida → intervalo.
+[[f Fundamental]] → [[v F.V.]] → [[a Priori]] → [[p Posterior]] → [[n estimador según la pérdida]] → [[n intervalo]]
 
 | Función pérdida | Estimador |
 |---|---|
@@ -28,25 +22,48 @@ Variable → Dist. fundamental → F.V. → Priori → Posterior → estimador s
 
 **C. Pruebas de hipótesis**
 
-Hipótesis → probabilidades a priori y odds → probabilidades posteriores y odds → **factor de Bayes** → interpretación.
+[[n Hipótesis]] → [[a odds a priori]] → [[p odds posterior]] → [[n factor de Bayes]] → [[n interpretación]]
 
 ### 2. De dónde sale cada estimador
 
-> [!note] Derivaciones de la pizarra. En todas se minimiza la pérdida esperada posterior $\rho(a,y)=\int_\Theta L(\theta,a)f(\theta\mid y)\,d\theta$.
+En los tres casos se minimiza la **pérdida esperada posterior** $\rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta$. Son las demostraciones de la pizarra.
 
-**Cuadrática**, $L=(\theta-a)^2$. Derivando e igualando a cero:
+:::paso p Pérdida cuadrática: la media
+? el $a$ que minimiza $\rho$ con $L=(\theta-a)^2$.
++ Partimos de
+$$\rho(a,y)=\int(\theta-a)^2\,\po{f(\theta\mid y)}\,d\theta$$
++ Derivamos respecto de $a$ (dentro de la integral) e igualamos a cero
+$$\int-2(\theta-a)f(\theta\mid y)\,d\theta=0$$
++ Cancelamos el $-2$ y separamos
+$$\int\theta f(\theta\mid y)\,d\theta-a\int f(\theta\mid y)\,d\theta=0$$
++ La primera integral es la media y la segunda vale 1. Queda
+$$\boxed{\hat\theta=E[\theta\mid y]}$$
++ La segunda derivada es $2>0$: es un mínimo
+$$\frac{d^2\rho}{da^2}=2$$
+:::
 
-$$\int_\Theta -2(\theta-a)f(\theta\mid y)\,d\theta=0\;\Rightarrow\;-2E[\theta\mid y]+2a=0\;\Rightarrow\;\hat\theta=E[\theta\mid y]$$
+:::paso p Pérdida valor absoluto: la mediana
+? el $a$ que minimiza $\rho$ con $L=|\theta-a|$.
++ El valor absoluto cambia de fórmula en $\theta=a$: se parte la integral
+$$\rho=\int_{-\infty}^{a}(a-\theta)f(\theta\mid y)\,d\theta+\int_a^{\infty}(\theta-a)f(\theta\mid y)\,d\theta$$
++ Derivamos; en el borde $(a-a)=0$, así que solo cuenta lo de adentro
+$$\frac{d\rho}{da}=\int_{-\infty}^{a}f(\theta\mid y)\,d\theta-\int_a^{\infty}f(\theta\mid y)\,d\theta$$
++ Son las dos colas de la posterior
+$$F(a)-[1-F(a)]=0$$
++ Queda
+$$\boxed{F(\hat\theta)=\tfrac12\;\Rightarrow\;\hat\theta=\text{Med}[\theta\mid y]}$$
+:::
 
-**Valor absoluto**, $L=|\theta-a|$. Se parte la integral en $\theta\ge a$ y $\theta<a$:
-
-$$-\left(1-F_{\theta\mid y}(a)\right)+F_{\theta\mid y}(a)=0\;\Rightarrow\;F_{\theta\mid y}(a)=0.5\;\Rightarrow\;\hat\theta=\text{Med}[\theta\mid y]$$
-
-**0-1**, $L=0$ si $|a-\theta|\le\epsilon$ y $1$ si no:
-
-$$\rho(a,y)=1-\Pr(a-\epsilon\le\theta\le a+\epsilon\mid y)$$
-
-Para minimizarla hay que poner el intervalo donde hay más probabilidad: $\hat\theta=\text{Moda}[\theta\mid y]$.
+:::paso p Pérdida 0-1: la moda
+? el $a$ que minimiza $\rho$ cuando solo importa acertar.
++ Pérdida: 0 cerca y 1 lejos
+$$L=0\text{ si }|\theta-a|\le\epsilon,\qquad L=1\text{ si no}$$
++ Solo suma la zona lejana
+$$\rho(a,y)=\int_{|\theta-a|>\epsilon}f(\theta\mid y)\,d\theta=1-\Pr(a-\epsilon\le\theta\le a+\epsilon\mid y)$$
++ Para que $\rho$ sea mínima, el intervalo de ancho $2\epsilon$ debe atrapar la mayor probabilidad posible.
++ Con $\epsilon$ pequeño eso ocurre donde la densidad es más alta. Queda
+$$\boxed{\hat\theta=\text{Moda}[\theta\mid y]}$$
+:::
 
 ## Teoría de decisión
 
@@ -56,25 +73,48 @@ Para minimizarla hay que poner el intervalo donde hay más probabilidad: $\hat\t
 
 **Estados:** $\theta_1$ = inmune, $\theta_2$ = vulnerable. **Observación:** $y$ = reacción a la prueba. **Acciones:** $a_1$ = vacunar, $a_2$ = no vacunar.
 
-**Dist. a priori:** $\Pr(\theta_1)=0.6$, $\Pr(\theta_2)=0.4$
-
-**Pérdidas:** vacunar a un inmune cuesta 8; no vacunar a un vulnerable cuesta 20.
-
 | $f(y\mid\theta)$ | Insignificante | Suave | Moderada | Fuerte |
 |---|---|---|---|---|
 | $\theta_1$ | 0.35 | 0.30 | 0.21 | 0.14 |
 | $\theta_2$ | 0.09 | 0.17 | 0.25 | 0.49 |
 
-| | Insignificante | Suave | Moderada | Fuerte |
-|---|---|---|---|---|
-| $f(y)$ | 0.246 | 0.248 | 0.226 | 0.280 |
-| $f(\theta_1\mid y)$ | 0.854 | 0.726 | 0.558 | 0.300 |
-| $f(\theta_2\mid y)$ | 0.146 | 0.274 | 0.442 | 0.700 |
-| $\rho(a_1,y)$ | 6.83 | 5.81 | **4.46** | **2.40** |
-| $\rho(a_2,y)$ | **2.93** | **5.48** | 8.85 | 14.00 |
-| Regla $d(y)$ | $a_2$ | $a_2$ | $a_1$ | $a_1$ |
+:::paso a Priori y pérdida
+? los datos del problema.
++ A priori
+$$\ap{f(\theta_1)=0.6,\qquad f(\theta_2)=0.4}$$
++ Pérdidas: vacunar a un inmune cuesta 8 y no vacunar a un vulnerable 20
+$$L(\theta_1,a_1)=8,\qquad L(\theta_2,a_2)=20$$
+:::
 
-$$RB(d)=3.76\text{ soles}$$
+:::paso p Posterior
+? $f(\theta\mid y)$ para cada reacción.
++ Partimos de Bayes
+$$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{f(y)}$$
++ Marginal: se suman las dos conjuntas de cada columna
+$$f(y)=0.6\,(0.35,0.30,0.21,0.14)+0.4\,(0.09,0.17,0.25,0.49)=(0.246,\;0.248,\;0.226,\;0.280)$$
++ Dividimos
+$$\po{f(\theta_1\mid y)=(0.854,\;0.726,\;0.558,\;0.300)}$$
++ Lo que falta para 1. Queda
+$$\po{f(\theta_2\mid y)=(0.146,\;0.274,\;0.442,\;0.700)}$$
+:::
+
+:::paso n Pérdidas y regla
+? la acción más barata para cada reacción.
++ En cada acción sobrevive un solo término
+$$\rho(a_1,y)=8f(\theta_1\mid y),\qquad\rho(a_2,y)=20f(\theta_2\mid y)$$
++ Calculamos
+$$\rho(a_1)=(6.83,\,5.81,\,4.46,\,2.40),\qquad\rho(a_2)=(2.93,\,5.48,\,8.85,\,14.00)$$
++ Queda
+$$\boxed{d(y)=(a_2,\;a_2,\;a_1,\;a_1)}$$
+:::
+
+:::paso r Riesgo de Bayes
+? el costo promedio de la regla.
++ Ponderamos la pérdida elegida con $f(y)$
+$$RB=2.93(0.246)+5.48(0.248)+4.46(0.226)+2.40(0.280)$$
++ Queda
+$$\boxed{RB(d)=3.76\text{ soles}}$$
+:::
 
 ### 4. Ejemplo 19: clasificación de un material
 
@@ -82,19 +122,25 @@ $$RB(d)=3.76\text{ soles}$$
 
 **Variable:** $y$: resultado de someter el material a una prueba. **Dominio:** $y>\theta$
 
-**Dist. fundamental:** $f(y\mid\theta)=\exp\{-(y-\theta)\},\;y>\theta$
-
-**Dist. a priori:** $\theta\sim E(1)$, $f(\theta)=\exp\{-\theta\},\;\theta>0$
-
-**Dist. posterior:** $f(\theta\mid y)\propto\exp\{-(y-\theta)\}\exp\{-\theta\}=\exp\{-y\}$, que no depende de $\theta$:
-
-$$\theta\mid y\sim U(0,\,y)$$
+:::paso p Posterior
+? $f(\theta\mid y)$.
++ Fundamental y F.V. (una observación)
+$$\fu{f(y\mid\theta)=e^{-(y-\theta)}},\quad y>\theta$$
++ A priori $E(1)$
+$$\ap{f(\theta)=e^{-\theta}},\quad\theta>0$$
++ Multiplicamos: los exponentes de θ se cancelan
+$$\po{f(\theta\mid y)}\propto e^{-y+\theta}\,e^{-\theta}=e^{-y}$$
++ No depende de θ, pero θ debe cumplir $0<\theta<y$
+$$f(\theta\mid y)=c,\quad0<\theta<y$$
++ La constante es el inverso del largo. Queda
+$$\boxed{\po{\theta\mid y\sim U(0,\;y)}}$$
+:::
 
 ### 5. Ejemplo 19: decisión con $y=4$
 
 ![foto 5](fotos-revisados/16-261210-WA0058.jpg)
 
-**Estados:** $\theta_1$ = tipo A $(0<\theta\le1)$, $\theta_2$ = tipo B $(1<\theta\le2)$, $\theta_3$ = tipo C $(\theta>2)$. **Acciones:** $a_1,a_2,a_3$ = clasificarlo como A, B o C.
+**Estados:** $\theta_1$ = tipo A $(0<\theta\le1)$, $\theta_2$ = tipo B $(1<\theta\le2)$, $\theta_3$ = tipo C $(\theta>2)$. **Acciones:** clasificarlo como A, B o C.
 
 | $L(\theta,a)$ | $a_1$ | $a_2$ | $a_3$ |
 |---|---|---|---|
@@ -102,11 +148,18 @@ $$\theta\mid y\sim U(0,\,y)$$
 | $\theta_2$ | 1 | 0 | 1 |
 | $\theta_3$ | 2 | 1 | 0 |
 
-Con $\theta\mid y=4\sim U(0,4)$, las probabilidades de los tres estados son $\frac14,\frac14,\frac12$:
-
-$$\rho(a_1,4)=1.25,\qquad\rho(a_2,4)=1.00,\qquad\rho(a_3,4)=1.25$$
-
-El material se clasifica como **tipo B**. ✅ Recalculado.
+:::paso n Decidir con y = 4
+? la clasificación más barata.
++ Posterior $U(0,4)$: cada estado vale el largo de su tramo entre 4
+$$\po{\Pr(\theta_1,\theta_2,\theta_3\mid y)=(\tfrac14,\;\tfrac14,\;\tfrac12)}$$
++ Columna A
+$$\rho(a_1,4)=0(\tfrac14)+1(\tfrac14)+2(\tfrac12)=1.25$$
++ Columna B
+$$\rho(a_2,4)=2(\tfrac14)+0(\tfrac14)+1(\tfrac12)=1.00$$
++ Columna C
+$$\rho(a_3,4)=4(\tfrac14)+1(\tfrac14)+0(\tfrac12)=1.25$$
++ Queda: se clasifica como **tipo B**. ✅ Recalculado.
+:::
 
 ### 6. Práctica 4, ejercicio 1: polvo atmosférico
 
@@ -126,6 +179,8 @@ El material se clasifica como **tipo B**. ✅ Recalculado.
 $$RB(d)=5.81(0.403)+16.94(0.186)+12.77(0.411)=10.74\text{ soles}$$
 
 > [!note] La columna $y_2$ estaba mal transcrita. La tabla se recalculó y reproduce el riesgo 10.74 de la práctica.
+
+<!-- en-practica -->
 
 ### 7. Práctica 4, ejercicio 4: concentración de linfocitos
 
@@ -148,6 +203,8 @@ $$RB(d)=5.81(0.403)+16.94(0.186)+12.77(0.411)=10.74\text{ soles}$$
 $$\rho(a_1,y)=0.714,\qquad\rho(a_2,y)=0.789,\qquad\rho(a_3,y)=1.749$$
 
 Se clasifica en etapa **crítica**. ✅ Recalculado (la foto muestra $\rho(a_1,y)=0.7142151$).
+
+<!-- en-practica -->
 
 ### 8. Desgaste de máquinas (examen)
 
@@ -225,49 +282,152 @@ Se clasifica como **moderada**.
 
 > [!note] ✅ Las tres pérdidas y la decisión coinciden con el recálculo (3.5 de 4.0). ❌ En la parte superior de la misma foto, el intervalo de la pregunta 1c está mal.
 
+<!-- en-practica -->
+
 ## Estimación puntual e intervalos
 
 ### 12. Ejemplo 20: incendios semanales
 
-> [!note] Resuelto en la revisión con los datos de la diapositiva y el código R.
-
-**Variable:** $y$: número de incendios por semana, $\underline{y}=(y_1,\dots,y_{10})$, $\sum y_i=4$. **Dominio:** $y\in\{0,1,2,\dots\}$
-
-**Dist. fundamental:** $y\mid\theta\sim\text{Poisson}(\theta)$. **Dist. a priori:** $\theta\sim\text{Gamma}(2,1)$
-
-**Dist. posterior:** $\theta\mid\underline{y}\sim\text{Gamma}(6,11)$
-
-| Función pérdida | Estimador |
-|---|---|
-| Cuadrática (media) | 0.5455 |
-| Valor absoluto (mediana) | 0.5155 |
-| 0-1 (moda) | 0.4545 |
-
 ![foto 12](fotos-revisados/17-261210-WA0048.jpg)
 
-**Intervalo central:** deja la misma probabilidad en cada cola (0.01 para un 98 %). **De máxima densidad posterior (HPD):** contiene los valores con mayor densidad, y es el más corto.
+**Variable:** $y$: número de incendios por semana, $\y=(y_1,\dots,y_{10})$, $\sum y_i=4$. **Dominio:** $y\in\{0,1,2,\dots\}$
 
-**Intervalos del 98 %:** central (0.162, 1.192); de máxima densidad posterior (0.126, 1.117).
+:::dist
+Fundamental @ P @ y\mid\theta @ \theta
+A priori @ G @ \theta @ \alpha @ \beta
+Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 20: estimadores, intervalos)
+ # Distribucion posterior
+
+y <- c(0, 2, 0, 0, 0, 1, 0, 0, 0, 1)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+
+ # Funcion perdida cuadratica
+
+theta.est.1 <- alpha.n/beta.n
+theta.est.1
+
+ # Funcion perdida valor absoluto
+
+theta.est.2 <- qgamma(0.5, shape = alpha.n, rate = beta.n)
+theta.est.2
+
+ # Funcion perdida 0-1
+
+theta.est.3 <- (alpha.n - 1)/beta.n
+theta.est.3
+
+ # Intervalo de credibilidad central posterior al 98% para el parametro
+
+q1 <- qgamma(0.01, shape = alpha.n, rate = beta.n)
+q1
+q2 <- qgamma(0.99, shape = alpha.n, rate = beta.n)
+q2
+
+ # Intervalo de maxima densidad posterior al 98% para el parametro
+
+library(TeachingDemos)
+hpd(qgamma, shape = alpha.n, rate = beta.n, conf = 0.98)
+
+ # Graficos de los intervalos de credibilidad
+
+library(fastGraph)
+shadeDist(c(0.1622986, 1.19168), "dgamma", parm1 = alpha.n, parm2 = beta.n,
+          lower.tail = FALSE, col = c("black", "lightblue"))
+
+shadeDist(c(0.1262341, 1.1174434), "dgamma", parm1 = alpha.n, parm2 = beta.n,
+          lower.tail = FALSE, col = c("black", "lightblue"))
+```
+:::
+
+:::paso p Posterior
+? $f(\theta\mid\y)$.
++ F.V. (lo que tiene θ)
+$$\ve{L(\theta\mid\y)\propto\theta^{\sum y_i}e^{-n\theta}=\theta^{4}e^{-10\theta}}$$
++ A priori $G(2,1)$
+$$\ap{f(\theta)\propto\theta^{2-1}e^{-\theta}}$$
++ Multiplicamos
+$$\po{f(\theta\mid\y)\propto\theta^{6-1}e^{-11\theta}}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim G(6,\;11)}}$$
+:::
+
+:::paso p Estimadores
+? las tres pérdidas.
++ Media y moda de la Gamma; la mediana se pide a R
+$$E=\frac{6}{11}=0.5455,\qquad\text{Moda}=\frac{5}{11}=0.4545$$
+```r
+y <- c(0,2,0,0,0,1,0,0,0,1)
+alpha.n <- 2 + sum(y); beta.n <- 1 + length(y)
+alpha.n/beta.n
+qgamma(0.5, shape = alpha.n, rate = beta.n)
+(alpha.n - 1)/beta.n
+#> [1] 0.5454545
+#> [1] 0.5154692
+#> [1] 0.4545455
+```
+:::
+
+:::paso p Intervalos del 98 %
+? el central y el de máxima densidad posterior.
++ **Central:** deja la misma probabilidad en cada cola (0.01). **HPD:** contiene los valores con mayor densidad y es el más corto.
+```r
+c(qgamma(0.01, alpha.n, beta.n), qgamma(0.99, alpha.n, beta.n))
+library(TeachingDemos)
+hpd(qgamma, shape = alpha.n, rate = beta.n, conf = 0.98)
+#> [1] 0.1622986 1.1916803
+#> [1] 0.1262341 1.1174434
+```
++ Queda: central **(0.162, 1.192)** y HPD **(0.126, 1.117)**.
+:::
+
+![Diagrama: intervalo central y de máxima densidad del 98 % del Ejemplo 20](diagramas/intervalos.svg)
 
 ### 13. Calidad con priori gamma inversa (examen)
 
 ![foto 13](fotos-revisados/07-260615-WA0098.jpg)
 
-**Variable:** $y$: medida de calidad, $\underline{y}=(1.31,\,2.16,\,1.82,\,3.21,\,2.81)$. **Dominio:** $y>0$
+**Variable:** $y$: medida de calidad, $\y=(1.31,\,2.16,\,1.82,\,3.21,\,2.81)$. **Dominio:** $y>0$. **Fundamental:** $\fu{f(y\mid\theta)=\dfrac{y}{\theta}\exp\left\{-\dfrac{y^2}{2\theta}\right\}}$.
 
-**Dist. fundamental:** $f(y\mid\theta)=\dfrac{y}{\theta}\exp\left\{-\dfrac{y^2}{2\theta}\right\}$
+:::paso a La priori: media 3 y varianza 9
+? $\alpha$ y $\beta$ de la $\mathcal{GI}$.
++ Media y varianza de la tabla de Gelman
+$$\frac{\beta}{\alpha-1}=3,\qquad\frac{\beta^2}{(\alpha-1)^2(\alpha-2)}=9$$
++ La varianza es la media al cuadrado entre $\alpha-2$
+$$\frac{3^2}{\alpha-2}=9\;\Rightarrow\;\alpha=3$$
++ Queda
+$$\ap{\beta=3(\alpha-1)=6,\qquad\theta\sim\mathcal{GI}(3,6)}$$
+:::
 
-**F.V.:** $L(\theta\mid\underline{y})\propto\theta^{-n}\exp\left\{-\dfrac{\sum y_i^2}{2\theta}\right\}$
+:::paso p Posterior
+? $f(\theta\mid\y)$.
++ F.V.: $\prod y_i$ no tiene θ
+$$\ve{L(\theta\mid\y)\propto\theta^{-5}e^{-\sum y_i^2/(2\theta)}}$$
++ Multiplicamos con la priori
+$$\po{f(\theta\mid\y)\propto\theta^{-(8+1)}e^{-(6+27.8943/2)/\theta}}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(8,\;19.947)}}$$
+:::
 
-**Dist. a priori:** $\theta\sim\text{GI}(\alpha,\beta)$ con media 3 y varianza 9:
-
-$$\frac{\beta}{\alpha-1}=3,\qquad\frac{\beta^2}{(\alpha-1)^2(\alpha-2)}=9\quad\Rightarrow\quad\alpha=3,\;\beta=6$$
-
-**a. Dist. posterior:** $\theta\mid\underline{y}\sim\text{GI}\left(\alpha+n,\;\beta+\frac{\sum y_i^2}{2}\right)=\text{GI}(8,\;19.947)$
-
-**b.** Valor absoluto (mediana): 2.601. Función 0-1 (moda): $\dfrac{19.947}{9}=2.216$
-
-**c.** Intervalo de máxima densidad posterior del 90 %: (1.266, 4.411)
+:::paso p Estimadores e intervalo
+? mediana, moda y HPD del 90 %.
++ Moda de la Gamma inversa
+$$\text{Moda}=\frac{19.947}{9}=2.216$$
+```r
+library(extraDistr); library(TeachingDemos)
+qinvgamma(0.5, 8, 19.94715)
+hpd(qinvgamma, alpha = 8, beta = 19.94715, conf = 0.90)
+#> [1] 2.600926
+#> [1] 1.265984 4.410840
+```
++ Queda: mediana **2.601**, moda **2.216**, HPD **(1.266, 4.411)**.
+:::
 
 > [!note] ✅ Las partes a y b de este examen tienen puntaje completo. ❌ La parte c (en la página siguiente) está mal: dio (0.036, 0.074), tachado por el corrector. El intervalo de arriba se calculó en la revisión.
 
@@ -293,6 +453,8 @@ $$\frac{\beta}{\alpha-1}=3,\qquad\frac{\beta^2}{(\alpha-1)^2(\alpha-2)}=9\quad\R
 
 > [!note] La transcripción tenía $\beta_n=\beta+\sum y_i^2$ (falta dividir entre 2) y $\beta_5=27.25$. La práctica y el cálculo dan 22.25.
 
+<!-- en-practica -->
+
 ### 15. Función pérdida lineal (práctica 4, ejercicio 8)
 
 ![foto 15](fotos-revisados/09-260615-WA0100.jpg)
@@ -312,6 +474,8 @@ $$\boxed{\hat\theta=F_{\theta\mid y}^{-1}\left(\frac{k_0}{k_0+k_1}\right)}$$
 Es un cuantil de la posterior. Con $k_0=k_1$ sale la mediana.
 
 > [!note] ✅ Puntaje completo (3.0 de 3.0). ❌ **Ojo:** el modelo de regresión de la parte superior de esta foto (pregunta 4) tiene 0 puntos; no lo uses.
+
+<!-- en-practica -->
 
 ## Pruebas de hipótesis
 
@@ -346,47 +510,100 @@ Odds a priori 0.359, odds posterior 25.65, $B=71.43$: evidencia **muy fuerte** a
 
 ![foto 17](fotos-revisados/10-260615-WA0101.jpg)
 
-**Variable:** $y$ = 1 si el vehículo rinde por encima del promedio, 0 si no. $n=20$, $\sum y_i=12$. **Dominio:** $y\in\{0,1\}$
+**Variable:** $y_i$ = 1 si el vehículo rinde por encima del promedio, 0 si no; $n=20$, $\sum y_i=12$. **Fundamental:** $\fu{y\mid\theta\sim\mathcal B(\theta)}$.
 
-**Dist. fundamental:** $y\mid\theta\sim\text{Bernoulli}(\theta)$
+:::paso a La priori: media 1/3 y moda 4/13
+? $\alpha$ y $\beta$ de la Beta.
++ Media y moda
+$$\frac{\alpha}{\alpha+\beta}=\frac13,\qquad\frac{\alpha-1}{\alpha+\beta-2}=\frac4{13}$$
++ De la primera $\beta=2\alpha$; se reemplaza
+$$13(\alpha-1)=4(3\alpha-2)$$
++ Queda
+$$\ap{\alpha=5,\;\beta=10}$$
+:::
 
-**Dist. a priori:** Beta con media $\frac13$ y moda $\frac4{13}$:
+:::paso p Posterior
+? $f(\theta\mid\y)$.
++ Multiplicamos
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{12}(1-\theta)^{8}}\,\ap{\theta^{4}(1-\theta)^{9}}=\theta^{16}(1-\theta)^{17}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(17,\;18)}}$$
+:::
 
-$$\frac{\alpha}{\alpha+\beta}=\frac13,\qquad\frac{\alpha-1}{\alpha+\beta-2}=\frac4{13}\quad\Rightarrow\quad\alpha=5,\;\beta=10$$
+:::paso n Parte a: hipótesis
+? $H_0:\theta\le0.45$ contra $H_1:\theta>0.45$.
+```r
+o0 <- pbeta(0.45, 5, 10, lower.tail = FALSE)/pbeta(0.45, 5, 10)
+o1 <- pbeta(0.45, 17, 18, lower.tail = FALSE)/pbeta(0.45, 17, 18)
+o0
+o1
+o1/o0
+#> [1] 0.2007485
+#> [1] 1.957599
+#> [1] 9.751501
+```
++ Queda: odds a priori 0.201, odds posterior 1.958, $B=9.75$: evidencia moderada a favor de $H_1$.
+:::
 
-**Dist. posterior:** $\theta\mid\underline{y}\sim\text{Beta}(17,18)$
-
-**a.** $H_0:\theta\le0.45$, $H_1:\theta>0.45$
-
-Odds a priori 0.201, odds posterior 1.958, $B=9.75$: evidencia moderada a favor de $H_1$.
+:::paso n Parte b: estimador
+? minimizar $\rho$ con $L=\theta^{-4}+a(a-2\theta)\theta^{-6}$.
++ Derivamos respecto de $a$
+$$E[(2a-2\theta)\theta^{-6}]=0\;\Rightarrow\;\hat\theta=\frac{E[\theta^{-5}\mid\y]}{E[\theta^{-6}\mid\y]}$$
++ En la Beta, $E[\theta^{-k}]=B(\alpha-k,\beta)/B(\alpha,\beta)$; al dividir se cancela casi todo
+$$\hat\theta=\frac{\alpha-6}{\alpha-6+\beta}$$
++ Queda
+$$\boxed{\hat\theta=\frac{11}{29}=0.3793}$$
+:::
 
 > [!note] ❌ **La parte a de la foto está mal resuelta** (calificada con 1.0 de 3.0): los odds y el B = 208.8 aparecen tachados. Los valores de arriba son los recalculados. La parte b tiene puntaje completo.
-
-**b.** Con $L(\theta,a)=\theta^{-4}+a(a-2\theta)\theta^{-6}$, derivando la pérdida esperada:
-
-$$\hat\theta=\frac{E[\theta^{-5}\mid\underline{y}]}{E[\theta^{-6}\mid\underline{y}]}=\frac{11}{29}=0.3793$$
 
 ### 18. Desempeño de un sistema automatizado (examen)
 
 ![foto 18](fotos-revisados/19-261211-WA0017.jpg)
 
-> [!note] Continúa la pregunta del modelo Nakagami (capítulo 2), con $\theta\mid\underline{y}\sim GI(28,\;1908.16)$.
+**Variable:** $y$: horas de operación continua, $n=10$, con $\fu{f(y\mid\theta)=\dfrac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}e^{-my^2/\theta}}$ (Nakagami, $m=2$), $\ap{\theta\sim\mathcal{GI}(8,700)}$ y datos 7.4, 8.2, 7.8, 6.9, 8.1, 7.3, 8.4, 7.6, 7.9, 8.0.
 
-**Hipótesis:** $H_0:\theta\le50$ (insuficiente) contra $H_1:50<\theta<80$ (adecuado).
+:::paso p Posterior (viene del capítulo 2)
+? $f(\theta\mid\y)$.
++ F.V.: con $m=2$ cada dato aporta $\theta^{-2}$
+$$\ve{L(\theta\mid\y)\propto\theta^{-20}e^{-2\sum y_i^2/\theta}},\qquad\sum y_i^2=604.08$$
++ Multiplicamos con la priori
+$$\po{f(\theta\mid\y)\propto\theta^{-(28+1)}e^{-(700+2(604.08))/\theta}}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(28,\;1908.16)}}$$
+:::
 
-$$\alpha_0=0.0368,\qquad\alpha_1=0.7403,\qquad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}=20.12$$
+:::paso n Hipótesis
+? $H_0:\theta\le50$ (insuficiente) contra $H_1:50<\theta<80$ (adecuado).
+```r
+library(extraDistr)
+a0 <- pinvgamma(50, 28, 1908.16)
+a1 <- pinvgamma(80, 28, 1908.16) - a0
+a0
+a1
+a1/a0
+#> [1] 0.03680263
+#> [1] 0.7403111
+#> [1] 20.11571
+```
++ Queda: odds posterior **20.12**: el desempeño adecuado es unas 20 veces más probable que el insuficiente.
+:::
 
-Después de ver los datos, el desempeño adecuado es unas 20 veces más probable que el insuficiente. ✅ Recalculado; la foto deja la conclusión sin escribir.
+✅ Recalculado; la foto deja la conclusión sin escribir.
 
 ### 19. Riesgo de infección posoperatoria (examen)
 
 ![foto 19](fotos-revisados/20-261211-WA0019.jpg)
 
-**Variable:** $y$: resultados positivos en 10 pruebas. **Dominio:** $y\in\{0,1,\dots,10\}$
+**Variable:** $y$: resultados positivos en 10 pruebas, $y\in\{0,\dots,10\}$. **Fundamental:** $\fu{y\mid\theta\sim\mathcal{BI}(10,\theta)}$. **A priori:** $\ap{\theta\sim\mathcal{BE}(5,2)}$.
 
-**Dist. fundamental:** $y\mid\theta\sim\text{Binomial}(10,\theta)$. **Dist. a priori:** $\theta\sim\text{Beta}(5,2)$
-
-**a. Dist. posterior** con $y=4$: $\theta\mid y\sim\text{Beta}(9,8)$
+:::paso p Parte a: posterior con y = 4
+? $f(\theta\mid y)$.
++ Multiplicamos
+$$\po{f(\theta\mid y)}\propto\ve{\theta^4(1-\theta)^6}\,\ap{\theta^{4}(1-\theta)^{1}}=\theta^{8}(1-\theta)^{7}$$
++ Queda
+$$\boxed{\po{\theta\mid y\sim\mathcal{BE}(9,\;8)}}$$
+:::
 
 **Estados:** bajo $(\theta<0.30)$, moderado $(0.30\le\theta<0.50)$, alto $(\theta\ge0.50)$.
 
@@ -396,21 +613,32 @@ Después de ver los datos, el desempeño adecuado es unas 20 veces más probable
 | Moderado | 1 | 0 | 1 |
 | Alto | 3 | 4 | 0 |
 
-**b.** $\rho(a_1)=2.171$, $\rho(a_2)=2.444$, $\rho(a_3)=0.453$. Se clasifica como **riesgo alto**. ✅ Recalculado.
+:::paso n Parte b: decisión
+? la clasificación de menor pérdida.
+```r
+p <- diff(c(0, pbeta(c(0.3, 0.5), 9, 8), 1)); p
+as.vector(p %*% rbind(c(0,2,3), c(1,0,1), c(3,4,0)))
+#> [1] 0.02567353 0.37613616 0.59819031
+#> [1] 2.1707071 2.4441083 0.4531568
+```
++ Queda: se clasifica como **riesgo alto** (menor pérdida, 0.453). ✅ Recalculado.
+:::
 
 ### 20. Transacciones fallidas: parámetro discreto (examen)
 
-**Variable:** $y$: transacciones fallidas registradas; $N$: total del día. **Dominio:** $y\in\{0,\dots,N\}$
+**Variable:** $y$: transacciones fallidas registradas; $N$: total del día (es el parámetro, y es discreto). $\fu{y\mid N\sim\mathcal{BI}(N,0.6)}$, $\ap{N\sim\mathcal P(5)}$.
 
-**Dist. fundamental:** $y\mid N\sim\text{Binomial}(N,0.6)$. **Dist. a priori:** $N\sim\text{Poisson}(5)$
-
-**Dist. posterior** (está en la misma foto anterior):
-
-$$f(N\mid y)\propto\frac{N!}{(N-y)!}(0.4)^N\cdot\frac{5^N}{N!}=\frac{2^N}{(N-y)!},\qquad N\ge y$$
-
-Con $y=3$ la constante es $1/k$ con $k=59.11245$:
-
-$$f(N\mid y=3)=0.016917\,\frac{2^N}{(N-3)!},\qquad N\ge3$$
+:::paso p Posterior (está en la misma foto anterior)
+? $f(N\mid y)$.
++ Multiplicamos F.V. y priori
+$$\po{f(N\mid y)}\propto\ve{\frac{N!}{y!\,(N-y)!}0.6^y\,0.4^{N-y}}\cdot\ap{\frac{5^N e^{-5}}{N!}}$$
++ Se cancela $N!$ y se va lo que no tiene $N$; $0.4\times5=2$
+$$\po{f(N\mid y)\propto\frac{2^N}{(N-y)!}},\qquad N\ge y$$
++ La constante es una serie: con $k=N-y$
+$$\sum_{N\ge y}\frac{2^N}{(N-y)!}=2^y\sum_{k\ge0}\frac{2^k}{k!}=2^ye^2$$
++ Con $y=3$: $2^3e^2=59.11245$. Queda
+$$\boxed{\po{f(N\mid y=3)=0.016917\,\frac{2^N}{(N-3)!}}},\quad N\ge3$$
+:::
 
 ✅ Recalculado. Equivale a que $N-3\sim\text{Poisson}(2)$.
 
@@ -421,6 +649,8 @@ $$f(N\mid y=3)=0.016917\,\frac{2^N}{(N-3)!},\qquad N\ge3$$
 **Pregunta:** probar que $\Pr(\theta\in C\mid\underline{y})=(1+y_{(1)}-y_{(n)})^{-1}\int_C I_A(\theta)\,d\theta$, con $A=\left(y_{(n)}-\tfrac12,\;y_{(1)}+\tfrac12\right)$.
 
 > [!note] Demostración añadida en la revisión; la foto solo trae el enunciado. La posterior es $U(A)$ (ver capítulo 5, donde está la parte a), y $A$ mide $\left(y_{(1)}+\tfrac12\right)-\left(y_{(n)}-\tfrac12\right)=1+y_{(1)}-y_{(n)}$. Entonces $f(\theta\mid\underline{y})=(1+y_{(1)}-y_{(n)})^{-1}I_A(\theta)$, y basta integrar sobre $C$.
+
+<!-- en-practica -->
 
 ## Ejercicios con modelo normal
 

@@ -55,9 +55,10 @@ def _poner(plantilla, v, ps, agrupa=False):
     return plantilla
 
 def _bloque(cuerpo):
-    out = ['**📌 Recordatorio: distribuciones que se usan**']
     cuerpo, cerca, codigo = cuerpo.partition('```')
-    for linea in cuerpo.strip().split('\n'):
+    lineas = [l for l in cuerpo.strip().split('\n') if l]
+    out = ['**📌 Recordatorio: distribuciones que se usan**'] if lineas else []
+    for linea in lineas:
         rol, clave, izq, *ps = [c.strip() for c in linea.split(' @ ')]
         momentos = rol.endswith('+E')  # esperanza, varianza y moda solo si el profesor las pide
         rol = rol.removesuffix('+E').strip()

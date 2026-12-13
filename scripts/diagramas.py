@@ -164,3 +164,49 @@ a.legend(loc='upper center', bbox_to_anchor=(0.5, -0.3), fontsize=10.5)
 fig.tight_layout()
 fig.savefig(f'{D}/curvatura.svg', metadata={'Date': None})
 plt.close(fig)
+
+# ===================== capítulo 4 =====================
+D = 'material/04-inferencia/diagramas'
+os.makedirs(D, exist_ok=True)
+# Ejemplo 20 (incendios): priori G(2,1), posterior G(6,11)
+post, priori = stats.gamma(6, scale=1/11), stats.gamma(2, scale=1)
+x = np.linspace(0, 1.6, 600)
+
+# estimadores según la pérdida
+fig, ax = figura(); a = ax[0]
+a.plot(x, post.pdf(x), color=P, label=r'posterior $G(6,11)$')
+for v, ls, nom in ((5/11, ':', 'moda (0-1)'), (post.median(), '--', 'mediana (valor absoluto)'), (6/11, '-', 'media (cuadrática)')):
+    a.vlines(v, 0, post.pdf(v), color=GRIS, ls=ls, lw=1.6, label=f'{nom}: {v:.4f}')
+a.set_xlabel(r'$\theta$: incendios por semana (media)')
+guarda(fig, 'estimadores', ax)
+
+# central frente a máxima densidad, 98 %
+fig, ax = figura(2, 5.2)
+for a, (lo, hi), tit in zip(ax, ((post.ppf(.01), post.ppf(.99)), (0.1262341, 1.1174434)), ('Central: 1 % en cada cola', 'Máxima densidad (HPD): más corto')):
+    a.plot(x, post.pdf(x), color=P)
+    s = (x >= lo) & (x <= hi)
+    a.fill_between(x[s], post.pdf(x[s]), color=P, alpha=.18, label=f'({lo:.3f}, {hi:.3f}), ancho {hi-lo:.3f}')
+    a.set_title(tit, loc='left', fontsize=11)
+ax[0].set_ylim(bottom=0); ax[1].set_xlabel(r'$\theta$')
+guarda(fig, 'intervalos', ax)
+
+# hipótesis theta < 1: antes y después
+x = np.linspace(0, 4, 800)
+fig, ax = figura(2, 5.2)
+for a, d, c, tit, et in zip(ax, (priori, post), (A, P), ('Antes: priori $G(2,1)$', 'Después: posterior $G(6,11)$'), (r'$\pi_1$', r'$\alpha_1$')):
+    a.plot(x, d.pdf(x), color=c)
+    s = x < 1
+    a.fill_between(x[s], d.pdf(x[s]), color=c, alpha=.22, label=et + rf'$=\Pr(\theta<1)={d.cdf(1):.3f}$')
+    a.axvline(1, color=GRIS, lw=1, ls='--')
+    a.set_title(tit, loc='left', fontsize=11)
+ax[1].set_xlabel(r'$\theta$')
+guarda(fig, 'hipotesis', ax)
+
+# las tres pérdidas, en función del error
+e = np.linspace(-2, 2, 801)
+fig, ax = figura(); a = ax[0]
+a.plot(e, e**2, color=F, label=r'cuadrática $(\theta-a)^2$')
+a.plot(e, np.abs(e), color=A, ls='--', label=r'valor absoluto $|\theta-a|$')
+a.plot(e, (np.abs(e) > .15).astype(float), color=R, ls=':', label=r'0-1: cero solo si $|\theta-a|\leq\epsilon$')
+a.set_xlabel(r'error $\theta-a$')
+guarda(fig, 'perdidas', ax)
