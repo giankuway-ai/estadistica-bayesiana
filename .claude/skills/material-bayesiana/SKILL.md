@@ -17,6 +17,7 @@ Antes de empezar, lee `lecciones.md` (en esta carpeta): errores ya cometidos y p
 
 ## Qué se recuerda y qué se deduce
 
+- **El profesor da solo tres cosas:** sus diapositivas teóricas, su código de referencia y las distribuciones de Gelman. Nada más: ni tablas resumen (conjugadas, Jeffreys, pesos de mixtura), ni apuntes, ni funciones de R que no estén en su código (se calcula con R básico a partir de la fórmula deducida).
 - **Se recuerda** lo que aparece en las diapositivas del capítulo **y lo que está en la tabla de Gelman** (`material/00-curso/distribuciones-gelman.pdf`; el profesor la deja usar; la t es un caso aparte, ver abajo), con la función completa y en la notación del profesor.
 - **Se deduce** dentro de la solución todo lo demás. Pareto, F y beta prima no están en ninguna de las dos. La t de Student está en Gelman, pero no se sabe con certeza cuándo el profesor deja usarla: **si no está en las diapositivas del capítulo, va como 💡 pista** (la forma que hay que reconocer), no en el recordatorio, y que el resultado es una t se demuestra.
 - Aunque un resultado esté en las diapositivas (posterior conjugada, beta-binomial, binomial negativa), **cada solución lo desarrolla**: priori × verosimilitud para la posterior y la integral resuelta para la predictiva. Nunca «por ser conjugada» ni «la integral es…». También se demuestra en la teoría.

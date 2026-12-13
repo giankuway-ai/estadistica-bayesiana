@@ -15,7 +15,6 @@
 - Las fotos originales tienen nombres y notas de alumnos: nunca se suben; en la copia para compartir revisar que no salgan compañeros (`RECORTAR` en `compartir.py`).
 
 ## Pendiente de confirmar
-- Si el profesor acepta las tablas propias de Jeffreys y de pesos de mixtura (no están en sus diapositivas).
 - El modo «resolverla yo» del cap. 2 elige t o Pareto directamente, sin pasar por la deducción.
 
 ## Capítulo 3 (2026-12-13)

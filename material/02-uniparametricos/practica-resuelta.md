@@ -2833,22 +2833,19 @@ $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\b
 $$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
 + De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
 $$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
-+ $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
++ Los pesos salen de esa fórmula con R básico (su código solo trae la función para Binomial–Beta)
 ```r
-library(LearnBayes)
-priori.1 <- c(8, 2)
-priori.2 <- c(9, 3)
-gamma.priori <- rbind(priori.1, priori.2)
-gamma.post <- poisson.gamma.mix(probs = c(2, 1)/3,  # cambia: Poisson-Gamma, no Binomial-Beta
-    gammapar = gamma.priori,
-    data = list(y = 8, t = 20))  # total de sucesos y de periodos
+alfa <- c(8, 9); beta <- c(2, 3)   # cambia: parámetros de cada componente
+w <- c(2, 1)/3                                  # cambia: pesos a priori
+s <- 8; t <- 20                        # cambia: total de sucesos y de periodos
+L <- exp(alfa*log(beta) - lgamma(alfa) + lgamma(alfa + s) - (alfa + s)*log(beta + t))
+gamma.post <- list(probs = w*L/sum(w*L), gammapar = cbind(alfa + s, beta + t))
 gamma.post$probs
 gamma.post$gammapar
-#> priori.1  priori.2
-#> 0.3785727 0.6214273
-#>          [,1] [,2]
-#> priori.1   16   22
-#> priori.2   17   23
+#> [1] 0.3785727 0.6214273
+#>      [,1] [,2]
+#> [1,]   16   22
+#> [2,]   17   23
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.3786\;G(16,22) + 0.6214\;G(17,23)}}$$
@@ -3004,22 +3001,19 @@ $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\b
 $$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
 + De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
 $$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
-+ $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
++ Los pesos salen de esa fórmula con R básico (su código solo trae la función para Binomial–Beta)
 ```r
-library(LearnBayes)
-priori.1 <- c(27, 3)
-priori.2 <- c(16, 2)
-gamma.priori <- rbind(priori.1, priori.2)
-gamma.post <- poisson.gamma.mix(probs = c(2, 8)/10,  # cambia: Poisson-Gamma, no Binomial-Beta
-    gammapar = gamma.priori,
-    data = list(y = 40, t = 8))  # total de sucesos y de periodos
+alfa <- c(27, 16); beta <- c(3, 2)   # cambia: parámetros de cada componente
+w <- c(2, 8)/10                                  # cambia: pesos a priori
+s <- 40; t <- 8                        # cambia: total de sucesos y de periodos
+L <- exp(alfa*log(beta) - lgamma(alfa) + lgamma(alfa + s) - (alfa + s)*log(beta + t))
+gamma.post <- list(probs = w*L/sum(w*L), gammapar = cbind(alfa + s, beta + t))
 gamma.post$probs
 gamma.post$gammapar
-#> priori.1   priori.2
-#> 0.06380634 0.93619366
-#>          [,1] [,2]
-#> priori.1   67   11
-#> priori.2   56   10
+#> [1] 0.06380634 0.93619366
+#>      [,1] [,2]
+#> [1,]   67   11
+#> [2,]   56   10
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.0638\;G(67,11) + 0.9362\;G(56,10)}}$$
@@ -3181,24 +3175,20 @@ $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\b
 $$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
 + De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
 $$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
-+ $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
++ Los pesos salen de esa fórmula con R básico (su código solo trae la función para Binomial–Beta)
 ```r
-library(LearnBayes)
-priori.1 <- c(4, 2)
-priori.2 <- c(6, 2)
-priori.3 <- c(5, 1)
-gamma.priori <- rbind(priori.1, priori.2, priori.3)
-gamma.post <- poisson.gamma.mix(probs = c(2, 5, 3)/10,  # cambia: Poisson-Gamma, no Binomial-Beta
-    gammapar = gamma.priori,
-    data = list(y = 3, t = 8))  # total de sucesos y de periodos
+alfa <- c(4, 6, 5); beta <- c(2, 2, 1)   # cambia: parámetros de cada componente
+w <- c(2, 5, 3)/10                                  # cambia: pesos a priori
+s <- 3; t <- 8                        # cambia: total de sucesos y de periodos
+L <- exp(alfa*log(beta) - lgamma(alfa) + lgamma(alfa + s) - (alfa + s)*log(beta + t))
+gamma.post <- list(probs = w*L/sum(w*L), gammapar = cbind(alfa + s, beta + t))
 gamma.post$probs
 gamma.post$gammapar
-#> priori.1   priori.2   priori.3
-#> 0.75866049 0.21242494 0.02891457
-#>          [,1] [,2]
-#> priori.1    7   10
-#> priori.2    9   10
-#> priori.3    8    9
+#> [1] 0.75866049 0.21242494 0.02891457
+#>      [,1] [,2]
+#> [1,]    7   10
+#> [2,]    9   10
+#> [3,]    8    9
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.7587\;G(7,10) + 0.2124\;G(9,10) + 0.0289\;G(8,9)}}$$
@@ -3333,24 +3323,20 @@ $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\b
 $$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}e^{-\beta_i\theta}}\;\ve{\theta^{s}e^{-t\theta}}=\theta^{\alpha_i+s-1}e^{-(\beta_i+t)\theta}$$
 + De dónde sale $L_i$: la integral de ese producto, con las constantes (núcleo Gamma)
 $$L_i=\int_0^\infty\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\frac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\cdot\frac{\Gamma(\alpha_i+s)}{(\beta_i+t)^{\alpha_i+s}}$$
-+ $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
++ Los pesos salen de esa fórmula con R básico (su código solo trae la función para Binomial–Beta)
 ```r
-library(LearnBayes)
-priori.1 <- c(4, 2)
-priori.2 <- c(12, 2)
-priori.3 <- c(9, 1)
-gamma.priori <- rbind(priori.1, priori.2, priori.3)
-gamma.post <- poisson.gamma.mix(probs = c(2, 6, 9)/17,  # cambia: Poisson-Gamma, no Binomial-Beta
-    gammapar = gamma.priori,
-    data = list(y = 118, t = 25))  # total de sucesos y de periodos
+alfa <- c(4, 12, 9); beta <- c(2, 2, 1)   # cambia: parámetros de cada componente
+w <- c(2, 6, 9)/17                                  # cambia: pesos a priori
+s <- 118; t <- 25                        # cambia: total de sucesos y de periodos
+L <- exp(alfa*log(beta) - lgamma(alfa) + lgamma(alfa + s) - (alfa + s)*log(beta + t))
+gamma.post <- list(probs = w*L/sum(w*L), gammapar = cbind(alfa + s, beta + t))
 gamma.post$probs
 gamma.post$gammapar
-#> priori.1   priori.2   priori.3
-#> 0.02744651 0.68945240 0.28310109
-#>          [,1] [,2]
-#> priori.1  122   27
-#> priori.2  130   27
-#> priori.3  127   26
+#> [1] 0.02744651 0.68945240 0.28310109
+#>      [,1] [,2]
+#> [1,]  122   27
+#> [2,]  130   27
+#> [3,]  127   26
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.0274\;G(122,27) + 0.6895\;G(130,27) + 0.2831\;G(127,26)}}$$
@@ -3478,23 +3464,22 @@ $$\tau_i^{2*}=\left(\frac1{\tau_i^2}+\frac{n}{\sigma^2}\right)^{-1},\qquad\mu_i^
 $$\po{f_i(\theta\mid\y)}\propto\ap{e^{-(\theta-\mu_i)^2/(2\tau_i^2)}}\;\ve{e^{-n(\theta-\bar y)^2/(2\sigma^2)}}\propto e^{-(\theta-\mu_i^*)^2/(2\tau_i^{2*})}$$
 + De dónde sale $L_i$: al integrar $\theta$ solo queda lo que no lo tiene
 $$L_i=\int\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta\;\propto\;\mathcal N\left(\bar y\;\Big|\;\mu_i,\;\tau_i^2+\tfrac{\sigma^2}{n}\right)$$
-+ $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
++ Los pesos salen de esa fórmula con R básico (su código solo trae la función para Binomial–Beta)
 ```r
-library(LearnBayes)
 y <- c(1.25,1.01,0.98,1.30,1.15,0.85,1.43,1.05,1.30,0.80)
 sigma2 <- 0.3^2; n <- length(y)
-priori.1 <- c(1.5, 0.2^2)  # cambia: cada fila es (media, varianza)
-priori.2 <- c(1.0, 0.1^2)
-normal.priori <- rbind(priori.1, priori.2)
-normal.post <- normal.normal.mix(probs = c(0.6, 0.4), normalpar = normal.priori,  # cambia: Normal-Normal
-    data = c(mean(y), sigma2/n))
+mu <- c(1.5, 1.0); tau2 <- c(0.2^2, 0.1^2)   # cambia: media y varianza de cada componente
+w <- c(0.6, 0.4)
+L <- dnorm(mean(y), mean = mu, sd = sqrt(tau2 + sigma2/n))
+tau2.post <- 1/(1/tau2 + n/sigma2)
+mu.post <- tau2.post*(mu/tau2 + n*mean(y)/sigma2)
+normal.post <- list(probs = w*L/sum(w*L), normalpar = cbind(mu.post, tau2.post))
 normal.post$probs
 normal.post$normalpar
-#> priori.1  priori.2
-#> 0.2185249 0.7814751
-#> post.mean    post.var
-#> priori.1  1.183265 0.007346939
-#> priori.2  1.058947 0.004736842
+#> [1] 0.2185249 0.7814751
+#>       mu.post   tau2.post
+#> [1,] 1.183265 0.007346939
+#> [2,] 1.058947 0.004736842
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.2185\;N(1.1833,0.007347) + 0.7815\;N(1.0589,0.004737)}}$$

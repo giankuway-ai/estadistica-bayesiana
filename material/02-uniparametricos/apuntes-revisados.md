@@ -18,6 +18,8 @@
 | Poisson$(\theta)$ | Gamma$(\alpha,\beta)$ | Gamma$(\alpha+\sum y_i,\;\beta+n)$ | Binomial negativa |
 | Exponencial$(\theta)$ | Gamma$(\alpha,\beta)$ | Gamma$(\alpha+n,\;\beta+\sum y_i)$ | Pareto |
 
+> [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
+
 **De dónde sale la tabla** (las diapositivas dan estos resultados; aquí está el desarrollo, que también va en cada solución)
 
 [[a Priori]] × [[v F.V.]] → [[p Posterior]] → [[r Integrar θ]] → [[r Predictiva]]
@@ -861,6 +863,8 @@ $$\boxed{\ap{\sqrt{J(\phi)}=\sqrt{J(\theta)}\left|\frac{d\theta}{d\phi}\right|}}
 | Normal, varianza $\sigma^2$ | $\frac1{2\sigma^4}$ | $\ap{1/\sigma^2}$ | $\nu_0=0$ | $\po{\chi^2\text{-inv}\left(n,\ \sum(y_i-\mu)^2/n\right)}$ |
 | Maxwell $(\alpha)$ | $\frac{3}{2\alpha^2}$ | $\ap{\alpha^{-1}}$ | $\mathcal G(0,0)$ | $\po{\mathcal G(\frac{3n}{2},\ \sum y_i^2/2)}$ |
 
+> [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
+
 Varias son **impropias** (no integran 1). Se pueden usar mientras la posterior sí sea una densidad.
 
 ### 20. Práctica 2, ejercicio 16c: media de una normal
@@ -1049,6 +1053,8 @@ $$\boxed{\po{f(\theta\mid\y)=\sum_i w_i^*\,f_i(\theta\mid\y)},\qquad\po{w_i^*=\f
 | Poisson, $\mathcal G(\alpha_i,\beta_i)$ | $\dfrac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\dfrac{\Gamma(\alpha_i+s)}{(\beta_i+n)^{\alpha_i+s}}$ | $\po{\mathcal G(\alpha_i+s,\ \beta_i+n)}$ |
 | Exponencial, $\mathcal G(\alpha_i,\beta_i)$ | $\dfrac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\dfrac{\Gamma(\alpha_i+n)}{(\beta_i+s)^{\alpha_i+n}}$ | $\po{\mathcal G(\alpha_i+n,\ \beta_i+s)}$ |
 | Normal, $\mathcal N(\mu_{0i},\tau_{0i}^2)$ | densidad $\mathcal N\left(\mu_{0i},\ \tau_{0i}^2+\sigma^2/n\right)$ en $\bar y$ | $\po{\mathcal N(\mu_{ni},\tau_{ni}^2)}$ |
+
+> [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
 
 **Predictiva posterior:** la misma mezcla, con los pesos $w_i^*$: $\pr{f(\tilde y\mid\y)=\sum_i w_i^*\,f_i(\tilde y\mid\y)}$.
 

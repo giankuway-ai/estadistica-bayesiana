@@ -24,6 +24,8 @@ En este capítulo las familias son **conjugadas**: la posterior conserva la form
 | Poisson | $\fu{\mathcal P(\theta)}$ | $\ap{\mathcal G(\alpha,\beta)}$ | $\po{\mathcal G(\alpha+\sum y_i,\;\beta+n)}$ |
 | Exponencial | $\fu{\mathcal E(\theta)}$ | $\ap{\mathcal G(\alpha,\beta)}$ | $\po{\mathcal G(\alpha+n,\;\beta+\sum y_i)}$ |
 
+> [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
+
 $$\po{\tau_n^2=\left(\frac{1}{\tau_0^2}+\frac{n}{\sigma^2}\right)^{-1},\quad\mu_n=\tau_n^2\left(\frac{\mu_0}{\tau_0^2}+\frac{n\bar y}{\sigma^2}\right),\quad\sigma_n^2=\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{\nu_0+n}}$$
 
 ### 0. De dónde sale la tabla

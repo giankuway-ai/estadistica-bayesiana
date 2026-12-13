@@ -1582,7 +1582,6 @@ $$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(m\theta,\;\frac{m\bet
 :::dist
 Fundamental @ U @ y\mid\theta @ 0 @ \theta
 A priori @ PA @ \theta @ \alpha @ \beta
-Posterior @ PA @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
 > **💡 Pistas**

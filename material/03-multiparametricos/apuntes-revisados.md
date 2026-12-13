@@ -61,6 +61,8 @@ $$\boxed{\ap{f_\phi(\underline\phi)=f_\theta(h(\underline\phi))\,|\det A|}}\;\;\
 | Gamma y Gamma inversa | $[\alpha\,\text{trigamma}(\alpha)-1]^{1/2}\beta^{-1}$ | $\text{trigamma}(\alpha)^{1/2}\beta^{-1}$ | no |
 | Multinomial | $D(\tfrac12,\dots,\tfrac12)$ | — | sí |
 
+> [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
+
 > [!note] Si el enunciado no dice «considerando independencia», se usa la matriz.
 
 ### 3. Ejemplo 13: normal, elementos de la matriz

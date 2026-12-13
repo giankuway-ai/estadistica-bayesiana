@@ -22,6 +22,8 @@
 | Normal, conjugada | $\ap{N\chi^2(\mu_0,\sigma^2/k_0,\nu_0,\sigma_0^2)}$ | $\po{\mu\sim t_{\nu_n}(\mu_n,\sigma_n^2/k_n),\ \sigma^2\sim\chi^2\text{-inv}(\nu_n,\sigma_n^2)}$ | `qst`, `qinvchisq` |
 | Multinomial | $\ap{D(\alpha_1,\dots,\alpha_k)}$ | $\po{\theta_j\sim\mathcal{BE}(\alpha_j^*,\alpha_0^*-\alpha_j^*)}$ | `pbeta`, `rdirichlet` |
 
+> [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
+
 ### 0. Qué piden y con qué se responde
 
 | Si piden | Se usa |

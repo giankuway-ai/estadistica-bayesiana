@@ -12,7 +12,7 @@ with sync_playwright() as p:
     for cap in (sys.argv[1:] or sorted(x.parent.name for x in pathlib.Path(R).glob('*/super.html'))):
         for pag in ['super.html','apuntes-revisados.html']:
             g=b.new_page(viewport={'width':1300,'height':950}); errs=[]
-            g.on('pageerror',lambda e:errs.append(str(e))); g.goto(pathlib.Path(R+cap+'/'+pag).as_uri()); g.wait_for_timeout(25000)
+            g.on('pageerror',lambda e:errs.append(str(e))); g.goto(pathlib.Path(R+cap+'/'+pag).as_uri(), timeout=180000); g.wait_for_timeout(25000)
             g.evaluate("document.querySelectorAll('article').forEach(a=>a.dataset.n=5)")
             q="""()=>{const bad=[...document.querySelectorAll('mjx-merror,[data-mjx-error]')].map(e=>e.closest('article').querySelector('h3').innerText+' :: '+(e.getAttribute('data-mjx-error')||e.textContent));
               const crudo=[...document.querySelectorAll('article')].filter(a=>{const c=a.cloneNode(true);c.querySelectorAll('mjx-container,pre,code').forEach(x=>x.remove());return /\\$|\\\\[a-z]{2,}|:::|\\[\\[|§/.test(c.textContent)}).map(a=>a.querySelector('h3').innerText);
