@@ -210,3 +210,58 @@ a.plot(e, np.abs(e), color=A, ls='--', label=r'valor absoluto $|\theta-a|$')
 a.plot(e, (np.abs(e) > .15).astype(float), color=R, ls=':', label=r'0-1: cero solo si $|\theta-a|\leq\epsilon$')
 a.set_xlabel(r'error $\theta-a$')
 guarda(fig, 'perdidas', ax)
+
+# ρ(a) para el Ejemplo 20: cada estimador es el mínimo de su curva
+a = np.linspace(0.1, 1.0, 901); t = np.linspace(1e-6, 4, 20001); ft = post.pdf(t); dt = t[1] - t[0]
+eps = 0.05
+curvas = ((r'Cuadrática: mínimo en la media', ((t - a[:, None])**2*ft).sum(1)*dt, 6/11, F),
+          (r'Valor absoluto: mínimo en la mediana', (np.abs(t - a[:, None])*ft).sum(1)*dt, post.median(), A),
+          (rf'0-1 con $\epsilon={eps}$: mínimo (casi) en la moda', 1 - (post.cdf(a + eps) - post.cdf(a - eps)), 5/11, R))
+fig, ax = plt.subplots(3, 1, figsize=(5.2, 6.4), sharex=True)
+for eje, (tit, rho, est, col) in zip(ax, curvas):
+    i = rho.argmin()
+    eje.plot(a, rho, color=col); eje.plot(a[i], rho[i], 'o', color=col, ms=7)
+    eje.axvline(est, color=GRIS, lw=1, ls='--'); eje.set_yticks([])
+    eje.annotate(f'{est:.4f}', (est, rho[i]), xytext=(8, 14), textcoords='offset points', fontsize=10.5)
+    eje.set_title(tit, loc='left', fontsize=11); eje.set_ylabel(r'$\rho(a)$')
+    print('rho', tit[:12], round(a[i], 4), round(est, 4))
+ax[-1].set_xlabel(r'$a$: el valor que se propone como estimador')
+fig.tight_layout(h_pad=1.2); fig.savefig(f'{D}/rho.svg', metadata={'Date': None}); plt.close(fig)
+
+# mapa del capítulo (SVG escrito a mano: angosto para que se lea en el celular)
+def mapa():
+    W, s = 440, []
+    def caja(x, y, w, h, fill, stroke, dash=''):
+        s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fill}" stroke="{stroke}" stroke-width="1.6"{dash}/>')
+    def txt(x, y, t, size=14, col='#1f2330', bold=False, anc='middle'):
+        s.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}" text-anchor="{anc}"{" font-weight=\'700\'" if bold else ""}>{t}</text>')
+    def linea(d, col=GRIS, flecha=True, dash=''):
+        s.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.8"{dash}{" marker-end=\'url(#f)\'" if flecha else ""}/>')
+    caja(30, 6, 350, 36, '#f4f4f1', '#c9cbd2'); txt(205, 29, 'fundamental → verosimilitud × a priori', 14)
+    linea('M205 42 V60')
+    caja(30, 62, 350, 50, '#eaf5ee', P); txt(205, 83, 'Posterior  f(θ ∣ y)', 16, P, True); txt(205, 102, 'todo lo que se sabe de θ después de ver y', 12.5)
+    linea('M205 112 V152'); txt(214, 137, '+ pérdida L(θ, a)', 13, A, True, 'start')
+    caja(30, 154, 350, 58, '#2b3040', '#2b3040'); txt(205, 177, 'Elegir la a que minimiza', 13, '#fff')
+    txt(205, 199, 'ρ(a, y) = ∫ L(θ, a) f(θ ∣ y) dθ', 16, '#fff', True)
+    linea('M30 183 H12 V552', flecha=False); txt(205, 234, '¿qué es a?  Según eso, cambia el nombre', 13, GRIS, True)
+    for y in (290, 420, 552): linea(f'M12 {y} H28')
+    # a: acción
+    caja(30, 248, 390, 86, '#f5eefb', R); txt(225, 270, 'a = una acción  →  DECISIÓN', 14.5, R, True)
+    txt(225, 293, 'regla d(y): la mejor acción para cada y', 13.5); txt(225, 318, 'riesgo de Bayes  RB = Σ ρ(d(y), y) f(y)', 13.5)
+    # a: número
+    caja(30, 346, 390, 150, '#eef2fd', F); txt(225, 368, 'a = un número  →  ESTIMACIÓN PUNTUAL', 14.5, F, True)
+    for k, (p1, p2) in enumerate((('cuadrática', 'media'), ('valor absoluto', 'mediana'), ('0-1', 'moda'))):
+        x = 40 + k*125
+        caja(x, 380, 118, 56, '#fff', '#b9c6ee'); txt(x + 59, 401, p1, 12.5, GRIS); txt(x + 59, 424, p2, 15.5, F, True)
+    txt(225, 462, 'otra pérdida: se deriva ρ e iguala a 0', 13); txt(225, 483, 'lineal → cuantil ;  ponderada → E[θw] / E[w]', 13)
+    # a: hipótesis
+    caja(30, 508, 390, 90, '#fdf1ea', A); txt(225, 530, 'a = aceptar H₀ o H₁  →  HIPÓTESIS', 14.5, A, True)
+    txt(225, 554, 'con pérdida 0-1 gana la de mayor α', 13.5); txt(225, 579, 'B = odds posterior / odds a priori', 13.5)
+    # sin decidir: intervalos
+    linea('M380 87 H432 V642 H422', P, dash=' stroke-dasharray="6 5"')
+    caja(30, 614, 390, 56, '#eaf5ee', P, ' stroke-dasharray="6 5"')
+    txt(225, 637, 'Sin elegir a: describir la posterior', 13.5, P, True); txt(225, 658, 'INTERVALOS: central o de máxima densidad (HPD)', 13)
+    cab = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="678" viewBox="0 0 {W} 678" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
+           f'<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{GRIS}"/></marker></defs>')
+    open(f'{D}/mapa.svg', 'w').write(cab + ''.join(s) + '</svg>')
+mapa()

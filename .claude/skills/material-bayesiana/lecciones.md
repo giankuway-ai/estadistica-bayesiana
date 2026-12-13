@@ -32,3 +32,4 @@
 - Odds posterior y factor de Bayes pueden apuntar distinto (P18, P19, P21): decidir con la probabilidad posterior y explicar qué dice B.
 - En `retos.json` un `<` pegado a una letra rompe la fórmula: dentro de `$…$` usar `\lt`.
 - `comprobar.py` recibe el nombre completo de la carpeta (`04-inferencia`).
+- El usuario quiere ver **cómo se conectan los subtemas**: abrir la teoría con un mapa del capítulo (angosto, legible en celular) y un mismo ejemplo respondiendo todas las preguntas; luego un puente entre temas (cap. 4: estimar y probar son decidir).

@@ -2,6 +2,21 @@
 
 ## La secuencia para resolver
 
+### 0. Cómo se conecta todo el capítulo
+
+![Mapa del capítulo: la posterior y la pérdida llevan a decisión, estimación e hipótesis; los intervalos describen la posterior](diagramas/mapa.svg)
+
+**La idea que une el capítulo:** casi todo es elegir la `a` con menor pérdida esperada posterior. Lo que cambia es **qué es `a`**.
+
+**Un solo ejemplo, las cuatro respuestas** (Ejemplo 20, incendios: $\po{\theta\mid\y\sim G(6,11)}$)
+
+| Pregunta | Qué es $a$ | Respuesta |
+|---|---|---|
+| ¿Cuántos incendios por semana, en un número? | un valor de θ | media 0.5455, mediana 0.5155 o moda 0.4545 |
+| ¿Entre qué valores está? | no se elige | 98 %: (0.126, 1.117) |
+| ¿Es menor que 1? | $H_1:\theta<1$ o $H_0:\theta\ge1$ | $\alpha_1=0.962$: se elige $H_1$ |
+| ¿Cuánto ayudaron los datos? | no se elige | $B=71.43$ |
+
 ### 0. La inferencia parte de la posterior
 
 [[f Fundamental]] → [[v F.V.]] × [[a A priori]] → [[p Posterior]] → [[n Pérdida o hipótesis]] → [[n Decisión]]
@@ -92,6 +107,23 @@ $$\boxed{d(y)=\begin{cases}\text{tipo A}&y\le3\\\text{tipo B}&3<y\le5\\\text{tip
 
 Con $y=4$ da tipo B, igual que en clase.
 
+### 0. Estimar es decidir con infinitas acciones
+
+Estimación puntual no es un tema aparte: es **teoría de decisión** cuando las acciones son todos los valores que puede tomar θ.
+
+| | Decisión (Ejemplo 18) | Estimación (Ejemplo 20) |
+|---|---|---|
+| Estados θ | inmune, vulnerable | cualquier $\theta>0$ |
+| Acciones | vacunar, no vacunar | cualquier número $a>0$ |
+| Pérdida | una tabla | una función $L(\theta,a)$ |
+| Pérdida esperada | una **suma** | una **integral** |
+| Cómo se elige | comparar las columnas | **derivar** e igualar a 0 |
+| Resultado | regla $d(y)$ | estimador $\hat\theta(y)$ |
+
+![Diagrama: la pérdida esperada ρ(a) del Ejemplo 20 con cada función de pérdida y su punto mínimo](diagramas/rho.svg)
+
+Cada curva es $\rho(a)$ con la **misma** posterior $G(6,11)$. Cambia la pérdida, cambia dónde está el fondo de la curva, y ese punto es el estimador.
+
 ### 0. Las tres pérdidas y su estimador
 
 ![Diagrama: las tres funciones de pérdida según el error](diagramas/perdidas.svg)
@@ -109,6 +141,22 @@ En una posterior con cola a la derecha quedan en ese orden: moda < mediana < med
 ![Diagrama: intervalo central y de máxima densidad del 98 % del Ejemplo 20](diagramas/intervalos.svg)
 
 Los dos encierran 98 % de probabilidad. El central es fácil de calcular (dos cuantiles). El **HPD** toma los valores más densos: con una posterior asimétrica se corre hacia la moda y sale **más corto**. Si la densidad solo baja (o solo sube), el HPD empieza (o termina) en el extremo.
+
+### 0. Probar una hipótesis también es decidir
+
+Hay dos acciones: quedarse con $H_0$ o con $H_1$. Sea $k_0$ el costo de elegir $H_1$ cuando era cierta $H_0$, y $k_1$ el de elegir $H_0$ cuando era cierta $H_1$. Acertar no cuesta.
+
+:::paso n De la pérdida a la regla
+? Saber cuándo conviene elegir $H_1$. (No está en las diapositivas: se deduce de la pérdida esperada.)
++ Solo cuesta equivocarse, así que en cada acción sobrevive un término
+$$\rho(\text{elegir }H_0)=k_1\,\alpha_1,\qquad\rho(\text{elegir }H_1)=k_0\,\alpha_0$$
++ Se elige $H_1$ si cuesta menos
+$$k_0\alpha_0<k_1\alpha_1\iff\frac{\alpha_1}{\alpha_0}>\frac{k_0}{k_1}$$
++ Con pérdida 0-1 ($k_0=k_1$) queda la regla de la diapositiva: gana la de mayor probabilidad posterior
+$$\boxed{\text{elegir }H_1\iff\alpha_1>\alpha_0}$$
+:::
+
+Si equivocarse hacia un lado cuesta más, ya no basta con ser más probable: con $k_0=4k_1$ se exige $\alpha_1/\alpha_0>4$.
 
 ### 0. Odds y factor de Bayes
 
