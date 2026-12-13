@@ -39,6 +39,7 @@ for ruta in sorted(glob.glob('material/*/super.html')):
     d = os.path.dirname(ruta)
     t = open(ruta).read()
     t = re.sub(r'"foto": ("[^"]+")', lambda m: '"foto": ' + json.dumps(foto(f'{d}/{json.loads(m[1])}')), t)
+    t = re.sub(r'diagramas/[\w-]+\.svg', lambda m: 'data:image/svg+xml;base64,' + base64.b64encode(open(f'{d}/{m[0]}', 'rb').read()).decode(), t)
     t = cambia(t, "const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'; document.body.appendChild(s);",
                '</script>\n<script>' + lib('mathjax.js') + '</script>\n<script>')
     t = cambia(t, '<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>', '<script>' + lib('marked.js') + '</script>')

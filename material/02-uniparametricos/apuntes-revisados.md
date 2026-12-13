@@ -135,6 +135,10 @@ Hay dos casos del modelo normal con un parámetro:
 - **Caso 1:** se desconoce la media $\theta$; $\sigma^2$ es conocida.
 - **Caso 2:** se desconoce $\sigma^2$; la media $\theta$ es conocida.
 
+**El camino de las demostraciones** (1 a 9):
+
+[[f Normal de una observación]] → [[v F.V. sin lo que no tiene θ]] × [[a Priori normal]] → [[p Completar cuadrados]] → [[r Integrar θ]]
+
 **Variable:** $y$ continua, $\underline{y}=(y_1,y_2,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$. **Parámetro:** $\theta\in\mathbb R$
 
 :::paso f Demostración 1. Dist. fundamental
@@ -199,6 +203,22 @@ $$\po{\tau_n^2=\frac{1}{\frac{1}{\tau_0^2}+\frac{n}{\sigma^2}},\qquad\mu_n=\frac
 $$\boxed{\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2)}}$$
 :::
 
+**Qué dice el resultado**
+
+La **precisión** es $1/\text{varianza}$. En la posterior las precisiones **se suman**, y la media es un promedio ponderado por ellas:
+
+$$\po{\frac{1}{\tau_n^2}}=\ap{\frac{1}{\tau_0^2}}+\ve{\frac{n}{\sigma^2}},\qquad\po{\mu_n}=w\,\ap{\mu_0}+(1-w)\,\ve{\bar y},\qquad w=\frac{1/\tau_0^2}{1/\tau_0^2+n/\sigma^2}$$
+
+| Si… | Entonces |
+|---|---|
+| hay muchos datos ($n$ grande) | $w\to0$: manda la muestra, $\mu_n\to\bar y$ |
+| la priori es muy segura ($\tau_0^2$ pequeña) | $w\to1$: manda la priori |
+| la priori es muy vaga ($\tau_0^2\to\infty$) | $\theta\mid\y\sim\mathcal N(\bar y,\sigma^2/n)$: la de Jeffreys |
+
+**Con el Ejemplo 7:** $\ap{\mu_0=0,\ \tau_0^2=100}$ y $\ve{\bar y=-3.84,\ n=8,\ \sigma^2=25}$ dan $w=0.03$. La priori es tan ancha que la posterior casi copia a la verosimilitud.
+
+![Diagrama: priori, verosimilitud y posterior del Ejemplo 7](diagramas/normal-posterior.svg)
+
 ### 8. Predictiva posterior: planteo
 
 ![foto 8](fotos-revisados/05-261203-WA0116.jpg)
@@ -257,6 +277,12 @@ $$\boxed{\pr{\sum\tilde y_i\mid\y\sim\mathcal N(m\mu_n,\;m^2\tau_n^2+m\sigma^2)}
 + El promedio es la suma entre $m$: la media se divide entre $m$ y la varianza entre $m^2$
 $$\boxed{\pr{\bar{\tilde y}\mid\y\sim\mathcal N\left(\mu_n,\;\tau_n^2+\frac{\sigma^2}{m}\right)}}$$
 :::
+
+**Qué dice el resultado**
+
+La varianza de la predictiva tiene **dos fuentes**: lo que todavía no se sabe de $\theta$ ($\tau_n^2$) y la variabilidad propia de una observación ($\sigma^2$). Por eso la predictiva siempre es más ancha que la posterior. Con muchos datos $\tau_n^2\to0$, pero $\sigma^2$ no desaparece.
+
+![Diagrama: posterior frente a las predictivas del Ejemplo 7](diagramas/normal-predictiva.svg)
 
 ### 11. Ejemplo 7: presión sanguínea
 
@@ -355,6 +381,10 @@ $$\boxed{\pr{\Pr(\tilde y<0\mid\y)}=0.7589294}$$
 
 > [!note] Resumen de la diapositiva "Caso 2: modelo normal con media conocida".
 
+**El camino de las demostraciones** (10 a 15):
+
+[[f Normal de una observación]] → [[v Potencia de σ² por exponencial]] × [[a χ² inversa]] → [[p Juntar bases]] → [[r Integrar σ²: sale una t]]
+
 **Variable:** $y$ continua, $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$. **Parámetro:** $\sigma^2>0$
 
 :::paso f Demostración 10. Dist. fundamental
@@ -387,6 +417,16 @@ $$\nu_n=\nu_0+n,\qquad\nu_n\sigma_n^2=\nu_0\sigma_0^2+\sum(y_i-\theta)^2$$
 $$\boxed{\po{\sigma^2\mid\y\sim\chi^2\text{-inv}\left(\nu_n,\;\sigma_n^2=\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{\nu_n}\right)}}$$
 :::
 
+**Qué dice el resultado**
+
+$\ap{\nu_0}$ funciona como el **tamaño de muestra de la priori** y $\po{\sigma_n^2}$ es un promedio ponderado:
+
+$$\po{\sigma_n^2}=\frac{\ap{\nu_0}\,\ap{\sigma_0^2}+\ve{n}\,\ve{s^2}}{\ap{\nu_0}+\ve{n}},\qquad\ve{s^2=\frac{\sum(y_i-\theta)^2}{n}}$$
+
+**Con el Ejemplo 8:** $\ap{\nu_0=4}$ frente a $\ve{n=14}$, así que pesan más los datos.
+
+![Diagrama: priori y posterior de la varianza en el Ejemplo 8](diagramas/varianza-posterior.svg)
+
 ### 13. Predictiva posterior con varianza desconocida
 
 ![foto 13](fotos-revisados/08-261210-WA0007.jpg)
@@ -416,6 +456,10 @@ $$\boxed{\pr{\sum\tilde y_i\mid\y\sim t_{\nu_n}(m\theta,\;m\sigma_n^2)}}$$
 + Para el promedio: $\fu{\bar{\tilde y}\mid\sigma^2\sim\mathcal N(\theta,\;\sigma^2/m)}$
 $$\boxed{\pr{\bar{\tilde y}\mid\y\sim t_{\nu_n}(\theta,\;\sigma_n^2/m)}}$$
 :::
+
+**¿Por qué una t y no una normal?** Si $\sigma^2$ se conociera, la predictiva sería normal. Como hay que promediar sobre todos los valores posibles de $\sigma^2$, quedan **colas más pesadas**: los valores lejanos son más probables. Cuando $\nu_n$ crece, la t se acerca a la normal.
+
+![Diagrama: colas de la t frente a la normal](diagramas/t-colas.svg)
 
 ### 14. Ejemplo 8: máquina empaquetadora
 
@@ -688,17 +732,47 @@ $$E[\theta]=\frac{\alpha+1}{\beta+100},\qquad\text{Var}(\theta)=\frac{\alpha+1}{
 
 ![foto 19](fotos-revisados/11-261203-WA0177.jpg)
 
+**Para qué:** cuando no se tiene información previa y se quiere que hablen los datos.
+
+**¿Por qué no usar siempre una priori plana?** Porque lo «plano» depende de cómo se escriba el parámetro. Si $\theta\sim\mathcal U(0,1)$, el momio $\phi=\theta/(1-\theta)$ tiene densidad $f(\phi)=1/(1+\phi)^2$, que no es plana: sin querer, sí se está diciendo algo sobre $\phi$.
+
 **Principio de invarianza:** la regla para elegir la priori debe dar un resultado equivalente si se aplica al parámetro transformado.
+
+[[f log f(y∣θ)]] → [[n derivar dos veces]] → [[n J(θ) = −E]] → [[a f(θ) ∝ √J(θ)]]
 
 1. $\log f(y\mid\theta)$
 2. Derivar dos veces respecto de $\theta$.
 3. **Información de Fisher:**
 
-$$J(\theta)=-E\left[\frac{d^2}{d\theta^2}\log f(y\mid\theta)\,\Big|\,\theta\right]$$
+$$J(\theta)=-E\left[\frac{d^2}{d\theta^2}\log f(y\mid\theta)\,\Big|\,\theta\right]=E\left[\left(\frac{d}{d\theta}\log f(y\mid\theta)\right)^2\Big|\,\theta\right]$$
 
 4. **Priori:**
 
-$$\boxed{f(\theta)\propto[J(\theta)]^{1/2}}$$
+$$\boxed{\ap{f(\theta)\propto[J(\theta)]^{1/2}}}$$
+
+:::paso a Demostración. Por qué √J respeta la invarianza
+? que la regla dé lo mismo con $\theta$ o con $\phi=h(\theta)$.
++ Partimos de la regla de la cadena
+$$\frac{d\log f}{d\phi}=\frac{d\log f}{d\theta}\,\frac{d\theta}{d\phi}$$
++ Elevamos al cuadrado y tomamos esperanza
+$$J(\phi)=J(\theta)\left(\frac{d\theta}{d\phi}\right)^2$$
++ Sacamos raíz. Queda
+$$\boxed{\ap{\sqrt{J(\phi)}=\sqrt{J(\theta)}\left|\frac{d\theta}{d\phi}\right|}}$$
++ Es justo la fórmula del cambio de variable de una densidad: aplicar Jeffreys antes o después de transformar da lo mismo. $\blacksquare$
+:::
+
+**Todas las Jeffreys del capítulo**
+
+| Modelo | $J$ | Priori de Jeffreys | Equivale a | Posterior |
+|---|---|---|---|---|
+| Bernoulli $(\theta)$ | $\frac{1}{\theta(1-\theta)}$ | $\ap{\theta^{-1/2}(1-\theta)^{-1/2}}$ | $\mathcal{BE}(\frac12,\frac12)$ | $\po{\mathcal{BE}(\frac12+\sum y_i,\ \frac12+n-\sum y_i)}$ |
+| Poisson $(\theta)$ | $\frac1\theta$ | $\ap{\theta^{-1/2}}$ | $\mathcal G(\frac12,0)$ | $\po{\mathcal G(\frac12+\sum y_i,\ n)}$ |
+| Exponencial $(\lambda)$ | $\frac1{\lambda^2}$ | $\ap{\lambda^{-1}}$ | $\mathcal G(0,0)$ | $\po{\mathcal G(n,\ \sum y_i)}$ |
+| Normal, media $\mu$ | $\frac1{\sigma^2}$ | $\ap{1}$ | $\tau_0^2\to\infty$ | $\po{\mathcal N(\bar y,\ \sigma^2/n)}$ |
+| Normal, varianza $\sigma^2$ | $\frac1{2\sigma^4}$ | $\ap{1/\sigma^2}$ | $\nu_0=0$ | $\po{\chi^2\text{-inv}\left(n,\ \sum(y_i-\mu)^2/n\right)}$ |
+| Maxwell $(\alpha)$ | $\frac{3}{2\alpha^2}$ | $\ap{\alpha^{-1}}$ | $\mathcal G(0,0)$ | $\po{\mathcal G(\frac{3n}{2},\ \sum y_i^2/2)}$ |
+
+Varias son **impropias** (no integran 1). Se pueden usar mientras la posterior sí sea una densidad.
 
 ### 20. Práctica 2, ejercicio 16c: media de una normal
 
@@ -777,8 +851,12 @@ $$\boxed{\ve{L(\theta\mid\y)\propto \theta^{9}(1-\theta)^{6}}}$$
 
 :::paso a Paso 3. Dist. a priori de Jeffreys
 ? una priori sin información previa.
-+ Partimos de la receta
-$$\ap{f(\theta)\propto\sqrt{J(\theta)}},\qquad J(\theta)=\frac{1}{\theta(1-\theta)}$$
++ Partimos del logaritmo de la fundamental
+$$\log f=y\log\theta+(1-y)\log(1-\theta)$$
++ Segunda derivada
+$$\frac{d^2\log f}{d\theta^2}=-\frac{y}{\theta^2}-\frac{1-y}{(1-\theta)^2}$$
++ Menos la esperanza, con $E[y\mid\theta]=\theta$
+$$J(\theta)=\frac{\theta}{\theta^2}+\frac{1-\theta}{(1-\theta)^2}=\frac1\theta+\frac{1}{1-\theta}=\frac{1}{\theta(1-\theta)}$$
 + Queda
 $$\boxed{\ap{f(\theta)\propto\theta^{-1/2}(1-\theta)^{-1/2}}},\quad\ap{\theta\sim\mathcal{BE}(\tfrac12,\tfrac12)}$$
 :::
@@ -793,6 +871,10 @@ $$\alpha_n=\ap{0.5}+\ve{9}=9.5,\qquad\beta_n=\ap{0.5}+\ve{15-9}=6.5$$
 + Queda, con su función completa
 $$\po{f(\theta\mid\y)=\frac{\Gamma(16.0)}{\Gamma(9.5)\Gamma(6.5)}\theta^{8.5}(1-\theta)^{5.5}}$$
 :::
+
+**¿Cuánto cambia la respuesta?** Jeffreys y la uniforme casi coinciden después de ver los datos. La priori informativa del Ejemplo 6 sí mueve la posterior.
+
+![Diagrama: prioris informativa, uniforme y de Jeffreys, y sus posteriores](diagramas/jeffreys.svg)
 
 ### 23. Ejemplo 11: predictiva posterior
 
@@ -839,17 +921,37 @@ $$\boxed{\pr{\Pr(\tilde y=2\mid\y)}=0.222168}$$
 
 ![foto 24](fotos-revisados/17-261203-WA0171.jpg)
 
-Se usa cuando la información previa tiene más de un "pico".
+Se usa cuando la información previa tiene más de un «pico»: cada componente es una priori conjugada y el peso $w_i$ dice cuánto se cree en ella.
+
+[[a Priori: k componentes]] → [[v Cada uno ve los mismos datos]] → [[p Cada uno se actualiza]] + [[p Cambian los pesos]]
 
 [[a Dist. a priori]]
 
 $$\ap{f(\theta)=w_1f_1(\theta)+w_2f_2(\theta)+\dots+w_kf_k(\theta),\qquad w_i>0,\;\sum w_i=1}$$
 
-[[p Dist. posterior]] cada componente se actualiza por separado y los pesos cambian según qué tan bien explica los datos:
+:::paso p Demostración. De dónde salen los pesos nuevos
+? probar que la posterior también es una mixtura.
++ Partimos de Bayes con toda la mixtura
+$$\po{f(\theta\mid\y)}=\frac{\ve{L(\theta)}\sum_i w_i\,\ap{f_i(\theta)}}{\sum_j w_j\int\ve{L(\theta)}\,\ap{f_j(\theta)}\,d\theta}$$
++ Llamamos $m_i$ a la probabilidad de los datos según el componente $i$
+$$m_i=\int\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta$$
++ Cada componente solo tiene su propio Bayes
+$$\po{f_i(\theta\mid\y)}=\frac{\ve{L(\theta)}\,\ap{f_i(\theta)}}{m_i}\;\Rightarrow\;\ve{L(\theta)}\,\ap{f_i(\theta)}=m_i\,\po{f_i(\theta\mid\y)}$$
++ Reemplazamos. Queda
+$$\boxed{\po{f(\theta\mid\y)=\sum_i w_i^*\,f_i(\theta\mid\y)},\qquad\po{w_i^*=\frac{w_i\,m_i}{\sum_j w_j\,m_j}}}$$
++ Gana peso el componente que **mejor explicaba los datos** ($m_i$ grande). $\blacksquare$
+:::
 
-$$\po{\boxed{f(\theta\mid\underline{y})=\sum_{i=1}^k w_i^*\,f_i(\theta\mid\underline{y})}}$$
+**La $m_i$ de cada modelo** (basta lo que cambia entre componentes), con $s=\sum y_i$:
 
-**Predictiva posterior:** la misma mezcla, con los pesos $w_i^*$.
+| Modelo y componente | $m_i$ proporcional a | Componente actualizado |
+|---|---|---|
+| Bernoulli, $\mathcal{BE}(\alpha_i,\beta_i)$ | $\dfrac{B(\alpha_i+s,\ \beta_i+n-s)}{B(\alpha_i,\beta_i)}$ | $\po{\mathcal{BE}(\alpha_i+s,\ \beta_i+n-s)}$ |
+| Poisson, $\mathcal G(\alpha_i,\beta_i)$ | $\dfrac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\dfrac{\Gamma(\alpha_i+s)}{(\beta_i+n)^{\alpha_i+s}}$ | $\po{\mathcal G(\alpha_i+s,\ \beta_i+n)}$ |
+| Exponencial, $\mathcal G(\alpha_i,\beta_i)$ | $\dfrac{\beta_i^{\alpha_i}}{\Gamma(\alpha_i)}\dfrac{\Gamma(\alpha_i+n)}{(\beta_i+s)^{\alpha_i+n}}$ | $\po{\mathcal G(\alpha_i+n,\ \beta_i+s)}$ |
+| Normal, $\mathcal N(\mu_{0i},\tau_{0i}^2)$ | densidad $\mathcal N\left(\mu_{0i},\ \tau_{0i}^2+\sigma^2/n\right)$ en $\bar y$ | $\po{\mathcal N(\mu_{ni},\tau_{ni}^2)}$ |
+
+**Predictiva posterior:** la misma mezcla, con los pesos $w_i^*$: $\pr{f(\tilde y\mid\y)=\sum_i w_i^*\,f_i(\tilde y\mid\y)}$.
 
 ### 25. Ejemplo 12: moneda con imperfecciones
 
@@ -897,9 +999,13 @@ $$\ap{f(\theta)=0.2500\;Be(6,14) + 0.7500\;Be(7,3)}$$
 $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{\sum_j w_jL_j}$$
 + Cada componente se actualiza con la regla conjugada
 $$\mathcal{BE}(\alpha_i,\beta_i)\;\to\;\mathcal{BE}(\alpha_i+4,\;\beta_i+6)$$
-+ $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
++ $m_i$ de cada componente, con $s=4$ y $n-s=6$
+$$m_1=\frac{B(10,20)}{B(6,14)}=0.000813,\qquad m_2=\frac{B(11,9)}{B(7,3)}=0.000303$$
++ Pesos nuevos: el primero sube de 0.25 a 0.472, porque 4 caras en 10 apuntan más a 0.3
+$$w_1^*=\frac{0.25\cdot0.000813}{0.25\cdot0.000813+0.75\cdot0.000303}=0.4720,\qquad w_2^*=0.5280$$
++ El código del profesor confirma los pesos
 ```r
-m <- binomial.beta.mix(probs = c(1, 3)/4, betapar = rbind(c(6, 14), c(7, 3)), data = c(4, 6))
+library(LearnBayes)m <- binomial.beta.mix(probs = c(1, 3)/4, betapar = rbind(c(6, 14), c(7, 3)), data = c(4, 6))
 m$probs
 ```
 + Queda
@@ -919,6 +1025,10 @@ sum(w * (pbeta(0.7, c(10, 11), c(20, 9)) - pbeta(0.3, c(10, 11), c(20, 9))))
 + Queda
 $$\boxed{\po{\Pr(0.3<\theta<0.7\mid\y)}=0.7783194}$$
 :::
+
+**Cómo se ve**
+
+![Diagrama: la mixtura antes y después de los datos](diagramas/mixtura.svg)
 
 ### 26. Ejercicio 26: accidentes de tránsito
 

@@ -39,10 +39,10 @@ h3 span{flex:none;display:inline-grid;place-items:center;min-width:32px;height:3
 .txt tr:last-child td{border-bottom:0}.txt td mjx-container[display="true"]{background:none;padding:0}
 .txt pre{background:#23262f;color:#eceef3;padding:14px 18px;border-radius:12px;overflow-x:auto;font-size:13px}
 .txt li{margin-bottom:6px}
-figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:12px;border:1px solid var(--borde);cursor:zoom-in}figcaption{font-size:11px;color:var(--suave);text-align:center}
+.txt img{display:block;width:100%;max-width:600px;height:auto;margin:16px auto;padding:8px;box-sizing:border-box;background:#fff;border:1px solid var(--borde);border-radius:12px;cursor:zoom-in}.txt mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}.par:has(th:nth-child(4)){grid-template-columns:minmax(0,1fr)}.par:has(th:nth-child(4))>figure{position:static;width:100%;max-width:420px;justify-self:center}figure{margin:0;position:sticky;top:16px}figure img{width:100%;border-radius:12px;border:1px solid var(--borde);cursor:zoom-in}figcaption{font-size:11px;color:var(--suave);text-align:center}
 .aviso{background:#fff4d6;color:#7a5600;border-radius:10px;padding:6px 12px;font-size:13px;margin-bottom:14px}
 .sube{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--acento);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 18px #0003}
-dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog img{max-width:96vw;max-height:94vh;cursor:zoom-out}dialog::backdrop{background:#000d}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog img{background:#fff;min-width:min(96vw,620px);max-width:96vw;max-height:94vh;cursor:zoom-out}dialog::backdrop{background:#000d}
 @media(max-width:900px){body{display:block}nav{position:static;height:auto;max-height:38vh}.par{grid-template-columns:minmax(0,1fr)}figure{position:static}article,header{padding:20px 16px}
 *{min-width:0}.txt{overflow-wrap:break-word}.txt table{display:block;max-width:100%;overflow-x:auto}
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}
@@ -102,7 +102,7 @@ function render(src){
     m.push(x); return '@@M'+(m.length-1)+'@@';});
   // una fórmula sola en su línea se muestra grande
   const q = p.replace(/^[ \t]*@@M(\d+)@@[ \t]*$/gm, (_,i)=>{ if(!m[i].startsWith('$$')) m[i]='$'+m[i]+'$'; return '\n@@M'+i+'@@\n';});
-  return marked.parse(q,{breaks:true}).replace(/&amp;(lt|amp|gt);/g,'&$1;').replace(/\[\[([fvapr]) ([^\]]+)\]\]/g,'<span class=\"chip $1\">$2</span>').replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>💡/g,'<blockquote class="pistas"><p><strong>💡').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvaprn]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
+  return marked.parse(q,{breaks:true}).replace(/&amp;(lt|amp|gt);/g,'&$1;').replace(/\[\[([fvaprn]) ([^\]]+)\]\]/g,'<span class=\"chip $1\">$2</span>').replace(/<blockquote>\s*<p><strong>Enunciado/g,'<blockquote class="enun"><p><strong>Enunciado').replace(/<blockquote>\s*<p><strong>💡/g,'<blockquote class="pistas"><p><strong>💡').replace(/<blockquote>\s*<p><strong>📌/g,'<blockquote class="dist"><p><strong>📌').replace(/<blockquote>\s*<p><strong>§([fvaprn]) /g,'<blockquote class="paso $1"><p><strong>').replace(/@@M(\d+)@@/g,(_,i)=>m[i]);
 }
 const flujo=__FLUJO__?'<div class="flujo"><span class="chip f">Fundamental</span><u>→</u><span class="chip v">Verosimilitud</span><u>×</u><span class="chip a">A priori</span><u>→</u><span class="chip p">Posterior</span><u>→</u><span class="chip r">Predictiva</span></div>':'';
 let nav='<strong>__TITULO__</strong>', main='<header><h1>__TITULO__</h1><p class="nota">Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.</p>'+flujo+'</header>', k=0;
@@ -178,13 +178,16 @@ document.querySelectorAll('article').forEach(art=>{
 const vista=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting){ document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.hash==='#'+e.target.id)); const on=document.querySelector('nav a.on'); if(on) on.scrollIntoView({block:'nearest'}); } },{rootMargin:'0px 0px -85% 0px'});
 document.querySelectorAll('article').forEach(x=>vista.observe(x));
 const d=document.getElementById('d');
-document.addEventListener('click',e=>{ if(e.target.closest('figure img')){d.firstChild.src=e.target.src; d.showModal();} else if(d.open) d.close(); });
+document.addEventListener('click',e=>{ if(e.target.closest('figure img, .txt img')){d.firstChild.src=e.target.src; d.showModal();} else if(d.open) d.close(); });
 // ---- celular: índice plegable, fórmulas largas en varias líneas y tablas en fichas
-if(matchMedia('(max-width:700px)').matches) (function(){
+(function(){
+  const cel=matchMedia('(max-width:700px)').matches;
+  if(cel){
   const nav=document.getElementById('n'), idx=document.createElement('button');
   idx.type='button'; idx.className='indice'; idx.textContent='☰ Índice · __TITULO__'; document.body.prepend(idx);
   idx.onclick=()=>nav.classList.toggle('abierto');
   nav.addEventListener('click',e=>{ if(e.target.closest('a')) nav.classList.remove('abierto'); });
+  }
 
   // corta una fórmula en los signos de nivel superior (fuera de llaves, \left…\right y entornos)
   function trozos(t,marcas){
@@ -250,7 +253,7 @@ if(matchMedia('(max-width:700px)').matches) (function(){
   }
   // se ajusta cada cosa cuando aparece en pantalla (también lo que estaba oculto)
   const vistos=new WeakSet();
-  const ver=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ver.unobserve(e.target); (e.target.tagName==='TABLE'?tabla:ajusta)(e.target); }),{rootMargin:'600px 0px'});
+  const ver=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; ver.unobserve(e.target); if(e.target.tagName!=='TABLE') ajusta(e.target); else if(cel) tabla(e.target); }),{rootMargin:'600px 0px'});
   const mira=()=>document.querySelectorAll('main mjx-container, main .txt table').forEach(x=>{ if(!vistos.has(x)){ vistos.add(x); ver.observe(x); } });
   const espera=setInterval(()=>{ if(!(window.MathJax&&MathJax.startup&&MathJax.startup.promise)) return; clearInterval(espera);
     MathJax.startup.promise.then(()=>{ mira(); new MutationObserver(mira).observe(document.getElementById('m'),{childList:true,subtree:true}); }); },200);

@@ -1,0 +1,102 @@
+# /// script
+# dependencies = ["matplotlib", "scipy", "numpy"]
+# ///
+"""Diagramas de la teoría, calculados con los datos de los ejemplos. Uso: uv run scripts/diagramas.py"""
+import numpy as np, matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from scipy import stats
+from scipy.special import betaln
+
+# mismos colores que las etapas de la página
+F, V, A, P, R, GRIS = '#1d4ed8', '#0891b2', '#c2410c', '#15803d', '#7e22ce', '#6a6f7c'
+D = 'material/02-uniparametricos/diagramas'
+plt.rcParams.update({'font.size': 11, 'svg.fonttype': 'path', 'axes.spines.top': False, 'axes.spines.right': False,
+                     'axes.spines.left': False, 'axes.edgecolor': '#b9bcc4', 'legend.frameon': False, 'lines.linewidth': 2.2,
+                     'svg.hashsalt': 'bayes', 'mathtext.fontset': 'cm'})
+
+def figura(filas=1, alto=3.3):
+    fig, ax = plt.subplots(filas, 1, figsize=(5.2, alto), squeeze=False)
+    for a in ax[:, 0]:
+        a.set_yticks([])
+    return fig, ax[:, 0]
+
+def guarda(fig, nombre, ax):
+    for a in ax:
+        a.set_ylim(bottom=0)
+        a.legend(loc='upper center', bbox_to_anchor=(0.5, -0.3 if len(ax) == 1 else -0.25), ncol=1, fontsize=10.5, handlelength=2.4)
+    fig.tight_layout(h_pad=1.6)
+    fig.savefig(f'{D}/{nombre}.svg', metadata={'Date': None})
+    plt.close(fig)
+
+# --- normal, varianza conocida (Ejemplo 7: presión sanguínea)
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9]); s2, mu0, t20 = 25, 0, 100
+n, yb = len(y), y.mean()
+t2n = 1/(1/t20 + n/s2); mun = t2n*(mu0/t20 + n*yb/s2)
+print(f'ej7: ybar={yb:.4f} mu_n={mun:.4f} tau2_n={t2n:.4f}  pred var={t2n+s2:.4f}')
+x = np.linspace(-20, 20, 600)
+fig, ax = figura(); a = ax[0]
+a.plot(x, stats.norm.pdf(x, mu0, t20**.5), color=A, ls='--', label=r'A priori $N(0,\ 100)$')
+a.plot(x, stats.norm.pdf(x, yb, (s2/n)**.5), color=V, ls=':', label=rf'Verosimilitud: centro $\bar y={yb:.2f}$')
+a.plot(x, stats.norm.pdf(x, mun, t2n**.5), color=P, label=rf'Posterior $N({mun:.2f},\ {t2n:.2f})$')
+a.set_xlabel(r'$\theta$: cambio medio de presión (mmHg)')
+guarda(fig, 'normal-posterior', ax)
+
+x = np.linspace(-22, 15, 600)
+fig, ax = figura(); a = ax[0]
+a.plot(x, stats.norm.pdf(x, mun, t2n**.5), color=P, label=rf'Posterior de $\theta$: varianza {t2n:.2f}')
+a.plot(x, stats.norm.pdf(x, mun, (t2n+s2/5)**.5), color=R, ls='--', label=rf'Promedio de 5 nuevos: {t2n:.2f} + 25/5 = {t2n+s2/5:.2f}')
+a.plot(x, stats.norm.pdf(x, mun, (t2n+s2)**.5), color=R, label=rf'Un paciente nuevo: {t2n:.2f} + 25 = {t2n+s2:.2f}')
+a.set_xlabel('mmHg')
+guarda(fig, 'normal-predictiva', ax)
+
+# --- normal, media conocida (Ejemplo 8: empaquetadora)
+w = np.array([499.75,500.42,500.20,500.16,500.26,500.18,500.06,500.10,500.28,499.85,500.27,499.75,499.81,499.95])
+v0, s0 = 4, 0.025; vn = v0+len(w); sn = (v0*s0 + ((w-500)**2).sum())/vn
+inv = lambda x, v, s: stats.invgamma.pdf(x, v/2, scale=v*s/2)
+fuera = stats.invgamma.sf(0.05, vn/2, scale=vn*sn/2)
+print(f'ej8: nu_n={vn} sigma2_n={sn:.8f} P(>0.05)={fuera:.6f}')
+x = np.linspace(0.001, 0.12, 600)
+fig, ax = figura(); a = ax[0]
+a.plot(x, inv(x, v0, s0), color=A, ls='--', label=r'A priori $\chi^2$-inv$(4,\ 0.025)$')
+a.plot(x, inv(x, vn, sn), color=P, label=rf'Posterior $\chi^2$-inv$({vn},\ {sn:.4f})$')
+a.fill_between(x[x > .05], inv(x[x > .05], vn, sn), color=P, alpha=.18, lw=0, label=rf'Fuera de control: Pr$(\sigma^2>0.05)$ = {fuera:.3f}')
+a.axvline(.05, color=GRIS, lw=1)
+a.set_xlabel(r'$\sigma^2$ (gramos$^2$)')
+guarda(fig, 'varianza-posterior', ax)
+
+x = np.linspace(-5, 5, 600)
+fig, ax = figura(); a = ax[0]
+a.plot(x, stats.norm.pdf(x), color=GRIS, ls='--', label=r'Normal: $\sigma^2$ conocida')
+a.plot(x, stats.t.pdf(x, 3), color=R, label=r't con $\nu_n=3$: $\sigma^2$ incierta (ilustración)')
+for c in (-1, 1):
+    z = np.linspace(2.2*c, 5*c, 100)
+    a.fill_between(z, stats.t.pdf(z, 3), color=R, alpha=.2, lw=0)
+a.set_xlabel(r'$(\tilde y-\theta)/\sigma_n$')
+guarda(fig, 't-colas', ax)
+
+# --- Jeffreys (Ejemplo 11 frente al 6)
+x = np.linspace(0.004, 0.996, 700)
+fig, ax = figura(2, 6.6)
+prioris = [((3, 7), A, '--', 'Informativa del Ejemplo 6'), ((1, 1), GRIS, ':', 'Uniforme'), ((.5, .5), F, '-', 'Jeffreys')]
+for (al, be), c, ls, nom in prioris:
+    ax[0].plot(x, stats.beta.pdf(x, al, be), color=c, ls=ls, label=f'{nom}: Be({al:g}, {be:g})')
+    ax[1].plot(x, stats.beta.pdf(x, al+9, be+6), color=c, ls=ls, label=f'con {nom.lower().replace("jeffreys","Jeffreys").replace("ejemplo","Ejemplo")}: Be({al+9:g}, {be+6:g})')
+ax[0].set_ylim(0, 4); ax[0].set_title('Antes de los datos', loc='left', fontsize=11); ax[1].set_title('Después de 9 éxitos en 15', loc='left', fontsize=11)
+ax[1].set_xlabel(r'$\theta$')
+guarda(fig, 'jeffreys', ax)
+
+# --- mixtura (Ejemplo 12: la moneda)
+comp = [(6, 14), (7, 3)]; wp = np.array([.25, .75]); s, f = 4, 6
+m = np.array([np.exp(betaln(a+s, b+f) - betaln(a, b)) for a, b in comp]); ws = wp*m/(wp*m).sum()
+print(f'ej12: m={m}  w*={ws}')
+fig, ax = figura(2, 7)
+for eje, pesos, ext, c, nom in ((ax[0], wp, (0, 0), A, 'A priori'), (ax[1], ws, (s, f), P, 'Posterior')):
+    curvas = [stats.beta.pdf(x, a+ext[0], b+ext[1]) for a, b in comp]
+    for (al, be), cur, wi, ls in zip(comp, curvas, pesos, ('--', ':')):
+        eje.plot(x, wi*cur, color=GRIS, ls=ls, lw=1.6, label=f'{wi:.3f} × Be({al+ext[0]}, {be+ext[1]})')
+    eje.plot(x, sum(wi*cur for wi, cur in zip(pesos, curvas)), color=c, label=f'{nom}: la suma')
+ax[0].plot(x, stats.beta.pdf(x, s+1, f+1), color=V, ls='-.', lw=1.6, label='Verosimilitud (4 caras, 6 sellos)')
+ax[0].set_title('Antes de los datos', loc='left', fontsize=11); ax[1].set_title('Después de los datos', loc='left', fontsize=11)
+ax[1].set_xlabel(r'$\theta$: probabilidad de cara')
+guarda(fig, 'mixtura', ax)
