@@ -20,6 +20,30 @@ Fundamental @ B @ y\mid\theta @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Predictiva @ BB @ \tilde y\mid\underline{y} @ m @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 6)
+ # Pregunta 1: Distribucion posterior
+
+alpha <- 3
+beta <- 7
+n <- 15
+suma.y <- 9
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+alpha.n
+beta.n
+
+library(LearnBayes)
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+library(extraDistr)
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -74,8 +98,14 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(24)}{\Gamma(14)\Gamma(10)}\theta^{13}(1-\thet
 $$\po{\Pr(0.6<\theta<0.9\mid\y)=\int_{0.6}^{0.9}f(\theta\mid\y)\,d\theta}$$
 + Calculamos el área en R
 ```r
-pbeta(0.9, 14, 10) - pbeta(0.6, 14, 10)
-#> 0.4437
+y <- c(1,1,1,0,1,1,1,0,1,1,0,1,1,0,1,1,0,1,0,0)
+n <- length(y); suma.y <- sum(y)  # cambia: los datos
+alpha <- 1
+beta <- 3
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+pbeta(0.9, shape1 = alpha.n, shape2 = beta.n) - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)  # cambia: un intervalo
+#> [1] 0.4437373
 ```
 + Queda
 $$\boxed{\po{\Pr(0.6<\theta<0.9\mid\y)=\int_{0.6}^{0.9}f(\theta\mid\y)\,d\theta}=0.4437373}$$
@@ -99,10 +129,9 @@ $$\pr{f(\tilde y\mid\y)=\binom{10}{\tilde y}\frac{B(14+\tilde y,\;10+10-\tilde y
 $$\pr{\Pr(\tilde y>5\mid\y)=\sum_{\tilde y=6}^{10}f(\tilde y\mid\y)}$$
 + Sumamos en R los valores que cumplen
 ```r
-y <- 0:10
-p <- choose(10, y) * beta(14 + y, 10 + 10 - y) / beta(14, 10)
-sum(p[y > 5])
-#> 0.5808
+library(extraDistr)
+sum(dbbinom(6:10, size = 10, alpha = alpha.n, beta = beta.n))  # cambia: se suman varios valores
+#> [1] 0.5808491
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>5\mid\y)=\sum_{\tilde y=6}^{10}f(\tilde y\mid\y)}=0.5808491}$$
@@ -123,6 +152,30 @@ Fundamental @ B @ y\mid\theta @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Predictiva @ BB @ \tilde y\mid\underline{y} @ m @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 6)
+ # Pregunta 1: Distribucion posterior
+
+alpha <- 3
+beta <- 7
+n <- 15
+suma.y <- 9
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+alpha.n
+beta.n
+
+library(LearnBayes)
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+library(extraDistr)
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -180,8 +233,13 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(66)}{\Gamma(6)\Gamma(60)}\theta^{5}(1-\theta)
 $$\po{\Pr(\theta>0.05\mid\y)=\int_{0.05}^{1}f(\theta\mid\y)\,d\theta}$$
 + Calculamos el área en R
 ```r
-1 - pbeta(0.05, 6, 60)
-#> 0.8941
+n <- 16; suma.y <- 4  # cambia: los datos
+alpha <- 2
+beta <- alpha*(1 - 0.04)/0.04  # cambia: sale de la media 0.04
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+1 - pbeta(0.05, shape1 = alpha.n, shape2 = beta.n)
+#> [1] 0.8941257
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>0.05\mid\y)=\int_{0.05}^{1}f(\theta\mid\y)\,d\theta}=0.8941257}$$
@@ -205,10 +263,9 @@ $$\pr{f(\tilde y\mid\y)=\binom{6}{\tilde y}\frac{B(6+\tilde y,\;60+6-\tilde y)}{
 $$\pr{\Pr(\tilde y>1\mid\y)=\sum_{\tilde y=2}^{6}f(\tilde y\mid\y)}$$
 + Sumamos en R los valores que cumplen
 ```r
-y <- 0:6
-p <- choose(6, y) * beta(6 + y, 60 + 6 - y) / beta(6, 60)
-sum(p[y > 1])
-#> 0.1038
+library(extraDistr)
+sum(dbbinom(2:6, size = 6, alpha = alpha.n, beta = beta.n))  # cambia: se suman varios valores
+#> [1] 0.1038483
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>1\mid\y)=\sum_{\tilde y=2}^{6}f(\tilde y\mid\y)}=0.1038483}$$
@@ -229,6 +286,30 @@ Fundamental @ B @ y\mid\theta @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Predictiva @ BB @ \tilde y\mid\underline{y} @ m @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 6)
+ # Pregunta 1: Distribucion posterior
+
+alpha <- 3
+beta <- 7
+n <- 15
+suma.y <- 9
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+alpha.n
+beta.n
+
+library(LearnBayes)
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+library(extraDistr)
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -286,8 +367,13 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(1005)}{\Gamma(439)\Gamma(566)}\theta^{438}(1-
 $$\po{\Pr(\theta>0.45\mid\y)=\int_{0.45}^{1}f(\theta\mid\y)\,d\theta}$$
 + Calculamos el área en R
 ```r
-1 - pbeta(0.45, 439, 566)
-#> 0.1995
+n <- 980; suma.y <- 437  # cambia: los datos
+alpha <- 2
+beta <- alpha*(1 - 0.08)/0.08  # cambia: sale de la media 0.08
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+1 - pbeta(0.45, shape1 = alpha.n, shape2 = beta.n)
+#> [1] 0.1995043
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>0.45\mid\y)=\int_{0.45}^{1}f(\theta\mid\y)\,d\theta}=0.1995043}$$
@@ -311,10 +397,9 @@ $$\pr{f(\tilde y\mid\y)=\binom{8}{\tilde y}\frac{B(439+\tilde y,\;566+8-\tilde y
 $$\pr{\Pr(\tilde y>4\mid\y)=\sum_{\tilde y=5}^{8}f(\tilde y\mid\y)}$$
 + Sumamos en R los valores que cumplen
 ```r
-y <- 0:8
-p <- choose(8, y) * beta(439 + y, 566 + 8 - y) / beta(439, 566)
-sum(p[y > 4])
-#> 0.2366
+library(extraDistr)
+sum(dbbinom(5:8, size = 8, alpha = alpha.n, beta = beta.n))  # cambia: se suman varios valores
+#> [1] 0.2366276
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>4\mid\y)=\sum_{\tilde y=5}^{8}f(\tilde y\mid\y)}=0.2366276}$$
@@ -337,6 +422,29 @@ Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 A priori @ N @ \theta @ \mu_0 @ \tau_0^2
 Posterior @ N @ \theta\mid\underline{y} @ \mu_n @ \tau_n^2
 Predictiva (una) @ N @ \tilde y\mid\underline{y} @ \mu_n @ \tau_n^2+\sigma^2
+```r
+ # código del profesor (Ejemplo 7)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -391,8 +499,13 @@ $$\po{f(\theta\mid\y)=\frac{1}{\sqrt{2\pi\cdot9.09090909}}\exp\left\{-\frac{(\th
 $$\po{\Pr(\theta<1008\mid\y)}$$
 + En R
 ```r
-pnorm(1008, 1006.1818181818184, sqrt(9.090909090909092))
-#> 0.7268
+y <- c(1017,1019,998,1013,1014,982,1030,1001,1003,991)  # cambia: datos y priori
+sigma2 <- 10^2; n <- length(y)
+mu.0 <- 1000; tau2.0 <- 10^2
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+pnorm(1008, mean = mu.n, sd = sqrt(tau2.n))
+#> [1] 0.7267532
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<1008\mid\y)}=0.7267532}$$
@@ -416,8 +529,9 @@ $$\pr{f(\tilde y\mid\y)=\frac{1}{\sqrt{2\pi\cdot29.0909091}}\exp\left\{-\frac{(\
 $$\pr{\Pr(\bar{\tilde y}>1005\mid\y)}$$
 + En R, `pnorm` recibe la **desviación**
 ```r
-1 - pnorm(1005, 1006.1818181818184, sqrt(29.090909090909093))
-#> 0.5867
+m <- 5
+1 - pnorm(1005, mean = mu.n, sd = sqrt(tau2.n + sigma2/m))  # cambia: promedio de m, sigma2/m
+#> [1] 0.5867197
 ```
 + Queda
 $$\boxed{\pr{\Pr(\bar{\tilde y}>1005\mid\y)}=0.5867197}$$
@@ -440,6 +554,29 @@ Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 A priori @ N @ \theta @ \mu_0 @ \tau_0^2
 Posterior @ N @ \theta\mid\underline{y} @ \mu_n @ \tau_n^2
 Predictiva (una) @ N @ \tilde y\mid\underline{y} @ \mu_n @ \tau_n^2+\sigma^2
+```r
+ # código del profesor (Ejemplo 7)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -498,8 +635,14 @@ $$\po{f(\theta\mid\y)=\frac{1}{\sqrt{2\pi\cdot4.9234\times10^{-5}}}\exp\left\{-\
 $$\po{\Pr(\theta<-0.01\mid\y)+\Pr(\theta>0.01\mid\y)}$$
 + Sumamos las dos colas en R
 ```r
-pnorm(-0.01, -0.005829321663019694, sqrt(4.9234135667396076e-05)) + 1 - pnorm(0.01, -0.005829321663019694, sqrt(4.9234135667396076e-05))
-#> 0.2882
+y <- c(0.024,-0.032,-0.038,-0.022,-0.047,0.025,0.038,-0.031,0.026,0.015,-0.018,-0.014)
+sigma2 <- 0.025^2; n <- length(y)
+mu.0 <- 0  # cambia: simétrica respecto de cero
+tau2.0 <- 0.03^2  # cambia: del cuartil, 0.02023/qnorm(0.75) = 0.03
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+pnorm(-0.01, mean = mu.n, sd = sqrt(tau2.n)) + 1 - pnorm(0.01, mean = mu.n, sd = sqrt(tau2.n))  # cambia: fuera de 0 ± 0.01
+#> [1] 0.2881616
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<-0.01\mid\y)+\Pr(\theta>0.01\mid\y)}=0.2881616}$$
@@ -523,8 +666,8 @@ $$\pr{f(\tilde y\mid\y)=\frac{1}{\sqrt{2\pi\cdot6.7423\times10^{-4}}}\exp\left\{
 $$\pr{\Pr(-0.01<\tilde y<0.01\mid\y)}$$
 + En R, `pnorm` recibe la **desviación**
 ```r
-pnorm(0.01, -0.005829321663019694, sqrt(0.0006742341356673962)) - pnorm(-0.01, -0.005829321663019694, sqrt(0.0006742341356673962))
-#> 0.2927
+pnorm(0.01, mean = mu.n, sd = sqrt(tau2.n + sigma2)) - pnorm(-0.01, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+#> [1] 0.2927461
 ```
 + Queda
 $$\boxed{\pr{\Pr(-0.01<\tilde y<0.01\mid\y)}=0.2927461}$$
@@ -546,7 +689,30 @@ $$\boxed{\pr{\Pr(-0.01<\tilde y<0.01\mid\y)}=0.2927461}$$
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
-Predictiva (una) @ T @ \tilde y\mid\underline{y} @ \nu_n @ \theta @ \sigma_n
+```r
+ # código del profesor (Ejemplo 8)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+       500.27, 499.75, 499.81, 499.95)
+n <- length(y)
+theta <- 500
+v0 <- 4
+sigma2.0 <- 0.025
+
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + sum((y - theta)^2))/vn
+vn
+sigma2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pinvchisq(0.05, nu = vn, tau = sigma2.n)
+
+ # Otras funciones importantes
+library(LaplacesDemon)
+pst(q = , mu = , sigma = , nu = )
+```
 :::
 
 > **💡 Pistas**
@@ -601,31 +767,44 @@ $$\po{f(\sigma^2\mid\y)=\frac{(14/2)^{14/2}}{\Gamma(14/2)}(0.8755105)^{14/2}(\si
 $$\po{\Pr(\sigma<1.2\mid\y)=\Pr(\sigma^2<1.44\mid\y)}$$
 + Como $\nu_n\sigma_n^2/\sigma^2\sim\chi^2_{\nu_n}$, al invertir se da vuelta la desigualdad
 ```r
-1 - pchisq(14 * 0.8755105 / 1.44, df = 14)
-#> 0.8610
+y <- c(2.212,1.839,3.152,2.608,2.456,2.747,2.913,1.265,2.346,2.333,1.909,2.333)
+n <- length(y)
+theta <- 2; v0 <- 2; sigma2.0 <- 4  # cambia: media conocida y priori
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + sum((y - theta)^2))/vn
+library(extraDistr)
+pinvchisq(1.2^2, nu = vn, tau = sigma2.n)  # cambia: se pide «menor», sin 1 -; desviación al cuadrado
+#> [1] 0.8609911
 ```
 + Queda
 $$\boxed{\po{\Pr(\sigma<1.2\mid\y)=\Pr(\sigma^2<1.44\mid\y)}=0.8609911}$$
 :::
 
 :::paso r Paso 6. Predictiva posterior
-? el monto de **una** nueva muestra de aire.
+? el monto de **una** nueva muestra de aire. La t de Student no está en las diapositivas: se deduce.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\sigma^2)}\,\po{f(\sigma^2\mid\y)}\,d\sigma^2$$
-+ La integral de normal por chi-cuadrado inversa es una t de Student
-$$\pr{\tilde y\mid\y\sim\mathcal T_{14}(2,\;0.8755105)}$$
++ Reemplazamos la normal y la posterior, con $\nu_n=14$ y $\sigma_n^2=0.8755105$
+$$\propto\int_0^\infty\fu{(\sigma^2)^{-1/2}e^{-(\tilde y-2)^2/(2\sigma^2)}}\,\po{(\sigma^2)^{-(14/2+1)}e^{-14\cdot 0.8755105/(2\sigma^2)}}\,d\sigma^2$$
++ Juntamos las bases iguales
+$$\int_0^\infty(\sigma^2)^{-\left(\frac{15}{2}+1\right)}\exp\left\{-\frac{14\cdot 0.8755105+(\tilde y-2)^2}{2\sigma^2}\right\}d\sigma^2$$
++ Núcleo de una gamma inversa: la integral vale
+$$\Gamma\left(\tfrac{15}{2}\right)\left[\frac{14\cdot 0.8755105+(\tilde y-2)^2}{2}\right]^{-15/2}$$
++ Sacamos $14\cdot 0.8755105$ del corchete y tachamos lo que no depende de $\tilde y$
+$$\pr{f(\tilde y\mid\y)\propto\left[1+\frac{1}{14}\frac{(\tilde y-2)^2}{0.8755105}\right]^{-15/2}}$$
 + Queda
-$$\pr{f(\tilde y\mid\y)\propto\left[1+\frac{1}{14}\frac{(\tilde y-2)^2}{0.8755105}\right]^{-(14+1)/2}}$$
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{14}(2,\;0.8755105)}}$$
 :::
 
 :::paso r Paso 7. Probabilidad predictiva
 ? la probabilidad pedida.
 + Partimos de la probabilidad como área o suma de la distribución que ya tenemos
 $$\pr{\Pr(\tilde y>2.5\mid\y)}$$
-+ Se estandariza y se usa `pt`
++ Con `pst` del profesor: `sigma` es la desviación, $\sigma_n=\sqrt{\sigma_n^2}$
 ```r
-1 - pt((2.5 - 2) / sqrt(0.8755105), df = 14)
-#> 0.3007
+library(LaplacesDemon)
+1 - pst(2.5, mu = theta, sigma = sqrt(sigma2.n), nu = vn)  # cambia: predictiva t; sigma es la desviación
+#> [1] 0.3007357
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>2.5\mid\y)}=0.3007357}$$
@@ -645,7 +824,30 @@ $$\boxed{\pr{\Pr(\tilde y>2.5\mid\y)}=0.3007357}$$
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
-Predictiva (una) @ T @ \tilde y\mid\underline{y} @ \nu_n @ \theta @ \sigma_n
+```r
+ # código del profesor (Ejemplo 8)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+       500.27, 499.75, 499.81, 499.95)
+n <- length(y)
+theta <- 500
+v0 <- 4
+sigma2.0 <- 0.025
+
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + sum((y - theta)^2))/vn
+vn
+sigma2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pinvchisq(0.05, nu = vn, tau = sigma2.n)
+
+ # Otras funciones importantes
+library(LaplacesDemon)
+pst(q = , mu = , sigma = , nu = )
+```
 :::
 
 > **💡 Pistas**
@@ -700,31 +902,44 @@ $$\po{f(\sigma^2\mid\y)=\frac{(14/2)^{14/2}}{\Gamma(14/2)}(0.0094639)^{14/2}(\si
 $$\po{\Pr(\sigma<0.1\mid\y)=\Pr(\sigma^2<0.01\mid\y)}$$
 + Como $\nu_n\sigma_n^2/\sigma^2\sim\chi^2_{\nu_n}$, al invertir se da vuelta la desigualdad
 ```r
-1 - pchisq(14 * 0.009463857142857144 / 0.01, df = 14)
-#> 0.5070
+y <- c(4.990,5.018,4.991,4.995,5.022,4.997,4.995,5.009,4.972,4.991,5.004,5.022)
+n <- length(y)
+theta <- 5; v0 <- 2; sigma2.0 <- 0.065  # cambia: media conocida y priori
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + sum((y - theta)^2))/vn
+library(extraDistr)
+pinvchisq(0.1^2, nu = vn, tau = sigma2.n)  # cambia: se pide «menor», sin 1 -; desviación al cuadrado
+#> [1] 0.5069865
 ```
 + Queda
 $$\boxed{\po{\Pr(\sigma<0.1\mid\y)=\Pr(\sigma^2<0.01\mid\y)}=0.5069865}$$
 :::
 
 :::paso r Paso 6. Predictiva posterior
-? la longitud de **un** nuevo tornillo.
+? la longitud de **un** nuevo tornillo. La t de Student no está en las diapositivas: se deduce.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\sigma^2)}\,\po{f(\sigma^2\mid\y)}\,d\sigma^2$$
-+ La integral de normal por chi-cuadrado inversa es una t de Student
-$$\pr{\tilde y\mid\y\sim\mathcal T_{14}(5,\;0.0094639)}$$
++ Reemplazamos la normal y la posterior, con $\nu_n=14$ y $\sigma_n^2=0.0094639$
+$$\propto\int_0^\infty\fu{(\sigma^2)^{-1/2}e^{-(\tilde y-5)^2/(2\sigma^2)}}\,\po{(\sigma^2)^{-(14/2+1)}e^{-14\cdot 0.0094639/(2\sigma^2)}}\,d\sigma^2$$
++ Juntamos las bases iguales
+$$\int_0^\infty(\sigma^2)^{-\left(\frac{15}{2}+1\right)}\exp\left\{-\frac{14\cdot 0.0094639+(\tilde y-5)^2}{2\sigma^2}\right\}d\sigma^2$$
++ Núcleo de una gamma inversa: la integral vale
+$$\Gamma\left(\tfrac{15}{2}\right)\left[\frac{14\cdot 0.0094639+(\tilde y-5)^2}{2}\right]^{-15/2}$$
++ Sacamos $14\cdot 0.0094639$ del corchete y tachamos lo que no depende de $\tilde y$
+$$\pr{f(\tilde y\mid\y)\propto\left[1+\frac{1}{14}\frac{(\tilde y-5)^2}{0.0094639}\right]^{-15/2}}$$
 + Queda
-$$\pr{f(\tilde y\mid\y)\propto\left[1+\frac{1}{14}\frac{(\tilde y-5)^2}{0.0094639}\right]^{-(14+1)/2}}$$
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{14}(5,\;0.0094639)}}$$
 :::
 
 :::paso r Paso 7. Probabilidad predictiva
 ? la probabilidad pedida.
 + Partimos de la probabilidad como área o suma de la distribución que ya tenemos
 $$\pr{\Pr(\tilde y>5.05\mid\y)}$$
-+ Se estandariza y se usa `pt`
++ Con `pst` del profesor: `sigma` es la desviación, $\sigma_n=\sqrt{\sigma_n^2}$
 ```r
-1 - pt((5.05 - 5) / sqrt(0.009463857142857144), df = 14)
-#> 0.3076
+library(LaplacesDemon)
+1 - pst(5.05, mu = theta, sigma = sqrt(sigma2.n), nu = vn)  # cambia: predictiva t; sigma es la desviación
+#> [1] 0.3076454
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>5.05\mid\y)}=0.3076454}$$
@@ -749,6 +964,28 @@ Fundamental @ P @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 9)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -803,8 +1040,13 @@ $$\po{f(\theta\mid\y)=\frac{13^{25}}{\Gamma(25)}\theta^{24}e^{-13\theta}}$$
 $$\po{\Pr(\theta>2\mid\y)}$$
 + Calculamos el área en R
 ```r
-1 - pgamma(2, 25, 13)
-#> 0.3959
+y <- c(3,0,1,2,1,3,2,1); n <- length(y); suma.y <- sum(y)  # cambia: los datos
+alpha <- 12
+beta <- 5
+alpha.n <- alpha + suma.y
+beta.n <- beta + n
+1 - pgamma(2, shape = alpha.n, rate = beta.n)  # cambia: «mayor que»
+#> [1] 0.3959266
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>2\mid\y)}=0.3959266}$$
@@ -828,8 +1070,8 @@ $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{13}{13+1}\right)^
 $$\pr{\Pr(\tilde y<2\mid\y)=\Pr(\tilde y\le1\mid\y)}$$
 + En R, `pnbinom` recibe `size` = αₙ y `prob` = tasa/(tasa+1)
 ```r
-pnbinom(1, size = 25, prob = 13 / (13 + 1))
-#> 0.4368
+pnbinom(1, size = alpha.n, prob = beta.n/(1 + beta.n))  # cambia: menos de 2 es hasta 1
+#> [1] 0.4368371
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<2\mid\y)=\Pr(\tilde y\le1\mid\y)}=0.4368371}$$
@@ -853,8 +1095,9 @@ $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{13/10}{13/10+1}\r
 $$\pr{\Pr(\bar{\tilde y}>1.2\mid\y)=\Pr(\textstyle\sum\tilde y_i>12\mid\y)}$$
 + En R, `pnbinom` recibe `size` = αₙ y `prob` = tasa/(tasa+1)
 ```r
-1 - pnbinom(12, size = 25, prob = (13/10) / (13/10 + 1))
-#> 0.8837
+m <- 10  # cambia: promedio > 1.2 es suma > 12, y beta.n se divide entre m
+1 - pnbinom(12, size = alpha.n, prob = (beta.n/m)/(1 + beta.n/m))
+#> [1] 0.8837152
 ```
 + Queda
 $$\boxed{\pr{\Pr(\bar{\tilde y}>1.2\mid\y)=\Pr(\textstyle\sum\tilde y_i>12\mid\y)}=0.8837152}$$
@@ -875,6 +1118,28 @@ Fundamental @ P @ y\mid\lambda @ \lambda
 A priori @ G @ \lambda @ \alpha @ \beta
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
 Predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 9)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -932,8 +1197,13 @@ $$\po{f(\lambda\mid\y)=\frac{12^{179}}{\Gamma(179)}\lambda^{178}e^{-12\lambda}}$
 $$\po{\Pr(\lambda>14\mid\y)}$$
 + Calculamos el área en R
 ```r
-1 - pgamma(14, 179, 12)
-#> 0.7924
+n <- 8; suma.y <- 167  # cambia: los datos
+alpha <- 12
+beta <- alpha/3  # cambia: sale de la media 3
+alpha.n <- alpha + suma.y
+beta.n <- beta + n
+1 - pgamma(14, shape = alpha.n, rate = beta.n)
+#> [1] 0.7923503
 ```
 + Queda
 $$\boxed{\po{\Pr(\lambda>14\mid\y)}=0.7923503}$$
@@ -957,8 +1227,8 @@ $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+179-1}{179-1}\left(\frac{12}{12+1}\right
 $$\pr{\Pr(\tilde y<16\mid\y)=\Pr(\tilde y\le15\mid\y)}$$
 + En R, `pnbinom` recibe `size` = αₙ y `prob` = tasa/(tasa+1)
 ```r
-pnbinom(15, size = 179, prob = 12 / (12 + 1))
-#> 0.5763
+pnbinom(15, size = alpha.n, prob = beta.n/(1 + beta.n))
+#> [1] 0.5763454
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<16\mid\y)=\Pr(\tilde y\le15\mid\y)}=0.5763454}$$
@@ -981,6 +1251,28 @@ Fundamental @ P @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 Predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 9)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -1050,8 +1342,13 @@ $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{14}{14+1}\right)^
 $$\pr{\Pr(\tilde y<3\mid\y)=\Pr(\tilde y\le2\mid\y)}$$
 + En R, `pnbinom` recibe `size` = αₙ y `prob` = tasa/(tasa+1)
 ```r
-pnbinom(2, size = 25, prob = 14 / (14 + 1))
-#> 0.7326
+y <- c(2,1,0,3,2,1,2,1,0,3); n <- length(y); suma.y <- sum(y)  # cambia: los datos
+alpha <- 10
+beta <- sqrt(alpha/0.625)  # cambia: sale de la varianza
+alpha.n <- alpha + suma.y
+beta.n <- beta + n
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+#> [1] 0.7326198
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<3\mid\y)=\Pr(\tilde y\le2\mid\y)}=0.7326198}$$
@@ -1075,8 +1372,9 @@ $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+25-1}{25-1}\left(\frac{14/10}{14/10+1}\r
 $$\pr{\Pr(\textstyle\sum\tilde y_i>15\mid\y)}$$
 + En R, `pnbinom` recibe `size` = αₙ y `prob` = tasa/(tasa+1)
 ```r
-1 - pnbinom(15, size = 25, prob = (14/10) / (14/10 + 1))
-#> 0.6427
+m <- 10  # cambia: total de m puntos, beta.n se divide entre m
+1 - pnbinom(15, size = alpha.n, prob = (beta.n/m)/(1 + beta.n/m))
+#> [1] 0.6426958
 ```
 + Queda
 $$\boxed{\pr{\Pr(\textstyle\sum\tilde y_i>15\mid\y)}=0.6426958}$$
@@ -1100,8 +1398,30 @@ $$\boxed{\pr{\Pr(\textstyle\sum\tilde y_i>15\mid\y)}=0.6426958}$$
 Fundamental @ E @ y\mid\lambda @ \lambda
 A priori @ G @ \lambda @ \alpha @ \beta
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
-Predictiva de w = ỹ + βₙ @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
-Suma de m, con w = αₙỹ/(mβₙ) @ F @ \tilde w\mid\underline{y} @ 2m @ 2\alpha_n
+```r
+ # código del profesor (Ejemplo 10)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007)
+n <- length(y)
+alpha <- 45
+beta <- 5
+
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(10, shape = alpha.n, rate = beta.n)
+
+ # Otras funciones importantes
+library(extraDistr)
+ppareto(q = , a = , b = )
+pbetapr(q, shape1 = , shape2 = )
+pf(q = , df1 = , df2 = )
+```
 :::
 
 > **💡 Pistas**
@@ -1157,55 +1477,76 @@ $$\po{f(\lambda\mid\y)=\frac{54.5^{18}}{\Gamma(18)}\lambda^{17}e^{-54.5\lambda}}
 $$\po{\Pr(0.2<\lambda<0.4\mid\y)}$$
 + Calculamos el área en R
 ```r
-pgamma(0.4, 18, 54.5) - pgamma(0.2, 18, 54.5)
-#> 0.7905
+y <- c(5.3,4.8,5.5,4.7,5.2,5.0,4.6,5.1,4.9,5.4)  # cambia: datos
+n <- length(y)
+alpha <- 8
+beta <- 4
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+pgamma(0.4, shape = alpha.n, rate = beta.n) - pgamma(0.2, shape = alpha.n, rate = beta.n)  # cambia: un intervalo
+#> [1] 0.7904942
 ```
 + Queda
 $$\boxed{\po{\Pr(0.2<\lambda<0.4\mid\y)}=0.7904942}$$
 :::
 
 :::paso r Paso 6. Predictiva posterior
-? la duración de **una** observación nueva.
+? la duración de **una** observación nueva. No está en las diapositivas: se deduce.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\lambda)}\,\po{f(\lambda\mid\y)}\,d\lambda$$
-+ La integral da (como en la práctica 1)
-$$\pr{f(\tilde y\mid\y)=\frac{18\cdot54.5^{18}}{(\tilde y+54.5)^{19}}},\quad\tilde y>0$$
-+ Con $\tilde w=\tilde y+\beta_n$ queda una Pareto
-$$\pr{\tilde w\mid\y\sim\text{Pareto}(18,\,54.5)}$$
++ Reemplazamos la exponencial y la posterior
+$$=\int_0^\infty\fu{\lambda e^{-\lambda\tilde y}}\,\po{\frac{54.5^{18}}{\Gamma(18)}\lambda^{18-1}e^{-54.5\lambda}}\,d\lambda$$
++ Sale la constante y se juntan las bases iguales
+$$=\frac{54.5^{18}}{\Gamma(18)}\int_0^\infty\lambda^{19-1}e^{-(54.5+\tilde y)\lambda}\,d\lambda$$
++ Núcleo de una Gamma$(19,\,54.5+\tilde y)$: la integral vale
+$$\frac{\Gamma(19)}{(54.5+\tilde y)^{19}}$$
++ Como $\Gamma(19)=18\,\Gamma(18)$, se tacha $\Gamma(18)$
+$$\pr{f(\tilde y\mid\y)=\frac{18\cdot54.5^{18}}{(\tilde y+54.5)^{19}}},\qquad\tilde y>0$$
++ Con $\tilde w=\tilde y+54.5$ (la derivada es 1) queda la densidad de una Pareto
+$$\pr{f(\tilde w\mid\y)=\frac{18\cdot54.5^{18}}{\tilde w^{18+1}}},\quad\tilde w>54.5\;\Rightarrow\;\boxed{\pr{\tilde w\mid\y\sim\text{Pareto}(18,\,54.5)}}$$
 :::
 
 :::paso r Paso 7. Probabilidad predictiva
 ? que dure más de 6.
-+ Partimos de la probabilidad como área o suma de la distribución que ya tenemos
-$$\pr{\Pr(\tilde y>6\mid\y)=\left(\frac{\beta_n}{6+\beta_n}\right)^{\alpha_n}}$$
-+ Es la cola de la Pareto
++ Integramos la Pareto desde $\tilde w=6+54.5$
+$$\pr{\Pr(\tilde y>6\mid\y)}=\int_{6+54.5}^\infty\frac{18\cdot54.5^{18}}{\tilde w^{18+1}}\,d\tilde w=\left(\frac{54.5}{6+54.5}\right)^{18}$$
++ En R es la cola de la Pareto
 ```r
-(54.5 / (6 + 54.5))^18
-#> 0.1526
+library(extraDistr)  # extraDistr:: porque LaplacesDemon tiene otro ppareto
+extraDistr::ppareto(6 + beta.n, a = alpha.n, b = beta.n, lower.tail = FALSE)  # cambia: q = y + beta.n
+#> [1] 0.152595
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>6\mid\y)=\left(\frac{\beta_n}{6+\beta_n}\right)^{\alpha_n}}=0.152595}$$
 :::
 
 :::paso r Paso 8. Predictiva de la suma
-? la duración **total** de 5 observaciones nuevas.
+? la duración **total** de 5 observaciones nuevas. Ni la beta prima ni la F están en las diapositivas: se llega a ellas.
 + La suma de exponenciales es Gamma
 $$\fu{\tilde y=\sum_{i=1}^{5}\tilde y_i\mid\lambda\sim\mathcal G(5,\lambda)}$$
-+ Integrando contra la posterior
-$$\pr{f(\tilde y\mid\y)=\frac{\Gamma(18+5)}{\Gamma(5)\Gamma(18)}\frac{54.5^{18}\,\tilde y^{4}}{(\tilde y+54.5)^{23}}}$$
-+ Con el cambio $\tilde w=\dfrac{\alpha_n\tilde y}{m\beta_n}$ queda una F
-$$\pr{\tilde w\mid\y\sim F(10,\,36)}$$
++ Planteamos la integral contra la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{\lambda^{5}}{\Gamma(5)}\tilde y^{5-1}e^{-\lambda\tilde y}}\,\po{\frac{54.5^{18}}{\Gamma(18)}\lambda^{18-1}e^{-54.5\lambda}}\,d\lambda$$
++ Núcleo de una Gamma$(23,\,54.5+\tilde y)$
+$$\pr{f(\tilde y\mid\y)=\frac{\Gamma(23)}{\Gamma(5)\Gamma(18)}\frac{54.5^{18}\,\tilde y^{5-1}}{(54.5+\tilde y)^{23}}}$$
++ Con $u=\tilde y/54.5$ (así $d\tilde y=54.5\,du$) se van las potencias de 54.5
+$$f(u\mid\y)=\frac{\Gamma(23)}{\Gamma(5)\Gamma(18)}\,u^{5-1}(1+u)^{-23}$$
++ Es una **beta prima**$(5,\,18)$: por eso el profesor usa `pbetapr`
++ Cambiando además $\tilde w=\dfrac{18\,u}{5}$ queda la densidad de una F, la de `pf`
+$$\boxed{\pr{\tilde w=\frac{18\,\tilde y}{5\cdot54.5}\,\Big|\,\y\sim F(10,\,36)}}$$
 :::
 
 :::paso r Paso 9. Probabilidad predictiva
 ? que el total esté entre 15 y 35.
 + Partimos de la probabilidad como área o suma de la distribución que ya tenemos
 $$\pr{\Pr(15<\tilde y<35\mid\y)}$$
-+ Se transforman los límites y se usa `pf`
++ Con `pbetapr` (se dividen los límites entre $\beta_n$) o con `pf`
 ```r
-w <- 18 * c(15, 35) / (5 * 54.5)
-diff(pf(w, df1 = 10, df2 = 36))
-#> 0.4368
+m <- 5
+diff(pbetapr(c(15, 35)/beta.n, shape1 = m, shape2 = alpha.n))  # cambia: q = suma/beta.n
+w <- alpha.n * c(15, 35) / (m * beta.n)
+diff(pf(w, df1 = 2*m, df2 = 2*alpha.n))  # lo mismo con la F
+#> [1] 0.4367966
+#> [1] 0.4367966
 ```
 + Queda
 $$\boxed{\pr{\Pr(15<\tilde y<35\mid\y)}=0.4367966}$$
@@ -1227,8 +1568,30 @@ $$\boxed{\pr{\Pr(15<\tilde y<35\mid\y)}=0.4367966}$$
 Fundamental @ E @ y\mid\lambda @ \lambda
 A priori @ G @ \lambda @ \alpha @ \beta
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
-Predictiva de w = ỹ + βₙ @ PA @ \tilde w\mid\underline{y} @ \alpha_n @ \beta_n
-Suma de m, con w = αₙỹ/(mβₙ) @ F @ \tilde w\mid\underline{y} @ 2m @ 2\alpha_n
+```r
+ # código del profesor (Ejemplo 10)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007)
+n <- length(y)
+alpha <- 45
+beta <- 5
+
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(10, shape = alpha.n, rate = beta.n)
+
+ # Otras funciones importantes
+library(extraDistr)
+ppareto(q = , a = , b = )
+pbetapr(q, shape1 = , shape2 = )
+pf(q = , df1 = , df2 = )
+```
 :::
 
 > **💡 Pistas**
@@ -1286,55 +1649,76 @@ $$\po{f(\lambda\mid\y)=\frac{22.7^{9}}{\Gamma(9)}\lambda^{8}e^{-22.7\lambda}}$$
 $$\po{\Pr(\lambda>0.5\mid\y)}$$
 + Calculamos el área en R
 ```r
-1 - pgamma(0.5, 9, 22.7)
-#> 0.2024
+y <- c(4.5,4.2,3.8,4.3,3.9)  # cambia: datos
+n <- length(y)
+alpha <- 4  # cambia: media 2 y varianza 1
+beta <- 2
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+1 - pgamma(0.5, shape = alpha.n, rate = beta.n)
+#> [1] 0.2023829
 ```
 + Queda
 $$\boxed{\po{\Pr(\lambda>0.5\mid\y)}=0.2023829}$$
 :::
 
 :::paso r Paso 6. Predictiva posterior
-? la duración de **una** observación nueva.
+? la duración de **una** observación nueva. No está en las diapositivas: se deduce.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\lambda)}\,\po{f(\lambda\mid\y)}\,d\lambda$$
-+ La integral da (como en la práctica 1)
-$$\pr{f(\tilde y\mid\y)=\frac{9\cdot22.7^{9}}{(\tilde y+22.7)^{10}}},\quad\tilde y>0$$
-+ Con $\tilde w=\tilde y+\beta_n$ queda una Pareto
-$$\pr{\tilde w\mid\y\sim\text{Pareto}(9,\,22.7)}$$
++ Reemplazamos la exponencial y la posterior
+$$=\int_0^\infty\fu{\lambda e^{-\lambda\tilde y}}\,\po{\frac{22.7^{9}}{\Gamma(9)}\lambda^{9-1}e^{-22.7\lambda}}\,d\lambda$$
++ Sale la constante y se juntan las bases iguales
+$$=\frac{22.7^{9}}{\Gamma(9)}\int_0^\infty\lambda^{10-1}e^{-(22.7+\tilde y)\lambda}\,d\lambda$$
++ Núcleo de una Gamma$(10,\,22.7+\tilde y)$: la integral vale
+$$\frac{\Gamma(10)}{(22.7+\tilde y)^{10}}$$
++ Como $\Gamma(10)=9\,\Gamma(9)$, se tacha $\Gamma(9)$
+$$\pr{f(\tilde y\mid\y)=\frac{9\cdot22.7^{9}}{(\tilde y+22.7)^{10}}},\qquad\tilde y>0$$
++ Con $\tilde w=\tilde y+22.7$ (la derivada es 1) queda la densidad de una Pareto
+$$\pr{f(\tilde w\mid\y)=\frac{9\cdot22.7^{9}}{\tilde w^{9+1}}},\quad\tilde w>22.7\;\Rightarrow\;\boxed{\pr{\tilde w\mid\y\sim\text{Pareto}(9,\,22.7)}}$$
 :::
 
 :::paso r Paso 7. Probabilidad predictiva
 ? que dure más de 4.
-+ Partimos de la probabilidad como área o suma de la distribución que ya tenemos
-$$\pr{\Pr(\tilde y>4\mid\y)=\left(\frac{\beta_n}{4+\beta_n}\right)^{\alpha_n}}$$
-+ Es la cola de la Pareto
++ Integramos la Pareto desde $\tilde w=4+22.7$
+$$\pr{\Pr(\tilde y>4\mid\y)}=\int_{4+22.7}^\infty\frac{9\cdot22.7^{9}}{\tilde w^{9+1}}\,d\tilde w=\left(\frac{22.7}{4+22.7}\right)^{9}$$
++ En R es la cola de la Pareto
 ```r
-(22.7 / (4 + 22.7))^9
-#> 0.2321
+library(extraDistr)  # extraDistr:: porque LaplacesDemon tiene otro ppareto
+extraDistr::ppareto(4 + beta.n, a = alpha.n, b = beta.n, lower.tail = FALSE)  # cambia: q = y + beta.n
+#> [1] 0.2320766
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>4\mid\y)=\left(\frac{\beta_n}{4+\beta_n}\right)^{\alpha_n}}=0.2320766}$$
 :::
 
 :::paso r Paso 8. Predictiva de la suma
-? la duración **total** de 8 observaciones nuevas.
+? la duración **total** de 8 observaciones nuevas. Ni la beta prima ni la F están en las diapositivas: se llega a ellas.
 + La suma de exponenciales es Gamma
 $$\fu{\tilde y=\sum_{i=1}^{8}\tilde y_i\mid\lambda\sim\mathcal G(8,\lambda)}$$
-+ Integrando contra la posterior
-$$\pr{f(\tilde y\mid\y)=\frac{\Gamma(9+8)}{\Gamma(8)\Gamma(9)}\frac{22.7^{9}\,\tilde y^{7}}{(\tilde y+22.7)^{17}}}$$
-+ Con el cambio $\tilde w=\dfrac{\alpha_n\tilde y}{m\beta_n}$ queda una F
-$$\pr{\tilde w\mid\y\sim F(16,\,18)}$$
++ Planteamos la integral contra la posterior
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{\lambda^{8}}{\Gamma(8)}\tilde y^{8-1}e^{-\lambda\tilde y}}\,\po{\frac{22.7^{9}}{\Gamma(9)}\lambda^{9-1}e^{-22.7\lambda}}\,d\lambda$$
++ Núcleo de una Gamma$(17,\,22.7+\tilde y)$
+$$\pr{f(\tilde y\mid\y)=\frac{\Gamma(17)}{\Gamma(8)\Gamma(9)}\frac{22.7^{9}\,\tilde y^{8-1}}{(22.7+\tilde y)^{17}}}$$
++ Con $u=\tilde y/22.7$ (así $d\tilde y=22.7\,du$) se van las potencias de 22.7
+$$f(u\mid\y)=\frac{\Gamma(17)}{\Gamma(8)\Gamma(9)}\,u^{8-1}(1+u)^{-17}$$
++ Es una **beta prima**$(8,\,9)$: por eso el profesor usa `pbetapr`
++ Cambiando además $\tilde w=\dfrac{9\,u}{8}$ queda la densidad de una F, la de `pf`
+$$\boxed{\pr{\tilde w=\frac{9\,\tilde y}{8\cdot22.7}\,\Big|\,\y\sim F(16,\,18)}}$$
 :::
 
 :::paso r Paso 9. Probabilidad predictiva
 ? que el total esté entre 30 y 45.
 + Partimos de la probabilidad como área o suma de la distribución que ya tenemos
 $$\pr{\Pr(30<\tilde y<45\mid\y)}$$
-+ Se transforman los límites y se usa `pf`
++ Con `pbetapr` (se dividen los límites entre $\beta_n$) o con `pf`
 ```r
-w <- 9 * c(30, 45) / (8 * 22.7)
-diff(pf(w, df1 = 16, df2 = 18))
-#> 0.1559
+m <- 8
+diff(pbetapr(c(30, 45)/beta.n, shape1 = m, shape2 = alpha.n))  # cambia: q = suma/beta.n
+w <- alpha.n * c(30, 45) / (m * beta.n)
+diff(pf(w, df1 = 2*m, df2 = 2*alpha.n))  # lo mismo con la F
+#> [1] 0.1559056
+#> [1] 0.1559056
 ```
 + Queda
 $$\boxed{\pr{\Pr(30<\tilde y<45\mid\y)}=0.1559056}$$
@@ -1458,7 +1842,6 @@ $$\boxed{\pr{\bar{\tilde y}\mid\y\sim\mathcal N\left(\mu_n,\;\tau_n^2+\frac{\sig
 :::dist
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
-Predictiva (una) @ T @ \tilde y\mid\underline{y} @ \nu_n @ \theta @ \sigma_n
 :::
 
 > **💡 Pistas**
@@ -1681,6 +2064,44 @@ $$\boxed{\ap{f(\theta)\propto \theta^{-1}}}$$
 :::dist
 Fundamental @ P @ y\mid\theta @ \theta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplos 11, 9)
+ # Pregunta 2: Distribucion posterior
+
+n <- 15
+sum.y <- 9
+alpha <- 1/2
+beta <- 1/2
+
+alpha.n <- sum.y + alpha
+beta.n <- n - sum.y + beta
+alpha.n
+beta.n
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -1732,8 +2153,12 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal G(9.5,\;7)}}$$
 $$\po{\Pr(\theta>1\mid\y)}$$
 + En R
 ```r
-pgamma(1, 9.5, 7, lower.tail = FALSE)
-#> 0.7837
+alpha <- 0.5; beta <- 0  # cambia: Jeffreys de Poisson (Gamma(1/2, 0))
+n <- 7; suma.y <- 9
+alpha.n <- alpha + suma.y
+beta.n <- beta + n
+1 - pgamma(1, shape = alpha.n, rate = beta.n)
+#> [1] 0.7836913
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>1\mid\y)}=0.7836913}$$
@@ -2067,6 +2492,29 @@ $$\boxed{\po{E[\theta\mid\y]=\frac kn}=\ve{\hat\theta}}\;\;\blacksquare$$
 
 :::dist
 Fundamental @ N @ y\mid\theta @ \theta @ 1
+```r
+ # código del profesor (Ejemplo 7)
+ # Pregunta 1: Distribucion posterior
+
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -2110,8 +2558,11 @@ $$\po{f(\theta\mid\y)}=c\;\ve{e^{-\frac{25}{2}(\theta-0.33)^2}}\;\ap{I(\theta\ge
 $$c^{-1}=\int_0^\infty e^{-\frac{25}{2}(\theta-0.33)^2}d\theta=\sqrt{2\pi/25}\;\Pr\big(\mathcal N(0.33,\tfrac1{25})\ge0\big)$$
 + En R
 ```r
-1 / (sqrt(2 * pi / 25) * pnorm(0, 0.33, sqrt(1 / 25), lower.tail = FALSE))
-#> 2.0985
+ybar <- 0.33; n <- 25; sigma2 <- 1
+mu.n <- ybar  # cambia: priori plana, no hay mu.0 ni tau2.0
+tau2.n <- sigma2/n
+1 / (sqrt(2*pi*tau2.n) * pnorm(0, mean = mu.n, sd = sqrt(tau2.n), lower.tail = FALSE))  # constante por truncar en 0
+#> [1] 2.098529
 ```
 + Queda una normal truncada
 $$\boxed{\po{f(\theta\mid\y)=2.098529\,e^{-\frac{25}{2}(\theta-0.33)^2},\quad\theta\ge0}}$$
@@ -2133,6 +2584,49 @@ $$\boxed{\po{f(\theta\mid\y)=2.098529\,e^{-\frac{25}{2}(\theta-0.33)^2},\quad\th
 Fundamental @ P @ y\mid\theta @ \theta
 Cada componente a priori @ G @ \theta @ \alpha_i @ \beta_i
 Cada predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_i+\sum y @ \beta_i+n
+```r
+ # código del profesor (Ejemplos 12, 9)
+ # Pregunta 1: Distribucion posterior
+
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -2178,8 +2672,20 @@ $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
-m <- poisson.gamma.mix(probs = c(2, 1) / 3, gammapar = rbind(c(8, 2), c(9, 3)), data = list(y = 8, t = 20))
-m$probs
+library(LearnBayes)
+priori.1 <- c(8, 2)
+priori.2 <- c(9, 3)
+gamma.priori <- rbind(priori.1, priori.2)
+gamma.post <- poisson.gamma.mix(probs = c(2, 1)/3,  # cambia: Poisson-Gamma, no Binomial-Beta
+    gammapar = gamma.priori,
+    data = list(y = 8, t = 20))  # total de sucesos y de periodos
+gamma.post$probs
+gamma.post$gammapar
+#> priori.1  priori.2
+#> 0.3785727 0.6214273
+#>          [,1] [,2]
+#> priori.1   16   22
+#> priori.2   17   23
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.3786\;G(16,22) + 0.6214\;G(17,23)}}$$
@@ -2191,9 +2697,11 @@ $$\boxed{\po{f(\theta\mid\y)=0.3786\;G(16,22) + 0.6214\;G(17,23)}}$$
 $$\po{\Pr(\theta<0.6\mid\y)}$$
 + Se pondera la probabilidad de cada componente
 ```r
-al <- c(16, 17); be <- c(22, 23); w <- c(0.3785727, 0.6214273)
-sum(w * pgamma(0.6, al, be))
-#> 0.2374
+al <- gamma.post$gammapar[,1]; be <- gamma.post$gammapar[,2]
+p <- pgamma(0.6, shape = al, rate = be)
+gamma.post$probs %*% p
+#>          [,1]
+#> [1,] 0.2373705
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<0.6\mid\y)}=0.2373705}$$
@@ -2213,9 +2721,10 @@ $$\pr{\tilde y\mid\y\sim 0.3786\;\mathcal{BN}(16,22) + 0.6214\;\mathcal{BN}(17,2
 $$\pr{\Pr(\tilde y<2\mid\y)}$$
 + Se calcula en cada componente y se pondera
 ```r
-al <- c(16, 17); be <- c(22, 23); w <- c(0.3785727, 0.6214273)
-sum(w * pnbinom(1, size = al, prob = be / (be + 1)))
-#> 0.8301
+p <- pnbinom(1, size = al, prob = be/(1 + be))
+gamma.post$probs %*% p
+#>          [,1]
+#> [1,] 0.8301389
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<2\mid\y)}=0.8301389}$$
@@ -2237,6 +2746,49 @@ $$\boxed{\pr{\Pr(\tilde y<2\mid\y)}=0.8301389}$$
 Fundamental @ P @ y\mid\theta @ \theta
 Cada componente a priori @ G @ \theta @ \alpha_i @ \beta_i
 Cada predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_i+\sum y @ \beta_i+n
+```r
+ # código del profesor (Ejemplos 12, 9)
+ # Pregunta 1: Distribucion posterior
+
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -2283,8 +2835,20 @@ $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
-m <- poisson.gamma.mix(probs = c(2, 8) / 10, gammapar = rbind(c(27, 3), c(16, 2)), data = list(y = 40, t = 8))
-m$probs
+library(LearnBayes)
+priori.1 <- c(27, 3)
+priori.2 <- c(16, 2)
+gamma.priori <- rbind(priori.1, priori.2)
+gamma.post <- poisson.gamma.mix(probs = c(2, 8)/10,  # cambia: Poisson-Gamma, no Binomial-Beta
+    gammapar = gamma.priori,
+    data = list(y = 40, t = 8))  # total de sucesos y de periodos
+gamma.post$probs
+gamma.post$gammapar
+#> priori.1   priori.2
+#> 0.06380634 0.93619366
+#>          [,1] [,2]
+#> priori.1   67   11
+#> priori.2   56   10
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.0638\;G(67,11) + 0.9362\;G(56,10)}}$$
@@ -2296,9 +2860,11 @@ $$\boxed{\po{f(\theta\mid\y)=0.0638\;G(67,11) + 0.9362\;G(56,10)}}$$
 $$\po{\Pr(3<\theta<6\mid\y)}$$
 + Se pondera cada componente
 ```r
-al <- c(67, 56); be <- c(11, 10); w <- c(0.0638063, 0.9361937)
-sum(w * (pgamma(6, al, be) - pgamma(3, al, be)))
-#> 0.6987
+al <- gamma.post$gammapar[,1]; be <- gamma.post$gammapar[,2]
+p <- pgamma(6, shape = al, rate = be) - pgamma(3, shape = al, rate = be)
+gamma.post$probs %*% p
+#>          [,1]
+#> [1,] 0.6987234
 ```
 + Queda
 $$\boxed{\po{\Pr(3<\theta<6\mid\y)}=0.6987234}$$
@@ -2318,9 +2884,10 @@ $$\pr{\tilde y\mid\y\sim 0.0638\;\mathcal{BN}(67,11/5) + 0.9362\;\mathcal{BN}(56
 $$\pr{\Pr(\tilde y>23\mid\y)}$$
 + Se calcula en cada componente y se pondera
 ```r
-al <- c(67, 56); be <- c(11, 10); w <- c(0.0638063, 0.9361937)
-sum(w * pnbinom(23, size = al, prob = (be/5) / (be/5 + 1), lower.tail = FALSE))
-#> 0.7549
+p <- pnbinom(23, size = al, prob = (be/5)/(1 + be/5), lower.tail = FALSE)  # cambia: total de 5 días
+gamma.post$probs %*% p
+#>          [,1]
+#> [1,] 0.754865
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>23\mid\y)}=0.754865}$$
@@ -2340,6 +2907,49 @@ $$\boxed{\pr{\Pr(\tilde y>23\mid\y)}=0.754865}$$
 Fundamental @ P @ y\mid\theta @ \theta
 Cada componente a priori @ G @ \theta @ \alpha_i @ \beta_i
 Cada predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_i+\sum y @ \beta_i+n
+```r
+ # código del profesor (Ejemplos 12, 9)
+ # Pregunta 1: Distribucion posterior
+
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -2394,8 +3004,22 @@ $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
-m <- poisson.gamma.mix(probs = c(2, 5, 3) / 10, gammapar = rbind(c(4, 2), c(6, 2), c(5, 1)), data = list(y = 3, t = 8))
-m$probs
+library(LearnBayes)
+priori.1 <- c(4, 2)
+priori.2 <- c(6, 2)
+priori.3 <- c(5, 1)
+gamma.priori <- rbind(priori.1, priori.2, priori.3)
+gamma.post <- poisson.gamma.mix(probs = c(2, 5, 3)/10,  # cambia: Poisson-Gamma, no Binomial-Beta
+    gammapar = gamma.priori,
+    data = list(y = 3, t = 8))  # total de sucesos y de periodos
+gamma.post$probs
+gamma.post$gammapar
+#> priori.1   priori.2   priori.3
+#> 0.75866049 0.21242494 0.02891457
+#>          [,1] [,2]
+#> priori.1    7   10
+#> priori.2    9   10
+#> priori.3    8    9
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.7587\;G(7,10) + 0.2124\;G(9,10) + 0.0289\;G(8,9)}}$$
@@ -2407,9 +3031,11 @@ $$\boxed{\po{f(\theta\mid\y)=0.7587\;G(7,10) + 0.2124\;G(9,10) + 0.0289\;G(8,9)}
 $$\po{\Pr(\theta<1\mid\y)}$$
 + Se pondera cada componente
 ```r
-al <- c(7, 9, 8); be <- c(10, 10, 9); w <- c(0.7586605, 0.2124249, 0.0289146)
-sum(w * pgamma(1, al, be))
-#> 0.8212
+al <- gamma.post$gammapar[,1]; be <- gamma.post$gammapar[,2]
+p <- pgamma(1, shape = al, rate = be)
+gamma.post$probs %*% p
+#>          [,1]
+#> [1,] 0.8212023
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<1\mid\y)}=0.8212023}$$
@@ -2429,6 +3055,49 @@ $$\boxed{\po{\Pr(\theta<1\mid\y)}=0.8212023}$$
 Fundamental @ P @ y\mid\theta @ \theta
 Cada componente a priori @ G @ \theta @ \alpha_i @ \beta_i
 Cada predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_i+\sum y @ \beta_i+n
+```r
+ # código del profesor (Ejemplos 12, 9)
+ # Pregunta 1: Distribucion posterior
+
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Pregunta 1: Distribucion posterior
+
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -2483,8 +3152,22 @@ $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{
 $$\mathcal G(\alpha_i,\beta_i)\;\to\;\mathcal G(\alpha_i+\textstyle\sum y_i,\;\beta_i+n)$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
-m <- poisson.gamma.mix(probs = c(2, 6, 9) / 17, gammapar = rbind(c(4, 2), c(12, 2), c(9, 1)), data = list(y = 118, t = 25))
-m$probs
+library(LearnBayes)
+priori.1 <- c(4, 2)
+priori.2 <- c(12, 2)
+priori.3 <- c(9, 1)
+gamma.priori <- rbind(priori.1, priori.2, priori.3)
+gamma.post <- poisson.gamma.mix(probs = c(2, 6, 9)/17,  # cambia: Poisson-Gamma, no Binomial-Beta
+    gammapar = gamma.priori,
+    data = list(y = 118, t = 25))  # total de sucesos y de periodos
+gamma.post$probs
+gamma.post$gammapar
+#> priori.1   priori.2   priori.3
+#> 0.02744651 0.68945240 0.28310109
+#>          [,1] [,2]
+#> priori.1  122   27
+#> priori.2  130   27
+#> priori.3  127   26
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.0274\;G(122,27) + 0.6895\;G(130,27) + 0.2831\;G(127,26)}}$$
@@ -2496,9 +3179,11 @@ $$\boxed{\po{f(\theta\mid\y)=0.0274\;G(122,27) + 0.6895\;G(130,27) + 0.2831\;G(1
 $$\po{\Pr(\theta>5\mid\y)}$$
 + Se pondera cada componente
 ```r
-al <- c(122, 130, 127); be <- c(27, 27, 26); w <- c(0.0274465, 0.6894524, 0.2831011)
-sum(w * pgamma(5, al, be, lower.tail = FALSE))
-#> 0.3342
+al <- gamma.post$gammapar[,1]; be <- gamma.post$gammapar[,2]
+p <- pgamma(5, shape = al, rate = be, lower.tail = FALSE)
+gamma.post$probs %*% p
+#>          [,1]
+#> [1,] 0.3341768
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>5\mid\y)}=0.3341769}$$
@@ -2517,6 +3202,50 @@ $$\boxed{\po{\Pr(\theta>5\mid\y)}=0.3341769}$$
 :::dist
 Fundamental @ N @ y\mid\theta @ \theta @ 0.3^2
 Cada componente a priori @ N @ \theta @ \mu_i @ \tau_i^2
+```r
+ # código del profesor (Ejemplos 12, 7)
+ # Pregunta 1: Distribucion posterior
+
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Pregunta 1: Distribucion posterior
+
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -2564,8 +3293,21 @@ $$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{
 $$\tau_i^{2*}=\left(\frac1{\tau_i^2}+\frac{n}{\sigma^2}\right)^{-1},\qquad\mu_i^*=\tau_i^{2*}\left(\frac{\mu_i}{\tau_i^2}+\frac{n\bar y}{\sigma^2}\right)$$
 + $L_i$ es la probabilidad de los datos según el componente $i$. `LearnBayes` hace los pesos
 ```r
-m <- normal.normal.mix(probs = c(0.6, 0.4), normalpar = rbind(c(1.5, 0.2^2), c(1.0, 0.1^2)), data = c(1.112, 0.3^2/10))
-c(m$probs, m$normalpar[,1], m$normalpar[,2])
+library(LearnBayes)
+y <- c(1.25,1.01,0.98,1.30,1.15,0.85,1.43,1.05,1.30,0.80)
+sigma2 <- 0.3^2; n <- length(y)
+priori.1 <- c(1.5, 0.2^2)  # cambia: cada fila es (media, varianza)
+priori.2 <- c(1.0, 0.1^2)
+normal.priori <- rbind(priori.1, priori.2)
+normal.post <- normal.normal.mix(probs = c(0.6, 0.4), normalpar = normal.priori,  # cambia: Normal-Normal
+    data = c(mean(y), sigma2/n))
+normal.post$probs
+normal.post$normalpar
+#> priori.1  priori.2
+#> 0.2185249 0.7814751
+#> post.mean    post.var
+#> priori.1  1.183265 0.007346939
+#> priori.2  1.058947 0.004736842
 ```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.2185\;N(1.1833,0.007347) + 0.7815\;N(1.0589,0.004737)}}$$
@@ -2577,9 +3319,11 @@ $$\boxed{\po{f(\theta\mid\y)=0.2185\;N(1.1833,0.007347) + 0.7815\;N(1.0589,0.004
 $$\po{\Pr(\theta>1.1\mid\y)}$$
 + Se pondera cada componente
 ```r
-w <- c(0.2185249, 0.7814751); mu <- c(1.183265, 1.058947); t2 <- c(0.007346939, 0.004736842)
-sum(w * pnorm(1.1, mu, sqrt(t2), lower.tail = FALSE))
-#> 0.3976
+mu.n <- normal.post$normalpar[,1]; tau2.n <- normal.post$normalpar[,2]
+p <- pnorm(1.1, mean = mu.n, sd = sqrt(tau2.n), lower.tail = FALSE)
+normal.post$probs %*% p
+#>          [,1]
+#> [1,] 0.3975618
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>1.1\mid\y)}=0.3975602}$$

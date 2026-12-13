@@ -135,53 +135,69 @@ Hay dos casos del modelo normal con un parámetro:
 - **Caso 1:** se desconoce la media $\theta$; $\sigma^2$ es conocida.
 - **Caso 2:** se desconoce $\sigma^2$; la media $\theta$ es conocida.
 
-**Variable**
+**Variable:** $y$ continua, $\underline{y}=(y_1,y_2,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$. **Parámetro:** $\theta\in\mathbb R$
 
-$y$: observación continua, $\underline{y}=(y_1,y_2,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$
-
-[[f Dist. fundamental]] $\fu{y\mid\theta\sim N(\theta,\sigma^2)}$
-
+:::paso f Demostración 1. Dist. fundamental
+? cómo se genera **una** observación.
++ Partimos de la normal
 $$\fu{f(y\mid\theta)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\left\{-\frac{1}{2\sigma^2}(y-\theta)^2\right\}}$$
++ Todo lo que no tiene $\theta$ es constante
+$$\fu{f(y\mid\theta)\propto\exp\left\{-\frac{1}{2\sigma^2}(y-\theta)^2\right\}}$$
+:::
 
-[[v F.V.]]
-
-$$\ve{L(\theta\mid\underline{y})\propto\exp\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\theta)^2\right\}}$$
+:::paso v Demostración 2. F.V.
+? la información de toda la muestra.
++ Partimos del producto (observaciones independientes)
+$$\ve{L(\theta\mid\y)}\propto\prod_{i=1}^n\exp\left\{-\frac{1}{2\sigma^2}(y_i-\theta)^2\right\}$$
++ Producto de exponenciales: los exponentes se suman
+$$\ve{L(\theta\mid\y)}\propto\exp\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\theta)^2\right\}$$
+:::
 
 ### 5. Simplificar la F.V.
 
 ![foto 5](fotos-revisados/02-260905-WA0003.jpg)
 
+:::paso v Demostración 3. Dejar solo lo que tiene θ
+? llegar a la forma de una normal en $\theta$.
++ Desarrollamos el cuadrado
 $$\sum(y_i-\theta)^2=\sum y_i^2-2\theta\sum y_i+n\theta^2$$
-
-El término $\sum y_i^2$ no depende de $\theta$, así que pasa a la constante:
-
-$$\boxed{L(\theta\mid\underline{y})\propto\exp\left\{-\frac{n}{2\sigma^2}\left(\theta^2-2\theta\bar y\right)\right\}}$$
++ Tachamos lo que no depende de $\theta$ y usamos $\sum y_i=n\bar y$
+$$\sum(y_i-\theta)^2=\cancel{\sum y_i^2}-2\theta n\bar y+n\theta^2$$
++ Factorizamos $n$. Queda
+$$\boxed{\ve{L(\theta\mid\y)\propto\exp\left\{-\frac{n}{2\sigma^2}\left(\theta^2-2\theta\bar y\right)\right\}}}$$
+:::
 
 ### 6. Dist. a priori y planteo de la posterior
 
 ![foto 6](fotos-revisados/03-261203-WA0115.jpg)
 
-[[a Dist. a priori]] (conjugada): $\ap{\theta\sim N(\mu_0,\tau_0^2)}$
-
-$$\ap{f(\theta)\propto\exp\left\{-\frac{1}{2\tau_0^2}\left(\theta^2-2\theta\mu_0\right)\right\}}$$
-
-[[p Dist. posterior]]
-
-$$\po{f(\theta\mid\underline{y})\propto L(\theta\mid\underline{y})\,f(\theta)\propto\exp\left\{-\frac{n}{2\sigma^2}(\theta^2-2\theta\bar y)-\frac{1}{2\tau_0^2}(\theta^2-2\theta\mu_0)\right\}}$$
+:::paso a Demostración 4. Dist. a priori conjugada
+? escribirla con la misma forma que la F.V.
++ Partimos de $\ap{\theta\sim\mathcal N(\mu_0,\tau_0^2)}$
+$$\ap{f(\theta)\propto\exp\left\{-\frac{1}{2\tau_0^2}(\theta-\mu_0)^2\right\}}$$
++ Desarrollamos el cuadrado y tachamos $\mu_0^2$
+$$\ap{f(\theta)\propto\exp\left\{-\frac{1}{2\tau_0^2}\left(\theta^2-2\theta\mu_0+\cancel{\mu_0^2}\right)\right\}}$$
+:::
 
 ### 7. Dist. posterior: completar la normal
 
 ![foto 7](fotos-revisados/04-261203-WA0123.jpg)
 
-Con denominador común $\sigma^2\tau_0^2$:
-
-$$f(\theta\mid\underline{y})\propto\exp\left\{-\frac{n\tau_0^2+\sigma^2}{2\sigma^2\tau_0^2}\left(\theta^2-2\theta\,\frac{n\tau_0^2\bar y+\sigma^2\mu_0}{n\tau_0^2+\sigma^2}\right)\right\}$$
-
-Es el núcleo de una normal:
-
-$$\boxed{\theta\mid\underline{y}\sim N(\mu_n,\tau_n^2)}$$
-
-$$\mu_n=\frac{\frac{1}{\tau_0^2}\mu_0+\frac{n}{\sigma^2}\bar y}{\frac{1}{\tau_0^2}+\frac{n}{\sigma^2}},\qquad\tau_n^2=\frac{1}{\frac{1}{\tau_0^2}+\frac{n}{\sigma^2}}$$
+:::paso p Demostración 5. Dist. posterior
+? reconocer qué distribución queda para $\theta$.
++ Partimos de priori × verosimilitud
+$$\po{f(\theta\mid\y)}\propto\ve{\exp\left\{-\frac{n}{2\sigma^2}(\theta^2-2\theta\bar y)\right\}}\,\ap{\exp\left\{-\frac{1}{2\tau_0^2}(\theta^2-2\theta\mu_0)\right\}}$$
++ Sumamos exponentes con denominador común $\sigma^2\tau_0^2$
+$$\exp\left\{-\frac{1}{2\sigma^2\tau_0^2}\left(n\tau_0^2\theta^2-2\theta n\tau_0^2\bar y+\sigma^2\theta^2-2\theta\sigma^2\mu_0\right)\right\}$$
++ Agrupamos $\theta^2$ y $\theta$
+$$\exp\left\{-\frac{1}{2\sigma^2\tau_0^2}\left[\theta^2(n\tau_0^2+\sigma^2)-2\theta(n\tau_0^2\bar y+\sigma^2\mu_0)\right]\right\}$$
++ Sacamos factor común el coeficiente de $\theta^2$
+$$\exp\left\{-\frac{n\tau_0^2+\sigma^2}{2\sigma^2\tau_0^2}\left(\theta^2-2\theta\,\frac{n\tau_0^2\bar y+\sigma^2\mu_0}{n\tau_0^2+\sigma^2}\right)\right\}$$
++ Comparamos con $\exp\{-\frac{1}{2\tau_n^2}(\theta^2-2\theta\mu_n)\}$ y dividimos arriba y abajo entre $\sigma^2\tau_0^2$
+$$\po{\tau_n^2=\frac{1}{\frac{1}{\tau_0^2}+\frac{n}{\sigma^2}},\qquad\mu_n=\frac{\frac{1}{\tau_0^2}\mu_0+\frac{n}{\sigma^2}\bar y}{\frac{1}{\tau_0^2}+\frac{n}{\sigma^2}}}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2)}}$$
+:::
 
 ### 8. Predictiva posterior: planteo
 
@@ -189,31 +205,58 @@ $$\mu_n=\frac{\frac{1}{\tau_0^2}\mu_0+\frac{n}{\sigma^2}\bar y}{\frac{1}{\tau_0^
 
 **Variable:** $\tilde y$, una nueva observación. **Dominio:** $\tilde y\in\mathbb{R}$
 
-[[r Dist. predictiva posterior]]
-
-$$\pr{f(\tilde y\mid\underline{y})=\int_{-\infty}^{\infty}f(\tilde y\mid\theta)\,f(\theta\mid\underline{y})\,d\theta}$$
-
-$$\propto\exp\left\{-\frac{\tilde y^2}{2\sigma^2}\right\}\int_{-\infty}^{\infty}\exp\left\{-\frac{1}{2\sigma^2}(\theta^2-2\theta\tilde y)-\frac{1}{2\tau_n^2}(\theta^2-2\theta\mu_n)\right\}d\theta$$
-
-El exponente se agrupa como una normal en $\theta$:
-
-$$-\frac{1}{2\,\frac{\sigma^2\tau_n^2}{\tau_n^2+\sigma^2}}\left(\theta^2-2\theta\,\frac{\tilde y\tau_n^2+\mu_n\sigma^2}{\tau_n^2+\sigma^2}\right)$$
+:::paso r Demostración 6. Plantear y juntar en θ
+? quitar $\theta$ de $\fu{f(\tilde y\mid\theta)}$ usando la posterior.
++ Partimos de la definición
+$$\pr{f(\tilde y\mid\y)}=\int_{-\infty}^{\infty}\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d\theta$$
++ Reemplazamos las dos normales, sin constantes
+$$\propto\int_{-\infty}^{\infty}\fu{\exp\left\{-\frac{(\tilde y-\theta)^2}{2\sigma^2}\right\}}\,\po{\exp\left\{-\frac{(\theta-\mu_n)^2}{2\tau_n^2}\right\}}d\theta$$
++ Desarrollamos; lo que tiene solo $\tilde y$ sale de la integral
+$$\propto e^{-\tilde y^2/(2\sigma^2)}\int_{-\infty}^{\infty}\exp\left\{-\frac{1}{2\sigma^2}(\theta^2-2\theta\tilde y)-\frac{1}{2\tau_n^2}(\theta^2-2\theta\mu_n)\right\}d\theta$$
++ El exponente se agrupa como en la posterior, con $v^2=\dfrac{\sigma^2\tau_n^2}{\tau_n^2+\sigma^2}$ y $c=\dfrac{\tilde y\tau_n^2+\mu_n\sigma^2}{\tau_n^2+\sigma^2}$
+$$\propto e^{-\tilde y^2/(2\sigma^2)}\int_{-\infty}^{\infty}\exp\left\{-\frac{1}{2v^2}\left(\theta^2-2\theta c\right)\right\}d\theta$$
+:::
 
 ### 9. Predictiva posterior: integrar θ
 
 ![foto 9](fotos-revisados/07-261210-WA0006.jpg)
 
-Se completa el cuadrado y la integral de la normal vale 1. Queda:
-
-$$f(\tilde y\mid\underline{y})\propto\exp\left\{-\frac{\tilde y^2}{2\sigma^2}+\frac{(\tilde y\tau_n^2+\mu_n\sigma^2)^2}{2\sigma^2\tau_n^2(\tau_n^2+\sigma^2)}\right\}$$
+:::paso r Demostración 7. Completar el cuadrado e integrar
+? que la integral sea la de una normal completa.
++ Sumamos y restamos $c^2$
+$$\theta^2-2\theta c=(\theta-c)^2-c^2$$
++ El término con $c^2$ no tiene $\theta$: sale de la integral ($c$ sí tiene $\tilde y$, no se tacha)
+$$\propto e^{-\tilde y^2/(2\sigma^2)}\,e^{c^2/(2v^2)}\int_{-\infty}^{\infty}\exp\left\{-\frac{(\theta-c)^2}{2v^2}\right\}d\theta$$
++ La integral vale $\sqrt{2\pi}\,v$, que no depende de $\tilde y$
+$$\propto\exp\left\{-\frac{\tilde y^2}{2\sigma^2}+\frac{(\tilde y\tau_n^2+\mu_n\sigma^2)^2}{2\sigma^2\tau_n^2(\tau_n^2+\sigma^2)}\right\}$$
+:::
 
 ### 10. Predictiva posterior: resultado
 
 ![foto 10](fotos-revisados/06-261203-WA0103.jpg)
 
-$$f(\tilde y\mid\underline{y})\propto\exp\left\{-\frac{1}{2(\tau_n^2+\sigma^2)}\left(\tilde y^2-2\tilde y\mu_n\right)\right\}$$
+:::paso r Demostración 8. Simplificar
+? reconocer la distribución de $\tilde y$.
++ Denominador común $2\sigma^2\tau_n^2(\tau_n^2+\sigma^2)$; el numerador es
+$$-\tilde y^2\tau_n^2(\tau_n^2+\sigma^2)+\tilde y^2\tau_n^4+2\tilde y\tau_n^2\mu_n\sigma^2+\mu_n^2\sigma^4$$
++ Se cancela $\tilde y^2\tau_n^4$ y se tacha $\mu_n^2\sigma^4$, que no tiene $\tilde y$
+$$-\tilde y^2\tau_n^2\sigma^2+2\tilde y\mu_n\tau_n^2\sigma^2$$
++ Se simplifica $\sigma^2\tau_n^2$ con el denominador
+$$\pr{f(\tilde y\mid\y)\propto\exp\left\{-\frac{1}{2(\tau_n^2+\sigma^2)}\left(\tilde y^2-2\tilde y\mu_n\right)\right\}}$$
++ Queda
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal N(\mu_n,\;\tau_n^2+\sigma^2)}}$$
+:::
 
-$$\boxed{\tilde y\mid\underline{y}\sim N\left(\mu_n,\;\tau_n^2+\sigma^2\right)}$$
+:::paso r Demostración 9. Suma y promedio de m nuevas
+? la predictiva de $\sum\tilde y_i$ y de $\bar{\tilde y}$.
++ Partimos de la suma de normales independientes, dado $\theta$
+$$\fu{\tilde y=\sum_{i=1}^m\tilde y_i\mid\theta\sim\mathcal N(m\theta,\;m\sigma^2)}$$
++ Se escribe como $\tilde y=m\theta+e$, con $e\sim\mathcal N(0,m\sigma^2)$ independiente de $\theta$, y $\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2)}$
++ Suma de normales independientes: se suman medias y varianzas
+$$\boxed{\pr{\sum\tilde y_i\mid\y\sim\mathcal N(m\mu_n,\;m^2\tau_n^2+m\sigma^2)}}$$
++ El promedio es la suma entre $m$: la media se divide entre $m$ y la varianza entre $m^2$
+$$\boxed{\pr{\bar{\tilde y}\mid\y\sim\mathcal N\left(\mu_n,\;\tau_n^2+\frac{\sigma^2}{m}\right)}}$$
+:::
 
 ### 11. Ejemplo 7: presión sanguínea
 
@@ -312,19 +355,37 @@ $$\boxed{\pr{\Pr(\tilde y<0\mid\y)}=0.7589294}$$
 
 > [!note] Resumen de la diapositiva "Caso 2: modelo normal con media conocida".
 
-**Variable:** $y$ continua, $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$
+**Variable:** $y$ continua, $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$. **Parámetro:** $\sigma^2>0$
 
-[[f Dist. fundamental]] $\fu{y\mid\sigma^2\sim N(\theta,\sigma^2)}$, con $\fu{\theta}$ conocido
+:::paso f Demostración 10. Dist. fundamental
+? ahora el desconocido es $\sigma^2$, con $\theta$ conocido.
++ Partimos de la normal; la constante $\frac{1}{\sqrt{2\pi}}$ se tacha, $\sigma$ **no**
+$$\fu{f(y\mid\sigma^2)\propto(\sigma^2)^{-1/2}\exp\left\{-\frac{(y-\theta)^2}{2\sigma^2}\right\}}$$
+:::
 
-[[v F.V.]]
+:::paso v Demostración 11. F.V.
+? la información de toda la muestra sobre $\sigma^2$.
++ Partimos del producto: se suman los exponentes, $n$ veces $-\frac12$
+$$\boxed{\ve{L(\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{\sum(y_i-\theta)^2}{2\sigma^2}\right\}}}$$
+:::
 
-$$\ve{L(\sigma^2\mid\underline{y})\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{1}{2\sigma^2}\sum(y_i-\theta)^2\right\}}$$
+:::paso a Demostración 12. Dist. a priori
+? $\chi^2$ inversa escalada, sin constantes.
++ Partimos de $\ap{\sigma^2\sim\chi^2\text{-inv}(\nu_0,\sigma_0^2)}$
+$$\ap{f(\sigma^2)\propto(\sigma^2)^{-(\nu_0/2+1)}\exp\left\{-\frac{\nu_0\sigma_0^2}{2\sigma^2}\right\}}$$
+:::
 
-[[a Dist. a priori]] $\ap{\sigma^2\sim\chi^2\text{-inv}(\nu_0,\sigma_0^2)}$
-
-[[p Dist. posterior]]
-
-$$\po{\boxed{\sigma^2\mid\underline{y}\sim\chi^2\text{-inv}\left(\nu_n=\nu_0+n,\;\;\sigma_n^2=\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{\nu_n}\right)}}$$
+:::paso p Demostración 13. Dist. posterior
+? reconocer otra $\chi^2$ inversa escalada.
++ Partimos de priori × verosimilitud
+$$\po{f(\sigma^2\mid\y)}\propto\ve{(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}\,\ap{(\sigma^2)^{-(\nu_0/2+1)}e^{-\nu_0\sigma_0^2/(2\sigma^2)}}$$
++ Juntamos las bases iguales
+$$\po{(\sigma^2)^{-\left(\frac{\nu_0+n}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{2\sigma^2}\right\}}$$
++ Para que sea $(\sigma^2)^{-(\nu_n/2+1)}e^{-\nu_n\sigma_n^2/(2\sigma^2)}$ se necesita
+$$\nu_n=\nu_0+n,\qquad\nu_n\sigma_n^2=\nu_0\sigma_0^2+\sum(y_i-\theta)^2$$
++ Queda
+$$\boxed{\po{\sigma^2\mid\y\sim\chi^2\text{-inv}\left(\nu_n,\;\sigma_n^2=\frac{\nu_0\sigma_0^2+\sum(y_i-\theta)^2}{\nu_n}\right)}}$$
+:::
 
 ### 13. Predictiva posterior con varianza desconocida
 
@@ -332,11 +393,29 @@ $$\po{\boxed{\sigma^2\mid\underline{y}\sim\chi^2\text{-inv}\left(\nu_n=\nu_0+n,\
 
 **Variable:** $\tilde y$, una nueva observación. **Dominio:** $\tilde y\in\mathbb{R}$
 
-[[r Dist. predictiva posterior]]
+:::paso r Demostración 14. Predictiva de una observación
+? quitar $\sigma^2$. El resultado **no** está en las diapositivas: se deduce.
++ Partimos de la definición
+$$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{f(\tilde y\mid\sigma^2)}\,\po{f(\sigma^2\mid\y)}\,d\sigma^2$$
++ Reemplazamos
+$$\propto\int_0^\infty\fu{(\sigma^2)^{-1/2}e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\,\po{(\sigma^2)^{-(\nu_n/2+1)}e^{-\nu_n\sigma_n^2/(2\sigma^2)}}\,d\sigma^2$$
++ Juntamos las bases iguales
+$$\int_0^\infty(\sigma^2)^{-\left(\frac{\nu_n+1}{2}+1\right)}\exp\left\{-\frac{\nu_n\sigma_n^2+(\tilde y-\theta)^2}{2\sigma^2}\right\}d\sigma^2$$
++ Es el núcleo de otra $\chi^2$ inversa (una gamma inversa): la integral vale
+$$\Gamma\left(\tfrac{\nu_n+1}{2}\right)\left[\frac{\nu_n\sigma_n^2+(\tilde y-\theta)^2}{2}\right]^{-\frac{\nu_n+1}{2}}$$
++ Sacamos $\nu_n\sigma_n^2$ del corchete y lo tachamos
+$$\left[\cancel{\nu_n\sigma_n^2}\left(1+\frac{1}{\nu_n}\left(\frac{\tilde y-\theta}{\sigma_n}\right)^2\right)\right]^{-\frac{\nu_n+1}{2}}$$
++ Es el núcleo de una t de Student. Queda
+$$\boxed{\pr{\tilde y\mid\y\sim t_{\nu_n}(\theta,\;\sigma_n^2)}}$$
+:::
 
-$$\pr{f(\tilde y\mid\underline{y})\propto\left[(\tilde y-\theta)^2+\nu_n\sigma_n^2\right]^{-\frac{\nu_n+1}{2}}\propto\left[1+\frac{1}{\nu_n}\left(\frac{\tilde y-\theta}{\sigma_n}\right)^2\right]^{-\frac{\nu_n+1}{2}}}$$
-
-$$\boxed{\tilde y\mid\underline{y}\sim t_{\nu_n}(\theta,\;\sigma_n^2)}$$
+:::paso r Demostración 15. Suma y promedio de m nuevas
+? solo cambia la fundamental de lo nuevo.
++ Para la suma: $\fu{\sum\tilde y_i\mid\sigma^2\sim\mathcal N(m\theta,\;m\sigma^2)}$. Es la misma integral con $\theta\to m\theta$ y el término $(\tilde y-m\theta)^2/m$
+$$\boxed{\pr{\sum\tilde y_i\mid\y\sim t_{\nu_n}(m\theta,\;m\sigma_n^2)}}$$
++ Para el promedio: $\fu{\bar{\tilde y}\mid\sigma^2\sim\mathcal N(\theta,\;\sigma^2/m)}$
+$$\boxed{\pr{\bar{\tilde y}\mid\y\sim t_{\nu_n}(\theta,\;\sigma_n^2/m)}}$$
+:::
 
 ### 14. Ejemplo 8: máquina empaquetadora
 

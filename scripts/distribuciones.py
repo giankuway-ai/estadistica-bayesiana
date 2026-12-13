@@ -45,6 +45,7 @@ def _poner(plantilla, v, ps):
 
 def _bloque(cuerpo):
     out = ['**📌 Recordatorio: distribuciones que se usan**']
+    cuerpo, cerca, codigo = cuerpo.partition('```')
     for linea in cuerpo.strip().split('\n'):
         rol, clave, izq, *ps = [c.strip() for c in linea.split(' @ ')]
         momentos = rol.endswith('+E')  # esperanza, varianza y moda solo si el profesor las pide
@@ -56,6 +57,8 @@ def _bloque(cuerpo):
         out.append(f'$$f({izq})={_poner(dens, v, ps)},\\qquad {_poner(dom, v, ps)}$$')
         if momentos:
             out.append(f'${_poner(mom, v, ps)}$')
+    if cerca:
+        out += ['**💻 Código: el del profesor, para adaptarlo**', cerca + codigo.strip()]
     return '\n'.join(('> ' + p).rstrip() for p in '\n\n'.join(out).split('\n'))
 
 def _paso(m):
