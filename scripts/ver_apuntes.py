@@ -99,34 +99,34 @@ function ponReto(art,txt){
   const abre=document.createElement('button'); abre.type='button'; abre.className='resolver'; abre.textContent='✍️ Resolverla yo';
   const caja=document.createElement('div'); caja.className='reto-caja'; caja.hidden=true;
   txt.querySelector('.enun').after(abre,caja);
-  let intento=1;
+  let errores=0;
   const mezcla=v=>v.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const pinta=el=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]);
   function empieza(){
-    caja.innerHTML=`<div class="cab"><span>Intento ${intento} · ${pasos.length} pasos; si fallas uno, se empieza de nuevo</span><button type="button">Salir</button></div>`;
+    caja.innerHTML=`<div class="cab"><span>${pasos.length} pasos, uno detrás de otro</span><button type="button">Salir</button></div>`;
     caja.querySelector('button').onclick=()=>{ caja.hidden=true; abre.hidden=false; art.classList.remove('reto'); };
     turno(0);
   }
   function turno(i){
-    if(i===pasos.length){ const fin=document.createElement('p'); fin.innerHTML=`<strong>🎉 ¡Completa! La resolviste en el intento ${intento}.</strong>`; caja.appendChild(fin); return; }
+    if(i===pasos.length){ const fin=document.createElement('p'); fin.innerHTML=`<strong>🎉 ¡Completa! ${errores?`Con ${errores} ${errores===1?'error':'errores'} en el camino.`:'Sin ningún error.'}</strong>`; caja.appendChild(fin); return; }
     const [color,nombre,consigna,bien,malas]=pasos[i];
     const t=document.createElement('div'); t.className='turno '+color;
     t.innerHTML=`<h4>Paso ${i+1}. ${nombre}</h4><p>${consigna}</p>`;
-    for(const [formula,porque,ok] of mezcla([[bien,'',true],...malas.map(m=>[m[0],m[1],false])])){
+    const porque=document.createElement('p'); porque.className='porque';
+    for(const [formula,motivo,ok] of mezcla([[bien,'',true],...malas.map(m=>[m[0],m[1],false])])){
       const b=document.createElement('button'); b.type='button'; b.className='opcion'; b.innerHTML=formula;
       b.onclick=()=>{
-        t.querySelectorAll('.opcion').forEach(x=>x.disabled=true); b.classList.add(ok?'bien':'mal');
-        if(ok){ turno(i+1); return; }
-        const p=document.createElement('p'); p.className='porque'; p.textContent=porque+' ';
-        const otra=document.createElement('button'); otra.type='button'; otra.className='otra'; otra.textContent='🔁 Empezar de nuevo';
-        otra.onclick=()=>{ intento++; empieza(); caja.scrollIntoView(); };
-        p.appendChild(otra); t.appendChild(p);
+        b.disabled=true; b.classList.add(ok?'bien':'mal');
+        if(!ok){ errores++; porque.textContent=motivo+' Prueba otra.'; return; }
+        t.querySelectorAll('.opcion').forEach(x=>x.disabled=true); porque.textContent='';
+        turno(i+1);
       };
       t.appendChild(b);
     }
+    t.appendChild(porque);
     caja.appendChild(t); pinta(t);
   }
-  abre.onclick=()=>{ art.classList.add('reto'); abre.hidden=true; caja.hidden=false; empieza(); };
+  abre.onclick=()=>{ art.classList.add('reto'); abre.hidden=true; caja.hidden=false; if(!caja.childElementCount) empieza(); };
 }
 // un solo botón por pregunta: enunciado → recordatorio → esquema → pistas → cómo empieza cada paso → solución
 const NIVELES=['📌 Ver el recordatorio','🗺️ Ver el esquema','💡 Ver pistas','✏️ Ver cómo empieza cada paso','✅ Ver la solución completa','🙈 Ocultar todo'];
