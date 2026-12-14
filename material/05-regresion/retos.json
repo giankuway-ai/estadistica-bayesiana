@@ -1,0 +1,860 @@
+{
+ "Pregunta 1a:": [
+  [
+   "f",
+   "Variables",
+   "¿Cuál es la respuesta y?",
+   "El peso al nacer",
+   [
+    [
+     "El tiempo de gestación",
+     "Es una predictora."
+    ],
+    [
+     "El género",
+     "Es una predictora."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Criterio",
+   "¿Qué minimiza mínimos cuadrados?",
+   "$(\\underline y-X\\beta)^T(\\underline y-X\\beta)$",
+   [
+    [
+     "$\\sum_i|y_i-x_i\\beta|$",
+     "Esa es la suma de errores absolutos."
+    ],
+    [
+     "$\\sum_i(y_i-x_i\\beta)$",
+     "Los errores se compensan entre sí."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Solución",
+   "¿Cuál es el estimador?",
+   "$\\hat\\beta=(X^TX)^{-1}X^T\\underline y$",
+   [
+    [
+     "$\\hat\\beta=(X^TX)^{-1}$",
+     "Esa es $V_\\beta$."
+    ],
+    [
+     "$\\hat\\beta=X(X^TX)^{-1}X^T\\underline y$",
+     "Eso son los valores ajustados."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Lectura",
+   "El coeficiente de género es −163. ¿Qué dice?",
+   "A igual tiempo, las niñas pesan unos 163 g menos",
+   [
+    [
+     "Las niñas pesan 163 g",
+     "Es una diferencia, no un peso."
+    ],
+    [
+     "Cada semana se pierden 163 g",
+     "Ese coeficiente es del género."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 1b:": [
+  [
+   "a",
+   "A priori",
+   "¿Qué priori pide?",
+   "$f(\\beta,\\sigma^2)\\propto\\sigma^{-2}$",
+   [
+    [
+     "$f(\\beta,\\sigma^2)\\propto\\sigma^{2}$",
+     "El exponente es negativo."
+    ],
+    [
+     "$f(\\beta,\\sigma^2)\\propto N(0,1)$",
+     "Es no informativa."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Condicional",
+   "¿Qué distribución tiene β dado σ²?",
+   "$N(\\hat\\beta,\\;\\sigma^2V_\\beta)$",
+   [
+    [
+     "$N(\\hat\\beta,\\;\\sigma^2)$",
+     "Falta la matriz $V_\\beta$."
+    ],
+    [
+     "$N(0,\\;\\sigma^2V_\\beta)$",
+     "Se centra en mínimos cuadrados."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Simular",
+   "Posterior con 5000 valores y semilla 5971. ¿Qué código?",
+   "<code>set.seed(5971); theta &lt;- blinreg(modelo$y, modelo$x, 5000)</code>",
+   [
+    [
+     "<code>theta &lt;- blinreg(modelo$y, modelo$x, 5000); set.seed(5971)</code>",
+     "La semilla va antes de simular."
+    ],
+    [
+     "<code>set.seed(5971); theta &lt;- blinregpred(modelo$x, 5000)</code>",
+     "blinregpred necesita la posterior ya simulada."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimar",
+   "¿Cómo sale el modelo estimado, como en su código?",
+   "La mediana de cada columna de <code>theta$beta</code>",
+   [
+    [
+     "La primera fila de <code>theta$beta</code>",
+     "Es una sola simulación."
+    ],
+    [
+     "La mediana de <code>theta$sigma</code>",
+     "Eso resume la desviación estándar, no los coeficientes."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 1c:": [
+  [
+   "f",
+   "Qué piden",
+   "«Peso promedio de los niños de 36 semanas» es…",
+   "$x\\beta$",
+   [
+    [
+     "$x\\beta+\\varepsilon$",
+     "Eso es un bebé concreto."
+    ],
+    [
+     "$\\sigma^2$",
+     "Eso es la varianza."
+    ]
+   ]
+  ],
+  [
+   "f",
+   "Vector x̃",
+   "¿Cómo se escribe el caso que piden?",
+   "<code>c(1, 36, 0)</code>",
+   [
+    [
+     "<code>c(36, 0)</code>",
+     "Falta el 1 del intercepto."
+    ],
+    [
+     "<code>c(1, 0, 36)</code>",
+     "El orden es (1, Tiempo, Género)."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Función",
+   "¿Qué función da el peso promedio?",
+   "`blinregexpected`",
+   [
+    [
+     "`blinregpred`",
+     "Esa incluye el error de una observación."
+    ],
+    [
+     "`bayesresiduals`",
+     "Esa da probabilidades de outlier."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Resumen",
+   "Salen 5000 medias. ¿Qué se reporta?",
+   "Su mediana",
+   [
+    [
+     "La primera",
+     "Es una sola simulación."
+    ],
+    [
+     "El máximo",
+     "No es una estimación central."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 1d:": [
+  [
+   "f",
+   "Qué piden",
+   "El peso de un niño concreto es…",
+   "$x\\beta+\\varepsilon$",
+   [
+    [
+     "$x\\beta$",
+     "Eso es el promedio."
+    ],
+    [
+     "$\\hat\\beta$",
+     "Son los coeficientes."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Varianza",
+   "Dado σ², ¿cuál es la varianza de la predicción?",
+   "$\\sigma^2(1+\\tilde xV_\\beta\\tilde x^T)$",
+   [
+    [
+     "$\\sigma^2\\tilde xV_\\beta\\tilde x^T$",
+     "Esa es la del promedio."
+    ],
+    [
+     "$\\sigma^2$",
+     "Falta la incertidumbre de β."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Función",
+   "¿Qué función da la predicción de un bebé?",
+   "`blinregpred`",
+   [
+    [
+     "`blinregexpected`",
+     "Esa da solo la media, sin el error de la observación."
+    ],
+    [
+     "`bayesresiduals`",
+     "Esa da probabilidades de outlier."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Semillas",
+   "¿Dónde va cada semilla?",
+   "5971 antes de blinreg y 4987 antes de blinregpred",
+   [
+    [
+     "4987 antes de blinreg",
+     "La posterior es la de la parte b."
+    ],
+    [
+     "Solo 4987, al inicio",
+     "Cambiaría la posterior."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 1e:": [
+  [
+   "a",
+   "A priori",
+   "Con k = 1.5, ¿cuál es la probabilidad a priori de outlier?",
+   "$2\\Phi(-1.5)$",
+   [
+    [
+     "$\\Phi(1.5)$",
+     "Es la probabilidad de dos colas."
+    ],
+    [
+     "$1.5$",
+     "No es una probabilidad."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Función",
+   "¿Qué función da la posterior?",
+   "<code>bayesresiduals(modelo, theta, k = 1.5)</code>",
+   [
+    [
+     "<code>blinregpred(modelo, theta)</code>",
+     "Esa simula observaciones."
+    ],
+    [
+     "<code>pnorm(-1.5)</code>",
+     "Esa es la priori, una cola."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Gráfico",
+   "¿Contra qué variable se grafica?",
+   "Tiempo, la cuantitativa",
+   [
+    [
+     "Género",
+     "Solo toma 0 y 1: no es cuantitativa."
+    ],
+    [
+     "Peso",
+     "Es la respuesta."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Lectura",
+   "La máxima es p₄ = 0.638. ¿Qué significa?",
+   "Es muy probable que su error supere 1.5σ",
+   [
+    [
+     "El 63.8 % de los bebés son outliers",
+     "Es la probabilidad de una observación."
+    ],
+    [
+     "Hay que borrarla sin más",
+     "Es una alerta, no una prueba."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 2a:": [
+  [
+   "f",
+   "Variables",
+   "¿Cuál es la respuesta?",
+   "El consumo de cerveza",
+   [
+    [
+     "El precio",
+     "Es predictora."
+    ],
+    [
+     "El ingreso",
+     "Es predictora."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal",
+   "¿Cuál es la marginal de la varianza?",
+   "$\\sigma^2\\mid\\underline y\\sim\\chi^2\\text{-inv}(n-k-1,\\;s^2)$",
+   [
+    [
+     "$\\sigma^2\\mid\\underline y\\sim\\chi^2\\text{-inv}(n,\\;s^2)$",
+     "Se pierden k+1 grados de libertad al estimar β."
+    ],
+    [
+     "$\\sigma^2\\mid\\underline y\\sim N(s^2,\\;V_\\beta)$",
+     "Una varianza no puede ser normal: es positiva."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Simular",
+   "Posterior con 8000 valores y semilla 9302. ¿Qué código?",
+   "<code>set.seed(9302); theta &lt;- blinreg(modelo$y, modelo$x, 8000)</code>",
+   [
+    [
+     "<code>theta &lt;- blinreg(modelo$y, modelo$x, 8000); set.seed(9302)</code>",
+     "La semilla va antes de simular."
+    ],
+    [
+     "<code>set.seed(9302); theta &lt;- blinregpred(modelo$x, 8000)</code>",
+     "blinregpred necesita la posterior ya simulada."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimar",
+   "¿Cómo sale el modelo estimado, como en su código?",
+   "La mediana de cada columna de <code>theta$beta</code>",
+   [
+    [
+     "La primera fila de <code>theta$beta</code>",
+     "Es una sola simulación."
+    ],
+    [
+     "La mediana de <code>theta$sigma</code>",
+     "Eso resume la desviación estándar, no los coeficientes."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 2b:": [
+  [
+   "f",
+   "Qué piden",
+   "El consumo de una persona concreta es…",
+   "Una predicción",
+   [
+    [
+     "Un promedio",
+     "Es una sola persona."
+    ],
+    [
+     "Un coeficiente",
+     "Los coeficientes son de la parte a."
+    ]
+   ]
+  ],
+  [
+   "f",
+   "Vector x̃",
+   "¿Cómo se escribe el caso que piden?",
+   "<code>c(1, 1.35, 3500, 60)</code>",
+   [
+    [
+     "<code>c(1, 3500, 1.35, 60)</code>",
+     "El orden del modelo es precio, ingreso, temperatura."
+    ],
+    [
+     "<code>c(1.35, 3500, 60)</code>",
+     "Falta el 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Función",
+   "¿Qué función da la predicción de una persona?",
+   "`blinregpred`",
+   [
+    [
+     "`blinregexpected`",
+     "Esa da solo la media, sin el error de la observación."
+    ],
+    [
+     "`bayesresiduals`",
+     "Esa da probabilidades de outlier."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Semillas",
+   "¿Qué semillas se usan?",
+   "9302 para la posterior y 6471 para la predictiva",
+   [
+    [
+     "Solo 6471",
+     "La posterior es la de la parte a."
+    ],
+    [
+     "6471 para la posterior",
+     "Están al revés."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 3a:": [
+  [
+   "f",
+   "Grados de libertad",
+   "n = 30 y 4 predictoras. ¿n − k − 1?",
+   "25",
+   [
+    [
+     "26",
+     "Falta restar el intercepto."
+    ],
+    [
+     "29",
+     "Hay 5 coeficientes, no 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal",
+   "¿Cuál es la marginal de la varianza?",
+   "$\\sigma^2\\mid\\underline y\\sim\\chi^2\\text{-inv}(n-k-1,\\;s^2)$",
+   [
+    [
+     "$\\sigma^2\\mid\\underline y\\sim\\chi^2\\text{-inv}(n,\\;s^2)$",
+     "Se pierden k+1 grados de libertad al estimar β."
+    ],
+    [
+     "$\\sigma^2\\mid\\underline y\\sim N(s^2,\\;V_\\beta)$",
+     "Una varianza no puede ser normal: es positiva."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Simular",
+   "Posterior con 8000 valores y semilla 7543. ¿Qué código?",
+   "<code>set.seed(7543); theta &lt;- blinreg(modelo$y, modelo$x, 8000)</code>",
+   [
+    [
+     "<code>theta &lt;- blinreg(modelo$y, modelo$x, 8000); set.seed(7543)</code>",
+     "La semilla va antes de simular."
+    ],
+    [
+     "<code>set.seed(7543); theta &lt;- blinregpred(modelo$x, 8000)</code>",
+     "blinregpred necesita la posterior ya simulada."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimar",
+   "¿Cómo sale el modelo estimado, como en su código?",
+   "La mediana de cada columna de <code>theta$beta</code>",
+   [
+    [
+     "La primera fila de <code>theta$beta</code>",
+     "Es una sola simulación."
+    ],
+    [
+     "La mediana de <code>theta$sigma</code>",
+     "Eso resume la desviación estándar, no los coeficientes."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 3b:": [
+  [
+   "f",
+   "Qué piden",
+   "La resistencia de un cable es…",
+   "Una predicción",
+   [
+    [
+     "Un promedio",
+     "Es un solo cable."
+    ],
+    [
+     "Un percentil",
+     "Piden un valor."
+    ]
+   ]
+  ],
+  [
+   "f",
+   "Vector x̃",
+   "¿Cómo se escribe el caso que piden?",
+   "<code>c(1, 32, 70, 200, 18)</code>",
+   [
+    [
+     "<code>c(32, 70, 200, 18)</code>",
+     "Falta el 1."
+    ],
+    [
+     "<code>c(1, 18, 32, 70, 200)</code>",
+     "El tiempo va al final."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Función",
+   "¿Qué función da la predicción de un cable?",
+   "`blinregpred`",
+   [
+    [
+     "`blinregexpected`",
+     "Esa da solo la media, sin el error de la observación."
+    ],
+    [
+     "`bayesresiduals`",
+     "Esa da probabilidades de outlier."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Resumen",
+   "¿Qué se reporta de los valores simulados?",
+   "La mediana",
+   [
+    [
+     "El último valor",
+     "Es una sola simulación."
+    ],
+    [
+     "La varianza",
+     "No es la estimación."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4a:": [
+  [
+   "f",
+   "Fórmula",
+   "¿Cómo se escriben todas las predictoras?",
+   "<code>medv ~ .</code>",
+   [
+    [
+     "<code>medv ~ 1</code>",
+     "Ese modelo solo tiene intercepto."
+    ],
+    [
+     "<code>. ~ medv</code>",
+     "La respuesta va a la izquierda."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dimensión",
+   "Con 13 predictoras, ¿cuántos coeficientes hay?",
+   "14",
+   [
+    [
+     "13",
+     "Falta el intercepto."
+    ],
+    [
+     "506",
+     "Es el número de datos."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Simular",
+   "Posterior con 6000 valores y semilla 6341. ¿Qué código?",
+   "<code>set.seed(6341); theta &lt;- blinreg(modelo$y, modelo$x, 6000)</code>",
+   [
+    [
+     "<code>theta &lt;- blinreg(modelo$y, modelo$x, 6000); set.seed(6341)</code>",
+     "La semilla va antes de simular."
+    ],
+    [
+     "<code>set.seed(6341); theta &lt;- blinregpred(modelo$x, 6000)</code>",
+     "blinregpred necesita la posterior ya simulada."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimar",
+   "¿Cómo sale el modelo estimado, como en su código?",
+   "La mediana de cada columna de <code>theta$beta</code>",
+   [
+    [
+     "La primera fila de <code>theta$beta</code>",
+     "Es una sola simulación."
+    ],
+    [
+     "La mediana de <code>theta$sigma</code>",
+     "Eso resume la desviación estándar, no los coeficientes."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4b:": [
+  [
+   "f",
+   "Índices",
+   "La suma va de i = 1 a p. ¿Entra el intercepto?",
+   "No",
+   [
+    [
+     "Sí",
+     "β₀ tiene índice 0."
+    ],
+    [
+     "Solo si es positivo",
+     "El índice decide, no el signo."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Valores",
+   "¿Qué se usa como estimación de cada βᵢ?",
+   "Su mediana posterior",
+   [
+    [
+     "Su error estándar",
+     "No estima el coeficiente."
+    ],
+    [
+     "Su primera simulación",
+     "Es un solo valor."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Código",
+   "¿Cuál calcula la norma?",
+   "<code>sum(abs(coef.bayes[-1]))</code>",
+   [
+    [
+     "<code>sum(coef.bayes[-1])</code>",
+     "Faltan los valores absolutos."
+    ],
+    [
+     "<code>sum(abs(coef.bayes))</code>",
+     "Incluye el intercepto."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Lectura",
+   "¿Qué mide la norma L1?",
+   "La suma de los tamaños de los coeficientes",
+   [
+    [
+     "La suma de los residuales",
+     "Son los coeficientes."
+    ],
+    [
+     "La varianza del error",
+     "Eso es σ²."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4c:": [
+  [
+   "f",
+   "Qué son",
+   "¿Qué son los «residuales bayesianos a posteriori»?",
+   "Las probabilidades posteriores de outlier",
+   [
+    [
+     "Los errores $y_i-x_i\\hat\\beta$",
+     "Esos son los residuales de mínimos cuadrados."
+    ],
+    [
+     "Los coeficientes",
+     "No."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "A priori",
+   "Con k = 2, la probabilidad a priori es…",
+   "$2\\Phi(-2)=0.0455$",
+   [
+    [
+     "$\\Phi(2)=0.977$",
+     "Son las dos colas."
+    ],
+    [
+     "0.05 siempre",
+     "Depende de k."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Función",
+   "¿Cuál se usa?",
+   "<code>bayesresiduals(modelo, theta, k = 2)</code>",
+   [
+    [
+     "<code>residuals(modelo)</code>",
+     "Son los de mínimos cuadrados."
+    ],
+    [
+     "<code>blinregexpected(modelo$x, theta)</code>",
+     "Da medias."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Resumen",
+   "¿Qué se pide al final?",
+   "El promedio de las 506 probabilidades",
+   [
+    [
+     "La máxima",
+     "Piden la media."
+    ],
+    [
+     "Cuántas pasan de 0.5",
+     "Piden la media."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4d:": [
+  [
+   "p",
+   "De dónde sale",
+   "¿Cómo se obtiene la marginal de σ²?",
+   "Integrando β en la posterior conjunta",
+   [
+    [
+     "Integrando σ²",
+     "Quedaría la de β."
+    ],
+    [
+     "Con la fundamental sola",
+     "Falta la priori y los datos."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Marginal",
+   "¿Cuál es la marginal de la varianza?",
+   "$\\sigma^2\\mid\\underline y\\sim\\chi^2\\text{-inv}(n-k-1,\\;s^2)$",
+   [
+    [
+     "$\\sigma^2\\mid\\underline y\\sim\\chi^2\\text{-inv}(n,\\;s^2)$",
+     "Se pierden k+1 grados de libertad al estimar β."
+    ],
+    [
+     "$\\sigma^2\\mid\\underline y\\sim N(s^2,\\;V_\\beta)$",
+     "Una varianza no puede ser normal: es positiva."
+    ]
+   ]
+  ],
+  [
+   "f",
+   "Grados de libertad",
+   "n = 506 y 13 predictoras. ¿n − k − 1?",
+   "492",
+   [
+    [
+     "493",
+     "Falta el intercepto."
+    ],
+    [
+     "505",
+     "Hay 14 coeficientes."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Escala",
+   "¿De dónde sale s²?",
+   "Suma de residuales al cuadrado entre 492",
+   [
+    [
+     "Suma de residuales al cuadrado entre 506",
+     "Se divide por los grados de libertad."
+    ],
+    [
+     "La varianza de medv",
+     "Ignora el modelo."
+    ]
+   ]
+  ]
+ ]
+}

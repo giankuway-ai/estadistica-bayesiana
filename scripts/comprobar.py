@@ -28,7 +28,7 @@ with sync_playwright() as p:
                 res=g.evaluate("""async()=>{let n=0,fail=[];for(const b of document.querySelectorAll('.resolver')){b.click();const art=b.closest('article');
                   for(let i=0;i<30;i++){const t=art.querySelectorAll('.turno')[i];if(!t)break;for(const o of t.querySelectorAll('.opcion')){if(art.querySelectorAll('.turno').length>i+1)break;if(o.disabled)continue;o.click();if(o.classList.contains('bien')){n++;break}}}
                   if(!art.querySelector('.reto-caja').textContent.includes('¡Completa!'))fail.push(art.querySelector('h3').innerText)}
-                  await new Promise(r=>setTimeout(r,8000));return [n,fail,document.querySelectorAll('mjx-merror,[data-mjx-error]').length,[...document.querySelectorAll('.opcion')].filter(e=>{const c=e.cloneNode(true);c.querySelectorAll('mjx-container').forEach(x=>x.remove());return /\\$|\\\\[a-z]/.test(c.textContent)}).length]}""")
+                  await new Promise(r=>setTimeout(r,8000));return [n,fail,document.querySelectorAll('mjx-merror,[data-mjx-error]').length,[...document.querySelectorAll('.opcion')].filter(e=>{const c=e.cloneNode(true);c.querySelectorAll('mjx-container,code').forEach(x=>x.remove());return /\\$|\\\\[a-z]/.test(c.textContent)}).length]}""")
                 print(' pasos resueltos',res[0],'de',sum(map(len,retos.values())),'sin completar',res[1],'errores',res[2],'sin render',res[3])
             g.close()
     b.close()

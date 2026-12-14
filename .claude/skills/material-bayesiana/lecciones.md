@@ -29,3 +29,9 @@
 - En P2 la tabla viene como f(θ | y), al revés que las demás.
 - La Pareto como priori no está en las diapositivas del cap. 4 ni en Gelman: se indica en las pistas que su función la da la pregunta 17 de la práctica 1.
 - Odds posterior y factor de Bayes pueden apuntar distinto (P18, P19, P21): decidir con la probabilidad posterior y explicar qué dice B.
+
+## Capítulo 5 (2026-12-14)
+- La diapositiva 7 pone √(1−hᵢᵢ) en z₁ y z₂; la deducción y `bayesresiduals` dan √hᵢᵢ. Se avisa en la solución; falta que el usuario lo consulte con el profesor.
+- El enunciado dice PesoBebe y el archivo es `PasoBebe.txt`. En la foto del cable (3a) hay una respuesta calificada con 0: no usarla.
+- En las salidas de R, `format(..., scientific = FALSE)` para coeficientes muy chicos.
+- Partir desde el principio con `gathered` las fórmulas largas (verosimilitud, predictiva, resultados en caja): se revisa a 390 px con todo abierto.

@@ -265,3 +265,73 @@ def mapa():
            f'<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{GRIS}"/></marker></defs>')
     open(f'{D}/mapa.svg', 'w').write(cab + ''.join(s) + '</svg>')
 mapa()
+
+# ===================== capítulo 5 =====================
+import subprocess, json
+D = 'material/05-regresion/diagramas'
+_R = r'''suppressMessages(library(LearnBayes)); setwd("material/05-regresion")
+A <- read.table("AlfaroSolano.txt", header=TRUE); m <- lm(Precio ~ Area + Distancia + Antiguedad, x=TRUE, y=TRUE, data=A)
+RNGkind(sample.kind="Rejection"); set.seed(500); th <- blinreg(m$y, m$x, 5000)
+X <- rbind(c(1,200,8,0),c(1,150,8,0),c(1,200,10,1),c(1,150,10,1))
+mu <- blinregexpected(X, th); set.seed(600); p <- blinregpred(X, th)
+set.seed(700); q <- apply(blinregpred(m$x, th), 2, quantile, c(.05,.95))
+B <- read.table("PasoBebe.txt", header=TRUE); m2 <- lm(Peso ~ Tiempo + Genero, x=TRUE, y=TRUE, data=B)
+set.seed(5971); th2 <- blinreg(m2$y, m2$x, 5000); po <- bayesresiduals(m2, th2, k=1.5)
+j <- function(v) paste0("[", paste(v, collapse=","), "]")
+cat(sprintf('{"mu":%s,"pred":%s,"lo":%s,"hi":%s,"y":%s,"t":%s,"g":%s,"po":%s}', j(mu[,1]), j(p[,1]), j(q[1,]), j(q[2,]), j(m$y), j(B$Tiempo), j(B$Genero), j(po)))'''
+d = json.loads(subprocess.run(['Rscript', '-'], input=_R, capture_output=True, text=True, check=True).stdout)
+
+fig, ax = figura(); a = ax[0]
+caja = np.linspace(min(d['pred']), max(d['pred']), 80)
+a.hist(d['pred'], bins=caja, density=True, color=R, alpha=.35, label='un departamento (blinregpred)')
+a.hist(d['mu'], bins=caja, density=True, color=P, alpha=.75, label='el promedio (blinregexpected)')
+a.set_xlabel('precio, combinación A (miles de dólares)')
+guarda(fig, 'media-prediccion', ax)
+
+i = np.arange(1, 22)
+fig, ax = plt.subplots(figsize=(5.2, 3.6))
+ax.vlines(i, d['lo'], d['hi'], color=R, lw=3, alpha=.45, label='predictiva: del percentil 5 al 95')
+ax.plot(i, d['y'], 'o', color=F, ms=5, label='precio observado')
+ax.set_xlabel('observación'); ax.set_ylabel('precio'); ax.set_xticks([1, 5, 10, 15, 21])
+ax.legend(loc='upper left', fontsize=10)
+fig.tight_layout(); fig.savefig(f'{D}/intervalos-ej21.svg', metadata={'Date': None}); plt.close(fig)
+
+t, g, po = map(np.array, (d['t'], d['g'], d['po']))
+fig, ax = plt.subplots(figsize=(5.2, 3.6))
+ax.plot(t[g == 0], po[g == 0], 'o', color=F, label='niños'); ax.plot(t[g == 1], po[g == 1], '^', color=A, label='niñas')
+ax.axhline(2*stats.norm.cdf(-1.5), color=GRIS, ls='--', lw=1.2, label='a priori: 0.134')
+for k in np.argsort(po)[::-1][:4]:
+    ax.annotate(str(k + 1), (t[k], po[k]), xytext=(6, 2), textcoords='offset points', fontsize=10)
+ax.set_xlabel('semanas de gestación'); ax.set_ylabel(r'$p_i$ con $k=1.5$'); ax.set_ylim(-.03, .75)
+ax.legend(loc='upper center', fontsize=10)
+fig.tight_layout(); fig.savefig(f'{D}/outliers-bebe.svg', metadata={'Date': None}); plt.close(fig)
+
+def mapa5():
+    W, s = 440, []
+    def caja(x, y, w, h, fill, stroke):
+        s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>')
+    def txt(x, y, t, size=14, col='#1f2330', bold=False):
+        s.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}" text-anchor="middle"{" font-weight=\'700\'" if bold else ""}>{t}</text>')
+    def linea(d, flecha=True):
+        s.append(f'<path d="{d}" fill="none" stroke="{GRIS}" stroke-width="1.8"{" marker-end=\'url(#f)\'" if flecha else ""}/>')
+    caja(30, 6, 380, 52, '#eef2fd', F); txt(220, 27, 'Modelo   y = xβ + ε,  ε ~ N(0, σ²)', 15, F, True); txt(220, 47, 'mínimos cuadrados: lm()', 13)
+    linea('M220 58 V76')
+    caja(30, 78, 380, 32, '#fdf1ea', A); txt(220, 99, '× a priori  f(β, σ²) ∝ 1/σ²', 14, A, True)
+    linea('M220 110 V128')
+    caja(30, 130, 380, 82, '#eaf5ee', P); txt(220, 151, 'Posterior  f(β, σ² ∣ y)', 16, P, True)
+    txt(220, 175, 'σ² ∣ y ~ χ²-inv(n − k − 1, s²)', 14); txt(220, 198, 'β ∣ σ², y ~ N(β̂, σ² Vβ)', 14)
+    linea('M220 212 V232')
+    caja(70, 234, 300, 48, '#2b3040', '#2b3040'); txt(220, 254, 'SIMULAR una sola vez: blinreg()', 14.5, '#fff', True); txt(220, 273, 'miles de valores de β y σ', 12.5, '#fff')
+    linea('M70 258 H14 V570', flecha=False)
+    for y, col, fill, t1, t2, t3 in ((300, F, '#eef2fd', 'Modelo estimado', 'mediana de cada β', 'apply(theta$beta, 2, median)'),
+                                     (390, P, '#eaf5ee', 'Valor promedio para unas x', 'xβ', 'blinregexpected()'),
+                                     (480, R, '#f5eefb', 'Una observación nueva', 'xβ + ε  (predictiva)', 'blinregpred()')):
+        linea(f'M14 {y+38} H28')
+        caja(30, y, 380, 76, fill, col); txt(220, y+22, t1, 14.5, col, True); txt(220, y+44, t2, 13.5); txt(220, y+65, t3, 13, GRIS)
+    linea('M14 570 V612 H28')
+    caja(30, 572, 380, 80, '#fdf1ea', A); txt(220, 594, 'Validar el modelo', 14.5, A, True)
+    txt(220, 617, '¿y cae entre los percentiles 5 y 95? blinregpred()', 13); txt(220, 640, '¿Pr(|ε| > kσ)? bayesresiduals()', 13)
+    cab = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="660" viewBox="0 0 {W} 660" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
+           f'<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{GRIS}"/></marker></defs>')
+    open(f'{D}/mapa.svg', 'w').write(cab + ''.join(s) + '</svg>')
+mapa5()
