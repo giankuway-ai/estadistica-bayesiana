@@ -34,3 +34,4 @@
 - `comprobar.py` recibe el nombre completo de la carpeta (`04-inferencia`).
 - El usuario quiere ver **cómo se conectan los subtemas**: abrir la teoría con un mapa del capítulo (angosto, legible en celular) y un mismo ejemplo respondiendo todas las preguntas; luego un puente entre temas (cap. 4: estimar y probar son decidir).
 - **Ninguna pregunta se queda sin recordatorio.** Además de las distribuciones lleva las fórmulas y definiciones de las diapositivas que se usan (líneas `= título @ fórmula` dentro de `:::dist`); si la densidad es propia del enunciado, se pone como «la del enunciado». Nunca el resultado que hay que demostrar. Partir las fórmulas largas con `gathered` (celular).
+- Un comando inexistente (`\ley`, por pegar `\le` con la variable) sale en rojo y no cuenta como error de MathJax: `comprobar.py` ahora lo detecta. En las plantillas de `distribuciones.py`, dejar espacio antes de `«v»`.

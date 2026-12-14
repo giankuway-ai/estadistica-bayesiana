@@ -15,6 +15,8 @@ with sync_playwright() as p:
             g.on('pageerror',lambda e:errs.append(str(e))); g.goto(pathlib.Path(R+cap+'/'+pag).as_uri(), timeout=180000); g.wait_for_timeout(25000)
             g.evaluate("document.querySelectorAll('article').forEach(a=>a.dataset.n=5)")
             q="""()=>{const bad=[...document.querySelectorAll('mjx-merror,[data-mjx-error]')].map(e=>e.closest('article').querySelector('h3').innerText+' :: '+(e.getAttribute('data-mjx-error')||e.textContent));
+              // un comando que no existe (p. ej. \\ley) no es «error»: MathJax lo pinta en rojo
+              for(const e of document.querySelectorAll('mjx-container [style*="color: red"]')) bad.push(e.closest('article').querySelector('h3').innerText+' :: comando desconocido');
               const crudo=[...document.querySelectorAll('article')].filter(a=>{const c=a.cloneNode(true);c.querySelectorAll('mjx-container,pre,code').forEach(x=>x.remove());return /\\$|\\\\[a-z]{2,}|:::|\\[\\[|§/.test(c.textContent)}).map(a=>a.querySelector('h3').innerText);
               const anchas=[...document.querySelectorAll('mjx-container[display=true]')].filter(m=>{const r=m.querySelector('mjx-math');return r&&r.getBoundingClientRect().width>m.closest('article').clientWidth-60}).map(m=>m.closest('article').querySelector('h3').innerText);
               return [document.querySelectorAll('article').length,document.querySelectorAll('mjx-container').length,bad.slice(0,12),bad.length,crudo.slice(0,10),[...new Set(anchas)]]}"""
