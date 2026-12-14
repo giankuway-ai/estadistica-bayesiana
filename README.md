@@ -1,5 +1,22 @@
 # Estadística Bayesiana: índice del material
 
+## Descargar el material completo
+
+Un archivo HTML por capítulo: teoría, apuntes revisados, práctica resuelta y «Resolverla yo». Se abre en el navegador del celular o de la PC y no necesita internet.
+
+| Capítulo | Contiene | Descargar |
+|---|---|---|
+| 1. Introducción | Teorema de Bayes, posterior y predictiva · práctica 1 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html) |
+| 2. Modelos uniparamétricos | conjugadas, Jeffreys, mixturas · práctica 2 y examen | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-02-uniparametricos.html) |
+| 3. Modelos multiparamétricos | normal, multinomial · práctica 3 y examen | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html) |
+| 4. Inferencia bayesiana | decisión, estimación, intervalos, hipótesis · práctica 4 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html) |
+| 5. Regresión bayesiana | regresión y datos atípicos · práctica 5 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html) |
+| 6. Métodos computacionales | Monte Carlo y rechazo · práctica 6 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html) |
+
+[Ver los seis juntos en la página de descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material). El repositorio es privado: hay que haber iniciado sesión en GitHub con acceso.
+
+## Índice del material
+
 | Capítulo | Teoría | Práctica | Código | Apuntes de clase | Fotos |
 |---|---|---|---|---|---|
 | 1. Introducción | [PDF](material/01-introduccion/teoria.pdf) · [texto](material/01-introduccion/teoria.md) | [PDF](material/01-introduccion/practica.pdf) · [texto](material/01-introduccion/practica.md) | - | [apuntes](material/01-introduccion/apuntes-clase.md) · [**revisados**](material/01-introduccion/apuntes-revisados.md) | 17 |
@@ -15,10 +32,9 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 - [x] Material del profesor ordenado por capítulo
 - [x] 215 de 215 fotos transcritas y ubicadas en su capítulo
-- [ ] Actualizar los apuntes revisados con las fotos nuevas (capítulos 4 y 5 hechos; faltan 1, 2 y 6)
-- [ ] Material completo (teoría + apuntes + práctica resuelta): los seis capítulos hechos
+- [x] Apuntes revisados al día con las fotos nuevas
+- [x] Material completo (teoría + apuntes + práctica resuelta) de los seis capítulos
 - [ ] Revisar el orden dentro de cada capítulo
-- [x] Apuntes revisados de los 6 capítulos, con los patrones del profesor
 - [ ] Revisar las fórmulas contra las fotos
 
 **Pendiente:** [puntos por consultar con el profesor](material/00-curso/pendientes-profesor.md).
@@ -26,4 +42,5 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 ## Qué abre en GitHub y qué solo en tu PC
 
 - **Abre en GitHub:** apuntes (con las fotos de los revisados), teoría y práctica en PDF y texto, código R, transcripciones y scripts.
-- **Solo en tu PC:** las páginas `.html` con fotos y la página `inicio.html` (GitHub las muestra como código), y las fotos originales, que no se suben porque tienen nombres y notas de alumnos.
+- **Para descargar:** los HTML de cada capítulo, en la tabla de arriba.
+- **Solo en tu PC:** la página `inicio.html` y las fotos originales, que no se suben porque tienen nombres y notas de alumnos.
