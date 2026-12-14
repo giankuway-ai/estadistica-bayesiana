@@ -58,8 +58,9 @@ mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not
 .esq b{display:block;background:color-mix(in srgb,var(--c) 10%,white);border:2px solid var(--c);color:var(--c);border-radius:10px;padding:6px 12px;font-size:13px;line-height:1.35;max-width:210px}
 article[data-n="0"] :is(.dist,.esq,.pistas,.sol),article[data-n="1"] :is(.esq,.pistas,.sol),article[data-n="2"] :is(.pistas,.sol),article[data-n="3"] .sol{display:none}
 article[data-n="4"] .sol>:not(.paso,.intro),article[data-n="4"] .resto{display:none}
-article.reto :is(.dist,.esq,.pistas,.sol,.boton,.pistas){display:none}
-.resolver{font:650 14px Inter,system-ui,sans-serif;background:#fff;color:var(--acento);border:2px solid var(--acento);border-radius:99px;padding:8px 18px;cursor:pointer;margin:0 0 16px}
+article.reto :is(.dist,.esq,.pistas,.sol,.boton){display:none}
+article.reto.con-rec .dist{display:block}.ver-rec{display:none}article.reto .ver-rec{display:block}
+.resolver,.ver-rec{font:650 14px Inter,system-ui,sans-serif;background:#fff;color:var(--acento);border:2px solid var(--acento);border-radius:99px;padding:8px 18px;cursor:pointer;margin:0 0 16px}
 .reto-caja{margin:0 0 16px}.reto-caja .cab{display:flex;justify-content:space-between;gap:12px;color:var(--gris);font-size:13px;margin-bottom:12px}
 .reto-caja .cab button,.reto-caja .otra{font:600 13px Inter,system-ui,sans-serif;background:none;border:1px solid var(--borde);border-radius:99px;padding:4px 14px;cursor:pointer;color:var(--tinta)}
 .turno{border:1px solid color-mix(in srgb,var(--c) 25%,white);border-left:5px solid var(--c);border-radius:14px;padding:14px 20px;margin-bottom:14px}
@@ -121,7 +122,12 @@ function ponReto(art,txt){
   const pasos=RETOS[clave];
   const abre=document.createElement('button'); abre.type='button'; abre.className='resolver'; abre.textContent='✍️ Resolverla yo';
   const caja=document.createElement('div'); caja.className='reto-caja'; caja.hidden=true;
-  txt.querySelector('.enun').after(abre,caja);
+  // en este modo el recordatorio (con el código del profesor) se puede abrir sin ver la solución
+  const rec=txt.querySelector(':scope>.dist');
+  const ver=document.createElement('button'); ver.type='button'; ver.className='ver-rec';
+  const rotula=()=>ver.textContent=art.classList.contains('con-rec')?'📌 Ocultar el recordatorio':'📌 Ver el recordatorio y el código';
+  ver.onclick=()=>{ art.classList.toggle('con-rec'); rotula(); }; rotula();
+  txt.querySelector('.enun').after(abre,...(rec?[ver,rec]:[]),caja);
   let errores=0;
   const mezcla=v=>v.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const pinta=el=>window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el]);
