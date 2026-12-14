@@ -17,22 +17,28 @@ Antes de empezar, lee `lecciones.md` (en esta carpeta): errores ya cometidos y p
 
 ## Qué se recuerda y qué se deduce
 
-- **El profesor da solo tres cosas:** sus diapositivas teóricas, su código de referencia y las distribuciones de Gelman. Nada más: ni tablas resumen (conjugadas, Jeffreys, pesos de mixtura), ni apuntes, ni funciones de R que no estén en su código (se calcula con R básico a partir de la fórmula deducida).
-- **Se recuerda** lo que aparece en las diapositivas del capítulo **y lo que está en la tabla de Gelman** (`material/00-curso/distribuciones-gelman.pdf`; el profesor la deja usar; la t es un caso aparte, ver abajo), con la función completa y en la notación del profesor.
-- **Se deduce** dentro de la solución todo lo demás. Pareto, F y beta prima no están en ninguna de las dos. La t de Student está en Gelman, pero no se sabe con certeza cuándo el profesor deja usarla: **si no está en las diapositivas del capítulo, va como 💡 pista** (la forma que hay que reconocer), no en el recordatorio, y que el resultado es una t se demuestra.
-- Aunque un resultado esté en las diapositivas (posterior conjugada, beta-binomial, binomial negativa), **cada solución lo desarrolla**: priori × verosimilitud para la posterior y la integral resuelta para la predictiva. Nunca «por ser conjugada» ni «la integral es…». También se demuestra en la teoría.
-- Los ejemplos de clase de `apuntes-revisados.md` se desarrollan igual que la práctica (fue un olvido en el cap. 2).
-- El recordatorio no lleva lo que solo sale en los apuntes ni resultados fuera de diapositivas y Gelman; el paso que los obtiene dice «No está en las diapositivas: se deduce».
+El profesor da solo tres cosas: **diapositivas teóricas**, **su código R** y **las distribuciones de Gelman**.
+
+- **Se recuerda** solo eso, con las funciones completas y en la notación del profesor. **Ninguna pregunta se queda sin recordatorio:**
+  - distribuciones (claves de `scripts/distribuciones.py`);
+  - fórmulas y definiciones de las diapositivas que se usan, con líneas `= título @ fórmula` (partir las largas con `gathered`, por el celular);
+  - densidades propias del problema, rotuladas «la del enunciado»;
+  - **su código**, tal cual está en `codigo.R`, aunque sea de otro capítulo (rotulado). Si no dio código para el tema, una línea `~ aviso`.
+- Nunca el resultado al que hay que llegar, ni funciones que no estén en su material.
+- **Se deduce** dentro de la solución todo lo demás, marcado «No está en las diapositivas: se deduce». En el cap. 2: t de Student, Pareto, beta prima y F. La t, si no está en las diapositivas del capítulo, va como 💡 pista.
+- Toda solución desarrolla la posterior (priori × verosimilitud) y, si la piden, la predictiva con la integral resuelta. Nunca «por ser conjugada» ni «la integral es…». También en los ejemplos de clase.
 - Las demostraciones de la teoría van completas, como en sus pizarras. Las transcripciones pueden traer signos o símbolos mal: rehacer el álgebra, no copiarla.
-- **Jeffreys se pide desarrollada**, sobre todo con varios parámetros: fundamental → log → cada primera y segunda derivada (también la cruzada) → la esperanza que se usa → J → determinante abierto → raíz → ¿propia o impropia? Nunca saltar de la primera derivada a J. Distinguir la de la matriz de la que asume independencia.
+- Jeffreys se pide desarrollada: fundamental → log → todas las derivadas primeras y segundas (también cruzadas) → esperanza que se usa → J → determinante → raíz → ¿propia o impropia? Distinguir matriz de independencia.
+- Las tablas resumen solo en la teoría, con la nota «para estudiar; en el examen no se puede dar por sabida».
 
 ## Código R
 
-El profesor comparte su código (`codigo.R`) y espera que se **adapte**, no que se escriba uno nuevo.
+El profesor comparte su código y espera que se **adapte**, no que se escriba uno nuevo.
 
-- En el recordatorio: su código tal cual.
+- En el recordatorio: su código tal cual (solo se quita `windows()`).
 - En la solución: el mismo código con los datos del problema y `# cambia:` en cada línea que difiere.
 - Ejecutar cada bloque y pegar la salida como `#> valor`.
+- El cap. 1 no tiene `codigo.R`. El cap. 4 necesita `TeachingDemos` y `fastGraph` (ya instalados).
 
 ## Fuentes y verificación
 
@@ -44,17 +50,17 @@ El profesor comparte su código (`codigo.R`) y espera que se **adapte**, no que 
 
 | Archivo | Contenido |
 |---|---|
-| `teoria-complemento.md` | secuencia, tablas resumen |
-| `apuntes-revisados.md` | teoría y ejemplos de clase, con fotos |
-| `practica-resuelta.md` | todas las preguntas, con `💡 Pistas` |
-| `retos.json` | modo «resolverla yo»: `[color, nombre, consigna, correcta, [[mala, porqué]]]` |
+| `teoria-complemento.md` | mapa del capítulo, secuencia, temas explicados, tablas resumen |
+| `apuntes-revisados.md` | teoría y ejemplos de clase, con fotos (`<!-- en-practica -->` excluye del material completo) |
+| `practica-resuelta.md` | todas las preguntas, con recordatorio y `💡 Pistas` |
+| `retos.json` | modo «resolverla yo»: `[color, nombre, consigna, correcta, [[mala, porqué]]]`; dentro de `$…$` usar `\lt` |
 | `diagramas/` | SVG generados por `scripts/diagramas.py` |
 
-Bloques propios: `:::paso <f|v|a|p|r|n> Título` (`? qué queremos`, `+ renglón`), `:::dist` (`Rol @ clave @ variable @ parámetros`, claves en `scripts/distribuciones.py`; admite un bloque de código al final) y chips `[[f texto]]`.
+Bloques propios: `:::paso <f|v|a|p|r|n> Título` (`? qué queremos`, `+ renglón`), `:::dist` (`Rol @ clave @ variable @ parámetros`, `= título @ fórmula`, `~ aviso`, y al final un bloque de código) y chips `[[f texto]]`.
 
 ## Teoría que se entiende
 
-Al inicio de cada tema, el camino en chips. Después de cada resultado, qué significa (tabla de casos límite, números de un ejemplo). Diagrama cuando la forma explica algo (priori frente a posterior, ancho de la predictiva, mixturas): calculado con datos reales, colores de etapa; si es ilustrativo, decirlo.
+Abrir con un **mapa del capítulo** que muestre cómo se conectan los subtemas (angosto, legible en celular) y, si se puede, un mismo ejemplo respondiendo todas las preguntas. Luego el puente entre temas (cap. 4: estimar y probar son decidir). Cada tema de las diapositivas tiene su apartado propio (no una sola línea). Al inicio de cada uno, el camino en chips. Después de cada resultado, qué significa (casos límite, números de un ejemplo). Diagrama cuando la forma explica algo: calculado con datos reales, colores de etapa; si es ilustrativo, decirlo.
 
 ## Construir y comprobar
 
@@ -62,12 +68,12 @@ Al inicio de cada tema, el camino en chips. Después de cada resultado, qué sig
 uv run scripts/diagramas.py            # si cambiaron los diagramas
 uv run python scripts/armar_super.py
 uv run python scripts/ver_apuntes.py
+uv run python scripts/hacer_inicio.py
 uv run scripts/compartir.py            # archivo único en compartir/
-uv run python scripts/hacer_inicio.py  # página de inicio local
-uv run --with playwright scripts/comprobar.py
+uv run --with playwright scripts/comprobar.py 04-inferencia   # nombre completo de la carpeta
 ```
 
-Se espera: 0 errores, sin texto crudo, todos los pasos de «resolver» completos y el mismo número de apartados que antes (o la diferencia explicada). Mirar capturas en computadora y a 390 px de ancho.
+Se espera: 0 errores (incluye comandos inexistentes como `\ley`), sin texto crudo, todos los pasos de «resolver» completos y el mismo número de apartados que antes (o la diferencia explicada). Mirar capturas en computadora y a 390 px de ancho, y el botón de recordatorio dentro de «Resolverla yo».
 
 ## Cerrar un capítulo
 
