@@ -21,6 +21,7 @@
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
 = Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 = Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+~ El profesor no dio código para este tema: la decisión con tablas se hace a mano.
 :::
 
 > **💡 Pistas**
@@ -118,6 +119,7 @@ sum(apply(rho,2,min)*fy)
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
 = Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 = Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+~ El profesor no dio código para este tema: la decisión con tablas se hace a mano.
 :::
 
 > **💡 Pistas**
@@ -206,6 +208,7 @@ sum(apply(rho,1,min)*fy)
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
 = Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 = Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+~ El profesor no dio código para este tema: la decisión con tablas se hace a mano.
 :::
 
 > **💡 Pistas**
@@ -301,6 +304,45 @@ sum(apply(rho,2,min)*fy)
 Fundamental @ E @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid y @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 20, capítulo 4: posterior)
+ # Distribucion posterior
+
+y <- c(0, 2, 0, 0, 0, 1, 0, 0, 0, 1)
+sum(y)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # código del profesor (Ejemplo 20, capítulo 4: pruebas de hipótesis)
+ # Odds a priori
+
+pi.1 <- pgamma(1, shape = alpha, rate = beta)
+pi.1
+pi.0 <- 1 - pi.1
+pi.0
+odds.priori <- pi.1/pi.0
+odds.priori
+
+ # Odds posterior
+
+alpha.1 <- pgamma(1, shape = alpha.n, rate = beta.n)
+alpha.1
+alpha.0 <- 1 - alpha.1
+alpha.0
+odds.posterior <- alpha.1/alpha.0
+odds.posterior
+
+ # Factor de Bayes
+
+B <- odds.posterior/odds.priori
+B
+```
 :::
 
 > **💡 Pistas**
@@ -368,6 +410,11 @@ as.vector(p %*% L)
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
 = Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 Fundamental @ U @ y\mid\theta @ 0 @ \theta
+```r
+ # código del profesor (capítulo 4: integrales)
+integrand <- function(theta) {theta*exp(-0.5*theta^2)}
+integrate(integrand, lower = 2, upper = Inf)
+```
 :::
 
 > **💡 Pistas**
@@ -441,6 +488,27 @@ $$RB(d)=\int\rho(d(\y),\y)\,\pr{f(\y)}\,d\y$$
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 A priori @ N @ \theta @ \mu_0 @ \tau_0^2
 Posterior @ N @ \theta\mid y @ \mu_1 @ \tau_1^2
+```r
+ # código del profesor (Ejemplo 7, capítulo 2)
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -513,6 +581,11 @@ as.vector(p %*% L)
 = Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 = Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
 Priori de θ cuando θ > 0 (peso 0.1) @ E @ \theta\mid\theta>0 @ 1/30000
+```r
+ # código del profesor (capítulo 4: integrales)
+integrand <- function(theta) {theta*exp(-0.5*theta^2)}
+integrate(integrand, lower = 2, upper = Inf)
+```
 :::
 
 > **💡 Pistas**
@@ -615,6 +688,7 @@ sum(apply(rho, 2, min)*fy)
 
 :::dist
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+~ El profesor no dio código para este tema: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -666,6 +740,7 @@ $$k_0=3,\,k_1=1\;\Rightarrow\;\hat\theta=\text{cuantil }0.75$$
 
 :::dist
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+~ El profesor no dio código para este tema: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1113,6 +1188,26 @@ odds.posterior
 
 B <- odds.posterior/odds.priori
 B
+
+ # código del profesor (Ejemplo 7, capítulo 2)
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
 ```
 :::
 
@@ -1401,6 +1496,26 @@ shadeDist(c(0.1622986, 1.19168), "dgamma", parm1 = alpha.n, parm2 = beta.n,
 
 shadeDist(c(0.1262341, 1.1174434), "dgamma", parm1 = alpha.n, parm2 = beta.n,
           lower.tail = FALSE, col = c("black", "lightblue"))
+
+ # código del profesor (Ejemplo 7, capítulo 2)
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
 ```
 :::
 
@@ -1950,6 +2065,31 @@ odds.posterior/odds.priori
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
 = Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ U @ y\mid\theta @ 0 @ \theta
+```r
+ # código del profesor (Ejemplo 20, capítulo 4: pruebas de hipótesis)
+ # Odds a priori
+
+pi.1 <- pgamma(1, shape = alpha, rate = beta)
+pi.1
+pi.0 <- 1 - pi.1
+pi.0
+odds.priori <- pi.1/pi.0
+odds.priori
+
+ # Odds posterior
+
+alpha.1 <- pgamma(1, shape = alpha.n, rate = beta.n)
+alpha.1
+alpha.0 <- 1 - alpha.1
+alpha.0
+odds.posterior <- alpha.1/alpha.0
+odds.posterior
+
+ # Factor de Bayes
+
+B <- odds.posterior/odds.priori
+B
+```
 :::
 
 > **💡 Pistas**
@@ -2565,6 +2705,7 @@ uniroot(area, c(0, 5), tol = 1e-10)$root
 :::dist
 = Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
 Fundamental @ U @ y\mid\theta @ \theta-\tfrac12 @ \theta+\tfrac12
+~ El profesor no dio código para este tema: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -2620,6 +2761,54 @@ $$\boxed{\Pr(\theta\in C\mid\y)=(1+y_{(1)}-y_{(n)})^{-1}\int_C I_A(\theta)\,d\th
 Fundamental @ M @ \underline{y}\mid\underline{\theta} @ n
 A priori @ D @ \underline{\theta} @ \alpha_j
 Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*
+```r
+ # código del profesor (Ejemplo 16, capítulo 3)
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
+
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
+
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+
+mu.n
+kn
+vn
+sigma2.n
+
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+
+hist(mu, freq = FALSE)
+```
 :::
 
 > **💡 Pistas**

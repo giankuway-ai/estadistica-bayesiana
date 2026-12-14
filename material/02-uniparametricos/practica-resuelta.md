@@ -1857,6 +1857,27 @@ $$\boxed{\pr{\Pr(30<\tilde y<45\mid\y)}=0.1559056}$$
 :::dist
 A priori+E @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha+n @ \beta+\sum y_i
+```r
+ # código del profesor (Ejemplo 7, capítulo 2)
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -1904,6 +1925,27 @@ $$\boxed{n=96\text{ focos}}$$
 :::dist
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 Posterior @ N @ \theta\mid\underline{y} @ \mu_n @ \tau_n^2
+```r
+ # código del profesor (Ejemplo 7, capítulo 2)
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -1975,6 +2017,24 @@ $$\boxed{\pr{\bar{\tilde y}\mid\y\sim\mathcal N\left(\mu_n,\;\tau_n^2+\frac{\sig
 :::dist
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
+```r
+ # código del profesor (Ejemplo 8, capítulo 2)
+y <- c(499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+       500.27, 499.75, 499.81, 499.95)
+n <- length(y)
+theta <- 500
+v0 <- 4
+sigma2.0 <- 0.025
+
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + sum((y - theta)^2))/vn
+vn
+sigma2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pinvchisq(0.05, nu = vn, tau = sigma2.n)
+```
 :::
 
 > **💡 Pistas**
@@ -2049,6 +2109,24 @@ a @ B @ y\mid\theta @ \theta
 b @ P @ y\mid\theta @ \theta
 c y d @ N @ y\mid\mu @ \mu @ \sigma^2
 e @ E @ y\mid\lambda @ \lambda
+```r
+ # código del profesor (Ejemplo 11, capítulo 2)
+n <- 15
+sum.y <- 9
+alpha <- 1/2
+beta <- 1/2
+
+alpha.n <- sum.y + alpha
+beta.n <- n - sum.y + beta
+alpha.n
+beta.n
+
+triplot(prior = c(alpha, beta), data = c(n, n - sum.y))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -2171,6 +2249,24 @@ Es **impropia** (su integral no converge); sirve porque la posterior sí es una 
 
 :::dist
 Para w = y² @ E @ w\mid\theta @ \frac{1}{2\theta^2}
+```r
+ # código del profesor (Ejemplo 11, capítulo 2)
+n <- 15
+sum.y <- 9
+alpha <- 1/2
+beta <- 1/2
+
+alpha.n <- sum.y + alpha
+beta.n <- n - sum.y + beta
+alpha.n
+beta.n
+
+triplot(prior = c(alpha, beta), data = c(n, n - sum.y))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -2332,6 +2428,26 @@ $$\boxed{\po{\Pr(\theta>1\mid\y)}=0.7836913}$$
 :::dist
 Fundamental @ P @ y\mid\theta @ \theta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 9, capítulo 2)
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -2387,6 +2503,22 @@ $$\boxed{\po{E[\theta\mid\y]}=w\,\ap{E[\theta]}+(1-w)\,\ve{\hat\theta},\quad 0<w
 :::dist
 Fundamental @ E @ y\mid\theta @ \theta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 10, capítulo 2)
+y <- c(0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007)
+n <- length(y)
+alpha <- 45
+beta <- 5
+
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(10, shape = alpha.n, rate = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -2448,6 +2580,29 @@ $$\boxed{\po{E[\theta\mid\y]=\frac{n}{\sum y_i}}=\ve{\hat\theta}}\;\;\blacksquar
 :::dist
 Fundamental @ B @ y\mid\theta @ \theta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 6, capítulo 2)
+alpha <- 3
+beta <- 7
+n <- 15
+suma.y <- 9
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+alpha.n
+beta.n
+
+library(LearnBayes)
+triplot(prior = c(alpha, beta), data = c(n, n - suma.y), where = "topleft")
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+library(extraDistr)
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -2499,6 +2654,27 @@ $$\boxed{\po{E[\theta\mid\y]}=w\,\ap{E[\theta]}+(1-w)\,\ve{\hat\theta},\quad 0<w
 :::dist
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 Posterior @ N @ \theta\mid\underline{y} @ \mu_n @ \tau_n^2
+```r
+ # código del profesor (Ejemplo 7, capítulo 2)
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
 :::
 
 > **💡 Pistas**
@@ -2552,6 +2728,22 @@ $$\boxed{\po{E[\theta\mid\y]}=w\,\ap{E[\theta]}+(1-w)\,\ve{\hat\theta},\quad 0<w
 :::dist
 Fundamental @ E @ y\mid\theta @ \theta
 A priori+E @ G @ \theta @ \alpha @ \beta
+```r
+ # código del profesor (Ejemplo 10, capítulo 2)
+y <- c(0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007)
+n <- length(y)
+alpha <- 45
+beta <- 5
+
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(10, shape = alpha.n, rate = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -2607,6 +2799,24 @@ $$\po{E=\frac{\alpha+1}{\beta+100},\qquad Var=\frac{\alpha+1}{(\beta+100)^2}}$$
 :::dist
 Fundamental @ B @ y\mid\theta @ \theta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 11, capítulo 2)
+n <- 15
+sum.y <- 9
+alpha <- 1/2
+beta <- 1/2
+
+alpha.n <- sum.y + alpha
+beta.n <- n - sum.y + beta
+alpha.n
+beta.n
+
+triplot(prior = c(alpha, beta), data = c(n, n - sum.y))
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -3515,6 +3725,68 @@ $$\boxed{\po{\Pr(\theta>1.1\mid\y)}=0.3975602}$$
 Fundamental @ B @ y\mid\theta @ \theta
 Componente i @ BE @ \theta @ \alpha_i @ \beta_i
 Predictiva i @ BB @ \tilde y\mid\underline{y} @ m @ \alpha_i+k @ \beta_i+n-k
+```r
+ # código del profesor (Ejemplo 12, capítulo 2)
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Graficos
+
+theta <- seq(0, 1, by = 0.01)
+densidad.mix.priori <- 0.25*dbeta(theta, 6, 14) + 0.75*dbeta(theta, 7, 3)
+plot(theta, densidad.mix.priori, type = "l", col = "red")
+densidad.mix.post <- 0.4719616*dbeta(theta, 10, 20) + 0.5280384*dbeta(theta, 11, 9)
+plot(theta, densidad.mix.post, type = "l", col = "blue")
+
+ # Otras funciones importantes
+
+library(LaplacesDemon)
+pst(q = , mu = , sigma = , nu = )
+
+library(extraDistr)
+ppareto(q = , a = , b = )
+pbetapr(q, shape1 = , shape2 = )
+
+pf(q = , df1 = , df2 = )
+
+ # código del profesor (Ejemplo 6, capítulo 2)
+alpha <- 3
+beta <- 7
+n <- 15
+suma.y <- 9
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+alpha.n
+beta.n
+
+library(LearnBayes)
+triplot(prior = c(alpha, beta), data = c(n, n - suma.y), where = "topleft")
+
+ # Pregunta 2: Probabilidad posterior
+
+1 - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+library(extraDistr)
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
 :::
 
 > **💡 Pistas**
@@ -3593,6 +3865,65 @@ $$\boxed{\pr{f(\tilde y\mid\y)=w_1^*\mathcal{BB}_1(m,\alpha_1+k,\beta_1+n-k)+w_2
 Fundamental @ P @ y\mid\theta @ \theta
 Componente i @ G @ \theta @ \alpha_i @ \beta_i
 Predictiva i @ BN @ \tilde y\mid\underline{y} @ \alpha_i+k @ \beta_i+n
+```r
+ # código del profesor (Ejemplo 12, capítulo 2)
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Graficos
+
+theta <- seq(0, 1, by = 0.01)
+densidad.mix.priori <- 0.25*dbeta(theta, 6, 14) + 0.75*dbeta(theta, 7, 3)
+plot(theta, densidad.mix.priori, type = "l", col = "red")
+densidad.mix.post <- 0.4719616*dbeta(theta, 10, 20) + 0.5280384*dbeta(theta, 11, 9)
+plot(theta, densidad.mix.post, type = "l", col = "blue")
+
+ # Otras funciones importantes
+
+library(LaplacesDemon)
+pst(q = , mu = , sigma = , nu = )
+
+library(extraDistr)
+ppareto(q = , a = , b = )
+pbetapr(q, shape1 = , shape2 = )
+
+pf(q = , df1 = , df2 = )
+
+ # código del profesor (Ejemplo 9, capítulo 2)
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -3681,6 +4012,61 @@ $$\boxed{\pr{f(\tilde y\mid\y)=w_1^*\mathcal{BN}\left(\alpha_1+k,\tfrac{\beta_1+
 :::dist
 Fundamental @ E @ y\mid\theta @ \theta
 Componente i @ G @ \theta @ \alpha_i @ \beta_i
+```r
+ # código del profesor (Ejemplo 12, capítulo 2)
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.priori
+
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+
+ # Pregunta 2: Probabilidad posterior
+
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+
+beta.post$probs%*%p
+
+ # Graficos
+
+theta <- seq(0, 1, by = 0.01)
+densidad.mix.priori <- 0.25*dbeta(theta, 6, 14) + 0.75*dbeta(theta, 7, 3)
+plot(theta, densidad.mix.priori, type = "l", col = "red")
+densidad.mix.post <- 0.4719616*dbeta(theta, 10, 20) + 0.5280384*dbeta(theta, 11, 9)
+plot(theta, densidad.mix.post, type = "l", col = "blue")
+
+ # Otras funciones importantes
+
+library(LaplacesDemon)
+pst(q = , mu = , sigma = , nu = )
+
+library(extraDistr)
+ppareto(q = , a = , b = )
+pbetapr(q, shape1 = , shape2 = )
+
+pf(q = , df1 = , df2 = )
+
+ # código del profesor (Ejemplo 10, capítulo 2)
+y <- c(0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007)
+n <- length(y)
+alpha <- 45
+beta <- 5
+
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(10, shape = alpha.n, rate = beta.n)
+```
 :::
 
 > **💡 Pistas**

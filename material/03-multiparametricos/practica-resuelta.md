@@ -10,6 +10,7 @@
 
 :::dist
 = Del enunciado @ \Gamma(\alpha)=\int_0^\infty t^{\alpha-1}e^{-t}dt,\quad\text{digamma}=\frac{d\log\Gamma}{d\alpha},\quad\text{trigamma}=\frac{d^2\log\Gamma}{d\alpha^2}
+~ El profesor no dio código para este tema: las funciones las nombra el enunciado de la práctica.
 :::
 
 > **💡 Pistas**
@@ -67,6 +68,7 @@ gamma(3.2)*(trigamma(3.2) + digamma(3.2)^2)
 Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
 Fundamental @ G @ y\mid\alpha,\beta @ \alpha @ \beta
 Fundamental @ GI @ y\mid\alpha,\beta @ \alpha @ \beta
+~ El profesor no dio código para este tema: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -196,6 +198,7 @@ $$\boxed{\ap{f(\alpha,\beta)\propto\text{trigamma}(\alpha)^{1/2}\,\beta^{-1}}}$$
 Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
 Fundamental @ G @ y\mid\alpha,\beta @ \alpha @ \beta
 Fundamental @ GI @ y\mid\alpha,\beta @ \alpha @ \beta
+~ El profesor no dio código para este tema: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1189,6 +1192,7 @@ $$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}(1-\theta_1)^{\alpha_2^*+\a
 :::dist
 Distribución de Z @ BE @ z @ \alpha @ \beta
 = Del enunciado @ \int_0^1u^{\alpha-1}(1-u)^{\beta-1}du=\frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}
+~ El profesor no dio código para este tema: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1241,6 +1245,54 @@ $$\boxed{\text{Var}(Z)=\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}}$$
 
 :::dist
 Distribución conjunta @ D @ \underline{\theta} @ \alpha_j
+```r
+ # código del profesor (Ejemplo 16, capítulo 3)
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
+
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
+
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+
+mu.n
+kn
+vn
+sigma2.n
+
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+
+hist(mu, freq = FALSE)
+```
 :::
 
 > **💡 Pistas**
@@ -1410,6 +1462,54 @@ mean(theta[, 1]/theta[, 2] - theta[, 3]/theta[, 4] <= 3.5)          # cambia: el
 Fundamental @ M @ \underline{y}\mid\underline{\theta} @ n
 A priori @ D @ \underline{\theta} @ \alpha_j
 Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*
+```r
+ # código del profesor (Ejemplo 16, capítulo 3)
+n <- 20
+y.mean <- 11.5
+s2 <- 0.3567^2
+
+mu.0 <- 12
+k0 <- 2
+v0 <- 3
+sigma2.0 <- 4
+
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+
+mu.n
+kn
+vn
+sigma2.n
+
+ # Pregunta 1: Intervalo de credibilidad al 95% para la media
+
+mu.n + c(-1, 1)*qt(0.975, df = vn)* sqrt(sigma2.n/kn)
+
+q1 <- qst(0.025, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q1
+q2 <- qst(0.975, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad al 95% para la varianza
+
+q1 <- qinvchisq(0.025, nu = vn, tau = sigma2.n)
+q1
+q2 <- qinvchisq(0.975, nu = vn, tau = sigma2.n)
+q2
+
+ # Pregunta 3: Simulacion
+
+set.seed(200)
+RNGkind(sample.kind = "Rejection")
+sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
+mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
+
+ # Pregunta 4:
+
+hist(mu, freq = FALSE)
+```
 :::
 
 > **💡 Pistas**
@@ -1462,6 +1562,46 @@ $$\boxed{\po{\alpha\mid\y\sim\mathcal{BE}(a,\,b),\qquad\beta\mid\y\sim\mathcal{B
 :::dist
 Fundamental @ N @ y\mid\theta,\sigma^2 @ \theta @ \sigma^2
 A priori de σ² @ GI @ \sigma^2 @ \alpha @ \beta
+```r
+ # código del profesor (Ejemplo 15, capítulo 3)
+y <- c(28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+       36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+       28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+       29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25)
+
+n <- length(y)
+y.mean <- mean(y)
+s2 <- var(y)
+
+hist(y, freq = FALSE)
+
+ # Pregunta 1: Intervalo de credibilidad central al 95% para la media
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt(s2/n)
+
+library(LaplacesDemon)
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad central al 95% para la varianza
+
+library(extraDistr)
+q1 <- qinvchisq(0.025, nu = n - 1, tau = s2)
+q1
+q2 <- qinvchisq(0.975, nu = n - 1, tau = s2)
+q2
+
+ # Pregunta 3: Intervalo de credibilidad central al 95% para una nueva observacion
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt((1 + 1/n)*s2)
+
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q2
+```
 :::
 
 > **💡 Pistas**
@@ -1529,6 +1669,46 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal T_{2\alpha^*}\left(\mu^*,\;\frac{\beta^*\t
 
 :::dist
 A priori de φ @ G @ \phi @ \alpha @ \beta
+```r
+ # código del profesor (Ejemplo 15, capítulo 3)
+y <- c(28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+       36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+       28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+       29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25)
+
+n <- length(y)
+y.mean <- mean(y)
+s2 <- var(y)
+
+hist(y, freq = FALSE)
+
+ # Pregunta 1: Intervalo de credibilidad central al 95% para la media
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt(s2/n)
+
+library(LaplacesDemon)
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt(s2/n), nu = n - 1)
+q2
+
+ # Pregunta 2: Intervalo de credibilidad central al 95% para la varianza
+
+library(extraDistr)
+q1 <- qinvchisq(0.025, nu = n - 1, tau = s2)
+q1
+q2 <- qinvchisq(0.975, nu = n - 1, tau = s2)
+q2
+
+ # Pregunta 3: Intervalo de credibilidad central al 95% para una nueva observacion
+
+y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt((1 + 1/n)*s2)
+
+q1 <- qst(0.025, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q1
+q2 <- qst(0.975, mu = y.mean, sigma = sqrt((1 + 1/n)*s2), nu = n - 1)
+q2
+```
 :::
 
 > **💡 Pistas**
@@ -1590,6 +1770,26 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal T_{2\alpha^*}\left(\mu^*,\;\frac{\beta^*}{
 :::dist
 Fundamental @ P @ y_i\mid\theta_i @ \theta_i
 A priori @ G @ \theta_i @ \alpha @ \beta
+```r
+ # código del profesor (Ejemplo 9, capítulo 2)
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+alpha.n
+beta.n
+
+ # Pregunta 2: Probabilidad posterior
+
+pgamma(1, shape = alpha.n, rate = beta.n)
+
+ # Pregunta 3: Probabilidad predictiva posterior
+
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
 :::
 
 > **💡 Pistas**
@@ -1629,6 +1829,7 @@ $$\boxed{\pr{f(\underline y)=\prod_{i=1}^p\mathcal{BN}(y_i\mid\alpha,\beta)}}\;\
 :::dist
 = Jeffreys multiparamétrica @ f(\underline\theta)\propto|\det J(\underline\theta)|^{1/2},\qquad J_{ij}=-E\left[\frac{\partial^2\log f(y\mid\underline\theta)}{\partial\theta_i\,\partial\theta_j}\,\Big|\,\underline\theta\right]
 = Con independencia @ f(\underline\theta)=\prod_i f_i(\theta_i),\quad f_i(\theta_i)\propto J(\theta_i)^{1/2}
+~ El profesor no dio código para este tema: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
