@@ -1354,3 +1354,109 @@ $$\pr{\Pr(\tilde y>1.005\mid\underline{y})=0.4716}$$
 **c.** $\tilde y=\sum_{i=1}^5\tilde y_i$. [[r Dist. predictiva posterior]] $\pr{\tilde y/42.1\sim\text{Beta prima}(5,\,16)}$
 
 $$\pr{\Pr(12<\tilde y<25\mid\underline{y})=0.4517}$$
+
+## Del examen
+
+### 37. Latencia alta en un sistema en línea (examen)
+
+> [!abstract] Enunciado
+> Se monitorea la proporción $\theta$ de solicitudes con latencia alta. En una muestra aleatoria de 80 solicitudes, 30 presentan latencia alta. La priori de $\theta$ es conjugada con parámetro $\beta=9$ y media 0.4.
+>
+> a. Hallar la distribución posterior.
+> b. Calcular la probabilidad posterior de que la proporción sea mayor que 35 %.
+> c. En una nueva muestra de 6 solicitudes, calcular la probabilidad de que menos de la mitad presenten latencia alta.
+
+**Variable:** $y=1$ si la solicitud tiene latencia alta y $0$ si no; $\underline{y}=(y_1,\dots,y_{80})$, $\sum y_i=30$.
+
+**Dist. fundamental:** $\fu{y\mid\theta\sim\text{Bernoulli}(\theta)}$. **F.V.:** $\ve{L(\theta\mid\y)\propto\theta^{30}(1-\theta)^{50}}$
+
+:::paso a A priori: hallar α
+? $\alpha$, sabiendo que $\beta=9$ y $E(\theta)=0.4$.
++ Media de la Beta
+$$\ap{E(\theta)=\frac{\alpha}{\alpha+\beta}}$$
++ Reemplazamos y despejamos
+$$\frac{\alpha}{\alpha+9}=0.4\;\Rightarrow\;0.6\,\alpha=3.6$$
++ Queda
+$$\boxed{\ap{\theta\sim\mathcal{BE}(6,\;9)}}$$
+:::
+
+:::paso p a. Posterior
+? $f(\theta\mid\y)$.
++ Verosimilitud por priori
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{30}(1-\theta)^{50}}\;\ap{\theta^{5}(1-\theta)^{8}}$$
++ Sumamos exponentes y queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(36,\;59)}}$$
+:::
+
+:::paso n b. Probabilidad posterior
+? $\Pr(\theta>0.35\mid\y)$.
+```r
+1 - pbeta(0.35, shape1 = 36, shape2 = 59)
+#> [1] 0.7154324
+```
++ Queda: $\po{\Pr(\theta>0.35\mid\y)=0.7154}$
+:::
+
+:::paso r c. Predictiva posterior
+? $\Pr(\tilde y<3\mid\y)$ con $\tilde y=\sum_{i=1}^{6}\tilde y_i$.
++ Suma de Bernoullis con priori Beta: beta binomial
+$$\pr{\tilde y\mid\y\sim\text{BB}(6,\,36,\,59)}$$
++ «Menos de la mitad» de 6 es $\tilde y\le2$
+```r
+library(extraDistr)
+pbbinom(2, size = 6, alpha = 36, beta = 59)
+#> [1] 0.5868346
+```
++ Queda: $\pr{\Pr(\tilde y<3\mid\y)=0.5868}$
+:::
+
+> [!warning] La hoja fotografiada está marcada como errada. Usó $E(\theta)=\beta/(\alpha-1)$, que es la media de la gamma inversa, y obtuvo $\mathcal{BE}(53.5,\,59)$, 0.9968 y 0.30385.
+
+### 38. Distribución de Lévy con σ discreto (examen)
+
+> [!abstract] Enunciado
+> $y$ tiene distribución de Lévy con locación $\mu=3$ y escala $\sigma$. El parámetro $\sigma$ solo toma los valores 2, 4 y 6, con probabilidades 0.5, 0.3 y 0.2.
+>
+> a. Hallar la distribución marginal de $y$.
+> b. Hallar la distribución posterior de $\sigma$.
+> c. Calcular $\Pr(\sigma\ge2\mid y=5)$.
+
+**Variable:** $y>3$, una sola observación.
+
+**Dist. fundamental** (la del enunciado):
+$$\fu{f(y\mid\sigma)=\sqrt{\frac{\sigma}{2\pi}}\;\frac{e^{-\sigma/[2(y-3)]}}{(y-3)^{3/2}}},\quad y>3$$
+
+**Dist. a priori:** $\ap{f(\sigma)=0.5,\;0.3,\;0.2}$ para $\sigma=2,4,6$.
+
+:::paso f a. Marginal de y
+? $f(y)$. Como $\sigma$ es discreto, se suma.
+$$f(y)=\sum_{\sigma}\fu{f(y\mid\sigma)}\,\ap{f(\sigma)}$$
++ Sacamos lo común a los tres términos
+$$\begin{gathered}f(y)=\frac{1}{\sqrt{2\pi}\,(y-3)^{3/2}}\Big[0.5\sqrt2\,e^{-1/(y-3)}\\+0.3\sqrt4\,e^{-2/(y-3)}\\+0.2\sqrt6\,e^{-3/(y-3)}\Big],\\y>3\end{gathered}$$
+:::
+
+:::paso p b. Posterior
+? $f(\sigma\mid y)$.
++ Bayes, para $\sigma=2,4,6$
+$$\po{f(\sigma\mid y)=\frac{f(y\mid\sigma)\,f(\sigma)}{f(y)}}$$
++ Con $y=5$
+```r
+f <- function(y, sigma) sqrt(sigma/(2*pi)) * exp(-sigma/(2*(y-3))) / (y-3)^(3/2)
+sigma <- c(2, 4, 6)
+priori <- c(0.5, 0.3, 0.2)
+post <- f(5, sigma)*priori / sum(f(5, sigma)*priori)
+post
+#> [1] 0.5651210 0.2908442 0.1440348
+```
++ Queda: $\po{f(\sigma\mid y=5)=0.5651,\;0.2908,\;0.1440}$
+:::
+
+:::paso n c. Probabilidad
+? $\Pr(\sigma\ge2\mid y=5)$.
++ Todos los valores posibles son $\ge2$, así que la suma es completa
+$$\boxed{\po{\Pr(\sigma\ge2\mid y=5)=1}}$$
++ Si lo que se quería era $\sigma>2$
+$$\begin{gathered}\po{\Pr(\sigma>2\mid y=5)}\\=0.2908+0.1440=0.4349\end{gathered}$$
+:::
+
+> [!warning] El enunciado impreso dice $\sigma\ge2$, cuya respuesta es 1. Probablemente se quiso pedir $\sigma>2$.

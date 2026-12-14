@@ -777,6 +777,19 @@ $$\Pr(\theta_3>0.30\mid\underline{y})=0.1100$$
 
 > [!note] En la pizarra sale 0.3604. El valor exacto es 0.367; la diferencia es el error normal de simular.
 
+**c (versión del examen).** Con `set.seed(2763)` y 5000 simulaciones, calcular $\Pr\left(\dfrac{\theta_5}{1-\theta_5}>0.28\right)$.
+
+```r
+library(LaplacesDemon)
+RNGkind(sample.kind = "Rejection")
+set.seed(2763)
+theta <- rdirichlet(5000, alpha = c(525, 313, 878, 646, 667))
+mean(theta[,5] / (1 - theta[,5]) > 0.28)
+#> [1] 0.5744
+```
+
+> [!note] En la hoja sale 0.5708 (con puntaje completo). El valor exacto es 0.5735; las diferencias son error de simulación.
+
 ### 25. Práctica 3, ejercicio 8: conejos
 
 <!-- en-practica -->
