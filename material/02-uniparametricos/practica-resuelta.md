@@ -3833,7 +3833,7 @@ $$\po{f(\theta\mid\y)}=\frac{w_1L_1^0\,\po{f_1(\theta\mid\y)}+w_2L_2^0\,\po{f_2(
 + La integral de cada componente
 $$L_i^0=\frac{\Gamma(\alpha_i+\beta_i)}{\Gamma(\alpha_i)\Gamma(\beta_i)}\int_0^1\theta^{\alpha_i+k-1}(1-\theta)^{\beta_i+n-k-1}d\theta=\frac{\Gamma(\alpha_i+\beta_i)}{\Gamma(\alpha_i)\Gamma(\beta_i)}\cdot\frac{\Gamma(\alpha_i+k)\Gamma(\beta_i+n-k)}{\Gamma(\alpha_i+\beta_i+n)}$$
 + Con $L_i=w_iL_i^0$. Queda
-$$\boxed{\po{f(\theta\mid\y)=w_1^*\mathcal{BE}_1(\alpha_1+k,\,\beta_1+n-k)+w_2^*\mathcal{BE}_2(\alpha_2+k,\,\beta_2+n-k)}},\quad w_i^*=\frac{L_i}{L_1+L_2},\quad L_i=w_iL_i^0$$
+$$\begin{gathered}\boxed{\po{\begin{gathered}f(\theta\mid\y)=w_1^*\mathcal{BE}_1(\alpha_1+k,\,\beta_1+n-k)\\+w_2^*\mathcal{BE}_2(\alpha_2+k,\,\beta_2+n-k)\end{gathered}}}\\w_i^*=\frac{L_i}{L_1+L_2},\quad L_i=w_iL_i^0\end{gathered}$$
 :::
 
 :::paso r Paso 5 (b). Predictiva posterior
@@ -3846,7 +3846,7 @@ $$=w_1^*\int\fu{f(\tilde y\mid\theta)}\po{f_1(\theta\mid\y)}d\theta+w_2^*\int\fu
 + Resolvemos la del componente $i$, con Beta$(a_i,b_i)$
 $$\int_0^1\fu{\binom{m}{\tilde y}\theta^{\tilde y}(1-\theta)^{m-\tilde y}}\po{\frac{\theta^{a_i-1}(1-\theta)^{b_i-1}}{B(a_i,b_i)}}d\theta=\binom{m}{\tilde y}\frac{B(a_i+\tilde y,\;b_i+m-\tilde y)}{B(a_i,b_i)}$$
 + Queda
-$$\boxed{\pr{f(\tilde y\mid\y)=w_1^*\mathcal{BB}_1(m,\alpha_1+k,\beta_1+n-k)+w_2^*\mathcal{BB}_2(m,\alpha_2+k,\beta_2+n-k)}}\;\;\blacksquare$$
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid\y)=w_1^*\mathcal{BB}_1(m,\alpha_1+k,\beta_1+n-k)\\+w_2^*\mathcal{BB}_2(m,\alpha_2+k,\beta_2+n-k)\end{gathered}}}\;\;\blacksquare$$
 :::
 
 ### 32. Pregunta 32: mixtura en Poisson

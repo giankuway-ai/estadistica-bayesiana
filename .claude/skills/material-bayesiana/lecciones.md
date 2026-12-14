@@ -44,5 +44,5 @@
 - Las densidades de los recordatorios llevan el dominio en una segunda línea (celular).
 
 ## Celular (2026-12-14)
-- La columna «anchas» de `comprobar.py` NO detecta las fórmulas que se desbordan en celular: medir a 390 px quitando `data-n` de todos los `article` y comparando `scrollWidth` con `clientWidth` en cada `mjx-container[display=true]`.
-- Pendiente: capítulos 1 a 4 tienen fórmulas anchas (cap. 1: 157, cap. 2: 273, cap. 4: 131; el 3 también). Los 5 y 6 están en 0.
+- `ver_apuntes.py` parte o encoge las fórmulas anchas **solo cuando entran en pantalla**. Para medir en celular hay que desplazarse por toda la página a 390 px antes de comparar `scrollWidth` con `clientWidth`; medir sin desplazarse da cientos de falsas alarmas. La columna «anchas» de `comprobar.py` tampoco sirve para esto.
+- Se espera: 0 fórmulas por deslizar. Vigilar las que quedan por debajo del 75 % del tamaño y partirlas en la fuente con `gathered` si cuesta leerlas.

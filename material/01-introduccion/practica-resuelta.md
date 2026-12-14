@@ -381,7 +381,7 @@ $$\pr{f(\tilde y\mid y)}=\sum_{\theta=1}^3\fu{\frac{\theta^m}{\Gamma(m)}\tilde y
 + Sacamos de la suma lo que no depende de θ (no se tacha)
 $$\pr{f(\tilde y\mid y)}=\frac{\tilde y^{m-1}}{\Gamma(m)}\sum_{\theta=1}^3\theta^m e^{-\theta\tilde y}\,\po{f(\theta\mid y)}$$
 + Queda
-$$\boxed{\pr{f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)}\left[0.6479e^{-\tilde y}+0.2631(2^m)e^{-2\tilde y}+0.0890(3^m)e^{-3\tilde y}\right]}}$$
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)}\big[0.6479e^{-\tilde y}\\+0.2631(2^m)e^{-2\tilde y}\\+0.0890(3^m)e^{-3\tilde y}\big]\end{gathered}}}$$
 :::
 
 ### 5. Pregunta 5: logística con θ discreto
@@ -539,7 +539,7 @@ $$\pr{f(\tilde y\mid y)}=\sum_{\mu=1}^3\fu{\tfrac14e^{-|\tilde y-\mu|/2}}\,\po{f
 + Reemplazamos la posterior de la tabla, término por término
 $$\pr{f(\tilde y\mid y)}=\fu{\tfrac14e^{-|\tilde y-1|/2}}\po{(0.3039)}+\fu{\tfrac14e^{-|\tilde y-2|/2}}\po{(0.2004)}+\fu{\tfrac14e^{-|\tilde y-3|/2}}\po{(0.4957)}$$
 + Queda
-$$\boxed{\pr{f(\tilde y\mid y=3)=\frac14\left[0.3039e^{-|\tilde y-1|/2}+0.2004e^{-|\tilde y-2|/2}+0.4957e^{-|\tilde y-3|/2}\right]}}$$
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=3)=\frac14\big[0.3039e^{-|\tilde y-1|/2}\\+0.2004e^{-|\tilde y-2|/2}\\+0.4957e^{-|\tilde y-3|/2}\big]\end{gathered}}}$$
 :::
 
 ### 7. Pregunta 7: Weibull con α discreto
@@ -1535,9 +1535,9 @@ $$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \sigma^2)}\;\po{f(\si
 + Reemplazamos: la fundamental de $\tilde y$ y la posterior
 $$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{1}{\sqrt{2\pi\sigma^2}}e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}}\,d\sigma^2$$
 + Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
-$$\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi}}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{(\sigma^2)^{-1/2}e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\,\po{(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}}\,d\sigma^2$$
+$$\begin{gathered}\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi}}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\\\times\int_{0}^\infty\fu{(\sigma^2)^{-1/2}e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\\\times\po{(\sigma^2)^{-(\alpha_n+1)}e^{-\beta_n/\sigma^2}}\,d\sigma^2\end{gathered}$$
 + Juntamos lo que quedó adentro
-$$\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi}}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty(\sigma^2)^{-(\alpha_n+\frac12+1)}\exp\left\{-\frac{\po{\beta_n}+\fu{(\tilde y-\theta)^2/2}}{\sigma^2}\right\}\,d\sigma^2$$
+$$\begin{gathered}\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi}}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\\\times\int_{0}^\infty(\sigma^2)^{-(\alpha_n+\frac12+1)}\\\times\exp\left\{-\frac{\po{\beta_n}+\fu{(\tilde y-\theta)^2/2}}{\sigma^2}\right\}\,d\sigma^2\end{gathered}$$
 + La integral: adentro quedó la forma de una gamma inversa, $(\sigma^2)^{-(a+1)}e^{-b/(\sigma^2)}$, con $a=\alpha_n+\tfrac12$ y $b=\beta_n+(\tilde y-\theta)^2/2$, y se sabe que
 $$\int_0^\infty (\sigma^2)^{-(a+1)}e^{-b/(\sigma^2)}\,d(\sigma^2)=\frac{\Gamma(a)}{b^a}$$
 $$\pr{f(\tilde y\mid\y)}=\frac{1}{\sqrt{2\pi}}\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+\frac12)}{(\beta_n+(\tilde y-\theta)^2/2)^{\alpha_n+1/2}}$$

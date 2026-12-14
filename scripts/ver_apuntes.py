@@ -202,8 +202,8 @@ document.addEventListener('click',e=>{ if(e.target.closest('figure img, .txt img
       const resto=t.slice(i);
       const m=d===0&&i>ini&&resto.match(marcas);
       if(m){ out.push(t.slice(ini,i)); ini=i; i+=m[0].length; continue; }
-      const c=resto.match(/^\\(left|right|begin|end)(?![A-Za-z])/);
-      if(c){ d+=(c[1]==='left'||c[1]==='begin')?1:-1; i+=c[0].length+1; continue; }
+      const c=resto.match(/^\\(begin|end)\{[^}]*\}|^\\(left|right)(?![A-Za-z])(\\[A-Za-z]+|\\.|.)/);
+      if(c){ d+=(c[1]==='begin'||c[2]==='left')?1:-1; i+=c[0].length; continue; }
       if(t[i]==='\\'){ const w=resto.match(/^\\([A-Za-z]+|.)/); i+=w[0].length; continue; }
       if(t[i]==='{'||t[i]==='('||t[i]==='[') d++; else if(t[i]==='}'||t[i]===')'||t[i]===']') d--;
       i++;
@@ -219,7 +219,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('figure img, .txt img
   }
   // niveles de corte: 1 entre fórmulas (\quad), 2 en las igualdades, 3 también en productos y sumas
   const QUAD=/^\\q?quad(?![A-Za-z])/, REL=/^(=|\\propto|\\approx|\\Rightarrow|\\to(?![A-Za-z]))/,
-        SUMA=/^(=|\\propto|\\approx|\\Rightarrow|\\to(?![A-Za-z])|\\cdot(?![A-Za-z])|\;(?=\\[a-z]{2}\{)|\+|-)/;
+        SUMA=/^(=|\\propto|\\approx|\\Rightarrow|\\to(?![A-Za-z])|\\cdot(?![A-Za-z])|\\times(?![A-Za-z])|\\int(?![A-Za-z])|\\exp(?![A-Za-z])|\;(?=\\[a-z]{2}\{)|\+|-)/;
   const largo=x=>x.replace(/\\(fu|ve|ap|po|pr|underline|boxed|textstyle|displaystyle|cancel|left|right)(?![A-Za-z])/g,'').replace(/\\[A-Za-z]+/g,'x').replace(/[{}^_&\s]/g,'').length;
   function lineas(t,nivel){
     t=t.trim();

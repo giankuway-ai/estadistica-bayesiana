@@ -1207,7 +1207,7 @@ $$\Pr(\tilde y<1.008\mid\underline{y})=0.4021$$
 
 **Variable**
 
-$$y=\begin{cases}1&\text{bacteria resistente al antibiótico}\\0&\text{no resistente}\end{cases},\qquad n=20,\;\;\sum y_i=9$$
+$$\begin{gathered}y=\begin{cases}1&\text{resistente al antibiótico}\\0&\text{no resistente}\end{cases}\\n=20,\;\;\sum y_i=9\end{gathered}$$
 
 **Dominio:** $y\in\{0,1\}$. [[f Dist. fundamental]] $\fu{y\mid\theta\sim\text{Bernoulli}(\theta)}$
 

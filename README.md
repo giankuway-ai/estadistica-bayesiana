@@ -21,6 +21,8 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 - [x] Apuntes revisados de los 6 capítulos, con los patrones del profesor
 - [ ] Revisar las fórmulas contra las fotos
 
+**Pendiente:** [puntos por consultar con el profesor](material/00-curso/pendientes-profesor.md).
+
 ## Qué abre en GitHub y qué solo en tu PC
 
 - **Abre en GitHub:** apuntes (con las fotos de los revisados), teoría y práctica en PDF y texto, código R, transcripciones y scripts.

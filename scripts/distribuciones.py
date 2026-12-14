@@ -73,9 +73,15 @@ def _bloque(cuerpo):
         nombre, nota, dens, dom, mom, gelman = D[clave]
         v = izq.split(r'\mid')[0].strip()
         fuera = '' if gelman else ' · *no está en la lista de Gelman*'
+        texto = _poner(dens, v, ps, agrupa=True)
+        if clave == 'BN' and _compuesto(ps[0]):  # con parámetros largos no entra en el celular
+            texto = texto.replace(r'\left(\frac{1}{', r'\\\times\left(\frac{1}{')
+            texto = texto.replace(r'\left(\frac{', r'\\\times\left(\frac{', 1)
+        if clave == 'BB':  # un cociente por línea
+            texto = texto.replace(r'\cdot', r'\\\times ')
         out.append(f'**{rol}:** ${izq}\\sim {_poner(nota, v, ps)}$ · {nombre}{fuera}')
         # el dominio va debajo: en el celular no entran en una línea
-        out.append(f'$$\\begin{{gathered}}f({izq})={_poner(dens, v, ps, agrupa=True)}\\\\{_poner(dom, v, ps)}\\end{{gathered}}$$')
+        out.append(f'$$\\begin{{gathered}}f({izq})={texto}\\\\{_poner(dom, v, ps)}\\end{{gathered}}$$')
         if momentos:
             out.append(f'${_poner(mom, v, ps)}$')
     if cerca:

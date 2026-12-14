@@ -520,7 +520,7 @@ $\ap{k_0}$ son las observaciones «de la priori» sobre la media, y $\ap{\nu_0}$
 :::paso p Demostración 9. Posterior conjunta
 ? juntar y agrupar lo que tiene $\mu$.
 + Partimos de priori × verosimilitud
-$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac n2+\frac12+\frac{\nu_0}{2}+1\right)}\exp\left\{-\frac{(n-1)s^2+\nu_0\sigma_0^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
+$$\po{\begin{gathered}f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac n2+\frac12+\frac{\nu_0}{2}+1\right)}\\\times\exp\left\{-\frac{\begin{gathered}(n-1)s^2+\nu_0\sigma_0^2\\+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2\end{gathered}}{2\sigma^2}\right\}\end{gathered}}$$
 + Desarrollamos los dos cuadrados
 $$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=(n+k_0)\mu^2-2\mu(n\bar y+k_0\mu_0)+n\bar y^2+k_0\mu_0^2$$
 + Sacamos $n+k_0$

@@ -555,7 +555,7 @@ $$\nu_n\sigma_n^2=\ap{2\cdot8}+\ve{8\cdot187.69}+\frac{4\cdot9}{13}(77.6-75)^2$$
 + Queda
 $$\boxed{\po{\sigma_n^2=139.658}}$$
 + De dónde salen: priori × verosimilitud
-$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
+$$\po{\begin{gathered}f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\\\times\exp\left\{-\frac{\begin{gathered}\nu_0\sigma_0^2+(n-1)s^2\\+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2\end{gathered}}{2\sigma^2}\right\}\end{gathered}}$$
 + Se completa el cuadrado en $\mu$
 $$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
 + Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
@@ -753,7 +753,7 @@ $$\nu_n\sigma_n^2=\ap{3\cdot7}+\ve{8\cdot451.0278}+\frac{6\cdot9}{15}(392.5556-3
 + Queda
 $$\boxed{\po{\sigma_n^2=304.3944}}$$
 + De dónde salen: priori × verosimilitud
-$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
+$$\po{\begin{gathered}f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\\\times\exp\left\{-\frac{\begin{gathered}\nu_0\sigma_0^2+(n-1)s^2\\+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2\end{gathered}}{2\sigma^2}\right\}\end{gathered}}$$
 + Se completa el cuadrado en $\mu$
 $$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
 + Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
@@ -903,7 +903,7 @@ $$\nu_n\sigma_n^2=\ap{5\cdot1.6}+\ve{13\cdot0.975782}+\frac{10\cdot14}{24}(8.548
 + Queda
 $$\boxed{\po{\sigma_n^2=1.125996}}$$
 + De dónde salen: priori × verosimilitud
-$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
+$$\po{\begin{gathered}f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\\\times\exp\left\{-\frac{\begin{gathered}\nu_0\sigma_0^2+(n-1)s^2\\+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2\end{gathered}}{2\sigma^2}\right\}\end{gathered}}$$
 + Se completa el cuadrado en $\mu$
 $$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
 + Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
@@ -1033,7 +1033,7 @@ $$\nu_n\sigma_n^2=\ap{2\cdot5}+\ve{29\cdot0.5625}+\frac{2\cdot30}{32}(8.5-8)^2$$
 + Queda
 $$\boxed{\po{\sigma_n^2=0.836914}}$$
 + De dónde salen: priori × verosimilitud
-$$\po{f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\exp\left\{-\frac{\nu_0\sigma_0^2+(n-1)s^2+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2}{2\sigma^2}\right\}}$$
+$$\po{\begin{gathered}f(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-\left(\frac{\nu_0+n+1}{2}+1\right)}\\\times\exp\left\{-\frac{\begin{gathered}\nu_0\sigma_0^2+(n-1)s^2\\+n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2\end{gathered}}{2\sigma^2}\right\}\end{gathered}}$$
 + Se completa el cuadrado en $\mu$
 $$n(\mu-\bar y)^2+k_0(\mu-\mu_0)^2=k_n(\mu-\mu_n)^2+\frac{k_0n}{k_n}(\bar y-\mu_0)^2$$
 + Se integra $\mu$ (núcleo normal) y queda la de $\sigma^2$
@@ -1630,7 +1630,7 @@ $$\ap{f(\theta,\sigma^2)\propto(\sigma^2)^{-1/2}e^{-\frac{(\theta-\mu)^2}{2\tau\
 :::paso p Paso 3 (a). Juntar y completar el cuadrado
 ? separar lo que tiene $\theta$.
 + Juntamos bases y exponentes
-$$\po{f\propto(\sigma^2)^{-1/2}(\sigma^2)^{-\left(\alpha+\frac n2+1\right)}\exp\left\{-\frac{1}{\sigma^2}\left[\beta+\frac{(n-1)s^2}{2}+\frac{n(\theta-\bar y)^2+(\theta-\mu)^2/\tau}{2}\right]\right\}}$$
+$$\po{\begin{gathered}f\propto(\sigma^2)^{-1/2}(\sigma^2)^{-\left(\alpha+\frac n2+1\right)}\\\times\exp\Big\{-\frac{1}{\sigma^2}\Big[\beta+\frac{(n-1)s^2}{2}\\+\frac{n(\theta-\bar y)^2+(\theta-\mu)^2/\tau}{2}\Big]\Big\}\end{gathered}}$$
 + Completamos el cuadrado en $\theta$
 $$n(\theta-\bar y)^2+\frac{(\theta-\mu)^2}{\tau}=\left(n+\tfrac1\tau\right)(\theta-\mu^*)^2+\frac{n}{1+n\tau}(\bar y-\mu)^2$$
 + donde
@@ -1737,7 +1737,7 @@ $$\ap{f(\theta,\phi)\propto\phi^{1/2}e^{-\frac{\tau\phi}{2}(\theta-\mu)^2}\;\phi
 :::paso p Paso 3 (a). Juntar y completar el cuadrado
 ? separar lo que tiene $\theta$.
 + Juntamos
-$$\po{f\propto\phi^{1/2}\,\phi^{\alpha+\frac n2-1}\exp\left\{-\phi\left[\beta+\frac{(n-1)s^2}{2}+\frac{n(\theta-\bar y)^2+\tau(\theta-\mu)^2}{2}\right]\right\}}$$
+$$\po{\begin{gathered}f\propto\phi^{1/2}\,\phi^{\alpha+\frac n2-1}\\\times\exp\Big\{-\phi\Big[\beta+\frac{(n-1)s^2}{2}\\+\frac{n(\theta-\bar y)^2+\tau(\theta-\mu)^2}{2}\Big]\Big\}\end{gathered}}$$
 + Completamos el cuadrado
 $$n(\theta-\bar y)^2+\tau(\theta-\mu)^2=(\tau+n)(\theta-\mu^*)^2+\frac{\tau n}{\tau+n}(\mu-\bar y)^2$$
 + donde
