@@ -32,13 +32,73 @@ La posterior no es una distribución conocida, así que aparece una etapa nueva:
 
 **1. Dist. posterior** con $y=5$:
 
-$$f(n\mid y=5)=k\,\frac{n!}{(n-5)!}(0.375)^n,\qquad n=5,6,7,\dots,\qquad k=\frac{1}{14.92992}$$
+$$\begin{gathered}f(n\mid y=5)=k\,\frac{n!}{(n-5)!}(0.375)^n\\n=5,6,7,\dots\\k=\frac{1}{14.92992}\end{gathered}$$
 
 **2.** $E[n\mid y]=8.6$, $\text{Var}(n\mid y)=5.76$
 
 **3.** Mediana 8, moda 8.
 
+**Desarrollo completo**
+
+:::paso f Ejemplo 22. Fundamental y verosimilitud
+? y componentes con falla de un total n.
++ Cada componente falla con probabilidad 0.5
+$$\fu{f(y\mid n)=\binom{n}{y}(0.5)^y(0.5)^{n-y}}$$
++ Con $y=5$
+$$\begin{gathered}\ve{L(n\mid y=5)=\frac{n!}{5!\,(n-5)!}(0.5)^n}\\\ve{n\ge5}\end{gathered}$$
+:::
+
+:::paso a Ejemplo 22. A priori
+? geométrica(0.25).
++ Para $n=1,2,\dots$
+$$\ap{f(n)=0.25\,(0.75)^{n-1}}$$
+:::
+
+:::paso p Ejemplo 22. Posterior
+? producto y constante.
++ Multiplicamos y tachamos lo que no tiene n; $0.5\times0.75=0.375$
+$$\boxed{\begin{gathered}\po{f(n\mid y=5)=k\,\frac{n!}{(n-5)!}(0.375)^n}\\n=5,6,\dots\end{gathered}}$$
+```r
+suma <- 0
+for (n in 5:50){
+  p <- (factorial(n)/factorial(n - 5))*(0.375^n)
+  suma <- suma + p
+}
+k <- 1/suma
+k
+#> [1] 0.0669796
+```
++ Queda
+$$k=1/14.92992=0.066980$$
+:::
+
+:::paso n Ejemplo 22. Media, varianza, mediana y moda
+? las sumas sobre n.
+```r
+suma <- 0
+for (n in 5:50){
+  p <- (factorial(n)/factorial(n - 5))*(0.375^n)
+  suma <- suma + p
+}
+k <- 1/suma
+n <- 5:50
+f.post <- k*(factorial(n)/factorial(n - 5))*(0.375^n)
+E <- sum(n*f.post)
+E
+sum(n^2*f.post) - E^2
+n[which(cumsum(f.post) >= 0.5)[1]]
+n[which.max(f.post)]
+#> [1] 8.6
+#> [1] 5.76
+#> [1] 8
+#> [1] 8
+```
++ Queda
+$$\boxed{\begin{gathered}E=8.6,\qquad Var=5.76\\\text{mediana}=8,\qquad\text{moda}=8\end{gathered}}$$
+:::
+
 ### 3. Práctica 6, ejercicio 1: número telefónico
+<!-- en-practica -->
 
 ![foto 3](fotos-revisados/10-261210-WA0010.jpg)
 
@@ -50,13 +110,14 @@ $$f(n\mid y=5)=k\,\frac{n!}{(n-5)!}(0.375)^n,\qquad n=5,6,7,\dots,\qquad k=\frac
 
 **a. Dist. posterior** con $y=203$:
 
-$$f(N\mid y=203)=21.47\,\frac{(0.99)^N}{N},\qquad N=203,204,\dots$$
+$$\begin{gathered}f(N\mid y=203)=21.47\,\frac{(0.99)^N}{N}\\N=203,204,\dots\end{gathered}$$
 
 **b.** $E[N\mid y]=279.09$, $\text{Var}(N\mid y)=6394.3$
 
 **c.** Mediana 254, moda 203.
 
 ### 4. Práctica 6, ejercicio 2: errores de un programa
+<!-- en-practica -->
 
 ![foto 4](fotos-revisados/11-261210-WA0011.jpg)
 
@@ -68,11 +129,12 @@ $$f(N\mid y=203)=21.47\,\frac{(0.99)^N}{N},\qquad N=203,204,\dots$$
 
 **a. Dist. posterior** con $y=5$:
 
-$$f(N\mid y=5)=k\,\frac{(N+7)!}{(N+1)!}\,\frac{1}{3^N},\qquad N\ge5$$
+$$\begin{gathered}f(N\mid y=5)=k\,\frac{(N+7)!}{(N+1)!}\,\frac{1}{3^N}\\N\ge5\end{gathered}$$
 
 **b.** Con pérdida valor absoluto, el estimador es la mediana: $\hat N=6$.
 
 ### 5. Práctica 6, ejercicio 3: transacciones fallidas
+<!-- en-practica -->
 
 ![foto 5](fotos-revisados/12-261210-WA0005.jpg)
 
@@ -84,7 +146,7 @@ $$f(N\mid y=5)=k\,\frac{(N+7)!}{(N+1)!}\,\frac{1}{3^N},\qquad N\ge5$$
 
 $$f(N\mid y)\propto\binom{N}{y}(0.4)^y(0.6)^{N-y}\,\frac{3^N}{N!}\propto\frac{(1.8)^N}{(N-y)!}$$
 
-$$\boxed{f(N\mid y=2)=k\,\frac{(1.8)^N}{(N-2)!},\qquad N\ge2}$$
+$$\boxed{\begin{gathered}f(N\mid y=2)=k\,\frac{(1.8)^N}{(N-2)!}\\N\ge2\end{gathered}}$$
 
 ## Parámetro continuo
 
@@ -112,7 +174,7 @@ $$f(\theta\mid\underline{y})=k\,\frac{\theta^5e^{-9.29\theta}}{1+\theta^2}$$
 
 **Hallar $k$:** $\displaystyle k\int_0^\infty\frac{\theta^5e^{-9.29\theta}}{1+\theta^2}d\theta=1$
 
-$$\boxed{f(\theta\mid\underline{y})=7527.968\,\frac{\theta^5e^{-9.29\theta}}{1+\theta^2},\qquad\theta\ge0}$$
+$$\boxed{\begin{gathered}f(\theta\mid\underline{y})=7527.968\,\frac{\theta^5e^{-9.29\theta}}{1+\theta^2}\\\theta\ge0\end{gathered}}$$
 
 ### 7. Ejemplo 23: media, varianza, mediana y moda
 
@@ -122,11 +184,11 @@ $$\boxed{f(\theta\mid\underline{y})=7527.968\,\frac{\theta^5e^{-9.29\theta}}{1+\
 
 $$E[\theta\mid\underline{y}]=\int_0^\infty\theta\,f(\theta\mid\underline{y})\,d\theta=0.5906$$
 
-$$\text{Var}(\theta\mid\underline{y})=E[\theta^2\mid\underline{y}]-(E[\theta\mid\underline{y}])^2=0.0565$$
+$$\begin{gathered}\text{Var}(\theta\mid\underline{y})\\=E[\theta^2\mid\underline{y}]-(E[\theta\mid\underline{y}])^2=0.0565\end{gathered}$$
 
 **3.** La **mediana** resuelve una ecuación $f(x)=0$:
 
-$$\int_0^{\theta_0}f(\theta\mid\underline{y})\,d\theta-0.5=0\quad\Rightarrow\quad\theta_0=0.5590$$
+$$\begin{gathered}\int_0^{\theta_0}f(\theta\mid\underline{y})\,d\theta-0.5=0\\\Rightarrow\quad\theta_0=0.5590\end{gathered}$$
 
 La **moda** es el máximo de la posterior: $0.4957$.
 
@@ -144,7 +206,116 @@ $$\rho(a,\underline{y})=\int_0^\infty\frac{(\theta-a)^2}{\theta}\,f(\theta\mid\u
 
 El mínimo se alcanza en $\hat\theta=0.495$.
 
+**Desarrollo completo**
+
+:::paso f Ejemplo 23. Fundamental y verosimilitud
+? tiempos exponenciales.
++ Cada tiempo
+$$\fu{f(y\mid\theta)=\theta e^{-\theta y}}$$
++ Las 5 observaciones; $\sum y_i=9.29$
+$$\ve{L(\theta\mid\y)=\theta^5e^{-9.29\,\theta}}$$
+:::
+
+:::paso a Ejemplo 23. A priori
+? la de la diapositiva.
++ Media Cauchy
+$$\begin{gathered}\ap{f(\theta)=\frac{2}{\pi(1+\theta^2)}}\\\ap{\theta\ge0}\end{gathered}$$
+:::
+
+:::paso p Ejemplo 23, pregunta 1. Posterior
+? producto y constante.
++ Sin las constantes
+$$\boxed{\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{\theta^5e^{-9.29\theta}}{1+\theta^2}}\\\po{\theta\ge0}\end{gathered}}$$
+```r
+y <- c(1.61, 3.72, 2.00, 1.53, 0.43)
+f <- function(theta){   # cambia: el núcleo de la posterior
+  (theta^5)*exp(-theta*sum(y))/(1 + theta^2)
+}
+k <- 1/integrate(f, lower = 0, upper = Inf)$value
+k
+posterior <- function(theta) k*f(theta)
+#> [1] 7527.968
+```
++ Queda
+$$k=7527.968$$
+:::
+
+:::paso n Ejemplo 23, preguntas 2 y 3. Media, varianza, mediana y moda
+? resúmenes de la posterior.
+```r
+y <- c(1.61, 3.72, 2.00, 1.53, 0.43)
+f <- function(theta){   # cambia: el núcleo de la posterior
+  (theta^5)*exp(-theta*sum(y))/(1 + theta^2)
+}
+k <- 1/integrate(f, lower = 0, upper = Inf)$value
+posterior <- function(theta) k*f(theta)
+E <- integrate(function(theta) theta*posterior(theta), lower = 0, upper = Inf)$value
+print(E, digits = 7)
+E.2 <- integrate(function(theta) (theta^2)*posterior(theta), lower = 0, upper = Inf)$value
+E.2 - E^2
+cuantiles <- function(theta, q){
+  integrate(posterior, lower = 0, upper = theta)$value - q
+}
+mediana <- uniroot(cuantiles, interval = c(0.1, 2), q = 0.5, tol = 1e-10)$root
+mediana
+optimize(posterior, interval = c(0, 4), maximum = TRUE, tol = 1e-10)$maximum
+#> [1] 0.5905763
+#> [1] 0.05650573
+#> [1] 0.5590199
+#> [1] 0.4957422
+```
++ Queda
+$$\boxed{\begin{gathered}E=0.5906,\qquad Var=0.0565\\\text{mediana}=0.5590,\qquad\text{moda}=0.4957\end{gathered}}$$
+:::
+
+:::paso n Ejemplo 23, pregunta 4. Intervalo central del 92 %
+? 0.04 en cada cola.
+```r
+y <- c(1.61, 3.72, 2.00, 1.53, 0.43)
+f <- function(theta){   # cambia: el núcleo de la posterior
+  (theta^5)*exp(-theta*sum(y))/(1 + theta^2)
+}
+k <- 1/integrate(f, lower = 0, upper = Inf)$value
+posterior <- function(theta) k*f(theta)
+cuantiles <- function(theta, q){
+  integrate(posterior, lower = 0, upper = theta)$value - q
+}
+uniroot(cuantiles, interval = c(0, 0.5), q = 0.04, tol = 1e-10)$root
+uniroot(cuantiles, interval = c(0.5, 3), q = 0.96, tol = 1e-10)$root
+#> [1] 0.2469224
+#> [1] 1.064617
+```
++ Queda
+$$\boxed{(0.2469,\;1.0646)}$$
+:::
+
+:::paso n Ejemplo 23, pregunta 5. Estimador con pérdida (θ − a)²/θ
+? minimizar la pérdida esperada.
++ Partimos de
+$$\rho(a)=\int_0^\infty\frac{(\theta-a)^2}{\theta}\,\po{f(\theta\mid\y)}\,d\theta$$
++ Derivamos respecto de a e igualamos a cero. No está en las diapositivas: se deduce
+$$-2\int_0^\infty\frac{\theta-a}{\theta}f(\theta\mid\y)\,d\theta=0$$
++ Se separa la fracción
+$$1-a\,E\left[\frac1\theta\,\Big|\,\y\right]=0$$
++ Queda
+$$\boxed{\hat\theta=\frac{1}{E[1/\theta\mid\y]}}$$
+```r
+y <- c(1.61, 3.72, 2.00, 1.53, 0.43)
+f <- function(theta){   # cambia: el núcleo de la posterior
+  (theta^5)*exp(-theta*sum(y))/(1 + theta^2)
+}
+k <- 1/integrate(f, lower = 0, upper = Inf)$value
+posterior <- function(theta) k*f(theta)
+1/integrate(function(theta) posterior(theta)/theta, lower = 0, upper = Inf)$value
+#> [1] 0.4949404
+```
++ Queda
+$$\hat\theta=0.4949$$
++ Su código llega a lo mismo probando muchos valores de a y quedándose con el de menor ρ.
+:::
+
 ### 9. Práctica 6, ejercicio 4: Gamma con forma desconocida
+<!-- en-practica -->
 
 ![foto 9](fotos-revisados/13-261203-WA0249.jpg)
 
@@ -160,9 +331,10 @@ $$f(y\mid\theta)=\frac{(0.5)^\theta}{\Gamma(\theta)}y^{\theta-1}e^{-0.5y}$$
 
 **Dist. posterior**
 
-$$f(\theta\mid\underline{y})=k\,\frac{(0.5)^{n\theta}}{[\Gamma(\theta)]^n}\left[\prod y_i\right]^{\theta-1}\theta\,e^{-(\theta/3)^2},\qquad\theta>0$$
+$$\begin{gathered}f(\theta\mid\underline{y})=k\,\frac{(0.5)^{n\theta}}{[\Gamma(\theta)]^n}\left[\prod y_i\right]^{\theta-1}\theta\,e^{-(\theta/3)^2}\\\theta>0\end{gathered}$$
 
 ### 10. Práctica 6, ejercicio 5: normal con priori Cauchy
+<!-- en-practica -->
 
 ![foto 10](fotos-revisados/14-261210-WA0019.jpg)
 
@@ -200,7 +372,9 @@ $$EE_h=\sqrt{\frac{1}{m(m-1)}\sum_{j=1}^m\left(h(\theta^{(j)})-\bar h\right)^2}$
 
 **Variable**
 
-$$y=\begin{cases}1&\text{reacción negativa}\\0&\text{reacción positiva}\end{cases},\qquad\underline{y}=(y_1,\dots,y_{16}),\;\;\sum y_i=7$$
+$$y=\begin{cases}1&\text{reacción negativa}\\0&\text{reacción positiva}\end{cases}$$
+
+$$\underline{y}=(y_1,\dots,y_{16}),\;\;\sum y_i=7$$
 
 **Dominio:** $y\in\{0,1\}$
 
@@ -217,6 +391,47 @@ $$\boxed{\bar h=-0.9300}$$
 > [!note] El valor exacto es $-0.9275$; la diferencia es el error de simulación.
 
 > [!note] En la foto la variable aparece codificada con 0 = positiva y 1 = negativa.
+
+**Desarrollo completo**
+
+:::paso f Ejemplo 24. Fundamental y verosimilitud
+? Bernoulli, 7 de 16.
++ Cada paciente
+$$\fu{f(y\mid\theta)=\theta^y(1-\theta)^{1-y}}$$
++ Con $\sum y_i=7$
+$$\ve{L(\theta\mid\y)=\theta^7(1-\theta)^9}$$
+:::
+
+:::paso a Ejemplo 24. A priori
+? Beta(2, 4).
++ Sin la constante
+$$\ap{f(\theta)\propto\theta^{1}(1-\theta)^{3}}$$
+:::
+
+:::paso p Ejemplo 24. Posterior
+? conjugada.
++ Se suman exponentes
+$$\po{f(\theta\mid\y)\propto\theta^{8}(1-\theta)^{12}}$$
++ Queda
+$$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(9,\,13)}}$$
+:::
+
+:::paso r Ejemplo 24. Monte Carlo para log θ
+? promedio de 1000 simulaciones.
+```r
+RNGkind(sample.kind = "Rejection")
+set.seed(500)
+theta <- rbeta(1000, shape1 = 9, shape2 = 13)
+h <- mean(log(theta))
+h
+ee.h <- sqrt(var(log(theta))/1000)
+ee.h
+#> [1] -0.930016
+#> [1] 0.00857684
+```
++ Queda
+$$\boxed{\bar h=-0.9300,\qquad EE_h=0.0086}$$
+:::
 
 ## Muestreo de rechazo
 
@@ -239,8 +454,68 @@ $$\boxed{\bar h=-0.9300}$$
 
 **1. Dist. posterior**
 
-$$f(\theta\mid\underline{y})=114.5456\;\theta^3\exp\left\{-5\theta-\frac{\theta^2}{8}\right\},\qquad\theta>0$$
+$$\begin{gathered}f(\theta\mid\underline{y})=114.5456\;\theta^3\exp\left\{-5\theta-\frac{\theta^2}{8}\right\}\\\theta>0\end{gathered}$$
 
 **2.** Envolvente $\text{Gamma}(\text{shape}=2,\;\text{scale}=0.5)$ con $m=2$, 5000 valores, `set.seed(4572)`, para estimar $h(\theta)=\sqrt\theta$. El valor exacto es 0.848.
 
 Con $m=1$ la envolvente no cubre la posterior; se necesita $m\ge1.64$.
+
+**Desarrollo completo**
+
+:::paso f Ejemplo 25. Fundamental y verosimilitud
+? Poisson, 2 incendios en 5 semanas.
++ Cada semana
+$$\fu{f(y\mid\theta)=\frac{\theta^ye^{-\theta}}{y!}}$$
++ Las 5 semanas
+$$\ve{L(\theta\mid\y)\propto\theta^2e^{-5\theta}}$$
+:::
+
+:::paso a Ejemplo 25. A priori
+? Rayleigh(2).
++ Sin constantes
+$$\ap{f(\theta)\propto\theta\,e^{-\theta^2/8}}$$
+:::
+
+:::paso p Ejemplo 25, pregunta 1. Posterior
+? producto y constante.
++ Queda
+$$\boxed{\begin{gathered}\po{f(\theta\mid\y)=k\,\theta^3e^{-5\theta-\theta^2/8}}\\\po{\theta>0}\end{gathered}}$$
+```r
+f <- function(theta){   # cambia: el núcleo de la posterior
+  (theta^3)*exp(-5*theta - (theta^2)/8)
+}
+k <- 1/integrate(f, lower = 0, upper = Inf)$value
+k
+posterior <- function(theta) k*f(theta)
+#> [1] 114.5456
+```
++ Queda
+$$k=114.5456$$
+:::
+
+:::paso r Ejemplo 25, pregunta 2. Muestreo de rechazo
+? 5000 valores de la Gamma(2, 0.5) y m = 2.
+```r
+posterior <- function(x){
+  114.5456*(x^3)*exp(-5*x - (x^2)/8)
+}
+m <- 2
+RNGkind(sample.kind = "Rejection")
+set.seed(4572)
+theta <- rgamma(5000, shape = 2, scale = 0.5)
+aceptacion <- c()
+for (i in 1:5000){
+  R <- posterior(theta[i])/(m*dgamma(theta[i], shape = 2, scale = 0.5))
+  u <- runif(1, min = 0, max = 1)
+  ifelse (u < R, aceptacion[i] <- 1, aceptacion[i] <- 0)
+}
+muestra.si <- theta[aceptacion == 1]
+length(muestra.si)
+mean(sqrt(muestra.si))
+#> [1] 2490
+#> [1] 0.8461398
+```
++ Queda
+$$\boxed{\begin{gathered}2490\ \text{aceptados}\\\bar h=0.846\end{gathered}}$$
++ El valor exacto de $E[\sqrt\theta\mid y]$ es 0.848.
+:::

@@ -1,0 +1,1678 @@
+{
+ "Pregunta 1a:": [
+  [
+   "v",
+   "Dominio",
+   "¿Qué valores puede tomar el parámetro después de ver los datos?",
+   "$N\\ge203$",
+   [
+    [
+     "$N\\ge1$",
+     "Ya se vio el 203."
+    ],
+    [
+     "$N\\le203$",
+     "Hay al menos 203."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$(0.99)^N/N$",
+   [
+    [
+     "$(0.99)^N$",
+     "Falta la verosimilitud 1/N."
+    ],
+    [
+     "$(0.01)^N/N$",
+     "La potencia es de 1 − p."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "El parámetro es entero. ¿Cómo sale k?",
+   "$k=1/\\sum_N f(y\\mid N)f(N)$",
+   [
+    [
+     "$k=1/\\int f(y\\mid N)f(N)\\,dN$",
+     "N es discreto: se suma."
+    ],
+    [
+     "$k=\\sum_N f(y\\mid N)f(N)$",
+     "Es el inverso de la suma."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "En el for, ¿desde dónde empieza N?",
+   "<code>for (N in 203:5000)</code>",
+   [
+    [
+     "<code>for (N in 5:50)</code>",
+     "Ese era el rango del ejemplo de clase."
+    ],
+    [
+     "<code>for (N in 1:203)</code>",
+     "Son los N imposibles."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 1b:": [
+  [
+   "p",
+   "Constante",
+   "El parámetro es entero. ¿Cómo sale k?",
+   "$k=1/\\sum_N f(y\\mid N)f(N)$",
+   [
+    [
+     "$k=1/\\int f(y\\mid N)f(N)\\,dN$",
+     "N es discreto: se suma."
+    ],
+    [
+     "$k=\\sum_N f(y\\mid N)f(N)$",
+     "Es el inverso de la suma."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Media",
+   "¿Cómo sale E[N | y]?",
+   "$\\sum N f(N\\mid y)$",
+   [
+    [
+     "$\\sum f(N\\mid y)/n$",
+     "Se pondera cada N."
+    ],
+    [
+     "$1/0.01$",
+     "Esa es la media a priori."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Varianza",
+   "¿Y la varianza?",
+   "$\\sum N^2f-E^2$",
+   [
+    [
+     "$\\sum N^2f$",
+     "Falta restar E²."
+    ],
+    [
+     "$E^2-\\sum N^2f$",
+     "Saldría negativa."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 1c:": [
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$(0.99)^N/N$",
+   [
+    [
+     "$(0.99)^N$",
+     "Falta la verosimilitud 1/N."
+    ],
+    [
+     "$(0.01)^N/N$",
+     "La potencia es de 1 − p."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Mediana",
+   "¿Qué es la mediana aquí?",
+   "El primer N con acumulada ≥ 0.5",
+   [
+    [
+     "El N del medio entre 203 y 5000",
+     "Depende de las probabilidades."
+    ],
+    [
+     "El N más probable",
+     "Esa es la moda."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Moda",
+   "El núcleo decrece en N. ¿La moda?",
+   "203",
+   [
+    [
+     "254",
+     "Esa es la mediana."
+    ],
+    [
+     "279",
+     "Esa es la media."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 2a:": [
+  [
+   "v",
+   "Dominio",
+   "¿Qué valores puede tomar el parámetro después de ver los datos?",
+   "$N\\ge5$",
+   [
+    [
+     "$N\\ge0$",
+     "Se vieron 5 errores."
+    ],
+    [
+     "$N\\le5$",
+     "Hay al menos 5."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "A priori",
+   "¿Qué parte de la BN(8, 2) depende de N?",
+   "$\\frac{(N+7)!}{N!}3^{-N}$",
+   [
+    [
+     "$(2/3)^8$",
+     "Es constante."
+    ],
+    [
+     "$2^N$",
+     "La potencia es (1/3)^N."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\frac{(N+7)!}{(N+1)!\\,3^N}$",
+   [
+    [
+     "$\\frac{(N+7)!}{N!\\,3^N}$",
+     "Falta 1/(N+1)."
+    ],
+    [
+     "$\\frac{(N+7)!}{(N+1)!}\\,3^N$",
+     "La potencia divide."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "El parámetro es entero. ¿Cómo sale k?",
+   "$k=1/\\sum_N f(y\\mid N)f(N)$",
+   [
+    [
+     "$k=1/\\int f(y\\mid N)f(N)\\,dN$",
+     "N es discreto: se suma."
+    ],
+    [
+     "$k=\\sum_N f(y\\mid N)f(N)$",
+     "Es el inverso de la suma."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 2b:": [
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\frac{(N+7)!}{(N+1)!\\,3^N}$",
+   [
+    [
+     "$\\frac{(N+7)!}{N!\\,3^N}$",
+     "Falta 1/(N+1)."
+    ],
+    [
+     "$\\frac{(N+7)!}{(N+1)!}\\,3^N$",
+     "La potencia divide."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimador",
+   "¿Qué estimador pide la pérdida valor absoluto?",
+   "La mediana",
+   [
+    [
+     "La media",
+     "Esa corresponde a otra pérdida."
+    ],
+    [
+     "La moda",
+     "Esa corresponde a otra pérdida."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Valor",
+   "Acumulada ≥ 0.5 por primera vez en…",
+   "6",
+   [
+    [
+     "5",
+     "Esa es la moda."
+    ],
+    [
+     "6.26",
+     "Esa es la media, y N es entero."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 2c:": [
+  [
+   "n",
+   "Estimador",
+   "¿Qué estimador pide la pérdida 0-1?",
+   "La moda",
+   [
+    [
+     "La media",
+     "Esa corresponde a otra pérdida."
+    ],
+    [
+     "La mediana",
+     "Esa corresponde a otra pérdida."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Cociente",
+   "¿Cómo se ve si la posterior sube o baja?",
+   "Comparando f(N+1)/f(N) con 1",
+   [
+    [
+     "Derivando respecto de N",
+     "N es entero."
+    ],
+    [
+     "Mirando la priori",
+     "Hay que mirar la posterior."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Valor",
+   "El cociente es menor que 1 desde N = 5. ¿La moda?",
+   "5",
+   [
+    [
+     "6",
+     "Esa es la mediana."
+    ],
+    [
+     "0",
+     "N ≥ 5."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 3a:": [
+  [
+   "v",
+   "Dominio",
+   "¿Qué valores puede tomar el parámetro después de ver los datos?",
+   "$N\\ge2$",
+   [
+    [
+     "$N\\ge0$",
+     "Se registraron 2."
+    ],
+    [
+     "$0\\le N\\le2$",
+     "Hubo al menos 2."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "¿Qué distribución tiene y dado N?",
+   "Binomial(N, 0.4)",
+   [
+    [
+     "Poisson(3)",
+     "Esa es la priori de N."
+    ],
+    [
+     "Uniforme discreta",
+     "No es este modelo."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$(1.8)^N/(N-2)!$",
+   [
+    [
+     "$(1.8)^N/N!$",
+     "La binomial deja (N−2)! abajo."
+    ],
+    [
+     "$(3)^N/(N-2)!$",
+     "Falta el 0.6 elevado a N."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "El parámetro es entero. ¿Cómo sale k?",
+   "$k=1/\\sum_N f(y\\mid N)f(N)$",
+   [
+    [
+     "$k=1/\\int f(y\\mid N)f(N)\\,dN$",
+     "N es discreto: se suma."
+    ],
+    [
+     "$k=\\sum_N f(y\\mid N)f(N)$",
+     "Es el inverso de la suma."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 3b:": [
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$(1.8)^N/(N-2)!$",
+   [
+    [
+     "$(1.8)^N/N!$",
+     "La binomial deja (N−2)! abajo."
+    ],
+    [
+     "$(3)^N/(N-2)!$",
+     "Falta el 0.6 elevado a N."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Familia",
+   "¿Qué distribución tiene N − 2?",
+   "Poisson(1.8)",
+   [
+    [
+     "Poisson(3)",
+     "Esa era la priori."
+    ],
+    [
+     "Binomial(N, 0.6)",
+     "N es el parámetro."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Media",
+   "Entonces E[N | y] es…",
+   "3.8",
+   [
+    [
+     "1.8",
+     "Falta sumar 2."
+    ],
+    [
+     "3",
+     "Es la media a priori."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Varianza",
+   "¿Y la varianza?",
+   "1.8",
+   [
+    [
+     "3.8",
+     "Sumar 2 no cambia la varianza."
+    ],
+    [
+     "5.8",
+     "Sumar 2 no cambia la varianza."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 3c:": [
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$(1.8)^N/(N-2)!$",
+   [
+    [
+     "$(1.8)^N/N!$",
+     "La binomial deja (N−2)! abajo."
+    ],
+    [
+     "$(3)^N/(N-2)!$",
+     "Falta el 0.6 elevado a N."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimador",
+   "¿Qué estimador pide la pérdida valor absoluto?",
+   "La mediana",
+   [
+    [
+     "La media",
+     "Esa corresponde a otra pérdida."
+    ],
+    [
+     "La moda",
+     "Esa corresponde a otra pérdida."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Moda",
+   "f(2)=0.165, f(3)=0.298, f(4)=0.268. ¿Moda?",
+   "3",
+   [
+    [
+     "2",
+     "f(3) es mayor, aunque la hoja diga 2."
+    ],
+    [
+     "4",
+     "Es la mediana."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4a:": [
+  [
+   "v",
+   "Dominio",
+   "¿Qué valores puede tomar el parámetro después de ver los datos?",
+   "$N\\ge2$",
+   [
+    [
+     "$N\\ge0$",
+     "Se registraron 2."
+    ],
+    [
+     "$0\\le N\\le2$",
+     "Hubo al menos 2."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$1/(N-2)!$",
+   [
+    [
+     "$4^N/N!$",
+     "Esa es solo la priori."
+    ],
+    [
+     "$(0.25)^N/N!$",
+     "Falta multiplicar por 4 y cancelar N!."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Familia",
+   "¿Pertenece a una familia conocida?",
+   "Sí: N − 2 es Poisson(1)",
+   [
+    [
+     "No, es no conjugada sin forma",
+     "El núcleo 1/(N−2)! sí se reconoce."
+    ],
+    [
+     "Sí: N es Poisson(4)",
+     "Esa es la priori."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 4b:": [
+  [
+   "n",
+   "Media",
+   "N − 2 es Poisson(1). ¿E[N]?",
+   "3",
+   [
+    [
+     "1",
+     "Falta sumar 2."
+    ],
+    [
+     "4",
+     "Esa es la media a priori."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimador",
+   "¿Qué estimador pide la pérdida cuadrática?",
+   "La media",
+   [
+    [
+     "La mediana",
+     "Esa corresponde a otra pérdida."
+    ],
+    [
+     "La moda",
+     "Esa corresponde a otra pérdida."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Moda",
+   "f(2) = f(3). ¿Qué pasa con la pérdida 0-1?",
+   "Hay dos modas: 2 y 3",
+   [
+    [
+     "No hay moda",
+     "Hay un máximo, repetido."
+    ],
+    [
+     "La moda es 2.5",
+     "N es entero."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 5a:": [
+  [
+   "f",
+   "Tasa o escala",
+   "La hoja usa e^(−0.5y). ¿Cómo entró el 0.5?",
+   "Como tasa (escala inversa)",
+   [
+    [
+     "Como escala",
+     "Con escala 0.5 sería e^(−2y)."
+    ],
+    [
+     "Como forma",
+     "La forma es θ."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}/\\Gamma^5(\\theta)$",
+   [
+    [
+     "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}$",
+     "Falta Γ⁵(θ), que depende de θ."
+    ],
+    [
+     "$(0.0189)^\\theta/\\Gamma^5(\\theta)$",
+     "Falta la priori Weibull."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "θ es continuo. ¿Cómo sale k?",
+   "$k=1/\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+   [
+    [
+     "$k=\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+     "Es el inverso de la integral."
+    ],
+    [
+     "$k=1/\\int f(\\theta)\\,d\\theta$",
+     "Falta la verosimilitud."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 5b:": [
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}/\\Gamma^5(\\theta)$",
+   [
+    [
+     "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}$",
+     "Falta Γ⁵(θ), que depende de θ."
+    ],
+    [
+     "$(0.0189)^\\theta/\\Gamma^5(\\theta)$",
+     "Falta la priori Weibull."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimador",
+   "¿Qué estimador pide la pérdida cuadrática?",
+   "La media",
+   [
+    [
+     "La mediana",
+     "Esa corresponde a otra pérdida."
+    ],
+    [
+     "La moda",
+     "Esa corresponde a otra pérdida."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué función da la moda?",
+   "<code>optimize(..., maximum = TRUE)</code>",
+   [
+    [
+     "<code>uniroot(...)</code>",
+     "Se usa para cuantiles."
+    ],
+    [
+     "<code>integrate(...)</code>",
+     "Se usa para k y la media."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 5c:": [
+  [
+   "a",
+   "Colas",
+   "Central al 95 %: ¿qué cuantiles?",
+   "0.025 y 0.975",
+   [
+    [
+     "0.05 y 0.95",
+     "Eso es 90 %."
+    ],
+    [
+     "0 y 0.95",
+     "No es central."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}/\\Gamma^5(\\theta)$",
+   [
+    [
+     "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}$",
+     "Falta Γ⁵(θ), que depende de θ."
+    ],
+    [
+     "$(0.0189)^\\theta/\\Gamma^5(\\theta)$",
+     "Falta la priori Weibull."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué se resuelve para hallar ese cuantil?",
+   "<code>uniroot(cuantiles, q = 0.025, ...)</code>",
+   [
+    [
+     "<code>optimize(posterior, q = 0.025)</code>",
+     "optimize busca la moda."
+    ],
+    [
+     "<code>integrate(posterior, 0, 0.025)</code>",
+     "Eso da una probabilidad, no un cuantil."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Revisión",
+   "La hoja da 0.942 como límite inferior y la mediana es 1.02. ¿Es creíble?",
+   "No: dejaría demasiado por debajo",
+   [
+    [
+     "Sí, siempre pasa",
+     "Debe dejar solo 2.5 %."
+    ],
+    [
+     "Sí, porque es asimétrica",
+     "No tanto."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 5d:": [
+  [
+   "a",
+   "Cuartil",
+   "Tercer cuartil significa…",
+   "Acumulada igual a 0.75",
+   [
+    [
+     "Acumulada igual a 0.25",
+     "Ese es el primero."
+    ],
+    [
+     "Tres veces la media",
+     "No."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}/\\Gamma^5(\\theta)$",
+   [
+    [
+     "$\\theta(0.0189)^\\theta e^{-\\theta^2/9}$",
+     "Falta Γ⁵(θ), que depende de θ."
+    ],
+    [
+     "$(0.0189)^\\theta/\\Gamma^5(\\theta)$",
+     "Falta la priori Weibull."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué se resuelve para hallar ese cuantil?",
+   "<code>uniroot(cuantiles, q = 0.75, ...)</code>",
+   [
+    [
+     "<code>optimize(posterior, q = 0.75)</code>",
+     "optimize busca la moda."
+    ],
+    [
+     "<code>integrate(posterior, 0, 0.75)</code>",
+     "Eso da una probabilidad, no un cuantil."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 6a:": [
+  [
+   "v",
+   "Verosimilitud",
+   "¿Qué queda al usar la media muestral?",
+   "$e^{-n(\\theta-\\bar y)^2/8}$",
+   [
+    [
+     "$e^{-(\\theta-\\bar y)^2/8}$",
+     "Falta n."
+    ],
+    [
+     "$e^{-n(\\theta-\\bar y)^2/4}$",
+     "Es 2σ² = 8."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "A priori",
+   "Cauchy(0, 1) sin constantes es…",
+   "$1/(1+\\theta^2)$",
+   [
+    [
+     "$e^{-\\theta^2/2}$",
+     "Esa es la normal."
+    ],
+    [
+     "$1/\\theta^2$",
+     "Falta el 1."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\frac{e^{-1.25(\\theta-5.51)^2}}{1+\\theta^2}$",
+   [
+    [
+     "$e^{-1.25(\\theta-5.51)^2}$",
+     "Falta la priori Cauchy."
+    ],
+    [
+     "$\\frac{e^{-0.125(\\theta-5.51)^2}}{1+\\theta^2}$",
+     "Son 10 datos: 10/8."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "θ es continuo. ¿Cómo sale k?",
+   "$k=1/\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+   [
+    [
+     "$k=\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+     "Es el inverso de la integral."
+    ],
+    [
+     "$k=1/\\int f(\\theta)\\,d\\theta$",
+     "Falta la verosimilitud."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 6b:": [
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\frac{e^{-1.25(\\theta-5.51)^2}}{1+\\theta^2}$",
+   [
+    [
+     "$e^{-1.25(\\theta-5.51)^2}$",
+     "Falta la priori Cauchy."
+    ],
+    [
+     "$\\frac{e^{-0.125(\\theta-5.51)^2}}{1+\\theta^2}$",
+     "Son 10 datos: 10/8."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué límites lleva la integral de la media?",
+   "<code>lower = -Inf, upper = Inf</code>",
+   [
+    [
+     "<code>lower = 0, upper = Inf</code>",
+     "θ puede ser cualquier real."
+    ],
+    [
+     "<code>lower = 0, upper = 1</code>",
+     "θ no es una proporción."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimador",
+   "¿Qué estimador pide la pérdida valor absoluto?",
+   "La mediana",
+   [
+    [
+     "La media",
+     "Esa corresponde a otra pérdida."
+    ],
+    [
+     "La moda",
+     "Esa corresponde a otra pérdida."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 6c:": [
+  [
+   "a",
+   "Colas",
+   "Central al 92 %: ¿qué cuantiles?",
+   "0.04 y 0.96",
+   [
+    [
+     "0.08 y 0.92",
+     "La cola se reparte en dos."
+    ],
+    [
+     "0.025 y 0.975",
+     "Eso es 95 %."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\frac{e^{-1.25(\\theta-5.51)^2}}{1+\\theta^2}$",
+   [
+    [
+     "$e^{-1.25(\\theta-5.51)^2}$",
+     "Falta la priori Cauchy."
+    ],
+    [
+     "$\\frac{e^{-0.125(\\theta-5.51)^2}}{1+\\theta^2}$",
+     "Son 10 datos: 10/8."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué se resuelve para hallar ese cuantil?",
+   "<code>uniroot(cuantiles, q = 0.04, ...)</code>",
+   [
+    [
+     "<code>optimize(posterior, q = 0.04)</code>",
+     "optimize busca la moda."
+    ],
+    [
+     "<code>integrate(posterior, 0, 0.04)</code>",
+     "Eso da una probabilidad, no un cuantil."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 6d:": [
+  [
+   "n",
+   "HPD",
+   "¿Qué cumple el intervalo de máxima densidad?",
+   "Igual densidad en ambos extremos",
+   [
+    [
+     "Igual probabilidad en cada cola",
+     "Ese es el central."
+    ],
+    [
+     "Contiene la media en el centro",
+     "No es necesario."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Herramienta",
+   "¿Qué necesita hpd?",
+   "Una función cuantil",
+   [
+    [
+     "La densidad solamente",
+     "Pide los cuantiles."
+    ],
+    [
+     "Una muestra priori",
+     "No."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Cobertura",
+   "Al 95 %, ¿qué se pone?",
+   "<code>conf = 0.95</code>",
+   [
+    [
+     "<code>conf = 0.05</code>",
+     "Es la cobertura."
+    ],
+    [
+     "<code>q = 0.95</code>",
+     "Ese es de uniroot."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 7a:": [
+  [
+   "v",
+   "Verosimilitud",
+   "Gamma(θ, 2) con 8 datos. ¿Qué acompaña a Γ⁸(θ)?",
+   "$(2^8\\prod y_i)^\\theta$",
+   [
+    [
+     "$(2\\prod y_i)^\\theta$",
+     "Son 8 observaciones."
+    ],
+    [
+     "$(2^8\\sum y_i)^\\theta$",
+     "Es el producto."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "A priori",
+   "Rayleigh(3) sin constantes…",
+   "$\\theta e^{-\\theta^2/18}$",
+   [
+    [
+     "$\\theta e^{-\\theta^2/9}$",
+     "Es 2σ² = 18."
+    ],
+    [
+     "$e^{-\\theta^2/18}$",
+     "Falta θ."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta(2^8\\prod y)^\\theta e^{-\\theta^2/18}/\\Gamma^8(\\theta)$",
+   [
+    [
+     "$\\theta(\\prod y)^\\theta e^{-\\theta^2/18}/\\Gamma^8(\\theta)$",
+     "Falta 2 elevado a 8θ."
+    ],
+    [
+     "$(2^8\\prod y)^\\theta/\\Gamma^8(\\theta)$",
+     "Falta la priori."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué límites pide el enunciado para k?",
+   "<code>lower = 0, upper = 4</code>",
+   [
+    [
+     "<code>lower = 0, upper = Inf</code>",
+     "El enunciado pide hasta 4."
+    ],
+    [
+     "<code>lower = 4, upper = Inf</code>",
+     "Al revés."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 7b:": [
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta(2^8\\prod y)^\\theta e^{-\\theta^2/18}/\\Gamma^8(\\theta)$",
+   [
+    [
+     "$\\theta(\\prod y)^\\theta e^{-\\theta^2/18}/\\Gamma^8(\\theta)$",
+     "Falta 2 elevado a 8θ."
+    ],
+    [
+     "$(2^8\\prod y)^\\theta/\\Gamma^8(\\theta)$",
+     "Falta la priori."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Estimador",
+   "¿Qué estimador pide la pérdida valor absoluto?",
+   "La mediana",
+   [
+    [
+     "La media",
+     "Esa corresponde a otra pérdida."
+    ],
+    [
+     "La moda",
+     "Esa corresponde a otra pérdida."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué se resuelve para hallar ese cuantil?",
+   "<code>uniroot(cuantiles, q = 0.5, ...)</code>",
+   [
+    [
+     "<code>optimize(posterior, q = 0.5)</code>",
+     "optimize busca la moda."
+    ],
+    [
+     "<code>integrate(posterior, 0, 0.5)</code>",
+     "Eso da una probabilidad, no un cuantil."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 8a:": [
+  [
+   "f",
+   "Unidades",
+   "Media de 8 horas en miles de horas es…",
+   "0.008",
+   [
+    [
+     "8",
+     "La variable está en miles."
+    ],
+    [
+     "8000",
+     "Al revés."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "A priori",
+   "θ³e^(−2θ) es el núcleo de…",
+   "Gamma(4, 2)",
+   [
+    [
+     "Gamma(3, 2)",
+     "El exponente es α − 1."
+    ],
+    [
+     "Exponencial(2)",
+     "Falta θ³."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Posterior",
+   "¿Cuál es la posterior?",
+   "$\\mathcal G(9,\\,2.04)$",
+   [
+    [
+     "$\\mathcal G(9,\\,42)$",
+     "Ojo con las unidades."
+    ],
+    [
+     "$\\mathcal G(8,\\,2.04)$",
+     "α = 4 + 5."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 8b:": [
+  [
+   "r",
+   "Monte Carlo",
+   "¿Cómo se estima E[h(θ) | y]?",
+   "Promedio de h sobre θ simulados de la posterior",
+   [
+    [
+     "h evaluada en el promedio de θ",
+     "En general no es lo mismo."
+    ],
+    [
+     "Promedio de h sobre θ simulados de la priori",
+     "Deben venir de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Cómo se simula la posterior?",
+   "<code>rgamma(4000, shape = 9, rate = 2.04)</code>",
+   [
+    [
+     "<code>rgamma(4000, shape = 9, scale = 2.04)</code>",
+     "2.04 es la tasa."
+    ],
+    [
+     "<code>rexp(4000, 2.04)</code>",
+     "La posterior es gamma."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Error",
+   "¿Cuál es el error estándar?",
+   "<code>sqrt(var(h)/4000)</code>",
+   [
+    [
+     "<code>var(h)</code>",
+     "Es la varianza de h."
+    ],
+    [
+     "<code>sd(h)</code>",
+     "Falta dividir entre √m."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 9a:": [
+  [
+   "a",
+   "Ecuaciones",
+   "Media 4 y moda 2 en una gamma inversa dan…",
+   "$\\alpha=3,\\;\\beta=8$",
+   [
+    [
+     "$\\alpha=2,\\;\\beta=4$",
+     "La media sería 4 pero la moda 1.33."
+    ],
+    [
+     "$\\alpha=4,\\;\\beta=2$",
+     "No cumple la media."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "¿Cómo queda con 5 datos?",
+   "$\\theta^{-5/2}e^{-\\sum y/(2\\theta)}$",
+   [
+    [
+     "$\\theta^{-5}e^{-\\sum y/\\theta}$",
+     "Hay una raíz y un 2."
+    ],
+    [
+     "$\\theta^{5/2}e^{-\\sum y/(2\\theta)}$",
+     "El exponente es negativo."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Posterior",
+   "¿Cuál es?",
+   "$\\mathcal{GI}(5.5,\\,13.71)$",
+   [
+    [
+     "$\\mathcal{GI}(8,\\,13.71)$",
+     "Se suma n/2."
+    ],
+    [
+     "$\\mathcal{G}(5.5,\\,13.71)$",
+     "Es inversa."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 9b:": [
+  [
+   "r",
+   "Monte Carlo",
+   "¿Cómo se estima E[h(θ) | y]?",
+   "Promedio de h sobre θ simulados de la posterior",
+   [
+    [
+     "h evaluada en el promedio de θ",
+     "En general no es lo mismo."
+    ],
+    [
+     "Promedio de h sobre θ simulados de la priori",
+     "Deben venir de la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Código",
+   "¿Qué función simula la posterior?",
+   "<code>rinvgamma(4000, alpha = 5.5, beta = 13.71)</code>",
+   [
+    [
+     "<code>rgamma(4000, 5.5, 13.71)</code>",
+     "La posterior es gamma inversa."
+    ],
+    [
+     "<code>rinvgamma(4000, 3, 8)</code>",
+     "Esa es la priori."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "h(θ)",
+   "¿Qué se promedia?",
+   "<code>log(sqrt(theta))</code>",
+   [
+    [
+     "<code>sqrt(log(theta))</code>",
+     "El orden es al revés."
+    ],
+    [
+     "<code>log(mean(theta))</code>",
+     "Se promedia h."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 9c:": [
+  [
+   "a",
+   "Condición",
+   "¿Qué debe cumplir la envolvente?",
+   "$f(\\theta\\mid y)\\lt m\\,g(\\theta)$",
+   [
+    [
+     "$f(\\theta\\mid y)\\gt m\\,g(\\theta)$",
+     "Es al revés."
+    ],
+    [
+     "$g(\\theta)\\lt f(\\theta\\mid y)$",
+     "Falta m y el sentido."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Elegir m",
+   "El máximo de f/g es 11.34. ¿Qué m sirve?",
+   "12",
+   [
+    [
+     "2",
+     "No cubre la posterior."
+    ],
+    [
+     "1",
+     "No cubre la posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Aceptar",
+   "¿Cuándo se acepta?",
+   "<code>u < R</code>",
+   [
+    [
+     "<code>u > R</code>",
+     "Es al revés."
+    ],
+    [
+     "<code>R > 1</code>",
+     "R nunca pasa de 1 si m cubre."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Aceptados",
+   "Con m = 12, ¿qué fracción se acepta, más o menos?",
+   "1/12",
+   [
+    [
+     "1/2",
+     "Eso sería con m = 2."
+    ],
+    [
+     "12/100",
+     "La fracción es 1/m."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 10a:": [
+  [
+   "v",
+   "Dominio",
+   "¿Qué valores puede tomar el parámetro después de ver los datos?",
+   "$0\\le\\theta\\le4$",
+   [
+    [
+     "$\\theta\\ge4$",
+     "y ≥ θ obliga a θ ≤ 4."
+    ],
+    [
+     "$\\theta\\ge0$",
+     "Falta el tope del dato."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Verosimilitud",
+   "¿Qué queda como función de θ?",
+   "$e^{\\theta}$",
+   [
+    [
+     "$e^{-\\theta}$",
+     "−(y − θ) = θ − y."
+    ],
+    [
+     "$e^{-4\\theta}$",
+     "Solo hay un dato."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$e^{\\theta-4}/(1+\\theta^2)$",
+   [
+    [
+     "$e^{-\\theta}/(1+\\theta^2)$",
+     "El exponente es −(y − θ)."
+    ],
+    [
+     "$e^{\\theta-4}$",
+     "Falta la priori."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "θ es continuo. ¿Cómo sale k?",
+   "$k=1/\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+   [
+    [
+     "$k=\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+     "Es el inverso de la integral."
+    ],
+    [
+     "$k=1/\\int f(\\theta)\\,d\\theta$",
+     "Falta la verosimilitud."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 10b:": [
+  [
+   "p",
+   "Forma",
+   "La derivada del log es (θ−1)²/(1+θ²). La posterior…",
+   "Nunca decrece",
+   [
+    [
+     "Tiene un máximo en 1",
+     "La derivada no cambia de signo."
+    ],
+    [
+     "Es simétrica",
+     "No."
+    ]
+   ]
+  ],
+  [
+   "n",
+   "Extremo",
+   "¿Dónde termina el HPD?",
+   "En 4",
+   [
+    [
+     "En la media",
+     "La densidad sigue subiendo."
+    ],
+    [
+     "En 1",
+     "Ahí la densidad es baja."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Otro extremo",
+   "¿Qué se resuelve?",
+   "Acumulada igual a 0.06",
+   [
+    [
+     "Acumulada igual a 0.03",
+     "No hay cola derecha."
+    ],
+    [
+     "Acumulada igual a 0.94",
+     "Sería un intervalo del 6 %."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 11a:": [
+  [
+   "v",
+   "Verosimilitud",
+   "5 días, 2 accidentes en total…",
+   "$\\theta^2e^{-5\\theta}$",
+   [
+    [
+     "$\\theta^5e^{-2\\theta}$",
+     "Al revés."
+    ],
+    [
+     "$\\theta^2e^{-\\theta}$",
+     "Son 5 días."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "A priori",
+   "Rayleigh(2) sin constantes…",
+   "$\\theta e^{-\\theta^2/8}$",
+   [
+    [
+     "$e^{-\\theta/2}$",
+     "Esa es exponencial."
+    ],
+    [
+     "$\\theta e^{-\\theta^2/4}$",
+     "Es 2σ² = 8."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta^3e^{-5\\theta-\\theta^2/8}$",
+   [
+    [
+     "$\\theta^2e^{-5\\theta-\\theta^2/8}$",
+     "La Rayleigh aporta un θ."
+    ],
+    [
+     "$\\theta^3e^{-2\\theta-\\theta^2/8}$",
+     "El 5 es el tamaño de muestra."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Constante",
+   "θ es continuo. ¿Cómo sale k?",
+   "$k=1/\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+   [
+    [
+     "$k=\\int f(y\\mid\\theta)f(\\theta)\\,d\\theta$",
+     "Es el inverso de la integral."
+    ],
+    [
+     "$k=1/\\int f(\\theta)\\,d\\theta$",
+     "Falta la verosimilitud."
+    ]
+   ]
+  ]
+ ],
+ "Pregunta 11b:": [
+  [
+   "p",
+   "Elegir m",
+   "El máximo de f/g es 1.87. ¿Qué m sirve?",
+   "2",
+   [
+    [
+     "1",
+     "No cubre."
+    ],
+    [
+     "0.5",
+     "m debe cubrir la posterior."
+    ]
+   ]
+  ],
+  [
+   "v",
+   "Negativos",
+   "La Laplace genera θ < 0. ¿Qué pasa?",
+   "Se rechazan",
+   [
+    [
+     "Se aceptan",
+     "La posterior no existe ahí."
+    ],
+    [
+     "Da error",
+     "R sale negativo y u nunca es menor."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Ratio",
+   "¿Qué es R?",
+   "$\\frac{f(\\theta\\mid y)}{m\\,g(\\theta)}$",
+   [
+    [
+     "$\\frac{m\\,g(\\theta)}{f(\\theta\\mid y)}$",
+     "Está invertido."
+    ],
+    [
+     "$f(\\theta\\mid y)-m\\,g(\\theta)$",
+     "Es un cociente."
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Núcleo",
+   "¿Cuál es el núcleo de la posterior?",
+   "$\\theta^3e^{-5\\theta-\\theta^2/8}$",
+   [
+    [
+     "$\\theta^2e^{-5\\theta-\\theta^2/8}$",
+     "La Rayleigh aporta un θ."
+    ],
+    [
+     "$\\theta^3e^{-2\\theta-\\theta^2/8}$",
+     "El 5 es el tamaño de muestra."
+    ]
+   ]
+  ]
+ ]
+}

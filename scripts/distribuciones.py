@@ -74,7 +74,8 @@ def _bloque(cuerpo):
         v = izq.split(r'\mid')[0].strip()
         fuera = '' if gelman else ' · *no está en la lista de Gelman*'
         out.append(f'**{rol}:** ${izq}\\sim {_poner(nota, v, ps)}$ · {nombre}{fuera}')
-        out.append(f'$$f({izq})={_poner(dens, v, ps, agrupa=True)},\\qquad {_poner(dom, v, ps)}$$')
+        # el dominio va debajo: en el celular no entran en una línea
+        out.append(f'$$\\begin{{gathered}}f({izq})={_poner(dens, v, ps, agrupa=True)}\\\\{_poner(dom, v, ps)}\\end{{gathered}}$$')
         if momentos:
             out.append(f'${_poner(mom, v, ps)}$')
     if cerca:

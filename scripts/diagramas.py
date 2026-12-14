@@ -335,3 +335,41 @@ def mapa5():
            f'<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{GRIS}"/></marker></defs>')
     open(f'{D}/mapa.svg', 'w').write(cab + ''.join(s) + '</svg>')
 mapa5()
+
+# ===================== capítulo 6 =====================
+D = 'material/06-computacionales/diagramas'
+x = np.linspace(1e-4, 2.6, 600)
+fpost = 114.5456*x**3*np.exp(-5*x - x**2/8)
+gx = stats.gamma.pdf(x, 2, scale=.5)
+fig, ax = plt.subplots(figsize=(5.2, 3.6))
+ax.fill_between(x, fpost, color=P, alpha=.3); ax.plot(x, fpost, color=P, label=r'posterior $f(\theta\mid y)$')
+ax.plot(x, 2*gx, color=F, label=r'$2\,g(\theta)$: cubre')
+ax.plot(x, gx, color=A, ls='--', label=r'$1\,g(\theta)$: no cubre')
+ax.set_yticks([]); ax.set_ylim(bottom=0); ax.set_xlabel(r'$\theta$'); ax.legend(fontsize=10.5)
+fig.tight_layout(); fig.savefig(f'{D}/rechazo.svg', metadata={'Date': None}); plt.close(fig)
+
+def mapa6():
+    W, s = 440, []
+    def caja(x, y, w, h, fill, stroke):
+        s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>')
+    def txt(x, y, t, size=14, col='#1f2330', bold=False):
+        s.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}" text-anchor="middle"{" font-weight=\'700\'" if bold else ""}>{t}</text>')
+    def linea(d):
+        s.append(f'<path d="{d}" fill="none" stroke="{GRIS}" stroke-width="1.8" marker-end="url(#f)"/>')
+    caja(30, 6, 380, 56, '#eaf5ee', P); txt(220, 28, 'f(θ ∣ y) = k · f(y ∣ θ) · f(θ)', 17, P, True); txt(220, 49, 'priori no conjugada: falta la constante k', 13)
+    linea('M220 62 V84')
+    caja(60, 86, 320, 36, '#2b3040', '#2b3040'); txt(220, 109, '¿Qué tipo de parámetro es?', 14.5, '#fff', True)
+    linea('M120 122 V142'); linea('M320 122 V142')
+    caja(20, 144, 195, 80, '#fdf1ea', A); txt(117, 166, 'Entero (N)', 15, A, True); txt(117, 188, 'sumas con for', 13.5); txt(117, 210, 'k = 1 / Σ', 13.5)
+    caja(225, 144, 195, 80, '#eef2fd', F); txt(322, 166, 'Continuo (θ)', 15, F, True); txt(322, 188, 'integrate()', 13.5); txt(322, 210, 'k = 1 / ∫', 13.5)
+    linea('M220 226 V254')
+    caja(30, 256, 380, 56, '#f4f4f1', '#c9cbd2'); txt(220, 278, 'Resumir: media, mediana, moda, intervalos', 14, '#1f2330', True); txt(220, 299, 'uniroot() · optimize() · hpd()', 13, GRIS)
+    linea('M220 312 V340')
+    caja(60, 342, 320, 36, '#2b3040', '#2b3040'); txt(220, 365, 'O por simulación: ¿sé simular f(θ ∣ y)?', 14, '#fff', True)
+    linea('M120 378 V398'); linea('M320 378 V398')
+    caja(20, 400, 195, 98, '#f5eefb', R); txt(117, 422, 'Sí', 15, R, True); txt(117, 444, 'MONTE CARLO', 14, R, True); txt(117, 466, 'rbeta, rgamma…', 13); txt(117, 486, 'promediar h(θ)', 13)
+    caja(225, 400, 195, 98, '#f5eefb', R); txt(322, 422, 'No', 15, R, True); txt(322, 444, 'RECHAZO', 14, R, True); txt(322, 466, 'simular g, aceptar', 13); txt(322, 486, 'si u &lt; R', 13)
+    cab = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="506" viewBox="0 0 {W} 506" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">'
+           f'<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{GRIS}"/></marker></defs>')
+    open(f'{D}/mapa.svg', 'w').write(cab + ''.join(s) + '</svg>')
+mapa6()

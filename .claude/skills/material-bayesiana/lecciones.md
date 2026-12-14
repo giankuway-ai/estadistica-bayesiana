@@ -35,3 +35,10 @@
 - El enunciado dice PesoBebe y el archivo es `PasoBebe.txt`. En la foto del cable (3a) hay una respuesta calificada con 0: no usarla.
 - En las salidas de R, `format(..., scientific = FALSE)` para coeficientes muy chicos.
 - Partir desde el principio con `gathered` las fórmulas largas (verosimilitud, predictiva, resultados en caja): se revisa a 390 px con todo abierto.
+
+## Capítulo 6 (2026-12-14)
+- Errores de la hoja que se avisan en la solución: 3c moda es 3 (dice 2); 5 usa 0.5 como tasa aunque dice «escala»; 5c límite inferior 0.494 (dice 0.942); 9 la densidad no integra 1 (sería y²); 9c no se reproduce (3988; 0.43) y la envolvente no cubre (m ≥ 11.34).
+- En el muestreo de rechazo comprobar siempre max(f/g) antes de usar m.
+- En las opciones de `retos.json`, `<` y `>` dentro de `$…$` siempre como `\lt` `\gt`.
+- Geométrica, Rayleigh y Cauchy no salen con ese nombre en Gelman: se presentan como caso de binomial negativa, Weibull y t.
+- Las densidades de los recordatorios llevan el dominio en una segunda línea (celular).
