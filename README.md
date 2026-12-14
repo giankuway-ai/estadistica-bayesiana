@@ -13,7 +13,7 @@ Un archivo HTML por capítulo: teoría, apuntes revisados, práctica resuelta y 
 | 5. Regresión bayesiana | regresión y datos atípicos · práctica 5 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html) |
 | 6. Métodos computacionales | Monte Carlo y rechazo · práctica 6 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html) |
 
-[Ver los seis juntos en la página de descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material). El repositorio es privado: hay que haber iniciado sesión en GitHub con acceso.
+[Ver los seis juntos en la página de descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material).
 
 ## Índice del material
 
