@@ -1,0 +1,43 @@
+# Estadística Bayesiana: mapa del proyecto
+
+Material del curso (UNALM) en seis capítulos. Responder en español. Antes de tocar un capítulo, usar la skill `material-bayesiana`.
+
+## Dónde está cada cosa
+
+| Busco | Está en |
+|---|---|
+| Cómo resuelve el profesor y cómo se arma el material | `.claude/skills/material-bayesiana/SKILL.md` y `lecciones.md` |
+| Plan de estudio (pendiente de rediseñar) | `plan-de-estudio.md` |
+| Dudas para el profesor | `material/00-curso/pendientes-profesor.md` |
+| Sílabo, trabajo encargado, distribuciones de Gelman | `material/00-curso/` |
+| Índice público y descargas | `README.md` (los HTML van en el Release `material`) |
+
+Capítulos, en `material/<carpeta>/`: `01-introduccion`, `02-uniparametricos`, `03-multiparametricos`, `04-inferencia`, `05-regresion`, `06-computacionales`.
+
+## Dentro de cada capítulo
+
+| Archivo | Qué es | ¿Se edita? |
+|---|---|---|
+| `teoria.pdf`, `teoria.md` | diapositivas del profesor | no |
+| `practica.pdf`, `practica.md` | práctica dirigida | no |
+| `codigo.R` | código del profesor (el cap. 1 no tiene) | no |
+| `teoria-complemento.md` | secuencia, tablas y demostraciones | sí |
+| `apuntes-revisados.md` | teoría y ejemplos de clase revisados | sí |
+| `practica-resuelta.md` | práctica resuelta | sí |
+| `retos.json` | modo «Resolverla yo» | sí |
+| `diagramas/` | SVG | se generan con `scripts/diagramas.py` |
+| `apuntes-clase.md` | transcripción sin revisar | se genera con `scripts/armar_apuntes.py` |
+| `super.md`, `*.html` | material armado | se generan |
+
+`fotos/` tiene las originales, con nombres y notas: no se suben ni se comparten. Las que usa el material están en `fotos-revisados/`.
+
+## Construir
+
+```bash
+uv run python scripts/armar_super.py   # une teoría, apuntes y práctica
+uv run python scripts/ver_apuntes.py   # páginas HTML
+uv run scripts/compartir.py            # un archivo por capítulo en compartir/
+uv run --with playwright scripts/comprobar.py
+```
+
+Subir al repositorio o reemplazar las descargas: solo con el visto bueno del usuario.
