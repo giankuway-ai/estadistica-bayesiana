@@ -37,7 +37,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 - [ ] Revisar el orden dentro de cada capítulo
 - [ ] Revisar las fórmulas contra las fotos
 
-**Pendiente:** [puntos por consultar con el profesor](material/00-curso/pendientes-profesor.md).
+**Pendiente:** [puntos por consultar con el profesor](material/00-curso/pendientes-profesor.md); [rediseñar el plan de estudio](plan-de-estudio.md), en conjunto y con Opus.
 
 ## Qué abre en GitHub y qué solo en tu PC
 

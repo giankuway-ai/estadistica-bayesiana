@@ -1,5 +1,10 @@
 # Plan de estudio: Estadística Bayesiana
 
+> **Pendiente (anotado el 2026-12-14): rediseñar este plan, en conjunto y con Opus.** Es una versión básica.
+>
+> - Requisito: respetar los pasos del profesor, en este orden: Variable (dominio y muestra) → Dist. fundamental → F.V. → A priori → Posterior → Predictiva.
+> - Punto de partida: la versión de abajo y el material de los seis capítulos.
+
 ## Ciclo de aprendizaje
 
 1. **Tutor IA** (skill `socratic-tutor`): diagnostica y ubica los huecos.
