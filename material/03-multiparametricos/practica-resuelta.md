@@ -10,7 +10,6 @@
 
 :::dist
 = Del enunciado @ \Gamma(\alpha)=\int_0^\infty t^{\alpha-1}e^{-t}dt,\quad\text{digamma}=\frac{d\log\Gamma}{d\alpha},\quad\text{trigamma}=\frac{d^2\log\Gamma}{d\alpha^2}
-= En R @ \texttt{gamma(a), digamma(a), trigamma(a)}
 :::
 
 > **💡 Pistas**

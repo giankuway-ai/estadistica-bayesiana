@@ -711,7 +711,7 @@ $$\frac{d^2\rho}{da^2}>0$$
 = Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
 = Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ BI @ y\mid\theta @ n @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid y @ \alpha_n @ \beta_n
@@ -886,7 +886,7 @@ B
 = Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
 = Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ E @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
@@ -1064,7 +1064,7 @@ B
 :::dist
 = Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 A priori @ N @ \theta @ \mu_0 @ \tau_0^2
 Posterior @ N @ \theta\mid y @ \mu_1 @ \tau_1^2
@@ -1197,7 +1197,7 @@ B
 = Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
 = Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ E @ y\mid\lambda @ \lambda
 A priori @ G @ \lambda @ \alpha @ \beta
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
@@ -1462,7 +1462,7 @@ hpd(qnorm, mean = mu.1, sd = sqrt(tau2.1), conf = 0.90)
 = Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
 = Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 ```r
@@ -1643,7 +1643,7 @@ odds.posterior/odds.priori
 = Fundamental (la del enunciado) @ \fu{f(y\mid\theta)=\frac y\theta\,e^{-y^2/(2\theta)}},\quad y>0
 = Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 ```r
@@ -1796,7 +1796,7 @@ B
 = Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
 = Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ N @ y\mid\sigma^2 @ \mu @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
@@ -1948,7 +1948,7 @@ odds.posterior/odds.priori
 :::dist
 = Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ U @ y\mid\theta @ 0 @ \theta
 :::
 
@@ -2037,7 +2037,7 @@ B
 
 :::dist
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ La @ y\mid\lambda @ 0 @ 1/\lambda
 A priori @ G @ \lambda @ \alpha @ \beta
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
@@ -2202,7 +2202,7 @@ integrate(function(t) t*w(t)*dbeta(t,4,15), 0, 1)$value / integrate(function(t) 
 :::dist
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ E @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
@@ -2315,7 +2315,7 @@ B
 :::dist
 = Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
 = Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
-= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
+= Evidencia según B (a favor de H₁) @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil},\;\;1\text{ ninguna}\\ B<1\text{ favorece a }H_0,\text{ con cortes }0.3,\,0.1,\,0.03,\,0.01\end{gathered}
 Fundamental @ BI @ y\mid\theta @ n @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid y @ \alpha_n @ \beta_n
