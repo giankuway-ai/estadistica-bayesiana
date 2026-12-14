@@ -33,3 +33,4 @@
 - En `retos.json` un `<` pegado a una letra rompe la fórmula: dentro de `$…$` usar `\lt`.
 - `comprobar.py` recibe el nombre completo de la carpeta (`04-inferencia`).
 - El usuario quiere ver **cómo se conectan los subtemas**: abrir la teoría con un mapa del capítulo (angosto, legible en celular) y un mismo ejemplo respondiendo todas las preguntas; luego un puente entre temas (cap. 4: estimar y probar son decidir).
+- **Ninguna pregunta se queda sin recordatorio.** Además de las distribuciones lleva las fórmulas y definiciones de las diapositivas que se usan (líneas `= título @ fórmula` dentro de `:::dist`); si la densidad es propia del enunciado, se pone como «la del enunciado». Nunca el resultado que hay que demostrar. Partir las fórmulas largas con `gathered` (celular).

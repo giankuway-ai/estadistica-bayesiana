@@ -8,6 +8,11 @@
 >
 > Con $\Gamma(\alpha)=\int_0^\infty t^{\alpha-1}e^{-t}dt$, $\text{digamma}(\alpha)=\dfrac{d\log\Gamma(\alpha)}{d\alpha}$ y $\text{trigamma}(\alpha)=\dfrac{d^2\log\Gamma(\alpha)}{d\alpha^2}$, calcular en R: **a.** $\Gamma(3.2)$ **b.** $\Gamma'(3.2)$ **c.** $\Gamma''(3.2)$
 
+:::dist
+= Del enunciado @ \Gamma(\alpha)=\int_0^\infty t^{\alpha-1}e^{-t}dt,\quad\text{digamma}=\frac{d\log\Gamma}{d\alpha},\quad\text{trigamma}=\frac{d^2\log\Gamma}{d\alpha^2}
+= En R @ \texttt{gamma(a), digamma(a), trigamma(a)}
+:::
+
 > **💡 Pistas**
 >
 > - R trae gamma, digamma y trigamma, pero no las derivadas de Γ.
@@ -57,6 +62,13 @@ gamma(3.2)*(trigamma(3.2) + digamma(3.2)^2)
 > Determinar la priori no informativa de Jeffreys para el vector de parámetros, **considerando independencia**:
 >
 > **a.** Normal$(\mu,\sigma^2)$ **b.** Gamma$(\alpha,\beta)$ **c.** Gamma inversa$(\alpha,\beta)$
+
+:::dist
+= Con independencia @ f(\underline\theta)=\prod_i f_i(\theta_i),\quad f_i(\theta_i)\propto J(\theta_i)^{1/2}
+Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+Fundamental @ G @ y\mid\alpha,\beta @ \alpha @ \beta
+Fundamental @ GI @ y\mid\alpha,\beta @ \alpha @ \beta
+:::
 
 > **💡 Pistas**
 >
@@ -179,6 +191,13 @@ $$\boxed{\ap{f(\alpha,\beta)\propto\text{trigamma}(\alpha)^{1/2}\,\beta^{-1}}}$$
 > Determinar la priori no informativa de Jeffreys para el vector de parámetros:
 >
 > **a.** Normal$(\mu,\sigma^2)$ **b.** Gamma$(\alpha,\beta)$ **c.** Gamma inversa$(\alpha,\beta)$ **d.** Lognormal$(\mu,\sigma^2)$. Sugerencia: si $w=\log y-\mu$, entonces $w\mid\sigma^2\sim\mathcal N(0,\sigma^2)$.
+
+:::dist
+= Jeffreys multiparamétrica @ f(\underline\theta)\propto|\det J(\underline\theta)|^{1/2},\qquad J_{ij}=-E\left[\frac{\partial^2\log f(y\mid\underline\theta)}{\partial\theta_i\,\partial\theta_j}\,\Big|\,\underline\theta\right]
+Fundamental @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+Fundamental @ G @ y\mid\alpha,\beta @ \alpha @ \beta
+Fundamental @ GI @ y\mid\alpha,\beta @ \alpha @ \beta
+:::
 
 > **💡 Pistas**
 >
@@ -1168,6 +1187,11 @@ $$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}(1-\theta_1)^{\alpha_2^*+\a
 >
 > **a.** Hallar $E[Z^m(1-Z)^n]$ para $m,n$ enteros no negativos. **b.** Obtener la media y la varianza de $Z$.
 
+:::dist
+Distribución de Z @ BE @ z @ \alpha @ \beta
+= Del enunciado @ \int_0^1u^{\alpha-1}(1-u)^{\beta-1}du=\frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)}
+:::
+
 > **💡 Pistas**
 >
 > - La esperanza es la integral de la función por la densidad.
@@ -1602,6 +1626,11 @@ $$\boxed{\pr{f(\underline y)=\prod_{i=1}^p\mathcal{BN}(y_i\mid\alpha,\beta)}}\;\
 > **Enunciado**
 >
 > $y_i\mid\theta_i\sim f(y_i\mid\theta_i)$, $i=1,\dots,p$, independientes, y $f_i(\theta_i)$ es la Jeffreys de cada uno. Demostrar que la Jeffreys de $\underline\theta=(\theta_1,\dots,\theta_p)$ es $\prod_{i=1}^pf_i(\theta_i)$.
+
+:::dist
+= Jeffreys multiparamétrica @ f(\underline\theta)\propto|\det J(\underline\theta)|^{1/2},\qquad J_{ij}=-E\left[\frac{\partial^2\log f(y\mid\underline\theta)}{\partial\theta_i\,\partial\theta_j}\,\Big|\,\underline\theta\right]
+= Con independencia @ f(\underline\theta)=\prod_i f_i(\theta_i),\quad f_i(\theta_i)\propto J(\theta_i)^{1/2}
+:::
 
 > **💡 Pistas**
 >

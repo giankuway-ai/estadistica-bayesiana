@@ -17,6 +17,12 @@
 >
 > **a.** Hallar las pérdidas esperadas posteriores y la regla de Bayes. **b.** Calcular el riesgo de Bayes.
 
+:::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
+= Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+:::
+
 > **💡 Pistas**
 >
 > - La tabla es f(y | θ): cada fila suma 1.
@@ -108,6 +114,12 @@ sum(apply(rho,2,min)*fy)
 >
 > **a.** Hallar la distribución a priori. **b.** Hallar las pérdidas esperadas posteriores y la regla de Bayes. **c.** Calcular el riesgo de Bayes.
 
+:::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
+= Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+:::
+
 > **💡 Pistas**
 >
 > - Fíjate qué suma 1 en la tabla: las filas. Entonces cada fila es «condición dada la autorización».
@@ -189,6 +201,12 @@ sum(apply(rho,1,min)*fy)
 > No aplicar la dosis de vitaminas cuesta 12 soles si el árbol tiene alto riesgo y 6 si tiene bajo riesgo. Aplicarla cuesta 20 soles si no tiene riesgo y 5 si tiene bajo riesgo. El 50 % de los árboles tiene alto riesgo, el 20 % bajo y el 30 % no tiene.
 >
 > **a.** Hallar la distribución posterior y las pérdidas esperadas posteriores. **b.** Calcular la regla y el riesgo de Bayes; presentar la marginal.
+
+:::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
+= Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+:::
 
 > **💡 Pistas**
 >
@@ -278,6 +296,8 @@ sum(apply(rho,2,min)*fy)
 > Hallar la distribución posterior y las pérdidas esperadas posteriores cuando $y=0.005$. ¿Cómo clasificaría al paciente?
 
 :::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 Fundamental @ E @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid y @ \alpha_n @ \beta_n
@@ -345,6 +365,8 @@ as.vector(p %*% L)
 > **a.** ¿Cuál es la decisión de Bayes? **b.** Calcular el riesgo de Bayes.
 
 :::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 Fundamental @ U @ y\mid\theta @ 0 @ \theta
 :::
 
@@ -414,6 +436,8 @@ $$RB(d)=\int\rho(d(\y),\y)\,\pr{f(\y)}\,d\y$$
 > Se obtuvo $y=40$. ¿Cómo clasificaría la etapa del paciente?
 
 :::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 A priori @ N @ \theta @ \mu_0 @ \tau_0^2
 Posterior @ N @ \theta\mid y @ \mu_1 @ \tau_1^2
@@ -483,6 +507,13 @@ as.vector(p %*% L)
 > $$f(y_1\mid\theta)=0.8e^{-\theta/100000},\qquad f(y_2\mid\theta)=0.2,\qquad f(y_3\mid\theta)=0.8\left(1-e^{-\theta/100000}\right)$$
 >
 > **a.** Hallar las pérdidas esperadas posteriores y la regla de Bayes. **b.** Calcular el riesgo de Bayes.
+
+:::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
+= Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+Priori de θ cuando θ > 0 (peso 0.1) @ E @ \theta\mid\theta>0 @ 1/30000
+:::
 
 > **💡 Pistas**
 >
@@ -582,6 +613,10 @@ sum(apply(rho, 2, min)*fy)
 >
 > con $k_0>0$ y $k_1>0$.
 
+:::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+:::
+
 > **💡 Pistas**
 >
 > - Parte la integral en el punto θ = a.
@@ -629,6 +664,10 @@ $$k_0=3,\,k_1=1\;\Rightarrow\;\hat\theta=\text{cuantil }0.75$$
 >
 > Hallar el estimador para $\theta$ considerando la función pérdida $L(\theta,a)=w(\theta)\,(a-\theta)^2$.
 
+:::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+:::
+
 > **💡 Pistas**
 >
 > - w(θ) no depende de a: al derivar se queda como está.
@@ -668,6 +707,11 @@ $$\frac{d^2\rho}{da^2}>0$$
 > **a.** Hallar la posterior si en 15 clientes hubo 7 sospechosos. **b.** Estimar $\theta$ con pérdida cuadrática, valor absoluto y 0-1. **c.** Intervalo central y de máxima densidad posterior del 98 %. **d.** Probar si $\theta$ es mayor que 50 %: odds a priori, odds posterior y factor de Bayes.
 
 :::dist
+= Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
+= Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ BI @ y\mid\theta @ n @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid y @ \alpha_n @ \beta_n
@@ -838,6 +882,11 @@ B
 > **a.** Hallar la posterior. **b.** Estimar $\theta$ con las tres pérdidas. **c.** Intervalos central y HPD del 94 %. **d.** Probar $H_0:\theta\le2.5$ contra $H_1:\theta>2.5$: odds a priori, odds posterior y factor de Bayes.
 
 :::dist
+= Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
+= Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ E @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
@@ -1013,6 +1062,9 @@ B
 > **a.** Si obtiene 115, calcular la posterior. **b.** Intervalo de máxima densidad posterior del 95 %. **c.** Probar $H_0:\theta\le100$ contra $H_1:\theta>100$: probabilidad posterior de cada hipótesis, odds a priori y odds posterior.
 
 :::dist
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 A priori @ N @ \theta @ \mu_0 @ \tau_0^2
 Posterior @ N @ \theta\mid y @ \mu_1 @ \tau_1^2
@@ -1141,6 +1193,11 @@ B
 > **a.** Hallar la posterior. **b.** Estimar $\lambda$ con las tres pérdidas. **c.** Intervalos central y HPD del 92 %. **d.** El gerente afirma que el tiempo **medio** de espera es menor a 7 minutos: plantear las hipótesis y calcular odds y factor de Bayes.
 
 :::dist
+= Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
+= Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ E @ y\mid\lambda @ \lambda
 A priori @ G @ \lambda @ \alpha @ \beta
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
@@ -1318,6 +1375,7 @@ B
 > **a.** Hallar la posterior con priori para la media normal(1000, 100). **b.** Intervalo de máxima densidad posterior del 90 %.
 
 :::dist
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 A priori @ N @ \theta @ \mu_0 @ \tau_0^2
 Posterior @ N @ \theta\mid\underline{y} @ \mu_1 @ \tau_1^2
@@ -1399,6 +1457,12 @@ hpd(qnorm, mean = mu.1, sd = sqrt(tau2.1), conf = 0.90)
 > **a.** Posterior. **b.** Estimadores con las tres pérdidas. **c.** Intervalos central y HPD del 90 %. **d.** Probar $H_0:\theta\le2$ contra $H_1:2<\theta\le4$: odds posterior y factor de Bayes.
 
 :::dist
+= Fundamental (la del enunciado) @ \fu{f(y\mid\theta)=\sqrt{\frac{2}{\pi\theta}}\,e^{-y^2/(2\theta)}},\quad y>0
+= Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
+= Intervalo central @ \Pr(\theta<q_1\mid y)=\Pr(\theta>q_2\mid y)=\alpha/2
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 ```r
@@ -1576,6 +1640,10 @@ odds.posterior/odds.priori
 > **a.** Posterior. **b.** Estimadores con las tres pérdidas. **c.** El proceso está bajo control si $\theta$ no supera 3. Calcular el odds posterior. ¿Se puede afirmar que está bajo control?
 
 :::dist
+= Fundamental (la del enunciado) @ \fu{f(y\mid\theta)=\frac y\theta\,e^{-y^2/(2\theta)}},\quad y>0
+= Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 ```r
@@ -1725,6 +1793,10 @@ B
 > **a.** Posterior con $\sigma^2\sim\chi^2\text{-inv esc}(\nu_0=5,\sigma_0^2=0.065)$. **b.** Estimadores de $\sigma^2$ con las tres pérdidas. **c.** HPD del 96 % para $\sigma^2$. **d.** Evaluar $\sigma\le0.8$ contra $0.8<\sigma<1.1$: hipótesis, odds posterior y conclusión.
 
 :::dist
+= Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ N @ y\mid\sigma^2 @ \mu @ \sigma^2
 A priori @ CI @ \sigma^2 @ \nu_0 @ \sigma_0^2
 Posterior @ CI @ \sigma^2\mid\underline{y} @ \nu_n @ \sigma_n^2
@@ -1874,6 +1946,9 @@ odds.posterior/odds.priori
 > **a.** Posterior. **b.** Estimadores con las tres pérdidas. **c.** Probar $H_0:\theta\le15$ contra $H_1:\theta>15$: odds posterior, factor de Bayes y decisión.
 
 :::dist
+= Estimadores según la pérdida @ \begin{gathered}(\theta-a)^2\to\text{media posterior}\\ |\theta-a|\to\text{mediana posterior}\\ 0\text{-}1\to\text{moda posterior}\end{gathered}
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ U @ y\mid\theta @ 0 @ \theta
 :::
 
@@ -1961,6 +2036,8 @@ B
 > Calcular odds a priori, odds posterior y factor de Bayes.
 
 :::dist
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ La @ y\mid\lambda @ 0 @ 1/\lambda
 A priori @ G @ \lambda @ \alpha @ \beta
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
@@ -2068,6 +2145,7 @@ B
 > $$L(\theta,a)=\frac{(\theta-a)^2}{\theta(1-\theta)}$$
 
 :::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
 Fundamental @ BI @ y\mid\theta @ n @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid y @ \alpha_n @ \beta_n
@@ -2122,6 +2200,9 @@ integrate(function(t) t*w(t)*dbeta(t,4,15), 0, 1)$value / integrate(function(t) 
 > **a.** Estimar $\theta$ con la pérdida $L(\theta,a)=\dfrac1\theta+\dfrac{a(a-2\theta)}{\theta^3}$. **b.** ¿Se puede afirmar que el tiempo medio de falla es inferior a 4 (miles de) horas? Hipótesis, odds y factor de Bayes.
 
 :::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ E @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
@@ -2232,6 +2313,9 @@ B
 > **a.** Estimar $\theta$ con $L(\theta,a)=\theta^{-4}+a(a-2\theta)\theta^{-6}$. **b.** El fabricante afirma que la proporción es superior al 70 %: hipótesis, odds a priori, odds posterior y factor de Bayes.
 
 :::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Hipótesis y factor de Bayes @ \begin{gathered}\pi_i=\Pr(H_i)\text{ a priori},\quad\alpha_i=\Pr(H_i\mid y)\\ \text{odds a priori}=\frac{\pi_1}{\pi_0},\quad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}\\ B=\frac{\alpha_1\pi_0}{\alpha_0\pi_1}\end{gathered}
+= Evidencia a favor de H₁ según B @ \begin{gathered}{>}100\text{ extrema},\;\;30\text{–}100\text{ muy fuerte}\\ 10\text{–}30\text{ fuerte},\;\;3\text{–}10\text{ moderada}\\ 1\text{–}3\text{ débil}\end{gathered}
 Fundamental @ BI @ y\mid\theta @ n @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid y @ \alpha_n @ \beta_n
@@ -2336,6 +2420,7 @@ B
 > Se eligen 5 repuestos de un container para ver si son defectuosos. $\theta$, la proporción de defectuosos, tiene priori beta(1, 9). Obtener el HPD del 95 % si no apareció ningún defectuoso.
 
 :::dist
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 Fundamental @ BI @ y\mid\theta @ n @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid y @ \alpha_n @ \beta_n
@@ -2410,6 +2495,9 @@ hpd(qbeta, shape1 = 1, shape2 = 14, conf = 0.95)   # cambia: qbeta
 > **a.** Posterior con $y=5$. **b.** HPD del 92 %.
 
 :::dist
+= Fundamental y priori (las del enunciado) @ \fu{f(y\mid\theta)=e^{-(y-\theta)}},\;y\ge\theta,\qquad\ap{f(\theta)=\frac{2}{\pi(1+\theta^2)}},\;\theta\ge0
+= Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+= Máxima densidad posterior (HPD) @ \begin{gathered}\Pr(\theta\in C\mid y)=1-\alpha\\ f(\theta\mid y)\text{ dentro de }C\ge f(\theta\mid y)\text{ fuera}\end{gathered}
 ```r
  # código del profesor (Ejemplo 20: integrales)
 integrand <- function(theta) {theta*exp(-0.5*theta^2)}
@@ -2474,6 +2562,11 @@ uniroot(area, c(0, 5), tol = 1e-10)$root
 >
 > donde $A=\left(y_{(n)}-\tfrac12,\;y_{(1)}+\tfrac12\right)$ e $I$ es la función indicadora.
 
+:::dist
+= Teorema de Bayes @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}
+Fundamental @ U @ y\mid\theta @ \theta-\tfrac12 @ \theta+\tfrac12
+:::
+
 > **💡 Pistas**
 >
 > - Escribe la densidad con una indicadora.
@@ -2522,6 +2615,8 @@ $$\boxed{\Pr(\theta\in C\mid\y)=(1+y_{(1)}-y_{(n)})^{-1}\int_C I_A(\theta)\,d\th
 > **a.** Estimador de $\underline\theta$ bajo $L(\underline\theta,\underline a)=\sum_{i=1}^k(\theta_i-a_i)^2$. **b.** Riesgo de Bayes asociado.
 
 :::dist
+= Pérdida esperada posterior @ \rho(a,y)=\int_\Theta L(\theta,a)\,\po{f(\theta\mid y)}\,d\theta
+= Regla de decisión y riesgo de Bayes @ d(y)=\text{la } a \text{ que minimiza }\rho(a,y),\qquad RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy
 Fundamental @ M @ \underline{y}\mid\underline{\theta} @ n
 A priori @ D @ \underline{\theta} @ \alpha_j
 Posterior @ D @ \underline{\theta}\mid\underline{y} @ \alpha_j^*

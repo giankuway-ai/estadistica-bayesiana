@@ -57,8 +57,13 @@ def _poner(plantilla, v, ps, agrupa=False):
 def _bloque(cuerpo):
     cuerpo, cerca, codigo = cuerpo.partition('```')
     lineas = [l for l in cuerpo.strip().split('\n') if l]
-    out = ['**📌 Recordatorio: distribuciones que se usan**'] if lineas else []
+    titulo = 'lo que se usa' if any(l.startswith('= ') for l in lineas) else 'distribuciones que se usan'
+    out = [f'**📌 Recordatorio: {titulo}**'] if lineas else []
     for linea in lineas:
+        if linea.startswith('= '):  # fórmula o definición: «= título @ latex»
+            nom, formula = linea[2:].split(' @ ', 1)
+            out += [f'**{nom}**', f'$${formula}$$']
+            continue
         rol, clave, izq, *ps = [c.strip() for c in linea.split(' @ ')]
         momentos = rol.endswith('+E')  # esperanza, varianza y moda solo si el profesor las pide
         rol = rol.removesuffix('+E').strip()
