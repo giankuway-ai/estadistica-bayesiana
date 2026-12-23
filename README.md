@@ -1,5 +1,7 @@
 # Estadística Bayesiana: índice del material
 
+![Animación del curso](assets/banner.svg)
+
 ## Descargar el material completo
 
 Un archivo HTML por capítulo: teoría, apuntes revisados, práctica resuelta y «Resolverla yo». Se abre en el navegador del celular o de la PC y no necesita internet.
