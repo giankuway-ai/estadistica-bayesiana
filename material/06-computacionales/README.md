@@ -2,9 +2,9 @@
 
 Monte Carlo y muestreo de rechazo.
 
-<p align="center"><img src="../../assets/cap-6.svg" width="640" alt="Ejemplo 23: con m = 2, se aceptan los puntos que caen bajo la posterior."></p>
+<p align="center"><img src="../../assets/cap-6.svg" width="640" alt="Ejemplo 25: con m = 2, se aceptan los puntos que caen bajo la posterior."></p>
 
-<p align="center"><sub>Ejemplo 23: con m = 2, se aceptan los puntos que caen bajo la posterior.</sub></p>
+<p align="center"><sub>Ejemplo 25: con m = 2, se aceptan los puntos que caen bajo la posterior.</sub></p>
 
 **[⬇️ Descargar el capítulo completo](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html)** (HTML, funciona sin internet)
 

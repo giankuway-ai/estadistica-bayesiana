@@ -62,6 +62,20 @@ En la práctica no se integra: se simula.
 
 ![foto 4](fotos-revisados/02-261210-WA0009.jpg)
 
+> **Enunciado**
+>
+> Una empresa inmobiliaria desea hallar un modelo de regresión para $Y$ = precio de un departamento (miles de dólares) en función de: $X_1$ = área construida (m²), $X_2$ = distancia al centro comercial (cientos de metros) y $X_3$ = antigüedad (años). La empresa quiere estimar el precio de los departamentos para las combinaciones A (200, 8, 0), B (150, 8, 0), C (200, 10, 1) y D (150, 10, 1) de área, distancia y antigüedad.
+>
+> Se pide:
+>
+> 1. Hallar el modelo de regresión lineal múltiple usando el método de mínimos cuadrados ordinarios.
+> 2. Realizar el proceso de simulación de los coeficientes de regresión del modelo, considerando una distribución a priori no informativa. Usar 5000 números pseudoaleatorios y `set.seed(500)`.
+> 3. Estimar los coeficientes de regresión del modelo usando los valores simulados obtenidos en la pregunta anterior.
+> 4. Estimar el precio promedio de los departamentos en las combinaciones A, B, C y D usando los valores simulados obtenidos en la pregunta 2.
+> 5. Realizar el proceso de simulación del precio de los departamentos en las combinaciones A, B, C y D a partir de la distribución predictiva posterior usando `set.seed(600)`.
+> 6. Estimar el precio de los departamentos en las combinaciones A, B, C y D usando los valores simulados obtenidos en la pregunta anterior.
+> 7. Validar el modelo de regresión estimado usando la distribución predictiva posterior y los residuales Bayesianos. Usar `set.seed(700)`.
+
 **Variables:** $y$ = precio de un departamento (miles de dólares); $x_1$ = área construida (m²); $x_2$ = distancia al centro comercial (cientos de metros); $x_3$ = antigüedad (años). Datos `AlfaroSolano` ($n=21$).
 
 **Mínimos cuadrados**
@@ -90,30 +104,75 @@ La columna del promedio sale de la posterior y la última, de la predictiva post
 :::paso n Ejemplo 21, pregunta 1. Mínimos cuadrados
 ? el modelo sin priori.
 ```r
-AlfaroSolano <- read.table("AlfaroSolano.txt", header = TRUE)
-modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)   # cambia: (su código supone los datos ya cargados)
+AlfaroSolano <- read.table("AlfaroSolano.txt", header = TRUE)   # cambia: se leen los datos (su código los supone ya cargados)
+modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)
 modelo
 #> Call:
 #> lm(formula = Precio ~ Area + Distancia + Antiguedad, data = AlfaroSolano,
 #>     x = TRUE, y = TRUE)
 #> Coefficients:
 #> (Intercept)         Area    Distancia   Antiguedad
-#>  75.7293292    0.2846913    0.9182116   -3.3766030
+#>     75.7293       0.2847       0.9182      -3.3766
 ```
 + Queda
 $$\begin{gathered}\hat y=75.7293+0.2847x_1\\+0.9182x_2-3.3766x_3\end{gathered}$$
+:::
+
+:::paso f Ejemplo 21. Distribución fundamental
+? qué distribución tiene cada observación.
++ El modelo dice que $y_i$ es una recta (en varias variables) más un error normal
+$$\fu{y_i\mid\boldsymbol\beta,\sigma^2\sim N(\mathbf x_i\boldsymbol\beta,\;\sigma^2)}$$
++ Su densidad
+$$\begin{gathered}\fu{f(y_i\mid\boldsymbol\beta,\sigma^2)}\\\fu{=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(y_i-\mathbf x_i\boldsymbol\beta)^2}{2\sigma^2}\right\}}\end{gathered}$$
+:::
+
+:::paso v Ejemplo 21. Función de verosimilitud
+? juntar las observaciones.
++ Multiplicamos las n densidades
+$$\begin{gathered}\ve{L(\boldsymbol\beta,\sigma^2\mid\y)}\\\ve{=\prod_{i=1}^n\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(y_i-\mathbf x_i\boldsymbol\beta)^2}{2\sigma^2}\right\}}\end{gathered}$$
++ La constante $(2\pi)^{-n/2}$ se tacha porque no tiene parámetros; la suma de cuadrados se escribe con matrices
+$$\begin{gathered}\ve{L(\boldsymbol\beta,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}}\\\ve{\times\exp\left\{-\frac{(\y-X\boldsymbol\beta)^T(\y-X\boldsymbol\beta)}{2\sigma^2}\right\}}\end{gathered}$$
+:::
+
+:::paso a Ejemplo 21. A priori
+? lo que se supone antes de ver los datos.
++ La no informativa del curso
+$$\ap{f(\boldsymbol\beta,\sigma^2)\propto\frac{1}{\sigma^2}}$$
+:::
+
+:::paso p Ejemplo 21. Distribución posterior conjunta
+? f(β, σ² | y) y sus dos piezas. No está desarrollada en las diapositivas: se deduce.
++ Priori por verosimilitud; las potencias de $\sigma^2$ se juntan: $(\sigma^2)^{-1}(\sigma^2)^{-n/2}=(\sigma^2)^{-(n/2+1)}$
+$$\begin{gathered}\po{f(\boldsymbol\beta,\sigma^2\mid\y)\propto(\sigma^2)^{-(n/2+1)}}\\\po{\times\exp\left\{-\frac{(\y-X\boldsymbol\beta)^T(\y-X\boldsymbol\beta)}{2\sigma^2}\right\}}\end{gathered}$$
++ Sumamos y restamos $X\hat{\boldsymbol\beta}$
+$$\y-X\boldsymbol\beta=(\y-X\hat{\boldsymbol\beta})-X(\boldsymbol\beta-\hat{\boldsymbol\beta})$$
++ Al elevar al cuadrado, el término cruzado se tacha porque $X^T(\y-X\hat{\boldsymbol\beta})=X^T\y-X^TX\hat{\boldsymbol\beta}=0$; el primer cuadrado es $(n-k-1)s^2$ por la definición de $s^2$
+$$\begin{gathered}(\y-X\boldsymbol\beta)^T(\y-X\boldsymbol\beta)\\=(n-k-1)s^2+(\boldsymbol\beta-\hat{\boldsymbol\beta})^TX^TX(\boldsymbol\beta-\hat{\boldsymbol\beta})\end{gathered}$$
++ **Condicional:** con $\sigma^2$ fijo solo importa lo que tiene β; es el núcleo de una normal multivariada
+$$\begin{gathered}\po{\boldsymbol\beta\mid\sigma^2,\y\sim N(\hat{\boldsymbol\beta},\;\sigma^2V_\beta)}\\ V_\beta=(X^TX)^{-1}\end{gathered}$$
++ **Marginal:** integramos β. La integral del núcleo normal vale $(2\pi)^{(k+1)/2}(\sigma^2)^{(k+1)/2}|V_\beta|^{1/2}$
+$$\begin{gathered}\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-(n/2+1)}(\sigma^2)^{(k+1)/2}}\\\po{\times\exp\left\{-\frac{(n-k-1)s^2}{2\sigma^2}\right\}}\end{gathered}$$
++ Juntamos los exponentes
+$$-\left(\frac n2+1\right)+\frac{k+1}{2}=-\left(\frac{n-k-1}{2}+1\right)$$
++ Queda el núcleo de una ji-cuadrado inversa escalada con $\nu=n-k-1$ y escala $s^2$
+$$\po{\sigma^2\mid\y\sim\chi^2\text{-inv}(n-k-1,\;s^2)}$$
++ Con los datos: $n=21$, $k=3$, así que $n-k-1=17$ y $s^2=230.1381$ (en R, `sum(modelo$residuals^2)/modelo$df.residual`). Los $\hat\beta$ son los de mínimos cuadrados: $\hat\beta=(75.73,\;0.2847,\;0.9182,\;-3.377)$.
 :::
 
 :::paso p Ejemplo 21, pregunta 2. Posterior
 ? 5000 valores de (β, σ²).
 ```r
 RNGkind(sample.kind = "Rejection")
-set.seed(500)   # cambia: la semilla
-theta <- blinreg(modelo$y, modelo$x, 5000)   # cambia: el número de simulaciones
-head(theta$beta, 3)
-head(theta$sigma, 3)
-hist(theta$beta[,2], main = "Area", freq = FALSE)
-hist(theta$sigma^2, main = "Varianza", freq = FALSE)
+set.seed(500)
+library(LearnBayes)
+theta <- blinreg(modelo$y, modelo$x, 5000)
+head(theta$beta, 3)   # cambia: solo 3 filas
+head(theta$sigma, 3)   # cambia: solo 3 valores
+par(mfrow = c(2, 2))
+hist(theta$beta[,2], main = "Area", xlab = expression(beta[1]), freq = FALSE)
+hist(theta$beta[,3], main = "Distancia", xlab = expression(beta[2]), freq = FALSE)
+hist(theta$beta[,4], main = "Antiguedad", xlab = expression(beta[3]), freq = FALSE)
+hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
 #>      X(Intercept)     XArea XDistancia XAntiguedad
 #> [1,]     86.27431 0.2533167  2.1974678   -5.149997
 #> [2,]     88.09458 0.2894669 -1.0108714   -3.957766
@@ -156,7 +215,7 @@ $$\begin{gathered}A=140.10,\;\;B=125.94\\C=138.46,\;\;D=124.33\end{gathered}$$
 ```r
 set.seed(600)
 pred.precio <- blinregpred(X, theta)
-head(pred.precio, 3)
+head(pred.precio, 3)   # cambia: solo 3 filas
 apply(pred.precio, 2, median)
 #>          [,1]     [,2]     [,3]     [,4]
 #> [1,] 139.5620 146.9822 140.7152 156.3659
@@ -179,6 +238,7 @@ obsv <- 1:length(AlfaroSolano$Precio)
 matplot(rbind(obsv, obsv), cuantil.pred.precio.X, type = "l", lty = 1, col = 1,
         xlab = "Observaciones", ylab = "Precio")
 points(obsv, AlfaroSolano$Precio, pch = 19, col = "blue")
+# cambia: se añade esta línea para ver quién sale del intervalo
 which(AlfaroSolano$Precio < cuantil.pred.precio.X[1,] | AlfaroSolano$Precio > cuantil.pred.precio.X[2,])
 #> integer(0)
 ```
@@ -187,10 +247,12 @@ which(AlfaroSolano$Precio < cuantil.pred.precio.X[1,] | AlfaroSolano$Precio > cu
 :::
 
 :::paso n Paso (Ej. 21, 7b). De dónde sale pᵢ
-? la probabilidad posterior de que el error sea grande. Las z se deducen.
-+ El error de la observación i es $\varepsilon_i=y_i-\mathbf x_i\boldsymbol\beta$. Con $\sigma^2$ fijo y $\boldsymbol\beta\mid\sigma^2,\y$ normal
+? la probabilidad posterior de que el error sea grande. La deducción de las z no está en las diapositivas: se deduce.
++ El error de la observación i es $\varepsilon_i=y_i-\mathbf x_i\boldsymbol\beta$. Ya observado $y_i$, lo único aleatorio es $\boldsymbol\beta$, que dado $\sigma^2$ es normal; por eso la varianza es la de $\mathbf x_i\boldsymbol\beta$
 $$\begin{gathered}\varepsilon_i\mid\sigma^2,\y\sim N\big(\hat\varepsilon_i,\;\sigma^2h_{ii}\big)\\\hat\varepsilon_i=y_i-\mathbf x_i\hat{\boldsymbol\beta},\quad h_{ii}=\mathbf x_iV_\beta\mathbf x_i^T\end{gathered}$$
-+ Es outlier si cae a más de $k\sigma$ de cero: son dos colas. Estandarizamos restando $\hat\varepsilon_i$ y dividiendo entre $\sigma\sqrt{h_{ii}}$
++ Es outlier si cae a más de $k\sigma$ de cero: son dos colas
+$$\begin{gathered}\Pr(|\varepsilon_i|>k\sigma\mid\sigma^2,\y)\\=\Pr(\varepsilon_i>k\sigma\mid\sigma^2,\y)+\Pr(\varepsilon_i<-k\sigma\mid\sigma^2,\y)\end{gathered}$$
++ Estandarizamos restando $\hat\varepsilon_i$ y dividiendo entre $\sigma\sqrt{h_{ii}}$; la $\sigma$ se simplifica: $\frac{k\sigma-\hat\varepsilon_i}{\sigma\sqrt{h_{ii}}}=\frac{k-\hat\varepsilon_i/\sigma}{\sqrt{h_{ii}}}$
 $$\Pr(|\varepsilon_i|>k\sigma\mid\sigma^2,\y)=1-\Phi(z_1)+\Phi(z_2)$$
 + Donde
 $$z_1=\frac{k-\hat\varepsilon_i/\sigma}{\sqrt{h_{ii}}},\qquad z_2=\frac{-k-\hat\varepsilon_i/\sigma}{\sqrt{h_{ii}}}$$
@@ -207,6 +269,10 @@ round(prob.outlier, 4)
 2*pnorm(-2)
 plot(AlfaroSolano$Area, prob.outlier)
 text(AlfaroSolano$Area, prob.outlier, labels = 1:21, pos = 1)
+plot(AlfaroSolano$Distancia, prob.outlier)
+text(AlfaroSolano$Distancia, prob.outlier, labels = 1:21, pos = 1)
+plot(AlfaroSolano$Antiguedad, prob.outlier)
+text(AlfaroSolano$Antiguedad, prob.outlier, labels = 1:21, pos = 1)
 #>      1      2      3      4      5      6      7      8      9     10     11
 #> 0.0154 0.1440 0.0654 0.0196 0.0000 0.0000 0.0002 0.0130 0.0000 0.0000 0.0000
 #>     12     13     14     15     16     17     18     19     20     21
@@ -266,6 +332,14 @@ $$\hat y=-37.4929370+0.2107123x_1+0.4973679x_2+0.1293623x_3+0.2559043x_4$$
 
 ![foto 8](fotos-revisados/06-261211-WA0009.jpg)
 
+> **Enunciado** (según la transcripción de la foto)
+>
+> Una empresa dedicada a la fabricación de adhesivos industriales desea optimizar la resistencia al corte de un nuevo tipo de pegamento utilizado para ensamblaje de componentes plásticos. Dado que la resistencia mecánica del pegamento depende de varios factores durante su formulación y proceso de curado, el equipo de ingeniería decidió realizar un experimento controlado para evaluar cómo influyen ciertas variables de proceso en la calidad final del producto. En particular, se sospecha que la fuerza aplicada durante la unión ($X_1$) en gramos-fuerza, la potencia del equipo de curado ($X_2$) en miliwatts, la temperatura del proceso ($X_3$) en grados Celsius y el tiempo de envejecimiento del pegamento antes de la prueba ($X_4$) en años, pueden modificar significativamente la resistencia al corte ($Y$) medida en gramos-fuerza. Los datos se encuentran en **ResistenciaBayes**. Para las siguientes preguntas usar donde sea necesario `set.seed(4796)`.
+>
+> **a.** Presentar el modelo de regresión lineal estimado, con seis decimales, usando una muestra de tamaño 7000 a partir de la distribución posterior conjunta de $(\boldsymbol\beta,\sigma^2)$ considerando una distribución a priori no informativa.
+>
+> **b.** Estimar la resistencia al corte cuando la fuerza aplicada durante la unión es 32 gramos-fuerza, la potencia del equipo de curado es 70 miliwatts, la temperatura del proceso es 200 grados y el tiempo de envejecimiento es de 18 años.
+
 **Variables:** $y$ = resistencia al corte (gramos-fuerza); $x_1$ = fuerza de unión (gf); $x_2$ = potencia de curado (mW); $x_3$ = temperatura (°C); $x_4$ = envejecimiento (años).
 
 **a.** 7000 simulaciones, `set.seed(4796)`: ✅
@@ -274,13 +348,16 @@ $$\hat y=-37.5919280+0.2077662x_1+0.4972081x_2+0.1312372x_3+0.2597371x_4$$
 
 **b.** $x=(32,\,70,\,200,\,18)$: $\tilde y=34.76214$ ✅
 
+> [!note] El examen nombra los datos `ResistenciaBayes`, que no están en la carpeta del curso. Con `ResistenciaCable` salen exactamente las dos respuestas de la foto. La deducción de la posterior y de la predictiva es la de la práctica 5, ejercicio 3.
+
 > [!note] Para obtener 34.76214 hay que volver a poner `set.seed(4796)` antes de `blinregpred` (el enunciado dice “usar donde sea necesario”). Sin reiniciar la semilla sale 34.64283.
 
 ```r
-ResistenciaCable <- read.table("ResistenciaCable.txt", header = TRUE)
+ResistenciaCable <- read.table("ResistenciaCable.txt", header = TRUE)   # cambia: se leen los datos
 modelo <- lm(Resistencia ~ Fuerza + Potencia + Temperatura + Tiempo, x = TRUE, y = TRUE, data = ResistenciaCable)
 RNGkind(sample.kind = "Rejection")
 set.seed(4796)
+library(LearnBayes)
 theta <- blinreg(modelo$y, modelo$x, 7000)
 apply(theta$beta, 2, median)
 X <- rbind(c(1, 32, 70, 200, 18))
@@ -295,12 +372,16 @@ apply(blinregpred(X, theta), 2, median)
 
 > [!note] No es de regresión; aparece en la foto anterior. Se revisó el desarrollo y es correcto. ✅
 
+> **Enunciado** (según la transcripción de la foto)
+>
+> Se tiene una muestra aleatoria $y_1,y_2,\dots,y_n$ desde la distribución $U\left(\theta-\tfrac12,\;\theta+\tfrac12\right)$. Hallar la distribución posterior y sus parámetros considerando una distribución a priori no informativa $f(\theta)\propto1$.
+
 **Dist. fundamental:** $y\mid\theta\sim U\left(\theta-\tfrac12,\;\theta+\tfrac12\right)$, así que $f(y\mid\theta)=1$ en ese intervalo.
 
 **F.V.:** $L(\theta\mid\underline{y})=\prod_{i=1}^n I\left(\theta-\tfrac12<y_i<\theta+\tfrac12\right)$. Todas las indicadoras valen 1 solo si $\theta<y_{(1)}+\tfrac12$ y $\theta>y_{(n)}-\tfrac12$.
 
 **Dist. a priori:** $f(\theta)\propto 1$
 
-**Dist. posterior:**
+**Dist. posterior:** priori por verosimilitud es $1\times1$ dentro de ese intervalo y 0 fuera; una densidad constante en un intervalo es una uniforme:
 
 $$\theta\mid\underline{y}\sim U\left(y_{(n)}-\tfrac12,\;y_{(1)}+\tfrac12\right)$$

@@ -46,21 +46,45 @@ Si el modelo no tiene predictoras ($k=0$), $X$ es una columna de unos, $\hat\bet
 
 ### 0. La posterior, paso a paso (con el Ejemplo 21)
 
+:::paso f Ejemplo 21. Distribución fundamental
+? qué distribución tiene cada observación.
++ El modelo dice que $y_i$ es una recta (en varias variables) más un error normal
+$$\fu{y_i\mid\boldsymbol\beta,\sigma^2\sim N(\mathbf x_i\boldsymbol\beta,\;\sigma^2)}$$
++ Su densidad
+$$\begin{gathered}\fu{f(y_i\mid\boldsymbol\beta,\sigma^2)}\\\fu{=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(y_i-\mathbf x_i\boldsymbol\beta)^2}{2\sigma^2}\right\}}\end{gathered}$$
+:::
+
+:::paso v Ejemplo 21. Función de verosimilitud
+? juntar las observaciones.
++ Multiplicamos las n densidades
+$$\begin{gathered}\ve{L(\boldsymbol\beta,\sigma^2\mid\y)}\\\ve{=\prod_{i=1}^n\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left\{-\frac{(y_i-\mathbf x_i\boldsymbol\beta)^2}{2\sigma^2}\right\}}\end{gathered}$$
++ La constante $(2\pi)^{-n/2}$ se tacha porque no tiene parámetros; la suma de cuadrados se escribe con matrices
+$$\begin{gathered}\ve{L(\boldsymbol\beta,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}}\\\ve{\times\exp\left\{-\frac{(\y-X\boldsymbol\beta)^T(\y-X\boldsymbol\beta)}{2\sigma^2}\right\}}\end{gathered}$$
+:::
+
+:::paso a Ejemplo 21. A priori
+? lo que se supone antes de ver los datos.
++ La no informativa del curso
+$$\ap{f(\boldsymbol\beta,\sigma^2)\propto\frac{1}{\sigma^2}}$$
+:::
+
 :::paso p Distribución posterior conjunta
 ? f(β, σ² | y) y sus dos piezas. No está desarrollada en las diapositivas: se deduce.
-+ Priori por verosimilitud; las potencias de $\sigma^2$ se juntan
++ Priori por verosimilitud; las potencias de $\sigma^2$ se juntan: $(\sigma^2)^{-1}(\sigma^2)^{-n/2}=(\sigma^2)^{-(n/2+1)}$
 $$\begin{gathered}\po{f(\boldsymbol\beta,\sigma^2\mid\y)\propto(\sigma^2)^{-(n/2+1)}}\\\po{\times\exp\left\{-\frac{(\y-X\boldsymbol\beta)^T(\y-X\boldsymbol\beta)}{2\sigma^2}\right\}}\end{gathered}$$
 + Sumamos y restamos $X\hat{\boldsymbol\beta}$
 $$\y-X\boldsymbol\beta=(\y-X\hat{\boldsymbol\beta})-X(\boldsymbol\beta-\hat{\boldsymbol\beta})$$
-+ Al elevar al cuadrado, el término cruzado se tacha porque $X^T(\y-X\hat{\boldsymbol\beta})=X^T\y-X^TX\hat{\boldsymbol\beta}=0$
++ Al elevar al cuadrado, el término cruzado se tacha porque $X^T(\y-X\hat{\boldsymbol\beta})=X^T\y-X^TX\hat{\boldsymbol\beta}=0$; el primer cuadrado es $(n-k-1)s^2$ por la definición de $s^2$
 $$\begin{gathered}(\y-X\boldsymbol\beta)^T(\y-X\boldsymbol\beta)\\=(n-k-1)s^2+(\boldsymbol\beta-\hat{\boldsymbol\beta})^TX^TX(\boldsymbol\beta-\hat{\boldsymbol\beta})\end{gathered}$$
 + **Condicional:** con $\sigma^2$ fijo solo importa lo que tiene β; es el núcleo de una normal multivariada
 $$\begin{gathered}\po{\boldsymbol\beta\mid\sigma^2,\y\sim N(\hat{\boldsymbol\beta},\;\sigma^2V_\beta)}\\ V_\beta=(X^TX)^{-1}\end{gathered}$$
 + **Marginal:** integramos β. La integral del núcleo normal vale $(2\pi)^{(k+1)/2}(\sigma^2)^{(k+1)/2}|V_\beta|^{1/2}$
 $$\begin{gathered}\po{f(\sigma^2\mid\y)\propto(\sigma^2)^{-(n/2+1)}(\sigma^2)^{(k+1)/2}}\\\po{\times\exp\left\{-\frac{(n-k-1)s^2}{2\sigma^2}\right\}}\end{gathered}$$
-+ Juntamos los exponentes: queda el núcleo de una ji-cuadrado inversa escalada
++ Juntamos los exponentes
+$$-\left(\frac n2+1\right)+\frac{k+1}{2}=-\left(\frac{n-k-1}{2}+1\right)$$
++ Queda el núcleo de una ji-cuadrado inversa escalada con $\nu=n-k-1$ y escala $s^2$
 $$\po{\sigma^2\mid\y\sim\chi^2\text{-inv}(n-k-1,\;s^2)}$$
-+ Con los datos: $n=21$, $k=3$, así que $n-k-1=17$ y $s^2=230.1381$. Los $\hat\beta$ son los de mínimos cuadrados: $\hat\beta=(75.73,\;0.2847,\;0.9182,\;-3.377)$.
++ Con los datos: $n=21$, $k=3$, así que $n-k-1=17$ y $s^2=230.1381$ (en R, `sum(modelo$residuals^2)/modelo$df.residual`). Los $\hat\beta$ son los de mínimos cuadrados: $\hat\beta=(75.73,\;0.2847,\;0.9182,\;-3.377)$.
 :::
 
 ### 0. Cómo se simula
@@ -89,6 +113,29 @@ El «1 +» es el error de la observación nueva. La estimación puntual de ambos
 
 No están en las diapositivas estas dos varianzas: se deducen porque $\boldsymbol\beta\mid\sigma^2,\underline y$ es normal y $\varepsilon$ es independiente.
 
+:::paso r De la condicional a las dos varianzas
+? la distribución de cada una dado $\sigma^2$. No está en las diapositivas: se deduce.
++ El promedio es una combinación lineal de la normal $\boldsymbol\beta\mid\sigma^2,\y$
+$$\po{\mathbf x\boldsymbol\beta\mid\sigma^2,\y\sim N(\mathbf x\hat{\boldsymbol\beta},\;\sigma^2\,\mathbf xV_\beta\mathbf x^T)}$$
++ A la observación nueva se le suma $\tilde\varepsilon\sim N(0,\sigma^2)$, independiente: las medias y las varianzas se suman
+$$\pr{\tilde y\mid\sigma^2,\y\sim N\big(\tilde{\mathbf x}\hat{\boldsymbol\beta},\;\sigma^2(1+\tilde{\mathbf x}V_\beta\tilde{\mathbf x}^T)\big)}$$
+:::
+
+:::paso r La predictiva exacta (con el Ejemplo 21)
+? la predictiva exacta, para comprobar la simulación. No está en las diapositivas: se deduce.
++ Llamamos $\nu=n-k-1$, $c=1+\tilde{\mathbf x}V_\beta\tilde{\mathbf x}^T$ y $u=\tilde y-\tilde{\mathbf x}\hat{\boldsymbol\beta}$. Normal por marginal de $\sigma^2$, sin las constantes
+$$\begin{gathered}\pr{f(\tilde y\mid\y)\propto\int_0^\infty(\sigma^2)^{-1/2}e^{-u^2/(2c\sigma^2)}}\\\pr{\times(\sigma^2)^{-(\nu/2+1)}e^{-\nu s^2/(2\sigma^2)}\,d\sigma^2}\end{gathered}$$
++ Juntamos las potencias, $-\frac12-\left(\frac\nu2+1\right)=-\left(\frac{\nu+1}2+1\right)$, y los exponentes
+$$\begin{gathered}\pr{f(\tilde y\mid\y)\propto\int_0^\infty(\sigma^2)^{-\left(\frac{\nu+1}2+1\right)}e^{-A/\sigma^2}\,d\sigma^2}\\A=\frac12\left(\nu s^2+\frac{u^2}{c}\right)\end{gathered}$$
++ Adentro está el núcleo de una $\mathcal{GI}\left(\frac{\nu+1}2,A\right)$. Como esa densidad integra 1, su núcleo integra $\Gamma\left(\frac{\nu+1}2\right)A^{-(\nu+1)/2}$; la Γ se tacha porque no tiene $\tilde y$
+$$\pr{f(\tilde y\mid\y)\propto\left(\nu s^2+\frac{u^2}{c}\right)^{-(\nu+1)/2}}$$
++ Sacamos $\nu s^2$ como factor, que también es constante
+$$\pr{f(\tilde y\mid\y)\propto\left[1+\frac1\nu\,\frac{(\tilde y-\tilde{\mathbf x}\hat{\boldsymbol\beta})^2}{s^2c}\right]^{-(\nu+1)/2}}$$
++ Es el núcleo de una t de Student (el último parámetro es la escala al cuadrado)
+$$\pr{\tilde y\mid\y\sim\mathcal T_{n-k-1}\big(\tilde{\mathbf x}\hat{\boldsymbol\beta},\;s^2(1+\tilde{\mathbf x}V_\beta\tilde{\mathbf x}^T)\big)}$$
++ Con los datos, para la combinación A: $\mathcal T_{17}(140.01,\;19.19^2)$. La mediana exacta es el centro, 140.01; la simulación de la pregunta 6 da 139.90.
+:::
+
 ### 0. Validar el modelo
 
 Dos preguntas distintas sobre la misma observación:
@@ -113,21 +160,31 @@ Una inmobiliaria quiere un modelo para $y$ = precio de un departamento (miles de
 | C | 200 | 10 | 1 |
 | D | 150 | 10 | 1 |
 
+Se pide:
+
+1. Hallar el modelo de regresión lineal múltiple usando el método de mínimos cuadrados ordinarios.
+2. Realizar el proceso de simulación de los coeficientes de regresión del modelo, considerando una distribución a priori no informativa. Usar 5000 números pseudoaleatorios y `set.seed(500)`.
+3. Estimar los coeficientes de regresión del modelo usando los valores simulados obtenidos en la pregunta anterior.
+4. Estimar el precio promedio de los departamentos en las combinaciones A, B, C y D usando los valores simulados obtenidos en la pregunta 2.
+5. Realizar el proceso de simulación del precio de los departamentos en las combinaciones A, B, C y D a partir de la distribución predictiva posterior usando `set.seed(600)`.
+6. Estimar el precio de los departamentos en las combinaciones A, B, C y D usando los valores simulados obtenidos en la pregunta anterior.
+7. Validar el modelo de regresión estimado usando la distribución predictiva posterior y los residuales Bayesianos. Usar `set.seed(700)`.
+
 
 ### 0. 1. Mínimos cuadrados
 
 :::paso n Ejemplo 21, pregunta 1. Mínimos cuadrados
 ? el modelo sin priori.
 ```r
-AlfaroSolano <- read.table("AlfaroSolano.txt", header = TRUE)
-modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)   # cambia: (su código supone los datos ya cargados)
+AlfaroSolano <- read.table("AlfaroSolano.txt", header = TRUE)   # cambia: se leen los datos (su código los supone ya cargados)
+modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)
 modelo
 #> Call:
 #> lm(formula = Precio ~ Area + Distancia + Antiguedad, data = AlfaroSolano,
 #>     x = TRUE, y = TRUE)
 #> Coefficients:
 #> (Intercept)         Area    Distancia   Antiguedad
-#>  75.7293292    0.2846913    0.9182116   -3.3766030
+#>     75.7293       0.2847       0.9182      -3.3766
 ```
 + Queda
 $$\begin{gathered}\hat y=75.7293+0.2847x_1\\+0.9182x_2-3.3766x_3\end{gathered}$$
@@ -140,12 +197,16 @@ $$\begin{gathered}\hat y=75.7293+0.2847x_1\\+0.9182x_2-3.3766x_3\end{gathered}$$
 ? 5000 valores de (β, σ²).
 ```r
 RNGkind(sample.kind = "Rejection")
-set.seed(500)   # cambia: la semilla
-theta <- blinreg(modelo$y, modelo$x, 5000)   # cambia: el número de simulaciones
-head(theta$beta, 3)
-head(theta$sigma, 3)
-hist(theta$beta[,2], main = "Area", freq = FALSE)
-hist(theta$sigma^2, main = "Varianza", freq = FALSE)
+set.seed(500)
+library(LearnBayes)
+theta <- blinreg(modelo$y, modelo$x, 5000)
+head(theta$beta, 3)   # cambia: solo 3 filas
+head(theta$sigma, 3)   # cambia: solo 3 valores
+par(mfrow = c(2, 2))
+hist(theta$beta[,2], main = "Area", xlab = expression(beta[1]), freq = FALSE)
+hist(theta$beta[,3], main = "Distancia", xlab = expression(beta[2]), freq = FALSE)
+hist(theta$beta[,4], main = "Antiguedad", xlab = expression(beta[3]), freq = FALSE)
+hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
 #>      X(Intercept)     XArea XDistancia XAntiguedad
 #> [1,]     86.27431 0.2533167  2.1974678   -5.149997
 #> [2,]     88.09458 0.2894669 -1.0108714   -3.957766
@@ -197,7 +258,7 @@ $$\begin{gathered}A=140.10,\;\;B=125.94\\C=138.46,\;\;D=124.33\end{gathered}$$
 ```r
 set.seed(600)
 pred.precio <- blinregpred(X, theta)
-head(pred.precio, 3)
+head(pred.precio, 3)   # cambia: solo 3 filas
 apply(pred.precio, 2, median)
 #>          [,1]     [,2]     [,3]     [,4]
 #> [1,] 139.5620 146.9822 140.7152 156.3659
@@ -223,6 +284,7 @@ obsv <- 1:length(AlfaroSolano$Precio)
 matplot(rbind(obsv, obsv), cuantil.pred.precio.X, type = "l", lty = 1, col = 1,
         xlab = "Observaciones", ylab = "Precio")
 points(obsv, AlfaroSolano$Precio, pch = 19, col = "blue")
+# cambia: se añade esta línea para ver quién sale del intervalo
 which(AlfaroSolano$Precio < cuantil.pred.precio.X[1,] | AlfaroSolano$Precio > cuantil.pred.precio.X[2,])
 #> integer(0)
 ```
@@ -231,10 +293,12 @@ which(AlfaroSolano$Precio < cuantil.pred.precio.X[1,] | AlfaroSolano$Precio > cu
 :::
 
 :::paso n Paso (Ej. 21, 7b). De dónde sale pᵢ
-? la probabilidad posterior de que el error sea grande. Las z se deducen.
-+ El error de la observación i es $\varepsilon_i=y_i-\mathbf x_i\boldsymbol\beta$. Con $\sigma^2$ fijo y $\boldsymbol\beta\mid\sigma^2,\y$ normal
+? la probabilidad posterior de que el error sea grande. La deducción de las z no está en las diapositivas: se deduce.
++ El error de la observación i es $\varepsilon_i=y_i-\mathbf x_i\boldsymbol\beta$. Ya observado $y_i$, lo único aleatorio es $\boldsymbol\beta$, que dado $\sigma^2$ es normal; por eso la varianza es la de $\mathbf x_i\boldsymbol\beta$
 $$\begin{gathered}\varepsilon_i\mid\sigma^2,\y\sim N\big(\hat\varepsilon_i,\;\sigma^2h_{ii}\big)\\\hat\varepsilon_i=y_i-\mathbf x_i\hat{\boldsymbol\beta},\quad h_{ii}=\mathbf x_iV_\beta\mathbf x_i^T\end{gathered}$$
-+ Es outlier si cae a más de $k\sigma$ de cero: son dos colas. Estandarizamos restando $\hat\varepsilon_i$ y dividiendo entre $\sigma\sqrt{h_{ii}}$
++ Es outlier si cae a más de $k\sigma$ de cero: son dos colas
+$$\begin{gathered}\Pr(|\varepsilon_i|>k\sigma\mid\sigma^2,\y)\\=\Pr(\varepsilon_i>k\sigma\mid\sigma^2,\y)+\Pr(\varepsilon_i<-k\sigma\mid\sigma^2,\y)\end{gathered}$$
++ Estandarizamos restando $\hat\varepsilon_i$ y dividiendo entre $\sigma\sqrt{h_{ii}}$; la $\sigma$ se simplifica: $\frac{k\sigma-\hat\varepsilon_i}{\sigma\sqrt{h_{ii}}}=\frac{k-\hat\varepsilon_i/\sigma}{\sqrt{h_{ii}}}$
 $$\Pr(|\varepsilon_i|>k\sigma\mid\sigma^2,\y)=1-\Phi(z_1)+\Phi(z_2)$$
 + Donde
 $$z_1=\frac{k-\hat\varepsilon_i/\sigma}{\sqrt{h_{ii}}},\qquad z_2=\frac{-k-\hat\varepsilon_i/\sigma}{\sqrt{h_{ii}}}$$
@@ -251,6 +315,10 @@ round(prob.outlier, 4)
 2*pnorm(-2)
 plot(AlfaroSolano$Area, prob.outlier)
 text(AlfaroSolano$Area, prob.outlier, labels = 1:21, pos = 1)
+plot(AlfaroSolano$Distancia, prob.outlier)
+text(AlfaroSolano$Distancia, prob.outlier, labels = 1:21, pos = 1)
+plot(AlfaroSolano$Antiguedad, prob.outlier)
+text(AlfaroSolano$Antiguedad, prob.outlier, labels = 1:21, pos = 1)
 #>      1      2      3      4      5      6      7      8      9     10     11
 #> 0.0154 0.1440 0.0654 0.0196 0.0000 0.0000 0.0002 0.0130 0.0000 0.0000 0.0000
 #>     12     13     14     15     16     17     18     19     20     21

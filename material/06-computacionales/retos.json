@@ -1248,14 +1248,14 @@
    "n",
    "Error",
    "¿Cuál es el error estándar?",
-   "<code>sqrt(var(h)/4000)</code>",
+   "<code>sqrt(var(exp(-theta))/4000)</code>",
    [
     [
-     "<code>var(h)</code>",
+     "<code>var(exp(-theta))</code>",
      "Es la varianza de h."
     ],
     [
-     "<code>sd(h)</code>",
+     "<code>sd(exp(-theta))</code>",
      "Falta dividir entre √m."
     ]
    ]
@@ -1418,7 +1418,7 @@
    [
     [
      "1/2",
-     "Eso sería con m = 2."
+     "1/m solo vale si m cubre la posterior; con m = 2 no cubre."
     ],
     [
      "12/100",

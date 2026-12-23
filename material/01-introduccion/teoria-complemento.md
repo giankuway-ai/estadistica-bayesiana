@@ -10,7 +10,21 @@ La estadística es el estudio de la incertidumbre, y una forma de tratarla es co
 | Frecuentista | la frecuencia en una secuencia hipotética de infinitas repeticiones |
 | Bayesiana | una medida personal de lo que se sabe sobre un fenómeno |
 
-El nombre viene del reverendo Thomas Bayes; su ensayo lo envió Richard Price a la Real Sociedad de Londres en 1763.
+El nombre viene del reverendo Thomas Bayes; su ensayo lo envió Richard Price a la Real Sociedad de Londres en 1763 y se publicó en 1764.
+
+**El camino del capítulo**
+
+[[a Lo que se sabía]] → [[f Llega un dato]] → [[p Lo que se sabe ahora]] → [[r Qué pasará después]]
+
+Un mismo ejemplo responde todas las preguntas (pregunta 4 de la práctica: $y$ exponencial, $\theta\in\{1,2,3\}$ y se observa $y=2$):
+
+| Pregunta | Se usa | Respuesta |
+|---|---|---|
+| ¿Qué se creía de θ? | [[a A priori]] | $\ap{\Pr(\theta>1)=0.8}$ |
+| ¿Qué se cree después del dato? | [[p Posterior]] | $\po{\Pr(\theta>1\mid y=2)=0.3521}$ |
+| ¿Cómo será una observación nueva? | [[r Predictiva]] | $\pr{\Pr(\tilde y\le3\mid y=2)=0.9671}$ |
+
+El dato fue grande para una exponencial con tasa 2 o 3 (medias ½ y ⅓), así que la creencia se movió hacia $\theta=1$.
 
 ## La secuencia para resolver
 
@@ -44,3 +58,5 @@ $$\tilde y=\tilde y_i\qquad\qquad\tilde y=\sum_{i=1}^m\tilde y_i\qquad\qquad\til
 | Normal(μ, σ²) | $\fu{\mathcal N(\mu,\sigma^2)}$ | $\fu{\mathcal N(m\mu,m\sigma^2)}$ | $\fu{\mathcal N(\mu,\sigma^2/m)}$ |
 
 En el promedio de Bernoulli y Poisson se predice primero la suma y luego se divide entre $m$: $\tilde y$ toma los valores $0,\frac1m,\frac2m,\dots$
+
+> [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: la distribución de la suma o del promedio no está en las diapositivas, se deduce (la suma de exponenciales, en la pregunta 4; la de Poisson, en el ejemplo 5).

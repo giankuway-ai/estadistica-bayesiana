@@ -1,22 +1,6 @@
 {
  "Pregunta 1:": [
   [
-   "a",
-   "Dist. a priori",
-   "Antes de mirar a los hijos, ¿qué probabilidad tiene Dolores de ser portadora?",
-   "$\\Pr(\\theta=1)=\\tfrac12$",
-   [
-    [
-     "$\\Pr(\\theta=1)=\\tfrac14$",
-     "Su madre es portadora con seguridad; le pasa el gen a Dolores con probabilidad ½."
-    ],
-    [
-     "$\\Pr(\\theta=1)=1$",
-     "Dolores pudo recibir el cromosoma sano de su madre."
-    ]
-   ]
-  ],
-  [
    "f",
    "Dist. fundamental",
    "Probabilidad de que un hijo salga sano.",
@@ -29,6 +13,22 @@
     [
      "$\\Pr(y=0\\mid\\theta=1)=\\tfrac12,\\;\\;\\Pr(y=0\\mid\\theta=0)=\\tfrac12$",
      "Si no es portadora, el hijo no puede enfermar."
+    ]
+   ]
+  ],
+  [
+   "a",
+   "Dist. a priori",
+   "Antes de mirar a los hijos, ¿qué probabilidad tiene Dolores de ser portadora?",
+   "$\\Pr(\\theta=1)=\\tfrac12$",
+   [
+    [
+     "$\\Pr(\\theta=1)=\\tfrac14$",
+     "Su madre es portadora con seguridad; le pasa el gen a Dolores con probabilidad ½."
+    ],
+    [
+     "$\\Pr(\\theta=1)=1$",
+     "Dolores pudo recibir el cromosoma sano de su madre."
     ]
    ]
   ],
@@ -293,6 +293,10 @@
     [
      "$0.4536$",
      "Ese es Pr(θ = 2)."
+    ],
+    [
+     "$0.6424$",
+     "Es el valor de la hoja: sale si se olvida el cuadrado del denominador de la logística."
     ]
    ]
   ],

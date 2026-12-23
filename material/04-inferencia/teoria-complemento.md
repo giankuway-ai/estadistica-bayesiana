@@ -13,7 +13,7 @@
 | Pregunta | Qué es $a$ | Respuesta |
 |---|---|---|
 | ¿Cuántos incendios por semana, en un número? | un valor de θ | media 0.5455, mediana 0.5155 o moda 0.4545 |
-| ¿Entre qué valores está? | no se elige | 98 %: (0.126, 1.117) |
+| ¿Entre qué valores está? | no se elige | HPD del 98 %: (0.126, 1.117) |
 | ¿Es menor que 1? | $H_1:\theta<1$ o $H_0:\theta\ge1$ | $\alpha_1=0.962$: se elige $H_1$ |
 | ¿Cuánto ayudaron los datos? | no se elige | $B=71.43$ |
 
@@ -62,6 +62,8 @@ $$RB(d)=\int_y\rho(d(y),y)\,\pr{f(y)}\,dy$$
 
 Con estados u observaciones discretos, las integrales son sumas.
 
+**No confundir:** $\rho(d(y),y)$ es el costo esperado con **el dato que ya salió**; $RB(d)$ promedia ese costo sobre **todos** los datos posibles. En la pregunta 5 de la práctica la hoja llama riesgo de Bayes al primero (77.8); con la definición de la diapositiva sale 18.75.
+
 ### 0. La regla de decisión y el riesgo de Bayes
 
 [[f cada y posible]] → [[p posterior]] → [[n acción de menor ρ]] → [[n regla d(y)]] → [[r riesgo de Bayes]]
@@ -69,7 +71,7 @@ Con estados u observaciones discretos, las integrales son sumas.
 Una **regla de decisión** $d$ dice, **antes de ver el dato**, qué acción se tomará para cada valor que pueda salir: es una función $y\mapsto a$. En el Ejemplo 18 hay 4 reacciones y 2 acciones, así que existen $2^4=16$ reglas.
 
 :::paso n Por qué la regla de Bayes es la mejor
-? Encontrar la regla $d$ con menor riesgo.
+? Encontrar la regla $d$ con menor riesgo. La diapositiva solo da el resultado: se deduce.
 + El riesgo de una regla cualquiera
 $$RB(d)=\sum_y\rho(d(y),y)\,\pr{f(y)}$$
 + Cada sumando depende **solo** de la acción que se elige para ese $y$, y su peso $f(y)$ no es negativo.
@@ -94,13 +96,14 @@ En clase se decidió solo para $y=4$. La regla completa sale repitiendo el cálc
 
 :::paso n La regla para cualquier y
 ? $d(y)$ para todo $y>0$, con la posterior $\theta\mid y\sim U(0,y)$.
-+ Si $y\le1$, todo θ es de tipo A: no hay pérdida al decir A.
++ Si $y\le1$, todo θ posible es de tipo A: no hay pérdida al decir A.
 + Si $1<y\le2$, solo hay tipos A y B, con probabilidades $1/y$ y $(y-1)/y$
 $$\rho(a_1)=\frac{y-1}{y},\qquad\rho(a_2)=\frac{2}{y},\qquad\rho(a_3)=\frac{y+3}{y}$$
 + Como $y-1<2$, gana A.
 + Si $y>2$, las probabilidades son $1/y$, $1/y$ y $(y-2)/y$
 $$\rho(a_1)=\frac{2y-3}{y},\qquad\rho(a_2)=1,\qquad\rho(a_3)=\frac{5}{y}$$
-+ A gana a B mientras $2y-3<y$, o sea $y<3$. B gana a C mientras $1<5/y$, o sea $y<5$.
++ A gana a B mientras $2y-3<y$, o sea $y<3$ (y ahí también gana a C, porque $2y-3<5$).
++ B gana a C mientras $1<5/y$, o sea $y<5$. Desde ahí gana C.
 + Queda (en $y=3$ y $y=5$ hay empate)
 $$\boxed{d(y)=\begin{cases}\text{tipo A}&y\le3\\\text{tipo B}&3<y\le5\\\text{tipo C}&y>5\end{cases}}$$
 :::
@@ -134,13 +137,13 @@ Cada curva es $\rho(a)$ con la **misma** posterior $G(6,11)$. Cambia la pérdida
 
 ![Diagrama: moda, mediana y media de la posterior del Ejemplo 20](diagramas/estimadores.svg)
 
-En una posterior con cola a la derecha quedan en ese orden: moda < mediana < media. Si la posterior es simétrica (normal), las tres coinciden. Las demostraciones están en los apuntes, más abajo.
+En una posterior con un solo pico y cola a la derecha, como las Gamma del capítulo, quedan en ese orden: moda < mediana < media. Si la posterior es simétrica (normal), las tres coinciden. Las demostraciones están en los apuntes, más abajo.
 
 ### 0. Intervalo central y de máxima densidad
 
 ![Diagrama: intervalo central y de máxima densidad del 98 % del Ejemplo 20](diagramas/intervalos.svg)
 
-Los dos encierran 98 % de probabilidad. El central es fácil de calcular (dos cuantiles). El **HPD** toma los valores más densos: con una posterior asimétrica se corre hacia la moda y sale **más corto**. Si la densidad solo baja (o solo sube), el HPD empieza (o termina) en el extremo.
+Los dos encierran 98 % de probabilidad. El central es fácil de calcular (dos cuantiles). El **HPD** toma los valores más densos: con una posterior asimétrica se corre hacia la moda y sale **más corto**. Con una posterior simétrica de un solo pico (normal) los dos coinciden. Si la densidad solo baja (o solo sube), el HPD empieza (o termina) en el extremo.
 
 ### 0. Probar una hipótesis también es decidir
 
@@ -172,6 +175,9 @@ No son lo mismo. En la práctica hay casos donde apuntan distinto:
 | Caso | Odds posterior | $B$ | Lectura |
 |---|---|---|---|
 | Pregunta 18 | 1.0065 | 3144 | casi empate, aunque los datos cambiaron muchísimo la creencia |
+| Pregunta 19 | 1.18 | 0.064 | $H_1$ apenas gana, aunque los datos favorecen a $H_0$ |
 | Pregunta 21 | 73.6 | 0.013 | $H_1$ muy probable, aunque los datos la debilitaron |
 
 Se **elige** la hipótesis con mayor probabilidad posterior; $B$ se usa para decir cuánta evidencia aportaron los datos.
+
+**Si las hipótesis no cubren todo** (preguntas 15 y 17: $H_1$ es un tramo), $\alpha_0+\alpha_1<1$: hay que calcular cada una por separado, sin usar $1-\alpha_1$. Los odds dicen cuál de las **dos** es mejor, no que sea lo más probable: en la pregunta 15 gana $H_1$ con 0.41, pero lo que queda fuera ($\theta>4$) tiene 0.57.

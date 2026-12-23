@@ -42,6 +42,8 @@ $$J_{ii}=-E\left[\frac{\partial^2\log f}{\partial\theta_i^2}\right],\qquad J_{ij
 :::paso a Demostración. Por qué la raíz del determinante
 ? que la regla dé lo mismo si se cambia de parámetros.
 + Sea $\underline\theta=h(\underline\phi)$ y $A$ la matriz de derivadas $A_{ki}=\partial\theta_k/\partial\phi_i$. Por la regla de la cadena
+$$\frac{\partial^2\log f}{\partial\phi_i\,\partial\phi_j}=\sum_k\sum_lA_{ki}A_{lj}\frac{\partial^2\log f}{\partial\theta_k\,\partial\theta_l}+\sum_k\frac{\partial\log f}{\partial\theta_k}\,\frac{\partial^2\theta_k}{\partial\phi_i\,\partial\phi_j}$$
++ Al tomar esperanza el último término se anula, porque $E\left[\frac{\partial\log f}{\partial\theta_k}\right]=\int\frac{\partial f}{\partial\theta_k}dy=\frac{\partial}{\partial\theta_k}\int f\,dy=\frac{\partial}{\partial\theta_k}1=0$. Queda
 $$J_\phi=A^{T}J_\theta\,A$$
 + El determinante de un producto es el producto de determinantes
 $$\det J_\phi=(\det A)^2\,\det J_\theta$$
@@ -68,6 +70,10 @@ $$\boxed{\ap{f_\phi(\underline\phi)=f_\theta(h(\underline\phi))\,|\det A|}}\;\;\
 ### 3. Ejemplo 13: normal, elementos de la matriz
 
 ![foto 3](fotos-revisados/03-261203-WA0184.jpg)
+
+> **Enunciado**
+>
+> Sea la distribución fundamental $y\mid\underline\theta\sim\mathcal N(\mu,\sigma^2)$. Hallar la distribución a priori no informativa de Jeffreys para $\underline\theta=(\mu,\sigma^2)$.
 
 **Variable:** $y$ continua, $y\in\mathbb R$. **Parámetros:** $(\mu,\phi)$ con $\phi=\sigma^2$
 
@@ -298,8 +304,10 @@ $$\frac{\partial^2\log f}{\partial m\,\partial\varphi}=-\frac1\varphi+\frac{y^2}
 
 :::paso a Información: menos la esperanza
 ? cada elemento de $J$. Hace falta $E[y^2]$.
-+ Con $w=my^2/\varphi$: $w\sim\mathcal G(m,1)$, así que $E[w]=m$ y por lo tanto
-$$E[y^2]=\varphi$$
++ Con $w=my^2/\varphi$: $dw=\frac{2my}{\varphi}dy$ y la densidad pasa a ser
+$$f(w)=\frac{1}{\Gamma(m)}w^{m-1}e^{-w}\;\Rightarrow\;w\sim\mathcal G(m,1),\quad E[w]=m$$
++ Como $y^2=\varphi w/m$
+$$E[y^2]=\frac{\varphi}{m}\cdot m=\varphi$$
 + $J_{11}$ no tiene $y$
 $$J_{11}=\text{trigamma}(m)-\frac1m$$
 + $J_{22}$
@@ -323,7 +331,7 @@ $$\boxed{\ap{f(m,\varphi)\propto\left[m\,\text{trigamma}(m)-1\right]^{1/2}\varph
 
 ![foto 9](fotos-revisados/09-261203-WA0192.jpg)
 
-**El camino de las demostraciones** (1 a 6):
+**El camino de las demostraciones** (1 a 7):
 
 [[f Normal con μ y σ² desconocidos]] → [[v Sumar y restar ȳ]] × [[a Priori σ⁻²]] → [[p Factorizar]] → [[p Integrar lo que estorba]] → [[r Predictiva: integrar dos veces]]
 
@@ -411,7 +419,9 @@ $$\pr{f(\tilde y\mid\y)\propto\int_{-\infty}^{\infty}\left[(\tilde y-\mu)^2+(n-1
 ? juntar todo lo que tiene $\mu$.
 + Agrupamos
 $$(\tilde y-\mu)^2+n(\mu-\bar y)^2=(n+1)\left[\mu^2-2\mu\,\frac{\tilde y+n\bar y}{n+1}+\frac{\tilde y^2+n\bar y^2}{n+1}\right]$$
-+ Sumamos y restamos el cuadrado. Queda
++ Sumamos y restamos el cuadrado de $m=\frac{\tilde y+n\bar y}{n+1}$. Lo que sobra, sin $\mu$, es
+$$\begin{gathered}\tilde y^2+n\bar y^2-\frac{(\tilde y+n\bar y)^2}{n+1}\\=\frac{n\tilde y^2-2n\tilde y\bar y+n\bar y^2}{n+1}=\frac{n(\tilde y-\bar y)^2}{n+1}\end{gathered}$$
++ Queda
 $$=(n+1)\left(\mu-\frac{\tilde y+n\bar y}{n+1}\right)^2+\frac{n(\tilde y-\bar y)^2}{n+1}$$
 :::
 
@@ -421,9 +431,11 @@ $$=(n+1)\left(\mu-\frac{\tilde y+n\bar y}{n+1}\right)^2+\frac{n(\tilde y-\bar y)
 
 :::paso r Demostración 7. Integrar μ y reconocer la t
 ? terminar la predictiva.
-+ Llamamos $B=(n-1)s^2+\frac{n(\tilde y-\bar y)^2}{n+1}$. La integral es el núcleo de una t en $\mu$, y vale
++ Llamamos $B=(n-1)s^2+\frac{n(\tilde y-\bar y)^2}{n+1}$. Sacamos $B$ de la integral
+$$B^{-\frac{n+1}{2}}\int_{-\infty}^\infty\left[1+\frac{(n+1)(\mu-m)^2}{B}\right]^{-\frac{n+1}{2}}d\mu$$
++ Con $u=\sqrt{\frac{n+1}{B}}\,(\mu-m)$, $d\mu\propto B^{1/2}du$ y la integral en $u$ es una constante. Queda
 $$\int_{-\infty}^\infty\left[B+(n+1)(\mu-m)^2\right]^{-\frac{n+1}{2}}d\mu\;\propto\;B^{-n/2}$$
-+ Sacamos $(n-1)s^2$
++ Sacamos $(n-1)s^2$, y $\frac{n}{n+1}=\frac{1}{1+1/n}$
 $$\pr{f(\tilde y\mid\y)\propto\left[1+\frac{1}{n-1}\,\frac{(\tilde y-\bar y)^2}{\left(1+\frac1n\right)s^2}\right]^{-n/2}}$$
 + Queda
 $$\boxed{\pr{\tilde y\mid\y\sim t_{n-1}\left(\bar y,\;\left(1+\tfrac1n\right)s^2\right)}}$$
@@ -437,11 +449,27 @@ $$\boxed{\pr{\tilde y\mid\y\sim t_{n-1}\left(\bar y,\;\left(1+\tfrac1n\right)s^2
 
 ### 15. Ejemplo 15: velocidad de la luz
 
-**Variable:** $y$: tiempo que tarda la luz en recorrer 7442 m, como desviación respecto de 24 800 ns. $n=64$, $\bar y=27.75$, $s^2=25.84$
+> **Enunciado**
+>
+> Se midió el tiempo que requiere la luz para viajar 7442 metros. Las medidas son desviaciones respecto de 24 800 nanosegundos. Con un modelo normal y una priori no informativa, hallar un intervalo de credibilidad central del 95 % para:
+>
+> **1.** $\mu$, con su posterior marginal. **2.** $\sigma^2$, con su posterior marginal. **3.** $\tilde y$, con su predictiva posterior.
+
+**Variable:** $y$: tiempo que tarda la luz en recorrer 7442 m, como desviación respecto de 24 800 ns. $\underline y=(y_1,\dots,y_{64})$, $y\in\mathbb R$. $n=64$, $\bar y=27.75$, $s^2=25.84$
+
+**Dist. fundamental:** $\fu{y\mid\mu,\sigma^2\sim\mathcal N(\mu,\sigma^2)}$
+
+**F.V.** (demostración 1): $\ve{L\propto(\sigma^2)^{-32}\exp\left\{-\frac{63\cdot25.84+64(\mu-27.75)^2}{2\sigma^2}\right\}}$
 
 **Dist. a priori:** $\ap{f(\mu,\sigma^2)\propto\sigma^{-2}}$
 
+**Dist. posterior** (demostraciones 2 y 3):
+
 $$\po{\mu\mid\y\sim t_{63}\left(27.75,\;\tfrac{25.84}{64}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(63,\,25.84)}$$
+
+**Dist. predictiva posterior** (demostraciones 5 a 7):
+
+$$\pr{\tilde y\mid\y\sim t_{63}\left(27.75,\;\left(1+\tfrac1{64}\right)25.84\right)}$$
 
 **Código del profesor** (Ejemplo 15)
 
@@ -454,6 +482,8 @@ y <- c(28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
 n <- length(y)
 y.mean <- mean(y)
 s2 <- var(y)
+
+hist(y, freq = FALSE)
 
  # Pregunta 1: Intervalo de credibilidad central al 95% para la media
 
@@ -490,6 +520,14 @@ q2
 #> [1] 17.51252
 #> [1] 37.98748
 ```
+
+| Intervalo del 95 % | Inferior | Superior |
+|---|---|---|
+| $\mu$ | 26.48 | 29.02 |
+| $\sigma^2$ | 18.75 | 37.90 |
+| $\tilde y$ | 17.51 | 37.99 |
+
+El de $\tilde y$ es mucho más ancho que el de $\mu$: suma la variabilidad de una medida.
 
 ## Normal, caso 2: priori conjugada
 
@@ -534,7 +572,9 @@ $$=(n+k_0)\left[\mu^2-2\mu\,\mu_n\right]+n\bar y^2+k_0\mu_0^2,\qquad\mu_n=\frac{
 :::paso p Demostración 10. Parámetros posteriores y marginales
 ? reconocer otra normal χ² inversa.
 + Sumamos y restamos $(n+k_0)\mu_n^2$
-$$=(n+k_0)(\mu-\mu_n)^2+\underbrace{n\bar y^2+k_0\mu_0^2-(n+k_0)\mu_n^2}_{\frac{nk_0}{n+k_0}(\bar y-\mu_0)^2}$$
+$$=(n+k_0)(\mu-\mu_n)^2+n\bar y^2+k_0\mu_0^2-(n+k_0)\mu_n^2$$
++ Lo que sobra, con $(n+k_0)\mu_n^2=\frac{(n\bar y+k_0\mu_0)^2}{n+k_0}$, es
+$$\begin{gathered}\frac{(n+k_0)(n\bar y^2+k_0\mu_0^2)-(n\bar y+k_0\mu_0)^2}{n+k_0}\\=\frac{nk_0\bar y^2-2nk_0\bar y\mu_0+nk_0\mu_0^2}{n+k_0}=\frac{nk_0}{n+k_0}(\bar y-\mu_0)^2\end{gathered}$$
 + Queda
 $$\boxed{\po{\mu,\sigma^2\mid\y\sim N\chi^2\left(\mu_n,\tfrac{\sigma^2}{k_n},\nu_n,\sigma_n^2\right)}}$$
 + con
@@ -555,11 +595,13 @@ $$\po{f(\mu\mid\y)\propto\left[1+\frac{k_n(\mu-\mu_n)^2}{\nu_n\sigma_n^2}\right]
 
 :::paso r Demostración 11. Predictiva con priori conjugada
 ? una observación nueva. No está en las diapositivas: se deduce.
-+ Partimos de integrar primero $\mu$: suma de normales independientes
++ Partimos de integrar primero $\mu$. Dado $\sigma^2$, $\tilde y=\mu+e$ con $\mu\sim\mathcal N(\mu_n,\sigma^2/k_n)$ y $e\sim\mathcal N(0,\sigma^2)$ independientes: se suman medias y varianzas
 $$\fu{\tilde y\mid\sigma^2,\y\sim\mathcal N\left(\mu_n,\;\sigma^2\left(1+\tfrac1{k_n}\right)\right)}$$
 + Ahora integramos $\sigma^2$
 $$\pr{f(\tilde y\mid\y)}\propto\int_0^\infty(\sigma^2)^{-\left(\frac{\nu_n+1}{2}+1\right)}\exp\left\{-\frac{\nu_n\sigma_n^2+\frac{(\tilde y-\mu_n)^2}{1+1/k_n}}{2\sigma^2}\right\}d\sigma^2$$
-+ Es una gamma inversa. Queda
++ Es un núcleo gamma inversa
+$$\pr{f(\tilde y\mid\y)\propto\left[1+\frac{1}{\nu_n}\,\frac{(\tilde y-\mu_n)^2}{\sigma_n^2(1+1/k_n)}\right]^{-\frac{\nu_n+1}{2}}}$$
++ Queda
 $$\boxed{\pr{\tilde y\mid\y\sim t_{\nu_n}\left(\mu_n,\;\sigma_n^2\left(1+\tfrac1{k_n}\right)\right)}}$$
 + Para la suma de $m$ observaciones, la primera línea es $\mathcal N\left(m\mu_n,\sigma^2(m+m^2/k_n)\right)$
 $$\boxed{\pr{\sum\tilde y_i\mid\y\sim t_{\nu_n}\left(m\mu_n,\;\sigma_n^2\left(m+\tfrac{m^2}{k_n}\right)\right)}}$$
@@ -567,9 +609,27 @@ $$\boxed{\pr{\sum\tilde y_i\mid\y\sim t_{\nu_n}\left(m\mu_n,\;\sigma_n^2\left(m+
 
 ### 19. Ejemplo 16: rendimiento de un proceso químico
 
-**Variable:** $y$: rendimiento porcentual de un proceso químico. $n=20$, $\bar y=11.5$, $s=0.3567$
+> **Enunciado**
+>
+> El rendimiento porcentual promedio de un proceso químico es aproximadamente 12 %, pero se han observado rendimientos menores. En una muestra de tamaño 20 la media es 11.5 y la desviación estándar 0.3567. El rendimiento es normal y la priori conjunta es $N\chi^2\left(\mu_0=12,\ \frac{\sigma^2}{k_0}=\frac{\sigma^2}{2},\ \nu_0=3,\ \sigma_0^2=4\right)$.
+>
+> **1.** Intervalo de credibilidad central del 95 % para $\mu$. **2.** Lo mismo para $\sigma^2$. **3.** Simular 1000 valores de $(\mu,\sigma^2)$ de la posterior conjunta con `set.seed(200)`. **4.** Graficar los valores de $\mu$. ¿Es posible afirmar que el rendimiento promedio ha disminuido?
 
-**Dist. a priori:** $\ap{\mu,\sigma^2\sim N\chi^2\left(12,\tfrac{\sigma^2}{2},3,4\right)}$. **Posterior:** $\po{\mu_{20}=11.5455,\ k_{20}=22,\ \nu_{20}=23,\ \sigma_{20}^2=0.6466}$
+**Variable:** $y$: rendimiento porcentual de un proceso químico. $\underline y=(y_1,\dots,y_{20})$, $y\in(0,100)$, que se modela con una normal. $n=20$, $\bar y=11.5$, $s=0.3567$
+
+**Dist. fundamental:** $\fu{y\mid\mu,\sigma^2\sim\mathcal N(\mu,\sigma^2)}$
+
+**F.V.** (demostración 1): $\ve{L\propto(\sigma^2)^{-10}\exp\left\{-\frac{19\cdot0.3567^2+20(\mu-11.5)^2}{2\sigma^2}\right\}}$
+
+**Dist. a priori:** $\ap{\mu,\sigma^2\sim N\chi^2\left(12,\tfrac{\sigma^2}{2},3,4\right)}$
+
+**Dist. posterior** (demostraciones 9 y 10):
+
+$$\mu_{20}=\frac{2\cdot12+20\cdot11.5}{22}=11.5455,\qquad k_{20}=22,\qquad\nu_{20}=23$$
+
+$$\nu_{20}\sigma_{20}^2=3\cdot4+19\cdot0.3567^2+\frac{2\cdot20}{22}(11.5-12)^2=14.872\;\Rightarrow\;\sigma_{20}^2=0.6466$$
+
+$$\po{\mu\mid\y\sim t_{23}\left(11.5455,\;\tfrac{0.6466}{22}\right),\qquad\sigma^2\mid\y\sim\chi^2\text{-inv}(23,\;0.6466)}$$
 
 **Código del profesor** (Ejemplo 16)
 
@@ -617,6 +677,8 @@ sigma2 <- rinvchisq(1000, nu = vn, tau = sigma2.n)
 mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
 
  # Pregunta 4:
+
+hist(mu, freq = FALSE)
 #> [1] 11.54545
 #> [1] 22
 #> [1] 23
@@ -628,7 +690,7 @@ mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
 #> [1] 1.272357
 ```
 
-**¿Disminuyó el rendimiento?** Todo el intervalo de $\mu$ está por debajo de 12.
+**¿Disminuyó el rendimiento?** Sí: todo el intervalo de $\mu$, de 11.19 a 11.90, está por debajo de 12.
 
 ![Diagrama: marginal de μ antes y después de los datos del Ejemplo 16](diagramas/rendimiento.svg)
 
@@ -654,13 +716,19 @@ $$\boxed{\po{\underline\theta\mid\y\sim D(\alpha_1+y_1,\dots,\alpha_k+y_k)}}$$
 ? no está en las diapositivas: se deduce (caso general en la Pregunta 10).
 + Con tres categorías y $\theta_3=1-\theta_1-\theta_2$
 $$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}\int_0^{1-\theta_1}\theta_2^{\alpha_2^*-1}(1-\theta_1-\theta_2)^{\alpha_3^*-1}d\theta_2}$$
-+ Con $\int_0^bt^{p-1}(b-t)^{q-1}dt\propto b^{p+q-1}$. Queda
++ Con $\int_0^bt^{p-1}(b-t)^{q-1}dt\propto b^{p+q-1}$, $b=1-\theta_1$, $p=\alpha_2^*$ y $q=\alpha_3^*$
+$$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}(1-\theta_1)^{\alpha_2^*+\alpha_3^*-1}}$$
++ Es el núcleo de una Beta, con $\alpha_2^*+\alpha_3^*=\alpha_0^*-\alpha_1^*$. Queda
 $$\boxed{\po{\theta_1\mid\y\sim\mathcal{BE}(\alpha_1^*,\;\alpha_0^*-\alpha_1^*)}}$$
 :::
 
 ### 21. Ejemplo 14: Jeffreys para la multinomial
 
 ![foto 21](fotos-revisados/18-261203-WA0187.jpg)
+
+> **Enunciado**
+>
+> Sea la distribución fundamental $\underline y\mid\underline\pi\sim M(n,\pi_1,\pi_2,\pi_3)$. Hallar la distribución a priori no informativa de Jeffreys para $\underline\pi=(\pi_1,\pi_2,\pi_3)$.
 
 **Variable:** $\underline y=(y_1,y_2,y_3)$, conteos en tres categorías, $\sum y_i=n$. **Parámetros:** $\pi_i\ge0$, $\sum\pi_i=1$
 
@@ -700,7 +768,9 @@ $$\boxed{\ap{f(\underline\pi)\propto\pi_1^{-1/2}\pi_2^{-1/2}\pi_3^{-1/2}}}$$
 ? las tres proporciones suman 1, así que solo hay **dos** libres.
 + Con $\pi_3=1-\pi_1-\pi_2$
 $$\log f=\text{cte}+y_1\log\pi_1+y_2\log\pi_2+y_3\log(1-\pi_1-\pi_2)$$
-+ Segundas derivadas y menos la esperanza
++ Segundas derivadas: $\pi_3$ también cambia con $\pi_1$ y $\pi_2$
+$$\frac{\partial^2\log f}{\partial\pi_1^2}=-\frac{y_1}{\pi_1^2}-\frac{y_3}{\pi_3^2},\qquad\frac{\partial^2\log f}{\partial\pi_1\,\partial\pi_2}=-\frac{y_3}{\pi_3^2}$$
++ Menos la esperanza, con $E[y_i]=n\pi_i$
 $$J_{11}=\frac{n}{\pi_1}+\frac{n}{\pi_3},\qquad J_{22}=\frac{n}{\pi_2}+\frac{n}{\pi_3},\qquad J_{12}=\frac{n}{\pi_3}$$
 + Determinante $2\times2$, usando $\pi_1+\pi_2+\pi_3=1$
 $$\det J=n^2\left[\frac{1}{\pi_1\pi_2}+\frac{1}{\pi_1\pi_3}+\frac{1}{\pi_2\pi_3}\right]=\frac{n^2}{\pi_1\pi_2\pi_3}$$
@@ -709,9 +779,19 @@ $$\det J=n^2\left[\frac{1}{\pi_1\pi_2}+\frac{1}{\pi_1\pi_3}+\frac{1}{\pi_2\pi_3}
 
 ### 23. Ejemplo 17: intención de voto
 
+> **Enunciado**
+>
+> En una encuesta a 1570 personas, 660 apoyaron al candidato A, 581 al candidato B y 329 votarían en blanco o anularían su voto. Se asume $\underline y\mid\underline\theta\sim M(1570,\theta_1,\theta_2,\theta_3)$ y a priori $\underline\theta\sim D(2,2,2)$.
+>
+> **1.** Calcular los parámetros de la posterior. **2.** Estimar por simulación la diferencia $\theta_1-\theta_2$, con 1000 valores y `set.seed(300)`.
+
 **Variable:** $y_1$: apoyan a A; $y_2$: apoyan a B; $y_3$: blanco o nulo. $\underline{y}=(660,581,329)$, $n=1570$
 
-**Dist. a priori:** $\ap{\underline\theta\sim D(2,2,2)}$. **Posterior:** $\po{\underline\theta\mid\y\sim D(662,583,331)}$
+**Dist. fundamental y F.V.:** $\fu{\underline y\mid\underline\theta\sim M(1570,\underline\theta)}$, $\ve{L\propto\theta_1^{660}\theta_2^{581}\theta_3^{329}}$
+
+**Dist. a priori:** $\ap{\underline\theta\sim D(2,2,2)}$, $\ap{f(\underline\theta)\propto\theta_1\theta_2\theta_3}$
+
+**Dist. posterior:** se suman los exponentes, $\po{f(\underline\theta\mid\y)\propto\theta_1^{661}\theta_2^{582}\theta_3^{330}}$, así que $\po{\underline\theta\mid\y\sim D(662,583,331)}$
 
 **Código del profesor** (Ejemplo 17)
 
@@ -739,13 +819,31 @@ library(LaplacesDemon)
 RNGkind(sample.kind = "Rejection")
 set.seed(300)
 theta <- rdirichlet(1000, alpha = c(alpha.post.1, alpha.post.2, alpha.post.3))
+head(theta)
+
+hist(theta[, 1] - theta[, 2], freq = FALSE, xlab = "theta1 - theta2",
+     main = "Histograma de theta1 - theta2")
 
 mean(theta[, 1] - theta[, 2] > 0)
 #> [1] 662
 #> [1] 583
 #> [1] 331
+#>           [,1]      [,2]      [,3]
+#> [1,] 0.4251960 0.3679919 0.2068121
+#> [2,] 0.4295830 0.3668766 0.2035404
+#> [3,] 0.4144163 0.3776718 0.2079119
+#> [4,] 0.4514475 0.3640013 0.1845512
+#> [5,] 0.4174944 0.3611694 0.2213362
+#> [6,] 0.3998218 0.3812830 0.2188952
 #> [1] 0.986
 ```
+
+```r
+mean(theta[, 1] - theta[, 2])     # cambia: la diferencia pedida en la pregunta 2
+#> [1] 0.05004952
+```
+
+> [!note] `rdirichlet` está en `LaplacesDemon` y en `extraDistr`, y simulan distinto con la misma semilla. En el script del profesor `extraDistr` ya está cargado (Ejemplo 15) y es el que se usa: 0.986. Si solo se carga `LaplacesDemon` sale 0.989.
 
 La diferencia $\theta_1-\theta_2$ tiene media cercana a 0.050 y $\Pr(\theta_1>\theta_2\mid\underline{y})\approx0.99$.
 
@@ -754,6 +852,12 @@ La diferencia $\theta_1-\theta_2$ tiene media cercana a 0.050 y $\Pr(\theta_1>\t
 ### 24. Fallas en un centro de datos (examen, pregunta 2)
 
 ![foto 24](fotos-revisados/20-261203-WA0263.jpg)
+
+> **Enunciado**
+>
+> Un centro de datos clasificó 3000 fallas críticas de sus servidores, registradas en 6 meses, según el componente involucrado: disco 520, memoria 310, red 870, energía 640 y software 660.
+>
+> **a.** Hallar la posterior con una priori conjugada de parámetros 5, 3, 8, 6 y 7. **b.** Probabilidad posterior de que la proporción de fallas de red sea mayor del 30 %. **c.** Una probabilidad sobre $\theta_5$, por simulación (hay dos versiones, abajo).
 
 **Variable**
 
@@ -765,13 +869,20 @@ $$\underline{y}=(520,\;310,\;870,\;640,\;660),\qquad\underline{\theta}=(\theta_1
 
 **Dist. fundamental:** $\underline{y}\mid\underline{\theta}\sim M(3000,\underline{\theta})$
 
-**Dist. a priori:** $\underline{\theta}\sim D(5,3,8,6,7)$
+**F.V.:** $\ve{L\propto\theta_1^{520}\theta_2^{310}\theta_3^{870}\theta_4^{640}\theta_5^{660}}$
 
-**a. Dist. posterior:** $\underline{\theta}\mid\underline{y}\sim D(525,\,313,\,878,\,646,\,667)$
+**Dist. a priori:** $\underline{\theta}\sim D(5,3,8,6,7)$, es decir $\ap{f(\underline\theta)\propto\theta_1^{4}\theta_2^{2}\theta_3^{7}\theta_4^{5}\theta_5^{6}}$
 
-**b. Dist. posterior marginal:** $\theta_3\mid\underline{y}\sim\text{Beta}(878,\,2151)$
+**a. Dist. posterior:** $\underline{\theta}\mid\underline{y}\sim D(525,\,313,\,878,\,646,\,667)$, sumando exponentes
+
+**b. Dist. posterior marginal:** $\theta_3\mid\underline{y}\sim\text{Beta}(878,\,2151)$, con $2151=525+313+646+667$ (demostración 13)
 
 $$\Pr(\theta_3>0.30\mid\underline{y})=0.1100$$
+
+```r
+1 - pbeta(0.30, shape1 = 878, shape2 = 2151)
+#> [1] 0.1099588
+```
 
 **c.** $\Pr(\text{logit}(\theta_5)>-1.25\mid\underline{y})\approx0.36$, por simulación.
 
@@ -780,15 +891,15 @@ $$\Pr(\theta_3>0.30\mid\underline{y})=0.1100$$
 **c (versión del examen).** Con `set.seed(2763)` y 5000 simulaciones, calcular $\Pr\left(\dfrac{\theta_5}{1-\theta_5}>0.28\right)$.
 
 ```r
-library(LaplacesDemon)
+library(extraDistr)     # el rdirichlet de este paquete
 RNGkind(sample.kind = "Rejection")
 set.seed(2763)
 theta <- rdirichlet(5000, alpha = c(525, 313, 878, 646, 667))
 mean(theta[,5] / (1 - theta[,5]) > 0.28)
-#> [1] 0.5744
+#> [1] 0.5708
 ```
 
-> [!note] En la hoja sale 0.5708 (con puntaje completo). El valor exacto es 0.5735; las diferencias son error de simulación.
+> [!note] Coincide con la hoja (0.5708, con puntaje completo). Si solo se carga `LaplacesDemon`, su `rdirichlet` da 0.5744 con la misma semilla. El valor exacto es 0.5735: las dos son buenas aproximaciones.
 
 ### 25. Práctica 3, ejercicio 8: conejos
 
@@ -815,6 +926,16 @@ Se pide $\Pr(\theta_1>\theta_2+\theta_3\mid\underline{y})$ simulando 5000 valore
 
 ![foto 26](fotos-revisados/26-260615-WA0109.jpg)
 
+> **Enunciado**
+>
+> Se mide el diámetro (en mm) de 14 ejes metálicos elegidos al azar:
+>
+> 12.45, 12.62, 12.38, 12.71, 12.56, 12.80, 12.67, 12.59, 12.74, 12.41, 12.69, 12.53, 12.77, 12.88
+>
+> Las mediciones son aproximadamente normales, con media y varianza desconocidas. La priori conjunta es normal chi-cuadrado inversa de escala con $\mu_0=12.6$, $k_0=8$, $\nu_0=6$ y $\sigma_0^2=0.04$.
+>
+> **a.** Marginales posteriores con sus parámetros. **b.** Intervalo del 97 % para la media. **c.** Intervalo del 93 % para la varianza. **d.** Probabilidad posterior de que la desviación estándar sea mayor de 0.15 mm. **e.** Probabilidad posterior de que el diámetro promedio sea mayor de 12.6 mm.
+
 **Variable**
 
 $y$: diámetro (en mm) de un tipo de eje metálico.
@@ -827,7 +948,13 @@ $$\underline{y}=(y_1,y_2,\dots,y_{14})$$
 
 **Dist. a priori:** $\mu,\sigma^2\sim N\chi^2\left(\mu_0=12.6,\;\frac{\sigma^2}{8},\;\nu_0=6,\;\sigma_0^2=0.04\right)$
 
-**Dist. posterior:** $\mu_{14}=12.61818$, $k_{14}=22$, $\nu_{14}=20$, $\sigma_{14}^2=0.02693636$
+**F.V.** (demostración 1): $\ve{L\propto(\sigma^2)^{-7}\exp\left\{-\frac{13s^2+14(\mu-\bar y)^2}{2\sigma^2}\right\}}$, con $\bar y=12.62857$ y $s^2=0.02265934$
+
+**Dist. posterior** (demostraciones 9 y 10):
+
+$$\mu_{14}=\frac{8\cdot12.6+14\cdot12.62857}{22}=12.61818,\qquad k_{14}=22,\qquad\nu_{14}=20$$
+
+$$\sigma_{14}^2=\frac{6\cdot0.04+13s^2+\frac{8\cdot14}{22}(\bar y-12.6)^2}{20}=0.02693636$$
 
 **a. Dist. posteriores marginales**
 
@@ -841,6 +968,30 @@ $$\mu\mid\underline{y}\sim t_{20}(12.61818,\;0.00122438),\qquad\sigma^2\mid\unde
 
 **e.** $\Pr(\mu>12.6\mid\underline{y})=0.6955$
 
+```r
+library(LaplacesDemon)
+library(extraDistr)
+y <- c(12.45, 12.62, 12.38, 12.71, 12.56, 12.80, 12.67,
+       12.59, 12.74, 12.41, 12.69, 12.53, 12.77, 12.88)     # cambia: datos
+n <- length(y); y.mean <- mean(y); s2 <- var(y)
+mu.0 <- 12.6; k0 <- 8; v0 <- 6; sigma2.0 <- 0.04            # cambia: la priori
+mu.n <- (k0/(k0 + n))*mu.0 + (n/(k0 + n))*y.mean
+kn <- k0 + n; vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + (n - 1)*s2 + (k0*n/(k0 + n))*(y.mean - mu.0)^2)/vn
+c(y.mean, s2)
+c(mu.n, kn, vn, sigma2.n)
+qst(c(0.015, 0.985), mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+qinvchisq(c(0.035, 0.965), nu = vn, tau = sigma2.n)
+1 - pinvchisq(0.15^2, nu = vn, tau = sigma2.n)
+1 - pst(12.6, mu = mu.n, sigma = sqrt(sigma2.n/kn), nu = vn)
+#> [1] 12.62857143  0.02265934
+#> [1] 12.61818182 22.00000000 20.00000000  0.02693636
+#> [1] 12.53643 12.69993
+#> [1] 0.01639726 0.05297662
+#> [1] 0.7551282
+#> [1] 0.6954813
+```
+
 > [!note] ✅ Examen calificado con puntaje completo en las partes a hasta e.
 
 ## Ejercicios de práctica
@@ -848,6 +999,8 @@ $$\mu\mid\underline{y}\sim t_{20}(12.61818,\;0.00122438),\qquad\sigma^2\mid\unde
 ### 27. Práctica 3, ejercicio 4: cloro en sedimentos
 
 ![foto 27](fotos-revisados/23-261203-WA0234.jpg)
+
+> [!note] Resumen de la pizarra. El enunciado y el desarrollo completo están en la práctica resuelta, pregunta 4.
 
 **Variable**
 
@@ -879,6 +1032,8 @@ $$\mu\mid\underline{y}\sim t_8\left(77.6,\tfrac{13.7^2}{9}\right),\qquad\sigma^2
 
 ![foto 28](fotos-revisados/25-261203-WA0233.jpg)
 
+> [!note] Resumen de la pizarra. El enunciado y el desarrollo completo están en la práctica resuelta, pregunta 5.
+
 **Variable**
 
 $y_A$: monto semanal de las ventas (soles) en recarga de tinta, marca A.
@@ -898,6 +1053,8 @@ $y_B$: lo mismo para la marca B. Cada muestra tiene $n=9$. **Dominio:** $y_A,y_B
 ### 29. Práctica 3, ejercicio 6: esporas
 
 ![foto 29](fotos-revisados/24-261203-WA0238.jpg)
+
+> [!note] Resumen de la pizarra. El enunciado y el desarrollo completo están en la práctica resuelta, pregunta 6.
 
 **Variable**
 

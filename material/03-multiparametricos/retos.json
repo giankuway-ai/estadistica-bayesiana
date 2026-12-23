@@ -298,14 +298,14 @@
    "p",
    "Marginal de σ²",
    "¿Qué función de R da su intervalo?",
-   "`qinvchisq(c(a, 1-a), nu = vn, tau = sigma2.n)`",
+   "<code>qinvchisq(c(a, 1-a), nu = vn, tau = sigma2.n)</code>",
    [
     [
-     "`qchisq(c(a, 1-a), df = vn)`",
+     "<code>qchisq(c(a, 1-a), df = vn)</code>",
      "Falta la escala: es una chi-cuadrado inversa escalada."
     ],
     [
-     "`qgamma(c(a, 1-a), vn, sigma2.n)`",
+     "<code>qgamma(c(a, 1-a), vn, sigma2.n)</code>",
      "σ² no es gamma, es inversa."
     ]
    ]
@@ -829,16 +829,16 @@
   [
    "p",
    "Segunda parte",
-   "¿Qué distribución queda para el parámetro de dispersión?",
-   "$\\mathcal{G}(\\alpha+n/2,\\ \\beta^*)$",
+   "¿Qué distribución queda para la precisión $\\phi$, si $\\alpha^*=\\alpha+n$?",
+   "$\\mathcal{G}\\left(\\tfrac{\\alpha^*}{2},\\ \\tfrac{\\beta^*}{2}\\right)$",
    [
     [
-     "$\\mathcal{G}(\\alpha+n,\\ \\beta^*)$",
-     "Cada observación aporta medio grado."
+     "$\\mathcal{G}(\\alpha^*,\\ \\beta^*)$",
+     "La priori es G(α/2, β/2): los dos siguen divididos entre 2."
     ],
     [
-     "$\\mathcal N(\\alpha,\\beta)$",
-     "Es un parámetro positivo."
+     "$\\mathcal{GI}\\left(\\tfrac{\\alpha^*}{2},\\ \\tfrac{\\beta^*}{2}\\right)$",
+     "φ es la precisión y queda multiplicando en el exponente: es Gamma."
     ]
    ]
   ],
@@ -846,14 +846,14 @@
    "p",
    "Marginal de θ",
    "¿Qué t queda?",
-   "$\\mathcal T_{2\\alpha^*}(\\mu^*,\\ \\beta^*/(\\alpha^*\\tau^*))$",
+   "$\\mathcal T_{\\alpha^*}(\\mu^*,\\ \\beta^*/(\\alpha^*\\tau^*))$",
    [
     [
-     "$\\mathcal T_{\\alpha^*}(\\mu^*,\\ \\beta^*/(\\alpha^*\\tau^*))$",
-     "Los grados de libertad son 2α*."
+     "$\\mathcal T_{2\\alpha^*}(\\mu^*,\\ \\beta^*/(\\alpha^*\\tau^*))$",
+     "El exponente es −(α*+1)/2: los grados de libertad son α*."
     ],
     [
-     "$\\mathcal T_{2\\alpha^*}(\\mu^*,\\ \\beta^*\\tau^*/\\alpha^*)$",
+     "$\\mathcal T_{\\alpha^*}(\\mu^*,\\ \\beta^*\\tau^*/\\alpha^*)$",
      "Revisa si τ* multiplica a la varianza o a la precisión."
     ]
    ]

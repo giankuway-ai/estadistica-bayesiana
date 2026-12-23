@@ -15,6 +15,8 @@
 :::dist
 Fundamental @ B @ y\mid\theta @ p_\theta
 A priori @ B @ \theta @ \tfrac12
+= Teorema de Bayes con una partición (diapositiva 4) @ \Pr(A_i\mid B)=\frac{\Pr(B\mid A_i)\Pr(A_i)}{\sum_{j}\Pr(B\mid A_j)\Pr(A_j)}
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -25,21 +27,15 @@ A priori @ B @ \theta @ \tfrac12
 
 **Solución**
 
-**Variable:** $y_i=1$ si el hijo $i$ está enfermo y $0$ si está sano. **Parámetro:** $\theta=1$ si Dolores es portadora y $\theta=0$ si no.
+**Variable:** $y_i=1$ si el hijo $i$ está enfermo y $0$ si está sano. **Dominio:** $y_i\in\{0,1\}$. **Parámetro:** $\theta=1$ si Dolores es portadora y $\theta=0$ si no. **Muestra:** $\underline{y}=(y_1,\dots,y_n)$, los hijos observados.
 
-:::paso a Paso 1. Dist. a priori
-? lo que se sabe de Dolores **antes** de mirar a sus hijos.
-+ Partimos del dato: su hermano está enfermo y sus padres no, así que la madre es portadora y le pasa el gen a Dolores con probabilidad ½
-$$\ap{\Pr(\theta=1)=\tfrac12},\qquad\ap{\Pr(\theta=0)=\tfrac12}$$
-:::
-
-:::paso f Paso 2. Dist. fundamental
+:::paso f Paso 1. Dist. fundamental
 ? cómo salen los hijos según Dolores sea o no portadora.
 + Hijo sano, en cada caso
 $$\fu{\Pr(y_i=0\mid\theta=1)=\tfrac12},\qquad\fu{\Pr(y_i=0\mid\theta=0)=1}$$
 :::
 
-:::paso v Paso 3. Verosimilitud
+:::paso v Paso 2. Verosimilitud
 ? la información de los $n$ hijos sanos.
 + Partimos del producto (hijos independientes dado θ)
 $$\ve{L(\theta)}=\prod_{i=1}^n\fu{\Pr(y_i=0\mid\theta)}$$
@@ -47,6 +43,13 @@ $$\ve{L(\theta)}=\prod_{i=1}^n\fu{\Pr(y_i=0\mid\theta)}$$
 $$\ve{L(1)}=\fu{\tfrac12}\cdot\fu{\tfrac12}\cdots\fu{\tfrac12},\qquad\ve{L(0)}=\fu{1}\cdot\fu{1}\cdots\fu{1}$$
 + Queda
 $$\boxed{\ve{L(1)=\left(\tfrac12\right)^n}},\qquad\boxed{\ve{L(0)=1}}$$
+:::
+
+:::paso a Paso 3. Dist. a priori
+? lo que se sabe de Dolores **antes** de mirar a sus hijos.
++ Partimos del enunciado: el hermano está enfermo, y un hombre recibe su X de la madre. Como ella no tiene la enfermedad, es portadora (un X con el gen y otro sano)
++ El padre está sano, así que le da a Dolores un X sano. Todo depende de cuál X le dio la madre: ½ y ½
+$$\ap{\Pr(\theta=1)=\tfrac12},\qquad\ap{\Pr(\theta=0)=\tfrac12}$$
 :::
 
 :::paso p Paso 4. Dist. posterior (a): un hijo sano
@@ -86,6 +89,7 @@ Fundamental a @ B @ y\mid\theta @ \theta
 Fundamental b @ P @ y\mid\lambda @ \lambda
 Fundamental c @ E @ y\mid\lambda @ \lambda
 Fundamental d @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
+~ El profesor no dio código para este capítulo: se desarrolla a mano. La verosimilitud es el producto de las fundamentales de una muestra aleatoria.
 :::
 
 > **💡 Pistas**
@@ -95,6 +99,10 @@ Fundamental d @ N @ y\mid\mu,\sigma^2 @ \mu @ \sigma^2
 > - En la normal, suma y resta ȳ dentro del cuadrado.
 
 **Solución**
+
+**Variable:** $y$: una observación. **Muestra:** $\underline{y}=(y_1,\dots,y_n)$, con las $y_i$ independientes.
+
+**Dominio:** a) $y\in\{0,1\}$; b) $y\in\{0,1,2,\dots\}$; c) $y>0$; d) $y\in\mathbb R$. **Parámetro:** a) $0\le\theta\le1$; b) y c) $\lambda>0$; d) $\mu\in\mathbb R$, $\sigma^2>0$.
 
 En los cuatro casos se hace el mismo recorrido: **fundamental** de una observación → producto de las $n$ → juntar → tachar → resultado.
 
@@ -206,6 +214,9 @@ $$\boxed{\ve{L(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1
 
 :::dist
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
+= Marginal (diapositiva 7) @ f(y)=\sum_\theta\fu{f(y\mid\theta)}\,\ap{f(\theta)}
+= Teorema de Bayes (diapositiva 7) @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{f(y)}
+~ El profesor no dio código para este capítulo: se resuelve a mano y los números se comprueban en R.
 :::
 
 > **💡 Pistas**
@@ -216,7 +227,7 @@ Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
 
 **Solución**
 
-**Variable:** $y$: observación. **Parámetro:** $\theta\in\{1,2\}$
+**Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta\in\{1,2\}$
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera la observación. Hay una sola, así que es también la verosimilitud.
@@ -271,12 +282,35 @@ $$\boxed{\po{\Pr(\theta=1\mid y=1)=\frac{1}{1+e^{-1/(2\sigma^2)}}}}$$
 
 Si $\sigma$ es pequeño, el dato casi decide que $\theta=1$. Si $\sigma$ es grande, el dato no informa y la posterior vuelve a la priori (0.5).
 
+En R:
+
+```r
+for (s in c(0.25, 0.5, 1, 2, 4, 10)) {
+  w <- dnorm(1, mean = c(1, 2), sd = s) * c(0.5, 0.5)   # fundamental x priori
+  cat(s, round(w[1] / sum(w), 4), "\n")
+}
+#> 0.25 0.9997
+#> 0.5 0.8808
+#> 1 0.6225
+#> 2 0.5312
+#> 4 0.5078
+#> 10 0.5012
+```
+
+En Python:
+
 ```python
 import numpy as np
 from scipy.stats import norm
 for s in [0.25, 0.5, 1, 2, 4, 10]:
     f = norm.pdf(1, [1, 2], s) * 0.5
     print(s, f[0] / f.sum())
+#> 0.25 0.9996646498695335
+#> 0.5 0.8807970779778824
+#> 1 0.6224593312018546
+#> 2 0.5312093733737563
+#> 4 0.5078118642792043
+#> 10 0.5012499973958399
 ```
 
 ### 4. Pregunta 4: exponencial con θ discreto
@@ -297,7 +331,11 @@ for s in [0.25, 0.5, 1, 2, 4, 10]:
 
 :::dist
 Fundamental @ E @ y\mid\theta @ \theta
-Suma de m exponenciales @ G @ \tilde y\mid\theta @ m @ \theta
+Gamma (forma general) @ G @ x @ a @ b
+= Marginal (diapositiva 7) @ f(y)=\sum_\theta\fu{f(y\mid\theta)}\,\ap{f(\theta)}
+= Teorema de Bayes (diapositiva 7) @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{f(y)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid y)}=\sum_\theta\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid y)}
+~ El profesor no dio código para este capítulo: se resuelve a mano y los números se comprueban en R.
 :::
 
 > **💡 Pistas**
@@ -308,7 +346,7 @@ Suma de m exponenciales @ G @ \tilde y\mid\theta @ m @ \theta
 
 **Solución**
 
-**Variable:** $y$: tiempo hasta un evento. **Parámetro:** $\theta\in\{1,2,3\}$
+**Variable:** $y$: tiempo hasta un evento. **Dominio:** $y>0$. **Parámetro:** $\theta\in\{1,2,3\}$
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera la observación. Hay una sola, así que es también la verosimilitud.
@@ -358,8 +396,8 @@ $$\pr{f(\tilde y\mid y)}=\sum_{\theta}\fu{f(\tilde y\mid \theta)}\,\po{f(\theta\
 $$\pr{f(\tilde y\mid y)}=\sum_{\theta=1}^3\fu{\theta e^{-\theta\tilde y}}\,\po{f(\theta\mid y=2)}$$
 + Reemplazamos la posterior de la tabla, término por término
 $$\pr{f(\tilde y\mid y)}=\fu{e^{-\tilde y}}\po{(0.6479)}+\fu{2e^{-2\tilde y}}\po{(0.2631)}+\fu{3e^{-3\tilde y}}\po{(0.0890)}$$
-+ Queda
-$$\boxed{\pr{f(\tilde y\mid y=2)=0.6479\,e^{-\tilde y}+0.5262\,e^{-2\tilde y}+0.2670\,e^{-3\tilde y}},\quad\tilde y>0}$$
++ Multiplicamos cada θ por su peso (con los decimales completos: $2\times0.26306=0.5261$ y $3\times0.08900=0.2670$). Queda
+$$\boxed{\pr{f(\tilde y\mid y=2)=0.6479\,e^{-\tilde y}+0.5261\,e^{-2\tilde y}+0.2670\,e^{-3\tilde y}},\quad\tilde y>0}$$
 :::
 
 :::paso r Paso 6 (d). La probabilidad pedida
@@ -369,20 +407,48 @@ $$\int_0^3\theta e^{-\theta\tilde y}\,d\tilde y=1-e^{-3\theta}$$
 + Reemplazamos para θ = 1, 2, 3
 $$\Pr(\tilde y\le3\mid y)=\po{0.6479}\,(0.95021)+\po{0.2631}\,(0.99752)+\po{0.0890}\,(0.99988)$$
 + Queda
-$$\boxed{\pr{\Pr(\tilde y\le3\mid y=2)=\mathbf{0.9671}}}$$
+$$\boxed{\pr{\Pr(\tilde y\le3\mid y=2)=\mathbf{0.9670783}}}$$
 :::
 
-:::paso r Paso 7 (e). Predictiva: la suma de m observaciones
+:::paso f Paso 7 (e). Dist. fundamental de la suma
+? la distribución de $\tilde y=\sum_{i=1}^m\tilde y_i$ dado θ. No está en las diapositivas: se deduce.
++ Partimos de una sola: la exponencial es una Gamma con forma 1
+$$\fu{f(\tilde y_1\mid\theta)=\theta e^{-\theta\tilde y_1}}\;\Rightarrow\;\fu{\mathcal G(1,\theta)}$$
++ Suponemos que la suma $s$ de $k$ observaciones es $\mathcal G(k,\theta)$ y le agregamos una más. El nuevo total es $x$ si las $k$ primeras suman $s$ y la nueva vale $x-s$
+$$f(x\mid\theta)=\int_0^x\fu{\frac{\theta^k}{\Gamma(k)}s^{k-1}e^{-\theta s}}\cdot\fu{\theta e^{-\theta(x-s)}}\,ds$$
++ Juntamos las exponenciales: $e^{-\theta s}\,e^{-\theta(x-s)}=e^{-\theta x}$, que ya no tiene $s$ y sale de la integral
+$$f(x\mid\theta)=\frac{\theta^{k+1}}{\Gamma(k)}e^{-\theta x}\int_0^xs^{k-1}\,ds=\frac{\theta^{k+1}}{\Gamma(k)}e^{-\theta x}\cdot\frac{x^k}{k}$$
++ Reemplazamos $k\,\Gamma(k)=\Gamma(k+1)$: es una Gamma con forma $k+1$
+$$f(x\mid\theta)=\frac{\theta^{k+1}}{\Gamma(k+1)}x^{(k+1)-1}e^{-\theta x}$$
++ Queda: cada observación suma 1 a la forma, así que con $m$
+$$\boxed{\fu{\tilde y\mid\theta\sim\mathcal G(m,\theta)}}$$
+:::
+
+:::paso r Paso 8 (e). Predictiva: la suma de m observaciones
 ? la distribución de $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental**.
-+ Partimos de la fundamental de la suma: $m$ exponenciales independientes suman una Gamma
++ Partimos de la fundamental de la suma, la del paso 7
 $$\fu{f(\tilde y\mid\theta)=\frac{\theta^m}{\Gamma(m)}\tilde y^{m-1}e^{-\theta\tilde y}},\quad\tilde y>0$$
 + Reemplazamos en la sumatoria
 $$\pr{f(\tilde y\mid y)}=\sum_{\theta=1}^3\fu{\frac{\theta^m}{\Gamma(m)}\tilde y^{m-1}e^{-\theta\tilde y}}\,\po{f(\theta\mid y)}$$
 + Sacamos de la suma lo que no depende de θ (no se tacha)
 $$\pr{f(\tilde y\mid y)}=\frac{\tilde y^{m-1}}{\Gamma(m)}\sum_{\theta=1}^3\theta^m e^{-\theta\tilde y}\,\po{f(\theta\mid y)}$$
 + Queda
-$$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)}\big[0.6479e^{-\tilde y}\\+0.2631(2^m)e^{-2\tilde y}\\+0.0890(3^m)e^{-3\tilde y}\big]\end{gathered}}}$$
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)}\big[0.6479e^{-\tilde y}\\+0.2631(2^m)e^{-2\tilde y}\\+0.0890(3^m)e^{-3\tilde y}\big]\\\tilde y>0\end{gathered}}}$$
 :::
+
+Comprobación en R:
+
+```r
+theta <- 1:3
+w <- dexp(2, rate = theta) * c(0.2, 0.3, 0.5)   # fundamental x priori
+post <- w / sum(w)
+round(post, 4)
+#> [1] 0.6479 0.2631 0.0890
+sum(post[theta > 1])
+#> [1] 0.3520685
+sum(post * pexp(3, rate = theta))
+#> [1] 0.9670783
+```
 
 ### 5. Pregunta 5: logística con θ discreto
 
@@ -398,6 +464,10 @@ $$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)
 
 :::dist
 Fundamental @ Lo @ y\mid\theta @ \theta @ 2
+= Marginal (diapositiva 7) @ f(y)=\sum_\theta\fu{f(y\mid\theta)}\,\ap{f(\theta)}
+= Teorema de Bayes (diapositiva 7) @ \po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{f(y)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid y)}=\sum_\theta\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid y)}
+~ El profesor no dio código para este capítulo: se resuelve a mano y los números se comprueban en R.
 :::
 
 > **💡 Pistas**
@@ -408,7 +478,7 @@ Fundamental @ Lo @ y\mid\theta @ \theta @ 2
 
 **Solución**
 
-**Variable:** $y$: observación. **Parámetro:** $\theta\in\{2,3,4\}$
+**Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta\in\{2,3,4\}$
 
 :::paso f Paso 1. Dist. fundamental
 ? la logística con σ = 2. Hay una sola observación, así que es también la verosimilitud.
@@ -429,7 +499,7 @@ $$f(y)=\sum_{\theta}\fu{f(y\mid \theta)}\,\ap{f(\theta)}$$
 + Reemplazamos
 $$f(y)=\fu{f(y\mid2)}\ap{(0.4)}+\fu{f(y\mid3)}\ap{(0.5)}+\fu{f(y\mid4)}\ap{(0.1)}$$
 + Queda
-$$\boxed{f(y)=0.4f(y\mid2)+0.5f(y\mid3)+0.1f(y\mid4)}$$
+$$\boxed{\begin{gathered}f(y)=0.4\,\frac{e^{-(y-2)/2}}{2\left(1+e^{-(y-2)/2}\right)^2}\\+0.5\,\frac{e^{-(y-3)/2}}{2\left(1+e^{-(y-3)/2}\right)^2}\\+0.1\,\frac{e^{-(y-4)/2}}{2\left(1+e^{-(y-4)/2}\right)^2},\;\;y\in\mathbb R\end{gathered}}$$
 :::
 
 :::paso p Paso 4 (b). Dist. posterior
@@ -448,7 +518,23 @@ $$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid \theta)}\,\ap{f(\theta)}}{f(y)}$$
 
 $$\boxed{\po{\Pr(\theta\ge3\mid y=1)}=0.4744+0.0720=\mathbf{0.5464}}$$
 
-> [!note] La hoja dice 0.6424, que no puede ser: $y=1$ está más cerca de $\theta=2$ que de 3 o 4, así que los datos bajan la probabilidad de $\theta\ge3$ respecto de la priori (0.6). Conviene consultarlo con el profesor.
+> [!note] La hoja dice 0.6424, que no puede ser: $y=1$ está más cerca de $\theta=2$ que de 3 o 4, así que el dato baja la probabilidad de $\theta\ge3$ respecto de la priori (0.6). El 0.6424 sale exacto si se **olvida el cuadrado** del denominador de la logística; con la densidad correcta es 0.5464. Conviene consultarlo con el profesor.
+
+```r
+theta <- 2:4
+priori <- c(0.4, 0.5, 0.1)
+w <- dlogis(1, location = theta, scale = 2) * priori   # fundamental x priori
+post <- w / sum(w)
+round(post, 4)
+#> [1] 0.4536 0.4744 0.0720
+sum(post[theta >= 3])
+#> [1] 0.5463733
+ # sin el cuadrado del denominador sale el valor de la hoja
+e <- exp(-(1 - theta) / 2)
+mal <- e / (2 * (1 + e)) * priori
+sum(mal[theta >= 3]) / sum(mal)
+#> [1] 0.6424037
+```
 
 :::paso r Paso 5 (c). Predictiva: una observación nueva
 ? cómo será una observación **nueva** $\tilde y$.
@@ -459,7 +545,7 @@ $$\pr{f(\tilde y\mid y)}=\sum_{\theta=2}^4\fu{f(\tilde y\mid\theta)}\,\po{f(\the
 + Reemplazamos la posterior de la tabla, término por término
 $$\pr{f(\tilde y\mid y)}=\fu{f(\tilde y\mid2)}\po{(0.4536)}+\fu{f(\tilde y\mid3)}\po{(0.4744)}+\fu{f(\tilde y\mid4)}\po{(0.0720)}$$
 + Queda
-$$\boxed{\pr{f(\tilde y\mid y=1)=0.4536f(\tilde y\mid2)+0.4744f(\tilde y\mid3)+0.0720f(\tilde y\mid4)}}$$
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=1)=0.4536\,\frac{e^{-(\tilde y-2)/2}}{2\left(1+e^{-(\tilde y-2)/2}\right)^2}\\+0.4744\,\frac{e^{-(\tilde y-3)/2}}{2\left(1+e^{-(\tilde y-3)/2}\right)^2}\\+0.0720\,\frac{e^{-(\tilde y-4)/2}}{2\left(1+e^{-(\tilde y-4)/2}\right)^2},\;\;\tilde y\in\mathbb R\end{gathered}}}$$
 :::
 
 ### 6. Pregunta 6: Laplace con μ discreto
@@ -478,6 +564,10 @@ $$\boxed{\pr{f(\tilde y\mid y=1)=0.4536f(\tilde y\mid2)+0.4744f(\tilde y\mid3)+0
 
 :::dist
 Fundamental @ La @ y\mid\mu @ \mu @ 2
+= Marginal (diapositiva 7) @ f(y)=\sum_\mu\fu{f(y\mid\mu)}\,\ap{f(\mu)}
+= Teorema de Bayes (diapositiva 7) @ \po{f(\mu\mid y)}=\frac{\fu{f(y\mid\mu)}\,\ap{f(\mu)}}{f(y)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid y)}=\sum_\mu\fu{f(\tilde y\mid\mu)}\,\po{f(\mu\mid y)}
+~ El profesor no dio código para este capítulo: se resuelve a mano y los números se comprueban en R.
 :::
 
 > **💡 Pistas**
@@ -488,7 +578,7 @@ Fundamental @ La @ y\mid\mu @ \mu @ 2
 
 **Solución**
 
-**Variable:** $y$: observación. **Parámetro:** $\mu\in\{1,2,3\}$
+**Variable:** $y$: observación. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\mu\in\{1,2,3\}$
 
 :::paso f Paso 1. Dist. fundamental
 ? la Laplace con σ = 2. Hay una sola observación, así que es también la verosimilitud.
@@ -542,6 +632,18 @@ $$\pr{f(\tilde y\mid y)}=\fu{\tfrac14e^{-|\tilde y-1|/2}}\po{(0.3039)}+\fu{\tfra
 $$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=3)=\frac14\big[0.3039e^{-|\tilde y-1|/2}\\+0.2004e^{-|\tilde y-2|/2}\\+0.4957e^{-|\tilde y-3|/2}\big]\end{gathered}}}$$
 :::
 
+Comprobación en R:
+
+```r
+mu <- 1:3
+w <- exp(-abs(3 - mu) / 2) / 4 * c(0.5, 0.2, 0.3)   # fundamental x priori
+post <- w / sum(w)
+round(post, 4)
+#> [1] 0.3039 0.2004 0.4957
+sum(post[mu >= 2])
+#> [1] 0.6960909
+```
+
 ### 7. Pregunta 7: Weibull con α discreto
 
 > **Enunciado**
@@ -558,6 +660,10 @@ $$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=3)=\frac14\big[0.3039e^{-|\tilde y
 
 :::dist
 Fundamental @ W @ y\mid\alpha @ \alpha @ 2
+= Marginal (diapositiva 7) @ f(y)=\sum_\alpha\fu{f(y\mid\alpha)}\,\ap{f(\alpha)}
+= Teorema de Bayes (diapositiva 7) @ \po{f(\alpha\mid y)}=\frac{\fu{f(y\mid\alpha)}\,\ap{f(\alpha)}}{f(y)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid y)}=\sum_\alpha\fu{f(\tilde y\mid\alpha)}\,\po{f(\alpha\mid y)}
+~ El profesor no dio código para este capítulo: se resuelve a mano y los números se comprueban en R.
 :::
 
 > **💡 Pistas**
@@ -570,7 +676,7 @@ Fundamental @ W @ y\mid\alpha @ \alpha @ 2
 
 > [!note] La hoja llama a $\alpha$ «parámetro de locación», pero en la Weibull es el de **forma**. Se usa la parametrización de Gelman, con escala $\beta=2$.
 
-**Variable:** $y$: tiempo de vida. **Parámetro:** $\alpha\in\{3,5,7\}$
+**Variable:** $y$: tiempo de vida. **Dominio:** $y>0$. **Parámetro:** $\alpha\in\{3,5,7\}$
 
 :::paso f Paso 1. Dist. fundamental
 ? la Weibull con escala 2. Hay una sola observación, así que es también la verosimilitud.
@@ -591,7 +697,7 @@ $$f(y)=\sum_{\alpha}\fu{f(y\mid \alpha)}\,\ap{f(\alpha)}$$
 + Reemplazamos
 $$f(y)=\fu{f(y\mid3)}\ap{(0.1)}+\fu{f(y\mid5)}\ap{(0.4)}+\fu{f(y\mid7)}\ap{(0.5)}$$
 + Queda
-$$\boxed{f(y)=0.1f(y\mid3)+0.4f(y\mid5)+0.5f(y\mid7)}$$
+$$\boxed{\begin{gathered}f(y)=0.1\cdot\frac{3}{2^3}y^2e^{-(y/2)^3}\\+0.4\cdot\frac{5}{2^5}y^4e^{-(y/2)^5}\\+0.5\cdot\frac{7}{2^7}y^6e^{-(y/2)^7},\;\;y>0\end{gathered}}$$
 :::
 
 :::paso p Paso 4 (b). Dist. posterior
@@ -610,7 +716,7 @@ $$\po{f(\alpha\mid y)}=\frac{\fu{f(y\mid \alpha)}\,\ap{f(\alpha)}}{f(y)}$$
 
 **c.** Entre 3 y 6 están los valores 3 y 5:
 
-$$\boxed{\po{\Pr(3\le\alpha\le6\mid y=1)}=0.2740+0.5015=\mathbf{0.7754}}$$
+$$\boxed{\po{\Pr(3\le\alpha\le6\mid y=1)}=0.27395+0.50146=\mathbf{0.7754}}$$
 
 :::paso r Paso 5 (d). Predictiva: una observación nueva
 ? cómo será una observación **nueva** $\tilde y$.
@@ -621,8 +727,20 @@ $$\pr{f(\tilde y\mid y)}=\sum_{\alpha}\fu{\frac{\alpha}{2^\alpha}\tilde y^{\alph
 + Reemplazamos la posterior de la tabla, término por término
 $$\pr{f(\tilde y\mid y)}=\fu{f(\tilde y\mid3)}\po{(0.2740)}+\fu{f(\tilde y\mid5)}\po{(0.5015)}+\fu{f(\tilde y\mid7)}\po{(0.2246)}$$
 + Queda
-$$\boxed{\pr{f(\tilde y\mid y=1)=0.2740f(\tilde y\mid3)+0.5015f(\tilde y\mid5)+0.2246f(\tilde y\mid7)}}$$
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=1)=0.2740\cdot\frac{3}{2^3}\tilde y^2e^{-(\tilde y/2)^3}\\+0.5015\cdot\frac{5}{2^5}\tilde y^4e^{-(\tilde y/2)^5}\\+0.2246\cdot\frac{7}{2^7}\tilde y^6e^{-(\tilde y/2)^7},\;\;\tilde y>0\end{gathered}}}$$
 :::
+
+Comprobación en R (`shape` es la forma α y `scale` la escala β):
+
+```r
+alfa <- c(3, 5, 7)
+w <- dweibull(1, shape = alfa, scale = 2) * c(0.1, 0.4, 0.5)   # fundamental x priori
+post <- w / sum(w)
+round(post, 4)
+#> [1] 0.2740 0.5015 0.2246
+sum(post[alfa >= 3 & alfa <= 6])
+#> [1] 0.7754091
+```
 
 ### 8. Pregunta 8: exponencial con priori gamma inversa
 
@@ -642,6 +760,9 @@ $$\boxed{\pr{f(\tilde y\mid y=1)=0.2740f(\tilde y\mid3)+0.5015f(\tilde y\mid5)+0
 Fundamental (aquí la tasa es 1/θ) @ E @ y\mid\theta @ \frac{1}{\theta}
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})}\,d\theta
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -650,10 +771,11 @@ Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 > - En la posterior, junta potencias de θ con potencias de θ y exponenciales con exponenciales.
 > - En la predictiva, lo que queda dentro de la integral es otra gamma inversa.
 > - El cambio de variable es solo un desplazamiento.
+> - La densidad Pareto$(a,b)$ no está en las diapositivas ni en Gelman: la da el enunciado de la pregunta 17, $ab^a/x^{a+1}$ para $x>b$.
 
 **Solución**
 
-**Variable:** $y$: tiempo hasta un evento, $y>0$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
+**Variable:** $y$: tiempo hasta un evento. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
@@ -757,6 +879,9 @@ $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alph
 Fundamental (Erlang es una Gamma con forma entera) @ G @ y\mid\theta @ k @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})}\,d\theta
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -765,15 +890,18 @@ Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 > - La posterior es de la misma familia que la priori.
 > - En la predictiva, busca un núcleo Gamma dentro de la integral.
 > - En el apartado d, los βₙ deben desaparecer.
+> - La densidad de Fisher no está en las diapositivas ni en Gelman (se deduce en el último paso). Al final hay que reconocer la forma $x^{\nu_1/2-1}\left(1+\frac{\nu_1}{\nu_2}x\right)^{-(\nu_1+\nu_2)/2}$.
 
 **Solución**
 
-**Variable:** $y$: tiempo hasta el evento número $k$. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $k$ conocido
+**Variable:** $y$: tiempo hasta el evento número $k$. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$, con $k$ conocido
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
 + Partimos de
-$$\fu{f(y\mid\theta)=\frac{\theta^k y^{k-1}e^{-\theta y}}{(k-1)!}},\qquad y>0$$
+$$\fu{f(y\mid\theta)=\theta\,e^{-\theta y}\frac{(\theta y)^{k-1}}{(k-1)!}},\qquad y>0$$
++ Juntamos las potencias de $\theta$: $\theta\cdot\theta^{k-1}=\theta^k$
+$$\fu{f(y\mid\theta)=\frac{\theta^k y^{k-1}e^{-\theta y}}{(k-1)!}}$$
 :::
 
 :::paso v Paso 2 (a). Verosimilitud
@@ -821,7 +949,7 @@ $$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alph
 ? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
 + Partimos de la fórmula (parámetro continuo: integral)
 $$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \theta)}\;\po{f(\theta\mid\y)}\;d\theta$$
-+ Reemplazamos: la fundamental de $\tilde y$ y la posterior
++ Reemplazamos: la fundamental de $\tilde y$ y la posterior, con $(k-1)!=\Gamma(k)$
 $$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{\frac{\theta^k\tilde y^{k-1}e^{-\theta\tilde y}}{\Gamma(k)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}\,d\theta$$
 + Tachamos: **nada todavía**. Lo que no tiene el parámetro no se tacha, **sale de la integral**
 $$\pr{f(\tilde y\mid\y)}=\frac{\fu{\tilde y^{k-1}}}{\fu{\Gamma(k)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\int_{0}^\infty\fu{\theta^{k}e^{-\theta\tilde y}}\,\po{\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
@@ -840,12 +968,31 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
 $$\tilde y=\frac{k\beta_n}{\alpha_n}\tilde w,\qquad \frac{d\tilde y}{d\tilde w}=\frac{k\beta_n}{\alpha_n}$$
+$$\tilde y+\beta_n=\frac{k\beta_n}{\alpha_n}\tilde w+\beta_n=\beta_n\left(1+\frac{k}{\alpha_n}\tilde w\right)$$
 $$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\left(\frac{k\beta_n}{\alpha_n}\tilde w\right)^{k-1}}{\beta_n^{\alpha_n+k}\left(1+\frac{k}{\alpha_n}\tilde w\right)^{\alpha_n+k}}\cdot\frac{k\beta_n}{\alpha_n}$$
 + Tachamos las potencias de $\beta_n$ que están arriba y abajo
 $$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\cdot\frac{\cancel{\beta_n^{\alpha_n}}\,\cancel{\beta_n^{k-1}}\left(\frac{k}{\alpha_n}\right)^{k-1}\tilde w^{k-1}}{\cancel{\beta_n^{\alpha_n+k}}\left(1+\frac{k}{\alpha_n}\tilde w\right)^{\alpha_n+k}}\cdot\frac{k\,\cancel{\beta_n}}{\alpha_n}$$
-+ Juntamos
++ Juntamos las potencias de $\frac{k}{\alpha_n}$ (son $k-1$ y una más) y multiplicamos arriba y abajo por 2
 $$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+k)}{\Gamma(k)\Gamma(\alpha_n)}\left(\frac{2k}{2\alpha_n}\right)^{k}\tilde w^{k-1}\left(1+\frac{2k}{2\alpha_n}\tilde w\right)^{-(\alpha_n+k)}$$
-+ Queda: es la densidad de Fisher del recordatorio
++ Queda, con $\nu_1=2k$ y $\nu_2=2\alpha_n$ (así $k=\frac{\nu_1}{2}$ y $\alpha_n+k=\frac{\nu_1+\nu_2}{2}$)
+$$\boxed{\begin{gathered}f(\tilde w\mid\y)=\frac{\Gamma\left(\frac{\nu_1+\nu_2}{2}\right)}{\Gamma\left(\frac{\nu_1}{2}\right)\Gamma\left(\frac{\nu_2}{2}\right)}\left(\frac{\nu_1}{\nu_2}\right)^{\nu_1/2}\\\times\tilde w^{\nu_1/2-1}\left(1+\frac{\nu_1}{\nu_2}\tilde w\right)^{-(\nu_1+\nu_2)/2}\\\tilde w>0\end{gathered}}$$
+:::
+
+:::paso n Paso 7 (d). Por qué esa densidad es la de Fisher
+? la densidad $F(\nu_1,\nu_2)$. No está en las diapositivas ni en Gelman: se deduce de su definición.
++ Partimos de la definición: con $u\sim\chi^2_{\nu_1}$ y $v\sim\chi^2_{\nu_2}$ independientes
+$$x=\frac{u/\nu_1}{v/\nu_2}\sim F(\nu_1,\nu_2)$$
++ La chi-cuadrado es una Gamma, $\chi^2_\nu=\mathcal G\left(\frac\nu2,\frac12\right)$. Con $v$ fijo se despeja $u$ y se deriva
+$$u=\frac{\nu_1}{\nu_2}vx,\qquad\frac{du}{dx}=\frac{\nu_1}{\nu_2}v$$
++ Reemplazamos: densidad de $u$ × jacobiano × densidad de $v$, y se integra $v$
+$$\begin{gathered}f(x)=\int_0^\infty\frac{(1/2)^{\nu_1/2}}{\Gamma\left(\frac{\nu_1}{2}\right)}\left(\frac{\nu_1}{\nu_2}vx\right)^{\nu_1/2-1}e^{-\frac{\nu_1}{2\nu_2}vx}\\\times\frac{\nu_1}{\nu_2}v\cdot\frac{(1/2)^{\nu_2/2}}{\Gamma\left(\frac{\nu_2}{2}\right)}v^{\nu_2/2-1}e^{-v/2}\,dv\end{gathered}$$
++ Sacamos de la integral lo que no tiene $v$ y juntamos sus potencias: $\left(\frac{\nu_1}2-1\right)+1+\left(\frac{\nu_2}2-1\right)=\frac{\nu_1+\nu_2}2-1$
+$$\begin{gathered}f(x)=\frac{(1/2)^{(\nu_1+\nu_2)/2}}{\Gamma\left(\frac{\nu_1}{2}\right)\Gamma\left(\frac{\nu_2}{2}\right)}\left(\frac{\nu_1}{\nu_2}\right)^{\nu_1/2}x^{\nu_1/2-1}\\\times\int_0^\infty v^{\frac{\nu_1+\nu_2}{2}-1}e^{-\frac12\left(1+\frac{\nu_1}{\nu_2}x\right)v}\,dv\end{gathered}$$
++ La integral es otra forma de Gamma, con $a=\frac{\nu_1+\nu_2}{2}$ y $b=\frac12\left(1+\frac{\nu_1}{\nu_2}x\right)$
+$$\int_0^\infty v^{a-1}e^{-bv}\,dv=\frac{\Gamma(a)}{b^a}=\frac{\Gamma\left(\frac{\nu_1+\nu_2}{2}\right)}{(1/2)^{(\nu_1+\nu_2)/2}\left(1+\frac{\nu_1}{\nu_2}x\right)^{(\nu_1+\nu_2)/2}}$$
++ Tachamos $(1/2)^{(\nu_1+\nu_2)/2}$, que está arriba y abajo. Queda
+$$\begin{gathered}f(x)=\frac{\Gamma\left(\frac{\nu_1+\nu_2}{2}\right)}{\Gamma\left(\frac{\nu_1}{2}\right)\Gamma\left(\frac{\nu_2}{2}\right)}\left(\frac{\nu_1}{\nu_2}\right)^{\nu_1/2}\\\times x^{\nu_1/2-1}\left(1+\frac{\nu_1}{\nu_2}x\right)^{-(\nu_1+\nu_2)/2}\\x>0\end{gathered}$$
++ Es la misma función del paso 6, con $\nu_1=2k$ y $\nu_2=2\alpha_n$
 $$\boxed{\tilde w\mid\y\sim F(2k,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
@@ -868,8 +1015,12 @@ $$\boxed{\tilde w\mid\y\sim F(2k,\,2\alpha_n)}\qquad\blacksquare$$
 > **d.** Sea $\tilde w=\frac{\alpha_n}{3\beta_n}\tilde y^2$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(3,2\alpha_n)$. *Ayuda:* considerar que $\Gamma\left(\frac32\right)=\frac{\sqrt\pi}2$.
 
 :::dist
+= Fundamental, la del enunciado (Maxwell) @ \begin{gathered}\fu{f(y\mid\theta)=\sqrt{\frac2\pi}\,\theta^{3/2}y^2\exp\left\{-\frac\theta2y^2\right\}}\\y>0\end{gathered}
 A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})}\,d\theta
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -877,10 +1028,11 @@ Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 > - En la verosimilitud importa la potencia de θ: cada observación aporta 3/2.
 > - La priori es Gamma: compara con esa forma.
 > - Para la F usa la ayuda: Γ(3/2) = √π/2.
+> - La densidad de Fisher no está en las diapositivas ni en Gelman (se deduce en la pregunta 9). Al final hay que reconocer la forma $x^{\nu_1/2-1}\left(1+\frac{\nu_1}{\nu_2}x\right)^{-(\nu_1+\nu_2)/2}$.
 
 **Solución**
 
-**Variable:** $y$: rapidez de una partícula. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
+**Variable:** $y$: rapidez de una partícula. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
@@ -952,14 +1104,18 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\sqrt{\tfrac2\pi}\,\tilde y^2\frac{\Gamma(\alpha_
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
 $$\tilde y=\sqrt{3\beta_n\tilde w/\alpha_n},\qquad \frac{d\tilde y}{d\tilde w}=\frac{3\beta_n}{2\alpha_n\tilde y}$$
+$$\beta_n+\frac{\tilde y^2}{2}=\beta_n+\frac{3\beta_n\tilde w}{2\alpha_n}=\beta_n\left(1+\frac{3\tilde w}{2\alpha_n}\right)$$
 $$f(\tilde w\mid\y)=\sqrt{\tfrac2\pi}\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}}{\beta_n^{\alpha_n+3/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{\alpha_n+3/2}}\cdot\tilde y^2\,\frac{3\beta_n}{2\alpha_n\tilde y}$$
 + Tachamos lo que está arriba y abajo
 $$f(\tilde w\mid\y)=\sqrt{\tfrac2\pi}\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\cdot\frac{\cancel{\beta_n^{\alpha_n}}}{\cancel{\beta_n^{\alpha_n}}\,\beta_n^{3/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{\alpha_n+3/2}}\cdot\tilde y^{\cancel2}\,\frac{3\beta_n}{2\alpha_n\cancel{\tilde y}}$$
-+ Juntamos
++ Reemplazamos la $\tilde y$ que quedó y simplificamos lo que está fuera del paréntesis
+$$\begin{gathered}\sqrt{\tfrac2\pi}\,\frac{1}{\beta_n^{3/2}}\,\underbrace{\left(\frac{3\beta_n\tilde w}{\alpha_n}\right)^{1/2}}_{\tilde y}\,\frac{3\beta_n}{2\alpha_n}\\=\sqrt{\tfrac2\pi}\cdot\frac12\left(\frac{3}{\alpha_n}\right)^{3/2}\frac{\cancel{\beta_n^{3/2}}}{\cancel{\beta_n^{3/2}}}\,\tilde w^{1/2}\end{gathered}$$
++ Juntamos, con $\sqrt{\frac2\pi}\cdot\frac12=\frac1{\sqrt{2\pi}}$
 $$f(\tilde w\mid\y)=\frac{1}{\sqrt{2\pi}}\,\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\alpha_n)}\left(\frac{3}{\alpha_n}\right)^{3/2}\tilde w^{1/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{-(\alpha_n+3/2)}$$
-+ Juntamos
-$$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\frac32)\Gamma(\alpha_n)}\left(\frac{3}{2\alpha_n}\right)^{3/2}\tilde w^{1/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{-(\alpha_n+3/2)}\qquad\text{usando }\Gamma(\tfrac32)=\tfrac{\sqrt\pi}{2}$$
-+ Queda: es la densidad de Fisher del recordatorio
++ Usamos la ayuda, $\Gamma(\frac32)=\frac{\sqrt\pi}{2}$, para reescribir la constante
+$$\frac{1}{\sqrt{2\pi}}\left(\frac{3}{\alpha_n}\right)^{3/2}=\frac{2^{3/2}}{\sqrt{2\pi}}\left(\frac{3}{2\alpha_n}\right)^{3/2}=\frac{2}{\sqrt\pi}\left(\frac{3}{2\alpha_n}\right)^{3/2}=\frac{1}{\Gamma(\frac32)}\left(\frac{3}{2\alpha_n}\right)^{3/2}$$
+$$\begin{gathered}f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\frac32)\Gamma(\alpha_n)}\left(\frac{3}{2\alpha_n}\right)^{3/2}\\\times\tilde w^{1/2}\left(1+\frac{3\tilde w}{2\alpha_n}\right)^{-(\alpha_n+3/2)}\end{gathered}$$
++ Queda: es la densidad de Fisher deducida en la pregunta 9, con $\nu_1=3$ y $\nu_2=2\alpha_n$, para $\tilde w>0$
 $$\boxed{\tilde w\mid\y\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
@@ -985,6 +1141,9 @@ $$\boxed{\tilde w\mid\y\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
 Fundamental @ La @ y\mid\theta @ 0 @ \theta
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})}\,d\theta
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -992,10 +1151,11 @@ Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 > - Solo aparece el valor absoluto de cada dato.
 > - La predictiva se parece a la de la pregunta 8, con un factor ½.
 > - En el apartado d, dos valores de ỹ dan el mismo w̃.
+> - La densidad Pareto$(a,b)$ no está en las diapositivas ni en Gelman: la da el enunciado de la pregunta 17, $ab^a/x^{a+1}$ para $x>b$.
 
 **Solución**
 
-**Variable:** $y$: desviación alrededor de cero. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
+**Variable:** $y$: desviación alrededor de cero. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\theta>0$
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
@@ -1037,6 +1197,7 @@ $$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
 + Reemplazamos con lo que salió de los pasos 2 y 3
 $$\po{f(\theta\mid\y)}\propto\ve{\theta^{-n}e^{-\sum|y_i|/\theta}}\cdot\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
 + Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{-\ve{n}-(\ap{\alpha}+1)}\,e^{-\ve{\sum|y_i|}/\theta-\ap{\beta}/\theta}$$
 $$\po{f(\theta\mid\y)}\propto \theta^{-(\ap{\alpha}+\ve{n}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{\sum|y_i|}}{\theta}\right\}$$
 + Queda: se compara con la forma de la gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, y se lee $a$ y $b$
 $$\boxed{\po{\theta\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{n},\;\beta_n=\ap{\beta}+\ve{\textstyle\sum|y_i|})}}$$
@@ -1100,6 +1261,9 @@ $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alph
 Fundamental (es la de Rayleigh) @ W @ y\mid\sigma @ 2 @ \sqrt{2\sigma}
 A priori @ GI @ \sigma @ \alpha @ \beta
 Posterior @ GI @ \sigma\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\sigma\mid\underline{y})}\propto\ve{L(\sigma\mid\underline{y})}\,\ap{f(\sigma)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\sigma)}\,\po{f(\sigma\mid\underline{y})}\,d\sigma
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1107,10 +1271,12 @@ Posterior @ GI @ \sigma\mid\underline{y} @ \alpha_n @ \beta_n
 > - La y suelta de la fundamental no depende de σ.
 > - Compara con la gamma inversa para leer αₙ y βₙ.
 > - En el cambio de variable, la ỹ del numerador se cancela.
+> - La densidad Pareto$(a,b)$ no está en las diapositivas ni en Gelman: la da el enunciado de la pregunta 17, $ab^a/x^{a+1}$ para $x>b$.
+> - La densidad de Fisher no está en las diapositivas ni en Gelman (se deduce en la pregunta 9). Al final hay que reconocer la forma $x^{\nu_1/2-1}\left(1+\frac{\nu_1}{\nu_2}x\right)^{-(\nu_1+\nu_2)/2}$.
 
 **Solución**
 
-**Variable:** $y$: magnitud positiva. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\sigma>0$
+**Variable:** $y$: magnitud positiva. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\sigma>0$
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
@@ -1152,6 +1318,7 @@ $$\po{f(\sigma\mid\y)}\propto\ve{L(\sigma\mid\y)}\cdot\ap{f(\sigma)}$$
 + Reemplazamos con lo que salió de los pasos 2 y 3
 $$\po{f(\sigma\mid\y)}\propto\ve{\sigma^{-n}e^{-\sum y_i^2/(2\sigma)}}\cdot\ap{\sigma^{-(\alpha+1)}e^{-\beta/\sigma}}$$
 + Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\sigma\mid\y)}\propto \sigma^{-\ve{n}-(\ap{\alpha}+1)}\,e^{-\ve{\frac12\sum y_i^2}/\sigma-\ap{\beta}/\sigma}$$
 $$\po{f(\sigma\mid\y)}\propto \sigma^{-(\ap{\alpha}+\ve{n}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{\sum y_i^2/2}}{\sigma}\right\}$$
 + Queda: se compara con la forma de la gamma inversa, $\sigma^{-(a+1)}e^{-b/\sigma}$, y se lee $a$ y $b$
 $$\boxed{\po{\sigma\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{n},\;\beta_n=\ap{\beta}+\ve{\tfrac12\textstyle\sum y_i^2})}}$$
@@ -1184,7 +1351,8 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}\tilde y}{(\tilde
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
-$$\tilde y=\sqrt{2(\tilde w-\beta_n)},\qquad \frac{d\tilde y}{d\tilde w}=\frac1{\tilde y}$$
+$$\tilde y=\sqrt{2(\tilde w-\beta_n)},\qquad \frac{d\tilde y}{d\tilde w}=\frac1{\sqrt{2(\tilde w-\beta_n)}}=\frac1{\tilde y}$$
++ En la predictiva el paréntesis $\tilde y^2/2+\beta_n$ es justo $\tilde w$
 $$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}\,\tilde y}{\tilde w^{\alpha_n+1}}}\cdot\frac{1}{\tilde y}$$
 + Tachamos $\tilde y$ con $\tilde y$
 $$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}\,\cancel{\tilde y}}{\tilde w^{\alpha_n+1}}}\cdot\frac{1}{\cancel{\tilde y}}$$
@@ -1198,12 +1366,15 @@ $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alph
 $$f(\tilde z\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde z)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde z}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
 $$\frac{\tilde y^2}{2}=\frac{\beta_n\tilde z}{\alpha_n},\qquad \frac{d\tilde y}{d\tilde z}=\frac{\beta_n}{\alpha_n\tilde y}$$
+$$\frac{\tilde y^2}{2}+\beta_n=\beta_n\left(1+\frac{\tilde z}{\alpha_n}\right)$$
 $$f(\tilde z\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}\,\tilde y}{\beta_n^{\alpha_n+1}(1+\tilde z/\alpha_n)^{\alpha_n+1}}\cdot\frac{\beta_n}{\alpha_n\tilde y}$$
 + Tachamos todo lo que está arriba y abajo
 $$f(\tilde z\mid\y)=\frac{\cancel{\alpha_n}\,\cancel{\beta_n^{\alpha_n}}\,\cancel{\tilde y}}{\cancel{\beta_n^{\alpha_n+1}}(1+\tilde z/\alpha_n)^{\alpha_n+1}}\cdot\frac{\cancel{\beta_n}}{\cancel{\alpha_n}\,\cancel{\tilde y}}$$
 + Juntamos
 $$f(\tilde z\mid\y)=\left(1+\frac{2}{2\alpha_n}\tilde z\right)^{-(\alpha_n+1)}$$
-+ Queda: es la densidad de Fisher del recordatorio
++ Comparamos con la Fisher de la pregunta 9, con $\nu_1=2$ y $\nu_2=2\alpha_n$: su constante vale 1 y la potencia de $\tilde z$ es cero
+$$\frac{\Gamma(\alpha_n+1)}{\Gamma(1)\,\Gamma(\alpha_n)}\left(\frac{2}{2\alpha_n}\right)^{1}=\alpha_n\cdot\frac1{\alpha_n}=1,\qquad\tilde z^{\,2/2-1}=1$$
++ Queda: es la misma densidad, para $\tilde z>0$
 $$\boxed{\tilde z\mid\y\sim F(2,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
@@ -1226,8 +1397,12 @@ $$\boxed{\tilde z\mid\y\sim F(2,\,2\alpha_n)}\qquad\blacksquare$$
 > **d.** Sea $\tilde w=\frac{\alpha_n}{\beta_n}\tilde y^2$. Probar que $\tilde w\mid\underline{y}$ tiene distribución de Fisher$(2m,2\alpha_n)$.
 
 :::dist
+= Fundamental, la del enunciado (Nakagami) @ \begin{gathered}\fu{f(y\mid\theta)=\frac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}\exp\left\{-\frac{my^2}{\theta}\right\}}\\y>0,\;\;m>\tfrac12\end{gathered}
 A priori @ GI @ \theta @ \alpha @ \beta
 Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})}\,d\theta
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1235,10 +1410,11 @@ Posterior @ GI @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 > - Es el mismo camino que la pregunta 8; ahora aparece m.
 > - Cada observación aporta θ^(−m).
 > - Para la F, despeja mỹ² en función de w̃.
+> - La densidad de Fisher no está en las diapositivas ni en Gelman (se deduce en la pregunta 9). Al final hay que reconocer la forma $x^{\nu_1/2-1}\left(1+\frac{\nu_1}{\nu_2}x\right)^{-(\nu_1+\nu_2)/2}$.
 
 **Solución**
 
-**Variable:** $y$: amplitud de una señal. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
+**Variable:** $y$: amplitud de una señal. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$. **Parámetro:** $\theta>0$, con $m>\tfrac12$ conocido
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
@@ -1280,6 +1456,7 @@ $$\po{f(\theta\mid\y)}\propto\ve{L(\theta\mid\y)}\cdot\ap{f(\theta)}$$
 + Reemplazamos con lo que salió de los pasos 2 y 3
 $$\po{f(\theta\mid\y)}\propto\ve{\theta^{-nm}e^{-m\sum y_i^2/\theta}}\cdot\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}$$
 + Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\theta\mid\y)}\propto \theta^{-\ve{nm}-(\ap{\alpha}+1)}\,e^{-\ve{m\sum y_i^2}/\theta-\ap{\beta}/\theta}$$
 $$\po{f(\theta\mid\y)}\propto \theta^{-(\ap{\alpha}+\ve{nm}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{m\sum y_i^2}}{\theta}\right\}$$
 + Queda: se compara con la forma de la gamma inversa, $\theta^{-(a+1)}e^{-b/\theta}$, y se lee $a$ y $b$
 $$\boxed{\po{\theta\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{nm},\;\beta_n=\ap{\beta}+\ve{m\textstyle\sum y_i^2})}}$$
@@ -1309,12 +1486,15 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{2m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\al
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
 $$m\tilde y^2=\frac{m\beta_n\tilde w}{\alpha_n},\qquad \frac{d\tilde y}{d\tilde w}=\frac{\beta_n}{2\alpha_n\tilde y}$$
+$$m\tilde y^2+\beta_n=\beta_n\left(1+\frac{m\tilde w}{\alpha_n}\right)$$
 $$f(\tilde w\mid\y)=\frac{2m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{2m-1}}{\beta_n^{\alpha_n+m}\left(1+\frac{m\tilde w}{\alpha_n}\right)^{\alpha_n+m}}\cdot\frac{\beta_n}{2\alpha_n\tilde y}=\frac{2m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\beta_n^{\alpha_n}\,\tilde y^{2m-2}}{\beta_n^{\alpha_n+m}\left(1+\frac{m\tilde w}{\alpha_n}\right)^{\alpha_n+m}}\cdot\frac{\beta_n}{2\alpha_n}$$
 + Tachamos lo que está arriba y abajo
 $$f(\tilde w\mid\y)=\frac{\cancel2 m^m\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\cdot\frac{\cancel{\beta_n^{\alpha_n}}\,\tilde y^{2m-2}}{\cancel{\beta_n^{\alpha_n}}\,\beta_n^{m}\left(1+\frac{m\tilde w}{\alpha_n}\right)^{\alpha_n+m}}\cdot\frac{\beta_n}{\cancel2\alpha_n}$$
-+ Juntamos
-$$f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\left(\frac{2m}{2\alpha_n}\right)^m\tilde w^{m-1}\left(1+\frac{2m}{2\alpha_n}\tilde w\right)^{-(\alpha_n+m)}\qquad\text{con }\tilde y^2=\tfrac{\beta_n\tilde w}{\alpha_n}$$
-+ Queda: es la densidad de Fisher del recordatorio
++ Reemplazamos $\tilde y^{2m-2}=(\tilde y^2)^{m-1}=\left(\frac{\beta_n\tilde w}{\alpha_n}\right)^{m-1}$ y tachamos las potencias de $\beta_n$ que quedan
+$$m^m\,\frac{1}{\cancel{\beta_n^m}}\cdot\frac{\cancel{\beta_n^{m-1}}\,\tilde w^{m-1}}{\alpha_n^{m-1}}\cdot\frac{\cancel{\beta_n}}{\alpha_n}=\left(\frac{m}{\alpha_n}\right)^m\tilde w^{m-1}$$
++ Juntamos y multiplicamos arriba y abajo por 2
+$$\begin{gathered}f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\alpha_n)}\left(\frac{2m}{2\alpha_n}\right)^m\\\times\tilde w^{m-1}\left(1+\frac{2m}{2\alpha_n}\tilde w\right)^{-(\alpha_n+m)}\end{gathered}$$
++ Queda: es la densidad de Fisher deducida en la pregunta 9, con $\nu_1=2m$ y $\nu_2=2\alpha_n$, para $\tilde w>0$
 $$\boxed{\tilde w\mid\y\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
@@ -1327,7 +1507,9 @@ $$\boxed{\tilde w\mid\y\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
 :::dist
 Fundamental @ P @ y_i\mid\theta @ t_i\theta
 A priori @ G @ \theta @ \alpha @ \beta
-Posterior @ G @ \theta\mid\underline{y} @ \alpha+\sum y_i @ \beta+\sum t_i
+Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1337,7 +1519,7 @@ Posterior @ G @ \theta\mid\underline{y} @ \alpha+\sum y_i @ \beta+\sum t_i
 
 **Solución**
 
-**Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$. **Parámetro:** $\theta>0$, tasa
+**Variable:** $y_i$: número de eventos en la unidad $i$, con exposición $t_i$. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y_i\in\{0,1,2,\dots\}$. **Parámetro:** $\theta>0$, tasa
 
 :::paso f Paso 1. Dist. fundamental
 ? cómo se genera cada unidad: Poisson con media propia $t_i\theta$.
@@ -1395,6 +1577,8 @@ $$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alph
 Fundamental @ BI @ y_i\mid\theta @ N_i @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1404,7 +1588,7 @@ Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 
 **Solución**
 
-**Variable:** $y_i$: número de éxitos en $N_i$ ensayos. **Parámetro:** $0\le\theta\le1$
+**Variable:** $y_i$: número de éxitos en $N_i$ ensayos. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y_i\in\{0,1,\dots,N_i\}$. **Parámetro:** $0\le\theta\le1$
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
@@ -1468,6 +1652,9 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\be
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
 A priori @ GI @ \sigma^2 @ \alpha @ \beta
 Posterior @ GI @ \sigma^2\mid\underline{y} @ \alpha_n @ \beta_n
+= Posterior (diapositiva 8) @ \po{f(\sigma^2\mid\underline{y})}\propto\ve{L(\sigma^2\mid\underline{y})}\,\ap{f(\sigma^2)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\sigma^2)}\,\po{f(\sigma^2\mid\underline{y})}\,d\sigma^2
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1480,7 +1667,7 @@ Posterior @ GI @ \sigma^2\mid\underline{y} @ \alpha_n @ \beta_n
 
 **Solución**
 
-**Variable:** $y$: medición. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\sigma^2>0$, con la media $\theta$ conocida
+**Variable:** $y$: medición. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb R$. **Parámetro:** $\sigma^2>0$, con la media $\theta$ conocida
 
 :::paso f Paso 1. Dist. fundamental
 ? saber cómo se genera **una** observación.
@@ -1522,6 +1709,7 @@ $$\po{f(\sigma^2\mid\y)}\propto\ve{L(\sigma^2\mid\y)}\cdot\ap{f(\sigma^2)}$$
 + Reemplazamos con lo que salió de los pasos 2 y 3
 $$\po{f(\sigma^2\mid\y)}\propto\ve{(\sigma^2)^{-n/2}e^{-\sum(y_i-\theta)^2/(2\sigma^2)}}\cdot\ap{(\sigma^2)^{-(\alpha+1)}e^{-\beta/\sigma^2}}$$
 + Juntamos los términos de la misma base (se suman los exponentes)
+$$\po{f(\sigma^2\mid\y)}\propto (\sigma^2)^{-\ve{n/2}-(\ap{\alpha}+1)}\,e^{-\ve{\frac12\sum(y_i-\theta)^2}/\sigma^2-\ap{\beta}/\sigma^2}$$
 $$\po{f(\sigma^2\mid\y)}\propto (\sigma^2)^{-(\ap{\alpha}+\ve{n/2}+1)}\exp\left\{-\frac{\ap{\beta}+\ve{\frac12\sum(y_i-\theta)^2}}{\sigma^2}\right\}$$
 + Queda: se compara con la forma de la gamma inversa, $(\sigma^2)^{-(a+1)}e^{-b/(\sigma^2)}$, y se lee $a$ y $b$
 $$\boxed{\po{\sigma^2\mid\y\sim \mathcal{GI}(\alpha_n=\ap{\alpha}+\ve{\tfrac n2},\;\beta_n=\ap{\beta}+\ve{\tfrac12\textstyle\sum(y_i-\theta)^2})}}$$
@@ -1529,7 +1717,7 @@ $$\po{f(\sigma^2\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}(\sigma^2)^{-
 :::
 
 :::paso r Paso 5 (b). Predictiva: una observación nueva
-? cómo se comportará algo **nuevo**, sin que aparezca el parámetro.
+? cómo se comportará algo **nuevo**, sin que aparezca el parámetro. La t no está en las diapositivas de este capítulo: se deduce.
 + Partimos de la fórmula (parámetro continuo: integral)
 $$\pr{f(\tilde y\mid\y)}=\int_{0}^\infty\fu{f(\tilde y\mid \sigma^2)}\;\po{f(\sigma^2\mid\y)}\;d\sigma^2$$
 + Reemplazamos: la fundamental de $\tilde y$ y la posterior
@@ -1542,6 +1730,7 @@ $$\begin{gathered}\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi}}}\,\po{\frac{\
 $$\int_0^\infty (\sigma^2)^{-(a+1)}e^{-b/(\sigma^2)}\,d(\sigma^2)=\frac{\Gamma(a)}{b^a}$$
 $$\pr{f(\tilde y\mid\y)}=\frac{1}{\sqrt{2\pi}}\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+\frac12)}{(\beta_n+(\tilde y-\theta)^2/2)^{\alpha_n+1/2}}$$
 + Para darle forma de $t$, llamamos $\nu=2\alpha_n$ y $s^2=\beta_n/\alpha_n$ (así $\beta_n=\nu s^2/2$) y sacamos $\beta_n$ del paréntesis
+$$\beta_n+\frac{(\tilde y-\theta)^2}{2}=\beta_n\left(1+\frac{(\tilde y-\theta)^2}{2\beta_n}\right)=\beta_n\left(1+\frac{(\tilde y-\theta)^2}{\nu s^2}\right)$$
 $$\pr{f(\tilde y\mid\y)}=\frac{\Gamma(\frac{\nu+1}{2})}{\sqrt{2\pi}\,\Gamma(\frac\nu2)}\cdot\frac{\beta_n^{\nu/2}}{\beta_n^{(\nu+1)/2}}\left(1+\frac{(\tilde y-\theta)^2}{\nu s^2}\right)^{-(\nu+1)/2}$$
 + Tachamos la potencia de $\beta_n$ repetida
 $$\frac{\cancel{\beta_n^{\nu/2}}}{\cancel{\beta_n^{\nu/2}}\,\beta_n^{1/2}}=\frac{1}{\sqrt{\beta_n}}=\frac{\sqrt2}{\sqrt\nu\,s}$$
@@ -1553,11 +1742,20 @@ $$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(\theta,\;\frac{\beta_
 
 :::paso r Paso 6 (c). Predictiva: la suma de m observaciones
 ? la distribución de $\tilde y=\sum_{i=1}^m\tilde y_i$. **Cambia la fundamental**. No está en las diapositivas: se deduce.
-+ Partimos de la fundamental de la suma: se suman las medias y las varianzas
++ Partimos de la fundamental de la suma: dado $\sigma^2$, las $\tilde y_i$ son normales independientes, y su suma es normal con la suma de las medias y de las varianzas
 $$\fu{\tilde y\mid\sigma^2\sim\mathcal N(m\theta,\;m\sigma^2)}$$
 + Reemplazamos en la misma integral, con media $m\theta$ y varianza $m\sigma^2$
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{e^{-(\tilde y-m\theta)^2/(2m\sigma^2)}}{\sqrt{2\pi m\sigma^2}}}\,\po{f(\sigma^2\mid\y)}\,d\sigma^2$$
-+ Los mismos pasos 3 a 5 dan la $t$ con $\theta\to m\theta$ y $s^2\to ms^2$
++ Sacamos lo que no tiene $\sigma^2$ y juntamos lo que quedó adentro
+$$\begin{gathered}\pr{f(\tilde y\mid\y)}=\fu{\frac{1}{\sqrt{2\pi m}}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}}\\\times\int_0^\infty(\sigma^2)^{-(\alpha_n+\frac12+1)}\\\times\exp\left\{-\frac{\po{\beta_n}+\fu{(\tilde y-m\theta)^2/(2m)}}{\sigma^2}\right\}\,d\sigma^2\end{gathered}$$
++ La integral: gamma inversa con $a=\alpha_n+\frac12$ y $b=\beta_n+\frac{(\tilde y-m\theta)^2}{2m}$, que vale $\Gamma(a)/b^a$
+$$\pr{f(\tilde y\mid\y)}=\frac{1}{\sqrt{2\pi m}}\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+\frac12)}{\left(\beta_n+\frac{(\tilde y-m\theta)^2}{2m}\right)^{\alpha_n+1/2}}$$
++ Llamamos $\nu=2\alpha_n$ y $s_m^2=\frac{m\beta_n}{\alpha_n}$ (así $2m\beta_n=\nu s_m^2$) y sacamos $\beta_n$ del paréntesis
+$$\beta_n+\frac{(\tilde y-m\theta)^2}{2m}=\beta_n\left(1+\frac{(\tilde y-m\theta)^2}{\nu s_m^2}\right)$$
++ Tachamos la potencia de $\beta_n$ repetida, y la constante queda
+$$\frac{1}{\sqrt{2\pi m}}\cdot\frac{\cancel{\beta_n^{\nu/2}}}{\cancel{\beta_n^{\nu/2}}\,\beta_n^{1/2}}=\frac{1}{\sqrt{\pi\cdot2m\beta_n}}=\frac{1}{\sqrt{\nu\pi}\,s_m}$$
++ Queda: otra vez la forma de la t, con centro $m\theta$ y escala $s_m^2$
+$$\pr{f(\tilde y\mid\y)=\frac{\Gamma(\frac{\nu+1}{2})}{\Gamma(\frac\nu2)\sqrt{\nu\pi}\,s_m}\left(1+\frac{(\tilde y-m\theta)^2}{\nu s_m^2}\right)^{-(\nu+1)/2}}$$
 $$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(m\theta,\;\frac{m\beta_n}{\alpha_n}\right)}}\qquad\blacksquare$$
 :::
 
@@ -1573,15 +1771,19 @@ $$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(m\theta,\;\frac{m\bet
 >
 > **b.** Probar que la distribución predictiva posterior para $\tilde y=\tilde y_i$ es:
 >
-> $$f(\tilde y\mid\underline{y})=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)$$
+> $$\begin{gathered}f(\tilde y\mid\underline{y})=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)\\ {}+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)\end{gathered}$$
 >
 > **c.** Probar que la distribución marginal para $y$ es:
 >
-> $$f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)$$
+> $$\begin{gathered}f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)\\ {}+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)\end{gathered}$$
 
 :::dist
 Fundamental @ U @ y\mid\theta @ 0 @ \theta
-A priori @ PA @ \theta @ \alpha @ \beta
+A priori (la del enunciado) @ PA @ \theta @ \alpha @ \beta
+= Posterior (diapositiva 8) @ \po{f(\theta\mid\underline{y})}\propto\ve{L(\theta\mid\underline{y})}\,\ap{f(\theta)}
+= Predictiva posterior (diapositiva 10) @ \pr{f(\tilde y\mid\underline{y})}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\underline{y})}\,d\theta
+= Marginal (diapositiva 7) @ f(y)=\int\fu{f(y\mid\theta)}\,\ap{f(\theta)}\,d\theta
+~ El profesor no dio código para este capítulo: se desarrolla a mano.
 :::
 
 > **💡 Pistas**
@@ -1592,7 +1794,7 @@ A priori @ PA @ \theta @ \alpha @ \beta
 
 **Solución**
 
-**Variable:** $y$: valor entre cero y un máximo desconocido. $\underline{y}=(y_1,\dots,y_n)$. **Parámetro:** $\theta>0$
+**Variable:** $y$: valor entre cero y un máximo desconocido. $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $0<y<\theta$. **Parámetro:** $\theta>0$
 
 :::paso f Paso 1. Dist. fundamental
 ? una observación. El indicador $I$ vale 1 si $0<y<\theta$ y 0 si no.
@@ -1647,20 +1849,29 @@ $$\pr{f(\tilde y\mid\y)}=\int\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid\y)}\,d
 $$\pr{f(\tilde y\mid\y)}=\int\fu{\frac1\theta I(\theta>\tilde y)}\cdot\po{\frac{\alpha_n\beta_n^{\alpha_n}}{\theta^{\alpha_n+1}}I(\theta>\beta_n)}\,d\theta$$
 + Juntamos: las potencias, y los dos indicadores dan el límite inferior de la integral
 $$\pr{f(\tilde y\mid\y)}=\alpha_n\beta_n^{\alpha_n}\int_{\max\{\beta_n,\tilde y\}}^\infty\theta^{-(\alpha_n+2)}\,d\theta$$
-+ La integral de una potencia
++ La integral de una potencia, evaluada entre sus límites (en infinito vale 0)
+$$\int_c^\infty\theta^{-(\alpha_n+2)}\,d\theta=\left[-\frac{\theta^{-(\alpha_n+1)}}{\alpha_n+1}\right]_c^\infty=\frac{c^{-(\alpha_n+1)}}{\alpha_n+1},\qquad c=\max\{\beta_n,\tilde y\}$$
 $$\pr{f(\tilde y\mid\y)}=\alpha_n\beta_n^{\alpha_n}\cdot\frac{\max\{\beta_n,\tilde y\}^{-(\alpha_n+1)}}{\alpha_n+1}$$
 + Caso $\tilde y<\beta_n$: el máximo es $\beta_n$. Tachamos las potencias repetidas
 $$\frac{\alpha_n\,\cancel{\beta_n^{\alpha_n}}}{(\alpha_n+1)\,\cancel{\beta_n^{\alpha_n}}\,\beta_n}=\frac{\alpha_n}{(\alpha_n+1)\beta_n}$$
 + Caso $\tilde y>\beta_n$: el máximo es $\tilde y$, y no se cancela nada
 $$\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\,\tilde y^{\alpha_n+1}}$$
 + Queda juntando los dos casos
-$$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)}}\qquad\blacksquare$$
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid\y)=\frac{\alpha_n}{(\alpha_n+1)\beta_n}I_{(0,\beta_n)}(\tilde y)\\ {}+\frac{\alpha_n\beta_n^{\alpha_n}}{(\alpha_n+1)\tilde y^{\alpha_n+1}}I_{(\beta_n,\infty)}(\tilde y)\end{gathered}}}\qquad\blacksquare$$
 :::
 
 :::paso n Paso 6 (c). Marginal
 ? $f(y)$: la distribución del dato **antes** de tener muestra.
 + Partimos de la misma integral, con la priori en lugar de la posterior
 $$f(y)=\int\fu{f(y\mid\theta)}\,\ap{f(\theta)}\,d\theta$$
-+ Reemplazamos: la priori es una Pareto$(\alpha,\beta)$, así que se cambia $\alpha_n\to\alpha$ y $\beta_n\to\beta$ en el resultado anterior
-$$\boxed{f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)}\qquad\blacksquare$$
++ Reemplazamos las dos, con sus indicadores
+$$f(y)=\int\fu{\frac1\theta I(\theta>y)}\cdot\ap{\frac{\alpha\beta^\alpha}{\theta^{\alpha+1}}I(\theta>\beta)}\,d\theta$$
++ Juntamos: los dos indicadores dan el límite inferior
+$$f(y)=\alpha\beta^\alpha\int_{\max\{\beta,y\}}^\infty\theta^{-(\alpha+2)}\,d\theta=\alpha\beta^\alpha\cdot\frac{\max\{\beta,y\}^{-(\alpha+1)}}{\alpha+1}$$
++ Caso $y<\beta$: el máximo es $\beta$. Tachamos las potencias repetidas
+$$\frac{\alpha\,\cancel{\beta^\alpha}}{(\alpha+1)\,\cancel{\beta^\alpha}\,\beta}=\frac{\alpha}{(\alpha+1)\beta}$$
++ Caso $y>\beta$: el máximo es $y$, y no se cancela nada
+$$\frac{\alpha\beta^\alpha}{(\alpha+1)\,y^{\alpha+1}}$$
++ Queda juntando los dos casos: es la predictiva del paso 5 con $\alpha,\beta$ en lugar de $\alpha_n,\beta_n$
+$$\boxed{\begin{gathered}f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)\\ {}+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)\end{gathered}}\qquad\blacksquare$$
 :::

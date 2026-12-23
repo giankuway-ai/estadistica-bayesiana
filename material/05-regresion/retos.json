@@ -168,14 +168,14 @@
    "p",
    "Función",
    "¿Qué función da el peso promedio?",
-   "`blinregexpected`",
+   "<code>blinregexpected</code>",
    [
     [
-     "`blinregpred`",
+     "<code>blinregpred</code>",
      "Esa incluye el error de una observación."
     ],
     [
-     "`bayesresiduals`",
+     "<code>bayesresiduals</code>",
      "Esa da probabilidades de outlier."
     ]
    ]
@@ -234,14 +234,14 @@
    "p",
    "Función",
    "¿Qué función da la predicción de un bebé?",
-   "`blinregpred`",
+   "<code>blinregpred</code>",
    [
     [
-     "`blinregexpected`",
+     "<code>blinregexpected</code>",
      "Esa da solo la media, sin el error de la observación."
     ],
     [
-     "`bayesresiduals`",
+     "<code>bayesresiduals</code>",
      "Esa da probabilidades de outlier."
     ]
    ]
@@ -316,7 +316,7 @@
    "r",
    "Lectura",
    "La máxima es p₄ = 0.638. ¿Qué significa?",
-   "Es muy probable que su error supere 1.5σ",
+   "Es más probable que sí a que no: su error superaría 1.5σ",
    [
     [
      "El 63.8 % de los bebés son outliers",
@@ -432,14 +432,14 @@
    "p",
    "Función",
    "¿Qué función da la predicción de una persona?",
-   "`blinregpred`",
+   "<code>blinregpred</code>",
    [
     [
-     "`blinregexpected`",
+     "<code>blinregexpected</code>",
      "Esa da solo la media, sin el error de la observación."
     ],
     [
-     "`bayesresiduals`",
+     "<code>bayesresiduals</code>",
      "Esa da probabilidades de outlier."
     ]
    ]
@@ -564,14 +564,14 @@
    "p",
    "Función",
    "¿Qué función da la predicción de un cable?",
-   "`blinregpred`",
+   "<code>blinregpred</code>",
    [
     [
-     "`blinregexpected`",
+     "<code>blinregexpected</code>",
      "Esa da solo la media, sin el error de la observación."
     ],
     [
-     "`bayesresiduals`",
+     "<code>bayesresiduals</code>",
      "Esa da probabilidades de outlier."
     ]
    ]

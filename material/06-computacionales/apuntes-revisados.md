@@ -24,6 +24,20 @@ La posterior no es una distribución conocida, así que aparece una etapa nueva:
 
 > [!note] Resuelto en la revisión con los datos de la diapositiva y el código R.
 
+> **Enunciado**
+>
+> Una planta industrial produce un componente electrónico que tiene probabilidad 0.50 de presentar una falla menor detectable en inspección. En cada turno se producen $n$ componentes, cuyo valor es aleatorio, ya que la producción se detiene cuando ocurre una falla crítica en la maquinaria. Sea $y$ el número de componentes con falla menor en el turno. Se sabe por experiencia histórica que $n\sim\mathcal{GE}(0.25)$.
+>
+> **1.** Hallar la distribución posterior para $n$ si $y=5$. **2.** Calcular el valor esperado y la variancia posterior de $n$. **3.** Calcular la mediana y moda posterior de $n$.
+
+:::dist
+= Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
+= Constante, parámetro discreto @ k=\frac{1}{\sum_\theta f(\y\mid\theta)\,f(\theta)}
+Fundamental @ BI @ y\mid n @ n @ 0.5
+= Geométrica (es la binomial negativa con α = 1, contando desde 1) @ \begin{gathered}\ap{f(n)=p(1-p)^{n-1}}\\\ap{n\ge1}\end{gathered}
+~ Su código de este ejemplo es el que aparece en la solución.
+:::
+
 **Variable:** $y$: número de componentes con falla menor en un turno; $n$: total de componentes producidos (desconocido).
 
 **Dominio:** $y\in\{0,1,\dots,n\}$
@@ -36,7 +50,7 @@ $$\begin{gathered}f(n\mid y=5)=k\,\frac{n!}{(n-5)!}(0.375)^n\\n=5,6,7,\dots\\k=\
 
 **2.** $E[n\mid y]=8.6$, $\text{Var}(n\mid y)=5.76$
 
-**3.** Mediana 8, moda 8.
+**3.** Mediana 8. Hay **dos modas**: 7 y 8, con la misma probabilidad (0.1760).
 
 **Desarrollo completo**
 
@@ -56,7 +70,9 @@ $$\ap{f(n)=0.25\,(0.75)^{n-1}}$$
 
 :::paso p Ejemplo 22. Posterior
 ? producto y constante.
-+ Multiplicamos y tachamos lo que no tiene n; $0.5\times0.75=0.375$
++ Multiplicamos la verosimilitud por la priori
+$$\begin{gathered}\po{f(n\mid y=5)}\\=k\;\ve{\frac{n!}{5!\,(n-5)!}(0.5)^n}\;\ap{0.25\,(0.75)^{n-1}}\end{gathered}$$
++ $5!$, $0.25$ y $0.75^{-1}$ no tienen n: entran en k. Juntamos las potencias, $0.5\times0.75=0.375$
 $$\boxed{\begin{gathered}\po{f(n\mid y=5)=k\,\frac{n!}{(n-5)!}(0.375)^n}\\n=5,6,\dots\end{gathered}}$$
 ```r
 suma <- 0
@@ -87,20 +103,27 @@ E <- sum(n*f.post)
 E
 sum(n^2*f.post) - E^2
 n[which(cumsum(f.post) >= 0.5)[1]]
-n[which.max(f.post)]
+round(f.post[n %in% 6:9], 4)
+n[abs(f.post - max(f.post)) < 1e-10]
 #> [1] 8.6
 #> [1] 5.76
 #> [1] 8
-#> [1] 8
+#> [1] 0.1341 0.1760 0.1760 0.1485
+#> [1] 7 8
 ```
++ La moda también se ve a mano, comparando dos valores seguidos
+$$\frac{f(n+1\mid y)}{f(n\mid y)}=\frac{0.375\,(n+1)}{n-4}$$
++ En $n=7$ vale $0.375\times8/3=1$: $f(7\mid y)=f(8\mid y)$. Antes de 7 la posterior sube y después de 8 baja, así que hay dos modas. `which.max` solo muestra una.
 + Queda
-$$\boxed{\begin{gathered}E=8.6,\qquad Var=5.76\\\text{mediana}=8,\qquad\text{moda}=8\end{gathered}}$$
+$$\boxed{\begin{gathered}E=8.6,\qquad Var=5.76\\\text{mediana}=8,\qquad\text{modas}=7\ \text{y}\ 8\end{gathered}}$$
 :::
 
 ### 3. Práctica 6, ejercicio 1: número telefónico
 <!-- en-practica -->
 
 ![foto 3](fotos-revisados/10-261210-WA0010.jpg)
+
+> [!note] En la hoja vigente (2026-2) son **teleféricos**, no teléfonos: $y$ es el número del teleférico observado. El modelo y los resultados son los mismos.
 
 **Variable:** $y$: número telefónico observado. **Dominio:** $y\in\{1,2,\dots,N\}$
 
@@ -121,6 +144,8 @@ $$\begin{gathered}f(N\mid y=203)=21.47\,\frac{(0.99)^N}{N}\\N=203,204,\dots\end{
 
 ![foto 4](fotos-revisados/11-261210-WA0011.jpg)
 
+> [!note] La hoja vigente (2026-2) no dice «al 80 % de la ejecución»: solo que durante la ejecución se observaron 5 errores.
+
 **Variable:** $y$: número de errores observados al 80 % de la ejecución del programa. **Dominio:** $y\in\{0,1,\dots,N\}$
 
 **Dist. fundamental:** $y\mid N\sim\text{Uniforme discreta}$, $f(y\mid N)=\dfrac{1}{N+1}$
@@ -138,6 +163,8 @@ $$\begin{gathered}f(N\mid y=5)=k\,\frac{(N+7)!}{(N+1)!}\,\frac{1}{3^N}\\N\ge5\en
 
 ![foto 5](fotos-revisados/12-261210-WA0005.jpg)
 
+> [!note] La hoja vigente (2026-2) no dice «hasta el mediodía»: $y$ son las fallidas que el sistema registró en el día.
+
 **Variable:** $y$: transacciones fallidas ocurridas hasta el mediodía; $N$: total del día. **Dominio:** $y\in\{0,1,\dots,N\}$
 
 **Dist. fundamental:** $y\mid N\sim\text{Binomial}(N,0.4)$. **Dist. a priori:** $N\sim\text{Poisson}(3)$
@@ -153,6 +180,20 @@ $$\boxed{\begin{gathered}f(N\mid y=2)=k\,\frac{(1.8)^N}{(N-2)!}\\N\ge2\end{gathe
 ### 6. Ejemplo 23: tiempo de respuesta de un servidor
 
 ![foto 6](fotos-revisados/04-260615-WA0060.jpg)
+
+> **Enunciado**
+>
+> Un ingeniero de sistemas está evaluando el tiempo de respuesta de un servidor que atiende solicitudes de consulta. Se asume que el tiempo de respuesta tiene distribución exponencial con parámetro $\theta$ que representa la tasa de atención del servidor. Se decide utilizar la distribución a priori $f(\theta)=\frac{2}{\pi(1+\theta^2)}$, $\theta\ge0$. Se registraron los tiempos de respuesta (en segundos) en una muestra de 5 solicitudes: 1.61, 3.72, 2.00, 1.53 y 0.43.
+>
+> **1.** Hallar la distribución posterior. **2.** Calcular el valor esperado y la variancia posterior. **3.** Calcular la mediana y moda posterior. **4.** Obtener un intervalo de credibilidad central posterior del 92 % para $\theta$. **5.** Encontrar el estimador para $\theta$ cuando la función pérdida es $L(\theta,a)=\frac{(\theta-a)^2}{\theta}$.
+
+:::dist
+= Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
+= Constante, parámetro continuo @ k=\frac{1}{\int_\Theta f(\y\mid\theta)\,f(\theta)\,d\theta}
+Fundamental @ E @ y\mid\theta @ \theta
+= La del enunciado @ \begin{gathered}\ap{f(\theta)=\frac{2}{\pi(1+\theta^2)}}\\\ap{\theta\ge0}\end{gathered}
+~ Su código de este ejemplo es el que aparece en la solución.
+:::
 
 **Variable**
 
@@ -218,13 +259,15 @@ $$\ve{L(\theta\mid\y)=\theta^5e^{-9.29\,\theta}}$$
 
 :::paso a Ejemplo 23. A priori
 ? la de la diapositiva.
-+ Media Cauchy
++ Es la mitad de una Cauchy(0, 1): solo los valores positivos
 $$\begin{gathered}\ap{f(\theta)=\frac{2}{\pi(1+\theta^2)}}\\\ap{\theta\ge0}\end{gathered}$$
 :::
 
 :::paso p Ejemplo 23, pregunta 1. Posterior
 ? producto y constante.
-+ Sin las constantes
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\theta^5e^{-9.29\,\theta}}\;\ap{\frac{2}{\pi(1+\theta^2)}}}$$
++ $2/\pi$ no tiene θ: entra en k
 $$\boxed{\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{\theta^5e^{-9.29\theta}}{1+\theta^2}}\\\po{\theta\ge0}\end{gathered}}$$
 ```r
 y <- c(1.61, 3.72, 2.00, 1.53, 0.43)
@@ -295,8 +338,10 @@ $$\boxed{(0.2469,\;1.0646)}$$
 $$\rho(a)=\int_0^\infty\frac{(\theta-a)^2}{\theta}\,\po{f(\theta\mid\y)}\,d\theta$$
 + Derivamos respecto de a e igualamos a cero. No está en las diapositivas: se deduce
 $$-2\int_0^\infty\frac{\theta-a}{\theta}f(\theta\mid\y)\,d\theta=0$$
-+ Se separa la fracción
++ Se separa la fracción, $\frac{\theta-a}{\theta}=1-\frac a\theta$, y la posterior integra 1
 $$1-a\,E\left[\frac1\theta\,\Big|\,\y\right]=0$$
++ Es un mínimo: la segunda derivada es positiva
+$$\rho''(a)=2\,E\left[\frac1\theta\,\Big|\,\y\right]>0$$
 + Queda
 $$\boxed{\hat\theta=\frac{1}{E[1/\theta\mid\y]}}$$
 ```r
@@ -319,6 +364,8 @@ $$\hat\theta=0.4949$$
 
 ![foto 9](fotos-revisados/13-261203-WA0249.jpg)
 
+> [!note] En la hoja vigente (2026-2) es la **pregunta 5**. Allí el 0.5 figura como «escala», pero en la pizarra entra como tasa (escala inversa), y así salen sus respuestas.
+
 **Variable:** $y$: tiempo de respuesta (segundos) de un microservicio crítico, $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y>0$
 
 **Dist. fundamental:** $y\mid\theta\sim\text{Gamma}(\theta,\;0.5)$
@@ -337,6 +384,8 @@ $$\begin{gathered}f(\theta\mid\underline{y})=k\,\frac{(0.5)^{n\theta}}{[\Gamma(\
 <!-- en-practica -->
 
 ![foto 10](fotos-revisados/14-261210-WA0019.jpg)
+
+> [!note] En la hoja vigente (2026-2) es la **pregunta 6**.
 
 **Variable:** $y$: resistencia a la compresión (MPa) de un nuevo concreto, $\underline{y}=(y_1,\dots,y_n)$. **Dominio:** $y\in\mathbb{R}$
 
@@ -370,6 +419,17 @@ $$EE_h=\sqrt{\frac{1}{m(m-1)}\sum_{j=1}^m\left(h(\theta^{(j)})-\bar h\right)^2}$
 
 ![foto 12](fotos-revisados/09-261203-WA0253.jpg)
 
+> **Enunciado**
+>
+> Se desea estudiar la proporción de pacientes que presentan una reacción negativa frente a un nuevo antibiótico. Se llevó a cabo un estudio administrando una dosis del antibiótico a una muestra de 16 pacientes de los cuales 7 presentaron una reacción negativa. Luego de consultar con algunos especialistas se decide usar a priori una distribución $\theta\sim\mathcal{BE}(\alpha=2,\beta=4)$. Usar el método de Monte Carlo para estimar el logaritmo de la probabilidad que tiene un paciente de presentar una reacción negativa usando una muestra de 1000 valores simulados sobre la distribución posterior con `set.seed(500)`.
+
+:::dist
+Fundamental @ B @ y\mid\theta @ \theta
+A priori @ BE @ \theta @ 2 @ 4
+= Monte Carlo @ \begin{gathered}\bar h=\frac1m\sum_{j=1}^m h(\theta^{(j)})\\EE_h=\sqrt{\frac{1}{m(m-1)}\sum_{j=1}^m\big(h(\theta^{(j)})-\bar h\big)^2}\end{gathered}
+~ Su código de este ejemplo es el que aparece en la solución.
+:::
+
 **Variable**
 
 $$y=\begin{cases}1&\text{reacción negativa}\\0&\text{reacción positiva}\end{cases}$$
@@ -398,21 +458,23 @@ $$\boxed{\bar h=-0.9300}$$
 ? Bernoulli, 7 de 16.
 + Cada paciente
 $$\fu{f(y\mid\theta)=\theta^y(1-\theta)^{1-y}}$$
-+ Con $\sum y_i=7$
++ Multiplicamos los 16; $\sum y_i=7$ y $16-7=9$
 $$\ve{L(\theta\mid\y)=\theta^7(1-\theta)^9}$$
 :::
 
 :::paso a Ejemplo 24. A priori
 ? Beta(2, 4).
-+ Sin la constante
++ $\theta^{2-1}(1-\theta)^{4-1}$, sin la constante
 $$\ap{f(\theta)\propto\theta^{1}(1-\theta)^{3}}$$
 :::
 
 :::paso p Ejemplo 24. Posterior
-? conjugada.
+? multiplicar y reconocer el núcleo.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)\propto\ve{\theta^7(1-\theta)^9}\;\ap{\theta^{1}(1-\theta)^{3}}}$$
 + Se suman exponentes
 $$\po{f(\theta\mid\y)\propto\theta^{8}(1-\theta)^{12}}$$
-+ Queda
++ Es el núcleo de una beta: $\alpha-1=8$ y $\beta-1=12$. Queda
 $$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(9,\,13)}}$$
 :::
 
@@ -448,6 +510,22 @@ $$\boxed{\bar h=-0.9300,\qquad EE_h=0.0086}$$
 
 > [!note] Resuelto en la revisión con los datos de la diapositiva y el código R.
 
+> **Enunciado**
+>
+> El número de incendios semanales ocurridos en una ciudad tiene distribución de Poisson con parámetro $\theta$, cuya distribución a priori es Rayleigh con parámetro $\sigma=2$.
+>
+> **1.** Hallar la distribución posterior si en una muestra de cinco semanas se observaron en total dos incendios. **2.** Implementar el muestreo de rechazo con `set.seed(4572)` usando 5000 valores simulados desde una función envolvente gamma(shape = 2, scale = 0.5) para estimar $h(\theta)=\sqrt\theta$.
+
+:::dist
+= Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
+= Constante, parámetro continuo @ k=\frac{1}{\int_\Theta f(\y\mid\theta)\,f(\theta)\,d\theta}
+Fundamental @ P @ y\mid\theta @ \theta
+= Rayleigh(σ): es la Weibull(2, σ√2) @ \begin{gathered}\ap{f(\theta)=\frac{\theta}{\sigma^2}\,e^{-\theta^2/(2\sigma^2)}}\\\ap{\theta>0}\end{gathered}
+Envolvente (escala 0.5 = tasa 2) @ G @ \theta @ 2 @ 2
+= Muestreo de rechazo @ \begin{gathered}f(\theta\mid\y)<m\,g(\theta),\qquad\theta^{(j)}\sim g\\R=\frac{f(\theta^{(j)}\mid\y)}{m\,g(\theta^{(j)})},\qquad u\sim\mathcal U(0,1)\\\text{se acepta si }u<R\end{gathered}
+~ Su código de este ejemplo es el que aparece en la solución.
+:::
+
 **Variable:** $y$: número de incendios por semana, $n=5$, $\sum y_i=2$. **Dominio:** $y\in\{0,1,2,\dots\}$
 
 **Dist. fundamental:** $y\mid\theta\sim\text{Poisson}(\theta)$. **Dist. a priori:** $\theta\sim\text{Rayleigh}(2)$
@@ -466,19 +544,23 @@ Con $m=1$ la envolvente no cubre la posterior; se necesita $m\ge1.64$.
 ? Poisson, 2 incendios en 5 semanas.
 + Cada semana
 $$\fu{f(y\mid\theta)=\frac{\theta^ye^{-\theta}}{y!}}$$
-+ Las 5 semanas
++ Multiplicamos las 5 semanas; $\sum y_i=2$ y los factoriales no tienen θ
 $$\ve{L(\theta\mid\y)\propto\theta^2e^{-5\theta}}$$
 :::
 
 :::paso a Ejemplo 25. A priori
 ? Rayleigh(2).
-+ Sin constantes
++ Con $\sigma^2=4$
+$$\ap{f(\theta)=\frac{\theta}{4}\,e^{-\theta^2/8}}$$
++ $1/4$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-\theta^2/8}}$$
 :::
 
 :::paso p Ejemplo 25, pregunta 1. Posterior
 ? producto y constante.
-+ Queda
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\theta^2e^{-5\theta}}\;\ap{\theta\,e^{-\theta^2/8}}}$$
++ Sumamos exponentes. Queda
 $$\boxed{\begin{gathered}\po{f(\theta\mid\y)=k\,\theta^3e^{-5\theta-\theta^2/8}}\\\po{\theta>0}\end{gathered}}$$
 ```r
 f <- function(theta){   # cambia: el núcleo de la posterior
@@ -495,6 +577,16 @@ $$k=114.5456$$
 
 :::paso r Ejemplo 25, pregunta 2. Muestreo de rechazo
 ? 5000 valores de la Gamma(2, 0.5) y m = 2.
++ Antes de simular comprobamos que $m\,g$ cubra la posterior: el máximo de $f/g$
+```r
+posterior <- function(x){
+  114.5456*(x^3)*exp(-5*x - (x^2)/8)
+}
+theta <- seq(0.001, 15, 0.001)
+max(posterior(theta)/dgamma(theta, shape = 2, scale = 0.5))
+#> [1] 1.633987
+```
++ Con $m=1$ no cubre; con $m=2$ sí
 ```r
 posterior <- function(x){
   114.5456*(x^3)*exp(-5*x - (x^2)/8)
@@ -512,10 +604,12 @@ for (i in 1:5000){
 muestra.si <- theta[aceptacion == 1]
 length(muestra.si)
 mean(sqrt(muestra.si))
+sqrt(var(sqrt(muestra.si))/length(muestra.si))
 #> [1] 2490
 #> [1] 0.8461398
+#> [1] 0.004112814
 ```
 + Queda
-$$\boxed{\begin{gathered}2490\ \text{aceptados}\\\bar h=0.846\end{gathered}}$$
-+ El valor exacto de $E[\sqrt\theta\mid y]$ es 0.848.
+$$\boxed{\begin{gathered}2490\ \text{aceptados}\\\bar h=0.8461,\qquad EE_h=0.0041\end{gathered}}$$
++ El valor exacto de $E[\sqrt\theta\mid\y]$, con `integrate`, es 0.848. Se aceptó $2490/5000=0.498$, cerca de $1/m=0.5$.
 :::

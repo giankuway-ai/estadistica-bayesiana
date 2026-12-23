@@ -41,6 +41,8 @@ En el núcleo se puede tachar **todo lo que no tenga θ**: k se encarga. Por eso
 | máxima densidad (HPD) | `hpd` con una función cuantil hecha con `uniroot` |
 | otra pérdida | derivar $\rho(a)$, o probar muchos valores de a y quedarse con el menor |
 
+La tabla es para θ continuo. Si el parámetro es entero (N), la media es una suma, la mediana es el primer valor cuya acumulada llega a 0.5 y la moda sale de comparar valores seguidos, $f(N+1)/f(N)$ con 1. Si ese cociente vale justo 1, hay **dos modas** (Ejemplo 22: 7 y 8), y `which.max` solo muestra una.
+
 Tres cuidados: el límite «infinito» de un `for` tiene que ser suficientemente grande; los factoriales se desbordan a partir de 171; y hay que leer si un parámetro es **escala** o **tasa** (escala inversa).
 
 ## Simulación explicada
@@ -57,11 +59,13 @@ Si se simulan $\theta^{(1)},\dots,\theta^{(m)}$ de la posterior, el promedio de 
 
 $$\bar h=\frac1m\sum_{j=1}^m h(\theta^{(j)})$$
 
-**El error estándar** dice cuánto puede moverse $\bar h$ de una simulación a otra. Se deduce de que las $m$ simulaciones son independientes:
+**El error estándar** dice cuánto puede moverse $\bar h$ de una simulación a otra. No está en las diapositivas: se deduce de que las $m$ simulaciones son independientes y vienen todas de la posterior. Las varianzas y esperanzas son dadas $\underline y$:
 
-$$Var(\bar h)=\frac{Var\big(h(\theta)\big)}{m}$$
+$$E(\bar h)=\frac1m\sum_{j=1}^mE\big[h(\theta^{(j)})\big]=E[h(\theta)\mid\y]$$
 
-y se estima con la varianza muestral, $EE_h=\sqrt{\dfrac{1}{m(m-1)}\sum(h(\theta^{(j)})-\bar h)^2}$. En R: `sqrt(var(h)/m)`. Para tener la mitad del error hacen falta **cuatro veces** más simulaciones.
+$$\begin{gathered}Var(\bar h)=\frac1{m^2}\sum_{j=1}^mVar\big(h(\theta^{(j)})\big)\\=\frac{m\,Var\big(h(\theta)\big)}{m^2}=\frac{Var\big(h(\theta)\big)}{m}\end{gathered}$$
+
+y se estima con la varianza muestral, $EE_h=\sqrt{\dfrac{1}{m(m-1)}\sum(h(\theta^{(j)})-\bar h)^2}$. En R: `sqrt(var(h(theta))/m)`, con los $m$ valores de $h$, no con su promedio. Para tener la mitad del error hacen falta **cuatro veces** más simulaciones.
 
 ### 0. Muestreo de rechazo
 
@@ -74,7 +78,7 @@ Sirve cuando no hay una función de R que simule la posterior. Se simula de una 
 
 ![Muestreo de rechazo del Ejemplo 25: la envolvente con m igual a 2 cubre la posterior y con m igual a 1 no](diagramas/rechazo.svg)
 
-**Por qué funciona** (no está en las diapositivas: se deduce). Dado θ, se acepta con probabilidad R. Entonces:
+**Por qué funciona** (no está en las diapositivas: se deduce). Dado θ, se acepta con probabilidad $\Pr(u<R)=R$, porque u es uniforme y $R\le1$ (para eso se pide que $m\,g$ cubra). Entonces:
 
 $$\Pr(\text{aceptar})=\int g(\theta)\,\frac{f(\theta\mid\y)}{m\,g(\theta)}\,d\theta=\frac1m$$
 

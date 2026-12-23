@@ -13,14 +13,14 @@
 | Dist. fundamental | Dist. a priori | Dist. posterior | Predictiva posterior |
 |---|---|---|---|
 | Bernoulli$(\theta)$ | Beta$(\alpha,\beta)$ | Beta$(\alpha+\sum y_i,\;\beta+n-\sum y_i)$ | Beta-binomial |
-| Normal, $\sigma^2$ conocida | $N(\mu_0,\tau_0^2)$ | $N(\mu_n,\tau_n^2)$ | $N(\mu_n,\tau_n^2+\sigma^2)$ |
-| Normal, $\theta$ conocida | $\chi^2$-inv$(\nu_0,\sigma_0^2)$ | $\chi^2$-inv$(\nu_n,\sigma_n^2)$ | $t_{\nu_n}(\theta,\sigma_n^2)$ |
+| Normal, $\sigma^2$ conocida | $\mathcal N(\mu_0,\tau_0^2)$ | $\mathcal N(\mu_n,\tau_n^2)$ | $\mathcal N(\mu_n,\tau_n^2+\sigma^2)$ |
+| Normal, $\theta$ conocida | $\chi^2$-inv$(\nu_0,\sigma_0^2)$ | $\chi^2$-inv$(\nu_n,\sigma_n^2)$ | $\mathcal T_{\nu_n}(\theta,\sigma_n^2)$ |
 | Poisson$(\theta)$ | Gamma$(\alpha,\beta)$ | Gamma$(\alpha+\sum y_i,\;\beta+n)$ | Binomial negativa |
 | Exponencial$(\theta)$ | Gamma$(\alpha,\beta)$ | Gamma$(\alpha+n,\;\beta+\sum y_i)$ | Pareto |
 
 > [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
 
-**De dónde sale la tabla** (las diapositivas dan estos resultados; aquí está el desarrollo, que también va en cada solución)
+**De dónde sale la tabla** (las diapositivas dan estos resultados, menos la t y la Pareto, que se deducen; aquí está el desarrollo, que también va en cada solución)
 
 [[a Priori]] × [[v F.V.]] → [[p Posterior]] → [[r Integrar θ]] → [[r Predictiva]]
 
@@ -36,7 +36,9 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(\alpha_n=\alpha+\textstyle\sum y_i,\;\
 ? los éxitos en $m$ ensayos nuevos.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{\binom{m}{\tilde y}\theta^{\tilde y}(1-\theta)^{m-\tilde y}}\,\po{\frac{\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}{B(\alpha_n,\beta_n)}}\,d\theta$$
-+ La integral es el núcleo de una Beta. Queda
++ Salen las constantes y se juntan las bases iguales
+$$=\binom{m}{\tilde y}\frac{1}{B(\alpha_n,\beta_n)}\int_0^1\theta^{\alpha_n+\tilde y-1}(1-\theta)^{\beta_n+m-\tilde y-1}\,d\theta$$
++ La integral es el núcleo de una Beta y vale $B(\alpha_n+\tilde y,\;\beta_n+m-\tilde y)$. Queda
 $$\boxed{\pr{f(\tilde y\mid\y)=\binom{m}{\tilde y}\frac{B(\alpha_n+\tilde y,\;\beta_n+m-\tilde y)}{B(\alpha_n,\beta_n)}}}$$
 :::
 
@@ -52,17 +54,23 @@ $$\po{f(\theta\mid\y)}\propto\ap{\theta^{\alpha-1}e^{-\beta\theta}}\,\ve{\theta^
 ? una observación nueva.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\frac{\theta^{\tilde y}e^{-\theta}}{\tilde y!}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
-+ Núcleo de una Gamma
++ Salen las constantes y se juntan las bases iguales
+$$=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)\,\tilde y!}\int_0^\infty\theta^{\alpha_n+\tilde y-1}e^{-(\beta_n+1)\theta}\,d\theta$$
++ La integral es el núcleo de una Gamma
 $$=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)\,\tilde y!}\cdot\frac{\Gamma(\alpha_n+\tilde y)}{(\beta_n+1)^{\alpha_n+\tilde y}}$$
 + Queda, con $\alpha_n$ entero
 $$\boxed{\pr{f(\tilde y\mid\y)=\binom{\tilde y+\alpha_n-1}{\alpha_n-1}\left(\frac{\beta_n}{\beta_n+1}\right)^{\alpha_n}\left(\frac{1}{\beta_n+1}\right)^{\tilde y}}}$$
 :::
 
 :::paso r Exponencial–Gamma: predictiva (Pareto desplazada)
-? no está en las diapositivas.
+? una observación nueva. No está en las diapositivas: se deduce.
 + Partimos de
 $$\pr{f(\tilde y\mid\y)}=\int_0^\infty\fu{\theta e^{-\theta\tilde y}}\,\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
-+ Núcleo de una Gamma$(\alpha_n+1,\beta_n+\tilde y)$. Queda
++ Salen las constantes y se juntan las bases iguales
+$$=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{(\alpha_n+1)-1}e^{-(\beta_n+\tilde y)\theta}\,d\theta$$
++ Núcleo de una Gamma$(\alpha_n+1,\beta_n+\tilde y)$: la integral vale
+$$\frac{\Gamma(\alpha_n+1)}{(\beta_n+\tilde y)^{\alpha_n+1}}=\frac{\alpha_n\Gamma(\alpha_n)}{(\beta_n+\tilde y)^{\alpha_n+1}}$$
++ Se cancela $\Gamma(\alpha_n)$. Queda
 $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\,\beta_n^{\alpha_n}}{(\beta_n+\tilde y)^{\alpha_n+1}}}},\quad\tilde y>0$$
 + $\tilde w=\tilde y+\beta_n$ es Pareto$(\alpha_n,\beta_n)$
 :::
@@ -73,9 +81,11 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\,\beta_n^{\alpha_n}}{(\beta_n+\til
 
 > **Enunciado**
 >
-> $\theta$: proporción de pacientes con el nuevo tratamiento que sobreviven más de seis meses, con $\theta\sim$ BE(3, 7). De 15 pacientes, 9 sobrevivieron.
+> Un médico propone un nuevo tratamiento para una forma de cáncer. Sea $\theta$ la proporción de pacientes con el nuevo tratamiento que sobreviven más de seis meses. Se considera que $\theta\sim\mathcal{BE}(\alpha=3,\beta=7)$.
 >
-> **1.** Hallar la posterior. **2.** Probabilidad posterior de que la proporción sea mayor del 60%.
+> **1.** Una muestra de 15 pacientes recibió el tratamiento y 9 sobrevivieron más de seis meses. Hallar la distribución posterior.
+>
+> **2.** Calcular la probabilidad posterior que la proporción de pacientes con el nuevo tratamiento que sobreviven más de seis meses sea mayor del 60 %.
 
 **Variable:** $y=1$ si el paciente sobrevive más de 6 meses, $0$ si no. $\underline{y}=(y_1,\dots,y_{15})$, $\sum y_i=9$
 
@@ -131,8 +141,14 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(25)}{\Gamma(12)\Gamma(13)}\theta^{11}(1-\thet
 $$\po{\Pr(\theta>0.6\mid\y)}$$
 + En R
 ```r
-1 - pbeta(0.6, 12, 13)
-#> 0.1143
+alpha <- 3
+beta <- 7
+n <- 15
+suma.y <- 9
+alpha.n <- suma.y + alpha
+beta.n <- n - suma.y + beta
+1 - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)
+#> [1] 0.1142651
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>0.6\mid\y)}=0.1142651}$$
@@ -144,7 +160,7 @@ $$\boxed{\po{\Pr(\theta>0.6\mid\y)}=0.1142651}$$
 
 > **Enunciado**
 >
-> **3.** ¿Cuál es la probabilidad de que en una nueva muestra de 5 pacientes solo 2 sobrevivan más de seis meses?
+> **3.** ¿Cuál es la probabilidad que en una nueva muestra de 5 pacientes solo 2 de ellos sobrevivan más de seis meses?
 
 :::dist
 Predictiva @ BB @ \tilde y\mid\underline{y} @ m @ \alpha_n @ \beta_n
@@ -172,12 +188,13 @@ $$\pr{f(\tilde y\mid\y)=\binom{5}{\tilde y}\frac{B(12+\tilde y,\;13+5-\tilde y)}
 ? que solo 2 de los 5 sobrevivan más de seis meses.
 + Partimos de la probabilidad como área o suma de la distribución que ya tenemos
 $$\pr{\Pr(\tilde y=2\mid\y)}$$
-+ Sumamos en R los valores que cumplen
++ En R, `dbbinom` da la probabilidad de un solo valor
 ```r
-y <- 0:5
-p <- choose(5, y) * beta(12 + y, 13 + 5 - y) / beta(12, 13)
-sum(p[y == 2])
-#> 0.2989
+library(extraDistr)
+alpha.n <- 12
+beta.n <- 13
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+#> [1] 0.2988506
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y=2\mid\y)}=0.2988506}$$
@@ -327,7 +344,7 @@ $$\boxed{\pr{\tilde y\mid\y\sim\mathcal N(\mu_n,\;\tau_n^2+\sigma^2)}}$$
 :::
 
 :::paso r Demostración 9. Suma y promedio de m nuevas
-? la predictiva de $\sum\tilde y_i$ y de $\bar{\tilde y}$.
+? la predictiva de $\sum\tilde y_i$ y de $\bar{\tilde y}$. No está en las diapositivas: se deduce.
 + Partimos de la suma de normales independientes, dado $\theta$
 $$\fu{\tilde y=\sum_{i=1}^m\tilde y_i\mid\theta\sim\mathcal N(m\theta,\;m\sigma^2)}$$
 + Se escribe como $\tilde y=m\theta+e$, con $e\sim\mathcal N(0,m\sigma^2)$ independiente de $\theta$, y $\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2)}$
@@ -347,11 +364,17 @@ La varianza de la predictiva tiene **dos fuentes**: lo que todavía no se sabe d
 
 > **Enunciado**
 >
-> El cambio en la presión sanguínea (mmHg) tras tomar una droga es normal con varianza 25. En 8 pacientes: 3.7, −6.7, 10.5, −6.1, −17.6, 2.3, −7.9, −8.9. Priori $\theta\sim N(0,100)$.
+> Un pequeño estudio piloto evaluó la efectividad de una droga experimental en el control de la presión sanguínea de pacientes con moderada hipertensión. El cambio en la presión sanguínea de los pacientes (en mmHg) después de tomar la droga tiene una distribución normal con media desconocida y variancia 25.
 >
-> **1.** Posterior. **2.** Probabilidad de que el cambio promedio sea menor que cero. **3.** Predictiva de un nuevo paciente y probabilidad de que la droga le baje la presión.
+> El experimento fue llevado a cabo con una muestra de 8 pacientes obteniéndose los siguientes resultados (valores negativos significan que la droga disminuyó la presión sanguínea, valores positivos que la incrementó): 3.7, −6.7, 10.5, −6.1, −17.6, 2.3, −7.9 y −8.9.
+>
+> **1.** Obtener la distribución posterior para la media a partir de una distribución a priori $\theta\sim\mathcal N(0,100)$.
+>
+> **2.** Calcular la probabilidad posterior de que el cambio promedio en la presión sanguínea de los pacientes sea menor que cero.
+>
+> **3.** Hallar la distribución predictiva posterior para el cambio en la presión sanguínea de un nuevo paciente. Calcular la probabilidad que la droga disminuya su presión sanguínea.
 
-**Variable:** $y$: cambio en la presión (negativo = bajó). $n=8$, $\bar y=-3.84$
+**Variable:** $y$: cambio en la presión (mmHg; negativo = bajó), $y\in\mathbb R$. $\underline{y}=(y_1,\dots,y_8)$, $\bar y=-3.8375$. **Parámetro:** $\theta\in\mathbb R$, cambio promedio
 
 :::dist
 Fundamental @ N @ y\mid\theta @ \theta @ \sigma^2
@@ -380,9 +403,9 @@ $$\boxed{\ve{L(\theta\mid\y)\propto \exp\left\{-\frac{n}{2\sigma^2}(\theta^2-2\t
 :::paso a Paso 3. Dist. a priori
 ? lo que se sabe de $\theta$ antes de ver los datos.
 + Partimos de la función completa
-$$\ap{f(\theta)=\frac{1}{\sqrt{2\pi\cdot 100}}\exp\left\{-\frac{(\theta-(0))^2}{2\cdot 100}\right\}}$$
+$$\ap{f(\theta)=\frac{1}{\sqrt{2\pi\cdot 100}}\exp\left\{-\frac{\theta^2}{2\cdot 100}\right\}}$$
 + Tachamos la constante: no depende del parámetro. Queda
-$$\boxed{\ap{f(\theta)\propto \exp\left\{-\frac{(\theta-(0))^2}{2\cdot 100}\right\}}}$$
+$$\boxed{\ap{f(\theta)\propto \exp\left\{-\frac{\theta^2}{2\cdot 100}\right\}}}$$
 :::
 
 :::paso p Paso 4. Dist. posterior
@@ -397,9 +420,10 @@ $$\po{\propto\exp\left\{-\frac{(\theta-\mu_n)^2}{2\tau_n^2}\right\}}$$
 $$\po{\theta\mid\y\sim\mathcal N(\mu_n,\tau_n^2),\quad \tau_n^2=\left(\frac1{\tau_0^2}+\frac{n}{\sigma^2}\right)^{-1},\;\;\mu_n=\tau_n^2\left(\frac{\mu_0}{\tau_0^2}+\frac{n\bar y}{\sigma^2}\right)}$$
 + Identificamos las partes: $\ap{\mu_0=0,\ \tau_0^2=100}$, $\ve{n=8,\ \bar y=-3.8375}$, $\fu{\sigma^2=25}$
 + Reemplazamos
-$$\tau_n^2=\left(\frac{1}{\ap{100}}+\frac{\ve{8}}{\fu{25}}\right)^{-1}=3.03030303,\qquad\mu_n=-3.7212121$$
+$$\tau_n^2=\left(\frac{1}{\ap{100}}+\frac{\ve{8}}{\fu{25}}\right)^{-1}=3.03030303$$
+$$\mu_n=3.03030303\left(\frac{\ap{0}}{\ap{100}}+\frac{\ve{8(-3.8375)}}{\fu{25}}\right)=-3.7212121$$
 + Con su función completa
-$$\po{f(\theta\mid\y)=\frac{1}{\sqrt{2\pi\cdot3.03030303}}\exp\left\{-\frac{(\theta-(-3.7212121))^2}{2\cdot3.03030303}\right\}}$$
+$$\po{f(\theta\mid\y)=\frac{1}{\sqrt{2\pi\cdot3.03030303}}\exp\left\{-\frac{(\theta+3.7212121)^2}{2\cdot3.03030303}\right\}}$$
 :::
 
 :::paso p Paso 5. Probabilidad posterior
@@ -408,8 +432,19 @@ $$\po{f(\theta\mid\y)=\frac{1}{\sqrt{2\pi\cdot3.03030303}}\exp\left\{-\frac{(\th
 $$\po{\Pr(\theta<0\mid\y)}$$
 + En R
 ```r
-pnorm(0, -3.7212121212121216, sqrt(3.0303030303030303))
-#> 0.9837
+y <- c(3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9)
+sigma2 <- 25
+n <- length(y)
+mu.0 <- 0
+tau2.0 <- 100
+mu.n <- (mu.0/tau2.0 + n*mean(y)/sigma2)/(1/tau2.0 + n/sigma2)
+tau2.n <- 1/(1/tau2.0 + n/sigma2)
+mu.n
+tau2.n
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
+#> [1] -3.721212
+#> [1] 3.030303
+#> [1] 0.9837284
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<0\mid\y)}=0.9837284}$$
@@ -423,14 +458,14 @@ $$\pr{f(\tilde y\mid\y)}=\int_{-\infty}^{\infty}\fu{f(\tilde y\mid\theta)}\,\po{
 $$\fu{\tilde y\mid\theta\sim\mathcal N(\theta,\sigma^2)}$$
 + Reemplazamos las dos normales en la integral (sin constantes)
 $$\pr{f(\tilde y\mid\y)}\propto\int_{-\infty}^{\infty}\fu{e^{-(\tilde y-\theta)^2/(2\sigma^2)}}\;\po{e^{-(\theta-\mu_n)^2/(2\tau_n^2)}}\,d\theta$$
-+ Se completa el cuadrado en $\theta$ y se separa lo que no lo tiene
++ Se completa el cuadrado en $\theta$, con $\hat\theta=\dfrac{\tilde y/\sigma^2+\mu_n/\tau_n^2}{1/\sigma^2+1/\tau_n^2}$
 $$\frac{(\tilde y-\theta)^2}{\sigma^2}+\frac{(\theta-\mu_n)^2}{\tau_n^2}=\left(\tfrac1{\sigma^2}+\tfrac1{\tau_n^2}\right)(\theta-\hat\theta)^2+\frac{(\tilde y-\mu_n)^2}{\sigma^2+\tau_n^2}$$
 + La integral en $\theta$ es una constante (núcleo normal) y se tacha. Queda el núcleo de una normal
 $$\pr{f(\tilde y\mid\y)\propto\exp\left\{-\frac{(\tilde y-\mu_n)^2}{2(\sigma^2+\tau_n^2)}\right\}}$$
 + Queda
 $$\pr{\tilde y\mid\y\sim\mathcal N(\mu_n,\;\tau_n^2+\sigma^2)}$$
 + Con su función completa
-$$\pr{f(\tilde y\mid\y)=\frac{1}{\sqrt{2\pi\cdot28.030303}}\exp\left\{-\frac{(\tilde y-(-3.7212121))^2}{2\cdot28.030303}\right\}}$$
+$$\pr{f(\tilde y\mid\y)=\frac{1}{\sqrt{2\pi\cdot28.030303}}\exp\left\{-\frac{(\tilde y+3.7212121)^2}{2\cdot28.030303}\right\}}$$
 :::
 
 :::paso r Paso 7. Probabilidad predictiva
@@ -439,8 +474,8 @@ $$\pr{f(\tilde y\mid\y)=\frac{1}{\sqrt{2\pi\cdot28.030303}}\exp\left\{-\frac{(\t
 $$\pr{\Pr(\tilde y<0\mid\y)}$$
 + En R, `pnorm` recibe la **desviación**
 ```r
-pnorm(0, -3.7212121212121216, sqrt(28.03030303030303))
-#> 0.7589
+pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+#> [1] 0.7589294
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<0\mid\y)}=0.7589294}$$
@@ -517,15 +552,17 @@ $$\Gamma\left(\tfrac{\nu_n+1}{2}\right)\left[\frac{\nu_n\sigma_n^2+(\tilde y-\th
 + Sacamos $\nu_n\sigma_n^2$ del corchete y lo tachamos
 $$\left[\cancel{\nu_n\sigma_n^2}\left(1+\frac{1}{\nu_n}\left(\frac{\tilde y-\theta}{\sigma_n}\right)^2\right)\right]^{-\frac{\nu_n+1}{2}}$$
 + Es el núcleo de una t de Student. Queda
-$$\boxed{\pr{\tilde y\mid\y\sim t_{\nu_n}(\theta,\;\sigma_n^2)}}$$
+$$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{\nu_n}(\theta,\;\sigma_n^2)}}$$
 :::
 
 :::paso r Demostración 15. Suma y promedio de m nuevas
-? solo cambia la fundamental de lo nuevo.
-+ Para la suma: $\fu{\sum\tilde y_i\mid\sigma^2\sim\mathcal N(m\theta,\;m\sigma^2)}$. Es la misma integral con $\theta\to m\theta$ y el término $(\tilde y-m\theta)^2/m$
-$$\boxed{\pr{\sum\tilde y_i\mid\y\sim t_{\nu_n}(m\theta,\;m\sigma_n^2)}}$$
-+ Para el promedio: $\fu{\bar{\tilde y}\mid\sigma^2\sim\mathcal N(\theta,\;\sigma^2/m)}$
-$$\boxed{\pr{\bar{\tilde y}\mid\y\sim t_{\nu_n}(\theta,\;\sigma_n^2/m)}}$$
+? solo cambia la fundamental de lo nuevo. Tampoco está en las diapositivas: se deduce.
++ Para la suma: $\fu{\tilde y=\sum\tilde y_i\mid\sigma^2\sim\mathcal N(m\theta,\;m\sigma^2)}$. Se reemplaza en la integral y se juntan las bases
+$$\int_0^\infty(\sigma^2)^{-\left(\frac{\nu_n+1}{2}+1\right)}\exp\left\{-\frac{\nu_n\sigma_n^2+(\tilde y-m\theta)^2/m}{2\sigma^2}\right\}d\sigma^2\propto\left[1+\frac{(\tilde y-m\theta)^2}{\nu_n\,m\sigma_n^2}\right]^{-\frac{\nu_n+1}{2}}$$
++ Queda
+$$\boxed{\pr{\sum\tilde y_i\mid\y\sim\mathcal T_{\nu_n}(m\theta,\;m\sigma_n^2)}}$$
++ Para el promedio: $\fu{\bar{\tilde y}\mid\sigma^2\sim\mathcal N(\theta,\;\sigma^2/m)}$. En la integral, el término es $m(\bar{\tilde y}-\theta)^2$
+$$\boxed{\pr{\bar{\tilde y}\mid\y\sim\mathcal T_{\nu_n}(\theta,\;\sigma_n^2/m)}}$$
 :::
 
 **¿Por qué una t y no una normal?** Si $\sigma^2$ se conociera, la predictiva sería normal. Como hay que promediar sobre todos los valores posibles de $\sigma^2$, quedan **colas más pesadas**: los valores lejanos son más probables. Cuando $\nu_n$ crece, la t se acerca a la normal.
@@ -538,11 +575,17 @@ $$\boxed{\pr{\bar{\tilde y}\mid\y\sim t_{\nu_n}(\theta,\;\sigma_n^2/m)}}$$
 
 > **Enunciado**
 >
-> El peso de los paquetes es normal con media 500 g. El proceso está bajo control si la varianza no supera 0.05 g². En 14 paquetes: 499.75 500.42 500.20 500.16 500.26 500.18 500.06 500.10 500.28 499.85 500.27 499.75 499.81 499.95. A priori $\sigma^2\sim\chi^2$-inv(4, 0.025).
+> Una máquina empaqueta un determinado producto de tal manera que el peso de los paquetes se distribuye normalmente con una media igual a 500 gramos. Últimamente se ha recibido un número importante de quejas relacionadas al peso de los paquetes por lo que se considera la posibilidad que el proceso no se encuentre funcionando de forma correcta. El proceso de control de calidad toma en cuenta la variabilidad que es un indicador de confiabilidad del producto. Se considera que el proceso se encuentra bajo control cuando la varianza no supera los 0.05 gramos².
 >
-> **1.** Posterior. **2.** Probabilidad de que el proceso esté fuera de control.
+> Se elige al azar una muestra de 14 paquetes cuyos pesos (en gramos) son: 499.75 · 500.42 · 500.20 · 500.16 · 500.26 · 500.18 · 500.06 · 500.10 · 500.28 · 499.85 · 500.27 · 499.75 · 499.81 · 499.95.
+>
+> Suponga que a priori: $\sigma^2\sim\chi^2\text{-inv}(\nu_0=4,\ \sigma_0^2=0.025)$.
+>
+> **1.** Hallar la distribución posterior.
+>
+> **2.** Calcular la probabilidad posterior que el proceso se encuentre fuera de control.
 
-**Variable:** $y$: peso de un paquete (g). $n=14$
+**Variable:** $y$: peso de un paquete (g), $y\in\mathbb R$ por el modelo normal. $\underline{y}=(y_1,\dots,y_{14})$. **Parámetro:** $\sigma^2>0$, con $\theta=500$ conocida
 
 :::dist
 Fundamental @ N @ y\mid\sigma^2 @ \theta @ \sigma^2
@@ -594,10 +637,23 @@ $$\po{f(\sigma^2\mid\y)=\frac{(18/2)^{18/2}}{\Gamma(18/2)}(0.0440556)^{18/2}(\si
 ? que la varianza supere 0.05.
 + Partimos de la probabilidad como área o suma de la distribución que ya tenemos
 $$\po{\Pr(\sigma^2>0.05\mid\y)}$$
-+ $\nu_n\sigma_n^2/\sigma^2\sim\chi^2_{\nu_n}$: al invertir se da vuelta la desigualdad
++ En R, `pinvchisq` da el área a la izquierda: se resta de 1
 ```r
-pchisq(18 * 0.044055555555554876 / 0.05, df = 18)
-#> 0.3977
+library(extraDistr)
+y <- c(499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+       500.27, 499.75, 499.81, 499.95)
+n <- length(y)
+theta <- 500
+v0 <- 4
+sigma2.0 <- 0.025
+vn <- v0 + n
+sigma2.n <- (v0*sigma2.0 + sum((y - theta)^2))/vn
+vn
+sigma2.n
+1 - pinvchisq(0.05, nu = vn, tau = sigma2.n)
+#> [1] 18
+#> [1] 0.04405556
+#> [1] 0.3976826
 ```
 + Queda
 $$\boxed{\po{\Pr(\sigma^2>0.05\mid\y)}=0.3976826}$$
@@ -609,11 +665,15 @@ $$\boxed{\po{\Pr(\sigma^2>0.05\mid\y)}=0.3976826}$$
 
 > **Enunciado**
 >
-> Los incendios semanales son Poisson$(\theta)$, con $\theta\sim\mathcal G(2,1)$. En 10 semanas hubo 4.
+> Suponga que el número de incendios semanales ocurridos en una ciudad tiene distribución de Poisson con parámetro $\theta$. Se decide utilizar una distribución a priori $\theta\sim\mathcal G(\alpha=2,\beta=1)$.
 >
-> **1.** Posterior. **2.** Probabilidad de que el promedio semanal sea menor que uno. **3.** Probabilidad de menos de tres incendios la siguiente semana.
+> **1.** Hallar la distribución posterior si el número total de incendios observados en una muestra de 10 semanas fue 4.
+>
+> **2.** Calcular la probabilidad posterior que el número promedio de incendios semanales en la ciudad sea menor que uno.
+>
+> **3.** Calcular la probabilidad que, para la siguiente semana, el número de incendios en la ciudad sea menor que tres.
 
-**Variable:** $y$: incendios por semana. $n=10$, $\sum y_i=4$
+**Variable:** $y$: incendios por semana, $y=0,1,2,\dots$ $\underline{y}=(y_1,\dots,y_{10})$, $\sum y_i=4$. **Parámetro:** $\theta>0$
 
 :::dist
 Fundamental @ P @ y\mid\theta @ \theta
@@ -668,8 +728,14 @@ $$\po{f(\theta\mid\y)=\frac{11^{6}}{\Gamma(6)}\theta^{5}e^{-11\theta}}$$
 $$\po{\Pr(\theta<1\mid\y)}$$
 + En R
 ```r
-pgamma(1, 6, 11)
-#> 0.9625
+y <- c(1, 0, 2, 0, 0, 0, 1, 0, 0, 0)
+n <- length(y)
+alpha <- 2
+beta <- 1
+alpha.n <- alpha + sum(y)
+beta.n <- beta + n
+pgamma(1, shape = alpha.n, rate = beta.n)
+#> [1] 0.9624802
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<1\mid\y)}=0.9624802}$$
@@ -701,8 +767,8 @@ $$\pr{f(\tilde y\mid\y)=\binom{\tilde y+6-1}{6-1}\left(\frac{11}{11+1}\right)^{6
 $$\pr{\Pr(\tilde y<3\mid\y)}$$
 + En R, `pnbinom` recibe `size` = αₙ y `prob` = tasa/(tasa+1)
 ```r
-pnbinom(2, size = 6, prob = 11 / (11 + 1))
-#> 0.9765
+pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+#> [1] 0.9764601
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<3\mid\y)}=0.9764601}$$
@@ -714,11 +780,13 @@ $$\boxed{\pr{\Pr(\tilde y<3\mid\y)}=0.9764601}$$
 
 > **Enunciado**
 >
-> El tiempo de vida de un componente es exponencial$(\theta)$, con $\theta\sim\mathcal G(45,5)$. En 10 componentes (miles de horas): 0.052 0.105 0.234 0.031 0.061 0.243 0.118 0.173 0.042 0.007.
+> Suponga que el tiempo de vida de un componente eléctrico tiene distribución exponencial con parámetro $\theta$ y que su distribución a priori es $\theta\sim\mathcal G(\alpha=45,\beta=5)$. En una muestra de 10 componentes se encontraron los siguientes resultados (en miles de horas): 0.052 · 0.105 · 0.234 · 0.031 · 0.061 · 0.243 · 0.118 · 0.173 · 0.042 · 0.007.
 >
-> **1.** Posterior. **2.** Probabilidad de que el tiempo medio de vida sea mayor de 100 horas.
+> **1.** Hallar la distribución posterior para $\theta$.
+>
+> **2.** Calcular la probabilidad posterior que el tiempo medio de vida sea mayor de 100 horas.
 
-**Variable:** $y$: tiempo de vida (miles de horas). $n=10$, $\sum y_i=1.066$
+**Variable:** $y$: tiempo de vida (miles de horas), $y>0$. $\underline{y}=(y_1,\dots,y_{10})$, $\sum y_i=1.066$. **Parámetro:** $\theta>0$
 
 :::dist
 Fundamental @ E @ y\mid\theta @ \theta
@@ -772,8 +840,14 @@ $$\po{f(\theta\mid\y)=\frac{6.066^{55}}{\Gamma(55)}\theta^{54}e^{-6.066\theta}}$
 $$\po{\Pr(1/\theta>0.1\mid\y)=\Pr(\theta<10\mid\y)}$$
 + En R
 ```r
-pgamma(10, 55, 6.066)
-#> 0.7832
+y <- c(0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007)
+n <- length(y)
+alpha <- 45
+beta <- 5
+alpha.n <- alpha + n
+beta.n <- beta + sum(y)
+pgamma(10, shape = alpha.n, rate = beta.n)
+#> [1] 0.7832084
 ```
 + Queda
 $$\boxed{\po{\Pr(1/\theta>0.1\mid\y)=\Pr(\theta<10\mid\y)}=0.7832084}$$
@@ -861,11 +935,13 @@ $$\boxed{\ap{\sqrt{J(\phi)}=\sqrt{J(\theta)}\left|\frac{d\theta}{d\phi}\right|}}
 | Exponencial $(\lambda)$ | $\frac1{\lambda^2}$ | $\ap{\lambda^{-1}}$ | $\mathcal G(0,0)$ | $\po{\mathcal G(n,\ \sum y_i)}$ |
 | Normal, media $\mu$ | $\frac1{\sigma^2}$ | $\ap{1}$ | $\tau_0^2\to\infty$ | $\po{\mathcal N(\bar y,\ \sigma^2/n)}$ |
 | Normal, varianza $\sigma^2$ | $\frac1{2\sigma^4}$ | $\ap{1/\sigma^2}$ | $\nu_0=0$ | $\po{\chi^2\text{-inv}\left(n,\ \sum(y_i-\mu)^2/n\right)}$ |
+| Rayleigh $(\theta)$ | $\frac{4}{\theta^2}$ | $\ap{\theta^{-1}}$ | — | $\po{\theta^2\mid\y\sim\mathcal{GI}(n,\ \sum y_i^2/2)}$ |
+| Laplace $(\sigma)$ | $\frac{1}{\sigma^2}$ | $\ap{\sigma^{-1}}$ | — | $\po{\mathcal{GI}(n,\ \sum\lvert y_i-\mu\rvert)}$ |
 | Maxwell $(\alpha)$ | $\frac{3}{2\alpha^2}$ | $\ap{\alpha^{-1}}$ | $\mathcal G(0,0)$ | $\po{\mathcal G(\frac{3n}{2},\ \sum y_i^2/2)}$ |
 
 > [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
 
-Varias son **impropias** (no integran 1). Se pueden usar mientras la posterior sí sea una densidad.
+Todas menos la de Bernoulli son **impropias**: su integral es infinita, así que ninguna constante las hace integrar 1. Se pueden usar mientras la posterior sí sea una densidad.
 
 ### 20. Práctica 2, ejercicio 16c: media de una normal
 
@@ -883,7 +959,7 @@ $$J(\mu)=\frac{1}{\sigma^2}$$
 
 $$f(\mu)\propto\left[\frac{1}{\sigma^2}\right]^{1/2}\propto1,\qquad\mu\in\mathbb{R}$$
 
-Es una distribución **impropia**: no integra 1.
+Es una distribución **impropia**: $\int_{-\infty}^\infty1\,d\mu=\infty$.
 
 ### 21. Escala de una distribución Laplace
 
@@ -895,17 +971,25 @@ Es una distribución **impropia**: no integra 1.
 
 $$\fu{f(y\mid\sigma)=\frac{1}{2\sigma}\exp\left\{-\frac{|y-\mu|}{\sigma}\right\}}$$
 
+El logaritmo y sus dos derivadas:
+
+$$\log f=-\cancel{\log2}-\log\sigma-\frac{|y-\mu|}{\sigma},\qquad\frac{d\log f}{d\sigma}=-\frac1\sigma+\frac{|y-\mu|}{\sigma^2}$$
+
 $$\frac{d^2\log f}{d\sigma^2}=\frac{1}{\sigma^2}-\frac{2|y-\mu|}{\sigma^3}$$
 
 **Cambio de variable** $w=|y-\mu|$, con $w>0$: hay dos ramas ($y=\mu+w$ y $y=\mu-w$), ambas con jacobiano en valor absoluto 1. Sumando:
 
 $$f(w\mid\sigma)=\frac1\sigma e^{-w/\sigma}\quad\Rightarrow\quad E[w\mid\sigma]=\sigma$$
 
-$$J(\sigma)=-\frac{1}{\sigma^2}+\frac{2\sigma}{\sigma^3}=\frac{1}{\sigma^2}$$
+$$J(\sigma)=-E\left[\frac{1}{\sigma^2}-\frac{2w}{\sigma^3}\right]=-\frac{1}{\sigma^2}+\frac{2\sigma}{\sigma^3}=\frac{1}{\sigma^2}$$
 
-[[a a. Dist. a priori]] $\ap{f(\sigma)\propto\sigma^{-1}}$
+[[a a. Dist. a priori]] $\ap{f(\sigma)\propto[J(\sigma)]^{1/2}=\sigma^{-1}}$. Es **impropia**: $\int_0^\infty\sigma^{-1}d\sigma=\infty$.
 
-[[p b. Dist. posterior]] $\po{\sigma\mid\underline{y}\sim\text{GI}\left(n,\;\sum|y_i-\mu|\right)}$
+[[p b. Dist. posterior]] priori × verosimilitud:
+
+$$\po{f(\sigma\mid\y)}\propto\ap{\sigma^{-1}}\;\ve{\sigma^{-n}e^{-\sum|y_i-\mu|/\sigma}}=\sigma^{-(n+1)}e^{-\sum|y_i-\mu|/\sigma}$$
+
+Es el núcleo de una Gamma inversa: $\po{\sigma\mid\underline{y}\sim\mathcal{GI}\left(n,\;\sum|y_i-\mu|\right)}$
 
 ### 22. Ejemplo 11: tratamiento sin información previa
 
@@ -913,14 +997,18 @@ $$J(\sigma)=-\frac{1}{\sigma^2}+\frac{2\sigma}{\sigma^3}=\frac{1}{\sigma^2}$$
 
 > **Enunciado**
 >
-> Los datos del ejemplo 6, pero el médico no tiene información previa sobre $\theta$.
+> Considerar la información del ejemplo 6 sobre un nuevo tratamiento para una forma de cáncer. Suponga que el médico no tiene información previa sobre $\theta$.
 >
-> **1.** Priori de Jeffreys. **2.** Posterior con 9 sobrevivientes de 15.
+> **1.** Hallar la distribución a priori no informativa de Jeffreys para $\theta$.
+>
+> **2.** Una muestra de 15 pacientes recibió el tratamiento y 9 de ellos sobrevivieron más de seis meses. Hallar la distribución posterior para $\theta$.
 
-**Variable:** $y\in\{0,1\}$, $n=15$, $\sum y_i=9$
+**Variable:** $y=1$ si el paciente sobrevive más de 6 meses, $0$ si no. $\underline{y}=(y_1,\dots,y_{15})$, $\sum y_i=9$. **Parámetro:** $\theta\in(0,1)$
 
 :::dist
-Fundamental @ B @ y\mid\theta @ \theta
+= Priori de Jeffreys (diapositivas) @ f(\theta)\propto[J(\theta)]^{1/2}
+= Información de Fisher (diapositivas) @ J(\theta)=-E\left[\frac{d^2}{d\theta^2}\log f(y\mid\theta)\,\Big|\,\theta\right]
+Fundamental+E @ B @ y\mid\theta @ \theta
 A priori @ BE @ \theta @ \alpha @ \beta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 :::
@@ -946,11 +1034,13 @@ $$\boxed{\ve{L(\theta\mid\y)\propto \theta^{9}(1-\theta)^{6}}}$$
 ? una priori sin información previa.
 + Partimos del logaritmo de la fundamental
 $$\log f=y\log\theta+(1-y)\log(1-\theta)$$
++ Primera derivada
+$$\frac{d\log f}{d\theta}=\frac{y}{\theta}-\frac{1-y}{1-\theta}$$
 + Segunda derivada
 $$\frac{d^2\log f}{d\theta^2}=-\frac{y}{\theta^2}-\frac{1-y}{(1-\theta)^2}$$
 + Menos la esperanza, con $E[y\mid\theta]=\theta$
 $$J(\theta)=\frac{\theta}{\theta^2}+\frac{1-\theta}{(1-\theta)^2}=\frac1\theta+\frac{1}{1-\theta}=\frac{1}{\theta(1-\theta)}$$
-+ Queda
++ La raíz de J. Queda (es **propia**: su integral es finita, $B(\frac12,\frac12)=\pi$)
 $$\boxed{\ap{f(\theta)\propto\theta^{-1/2}(1-\theta)^{-1/2}}},\quad\ap{\theta\sim\mathcal{BE}(\tfrac12,\tfrac12)}$$
 :::
 
@@ -966,7 +1056,7 @@ $$\po{\theta\mid\y\sim\mathcal{BE}(\alpha+\textstyle\sum y_i,\;\beta+n-\sum y_i)
 + Reemplazamos
 $$\alpha_n=\ap{0.5}+\ve{9}=9.5,\qquad\beta_n=\ap{0.5}+\ve{15-9}=6.5$$
 + Con su función completa
-$$\po{f(\theta\mid\y)=\frac{\Gamma(16.0)}{\Gamma(9.5)\Gamma(6.5)}\theta^{8.5}(1-\theta)^{5.5}}$$
+$$\po{f(\theta\mid\y)=\frac{\Gamma(16)}{\Gamma(9.5)\Gamma(6.5)}\theta^{8.5}(1-\theta)^{5.5}}$$
 :::
 
 **¿Cuánto cambia la respuesta?** Jeffreys y la uniforme casi coinciden después de ver los datos. La priori informativa del Ejemplo 6 sí mueve la posterior.
@@ -979,7 +1069,7 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(16.0)}{\Gamma(9.5)\Gamma(6.5)}\theta^{8.5}(1-
 
 > **Enunciado**
 >
-> **3.** Probabilidad de que en una nueva muestra de 5 pacientes solo 2 sobrevivan más de seis meses.
+> **3.** ¿Cuál es la probabilidad que en una nueva muestra de 5 pacientes solo 2 de ellos sobrevivan más de seis meses?
 
 :::dist
 Predictiva @ BB @ \tilde y\mid\underline{y} @ m @ \alpha_n @ \beta_n
@@ -1007,12 +1097,13 @@ $$\pr{f(\tilde y\mid\y)=\binom{5}{\tilde y}\frac{B(9.5+\tilde y,\;6.5+5-\tilde y
 ? que solo 2 de los 5 sobrevivan.
 + Partimos de la probabilidad como área o suma de la distribución que ya tenemos
 $$\pr{\Pr(\tilde y=2\mid\y)}$$
-+ Sumamos en R los valores que cumplen
++ En R, `dbbinom` da la probabilidad de un solo valor
 ```r
-y <- 0:5
-p <- choose(5, y) * beta(9.5 + y, 6.5 + 5 - y) / beta(9.5, 6.5)
-sum(p[y == 2])
-#> 0.2222
+library(extraDistr)
+alpha.n <- 9 + 1/2
+beta.n <- 15 - 9 + 1/2
+dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+#> [1] 0.222168
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y=2\mid\y)}=0.222168}$$
@@ -1045,6 +1136,8 @@ $$\boxed{\po{f(\theta\mid\y)=\sum_i w_i^*\,f_i(\theta\mid\y)},\qquad\po{w_i^*=\f
 + Gana peso el componente que **mejor explicaba los datos** ($m_i$ grande). $\blacksquare$
 :::
 
+La práctica 2 (preguntas 31 a 33) escribe $L_i=w_i\,m_i$, con el peso ya dentro; así $w_i^*=L_i/\sum_jL_j$. Es lo mismo.
+
 **La $m_i$ de cada modelo** (basta lo que cambia entre componentes), con $s=\sum y_i$:
 
 | Modelo y componente | $m_i$ proporcional a | Componente actualizado |
@@ -1056,17 +1149,19 @@ $$\boxed{\po{f(\theta\mid\y)=\sum_i w_i^*\,f_i(\theta\mid\y)},\qquad\po{w_i^*=\f
 
 > [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
 
-**Predictiva posterior:** la misma mezcla, con los pesos $w_i^*$: $\pr{f(\tilde y\mid\y)=\sum_i w_i^*\,f_i(\tilde y\mid\y)}$.
+**Predictiva posterior** (no está en las diapositivas: se deduce, porque la integral de una suma es la suma de las integrales): la misma mezcla, con los pesos $w_i^*$: $\pr{f(\tilde y\mid\y)=\sum_i w_i^*\,f_i(\tilde y\mid\y)}$.
 
 ### 25. Ejemplo 12: moneda con imperfecciones
 
 > **Enunciado**
 >
-> Al hacer girar una moneda, $\theta$ (probabilidad de cara) podría ser cerca de 0.3 o de 0.7. A priori $f(\theta)=\tfrac14 BE_1(6,14)+\tfrac34 BE_2(7,3)$. En 10 giros: 4 caras y 6 sellos.
+> Suponga que una moneda se hace girar sobre una mesa y sea $\theta$ la probabilidad de que aparezca cara. Dadas las posibles imperfecciones en el borde de la moneda, se podría pensar que $\theta$ es aproximadamente 0.3 o 0.7. Se considera la siguiente distribución a priori: $f(\theta)=\frac14\mathcal{BE}_1(6,14)+\frac34\mathcal{BE}_2(7,3)$.
 >
-> **1.** Posterior. **2.** Probabilidad de que $\theta$ esté entre 0.3 y 0.7.
+> **1.** Hallar la distribución posterior asumiendo que en diez lanzamientos de la moneda se observaron 4 caras y 6 sellos.
+>
+> **2.** Calcular la probabilidad que $\theta$ se encuentre entre 0.3 y 0.7.
 
-**Variable:** $y=1$ cara, $0$ sello. $n=10$, $\sum y_i=4$
+**Variable:** $y=1$ cara, $0$ sello. $\underline{y}=(y_1,\dots,y_{10})$, $\sum y_i=4$. **Parámetro:** $\theta\in(0,1)$
 
 :::dist
 Fundamental @ B @ y\mid\theta @ \theta
@@ -1095,26 +1190,38 @@ $$\boxed{\ve{L(\theta\mid\y)\propto \theta^4(1-\theta)^6}}$$
 + Partimos de la definición
 $$\ap{f(\theta)=\sum_i w_i f_i(\theta)},\qquad\textstyle\sum w_i=1$$
 + Reemplazamos pesos y componentes
-$$\ap{f(\theta)=0.2500\;Be(6,14) + 0.7500\;Be(7,3)}$$
+$$\ap{f(\theta)=0.2500\;\mathcal{BE}(6,14) + 0.7500\;\mathcal{BE}(7,3)}$$
 :::
 
 :::paso p Paso 4. Dist. posterior
 ? los componentes actualizados y sus **nuevos pesos**.
 + Partimos de
-$$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_iL_i}{\sum_j w_jL_j}$$
-+ Cada componente se actualiza con la regla conjugada
+$$\po{f(\theta\mid\y)=\sum_i w_i^*f_i(\theta\mid\y)},\qquad w_i^*=\frac{w_im_i}{\sum_j w_jm_j}$$
++ Cada componente: priori × verosimilitud
+$$\po{f_i(\theta\mid\y)}\propto\ap{\theta^{\alpha_i-1}(1-\theta)^{\beta_i-1}}\;\ve{\theta^4(1-\theta)^6}$$
 $$\mathcal{BE}(\alpha_i,\beta_i)\;\to\;\mathcal{BE}(\alpha_i+4,\;\beta_i+6)$$
-+ $m_i$ de cada componente, con $s=4$ y $n-s=6$
++ $m_i=\int\ve{L(\theta)}\,\ap{f_i(\theta)}\,d\theta$ de cada componente, con $s=4$ y $n-s=6$ (no está en las diapositivas: se deduce)
 $$m_1=\frac{B(10,20)}{B(6,14)}=0.000813,\qquad m_2=\frac{B(11,9)}{B(7,3)}=0.000303$$
 + Pesos nuevos: el primero sube de 0.25 a 0.472, porque 4 caras en 10 apuntan más a 0.3
 $$w_1^*=\frac{0.25\cdot0.000813}{0.25\cdot0.000813+0.75\cdot0.000303}=0.4720,\qquad w_2^*=0.5280$$
 + El código del profesor confirma los pesos
 ```r
-library(LearnBayes)m <- binomial.beta.mix(probs = c(1, 3)/4, betapar = rbind(c(6, 14), c(7, 3)), data = c(4, 6))
-m$probs
+library(LearnBayes)
+priori.1 <- c(6, 14)
+priori.2 <- c(7, 3)
+beta.priori <- rbind(priori.1, priori.2)
+beta.post <- binomial.beta.mix(probs = c(1, 3), betapar = beta.priori,
+                               data = c(4, 6))
+beta.post$probs
+beta.post$betapar
+#>  priori.1  priori.2
+#> 0.4719616 0.5280384
+#>          [,1] [,2]
+#> priori.1   10   20
+#> priori.2   11    9
 ```
 + Queda
-$$\boxed{\po{f(\theta\mid\y)=0.4720\;Be(10,20) + 0.5280\;Be(11,9)}}$$
+$$\boxed{\po{f(\theta\mid\y)=0.4720\;\mathcal{BE}(10,20) + 0.5280\;\mathcal{BE}(11,9)}}$$
 :::
 
 :::paso p Paso 5. Probabilidad posterior
@@ -1123,9 +1230,14 @@ $$\boxed{\po{f(\theta\mid\y)=0.4720\;Be(10,20) + 0.5280\;Be(11,9)}}$$
 $$\po{\Pr(0.3<\theta<0.7\mid\y)}$$
 + Se pondera cada componente
 ```r
-w <- c(0.4719616, 0.5280384)
-sum(w * (pbeta(0.7, c(10, 11), c(20, 9)) - pbeta(0.3, c(10, 11), c(20, 9))))
-#> 0.7783
+p1 <- pbeta(0.7, shape1 = 10, shape2 = 20) - pbeta(0.3, shape1 = 10, shape2 = 20)
+p2 <- pbeta(0.7, shape1 = 11, shape2 = 9) - pbeta(0.3, shape1 = 11, shape2 = 9)
+p <- c(p1, p2)
+p
+beta.post$probs%*%p
+#> [1] 0.6359788 0.9055437
+#>           [,1]
+#> [1,] 0.7783194
 ```
 + Queda
 $$\boxed{\po{\Pr(0.3<\theta<0.7\mid\y)}=0.7783194}$$
@@ -1147,13 +1259,13 @@ $$\boxed{\po{\Pr(0.3<\theta<0.7\mid\y)}=0.7783194}$$
 
 **Dist. fundamental:** $y\mid\theta\sim\text{Poisson}(\theta)$
 
-**Dist. a priori:** $f(\theta)=\tfrac23\,G_1(8,2)+\tfrac13\,G_2(9,3)$
+**Dist. a priori:** $f(\theta)=\tfrac23\,\mathcal G_1(8,2)+\tfrac13\,\mathcal G_2(9,3)$
 
-**a. Dist. posterior:** $f(\theta\mid\underline{y})=0.3786\,G_1(16,22)+0.6214\,G_2(17,23)$
+**a. Dist. posterior:** $f(\theta\mid\underline{y})=0.3786\,\mathcal G_1(16,22)+0.6214\,\mathcal G_2(17,23)$
 
 **b.** $\Pr(\theta<0.6\mid\underline{y})=0.2374$
 
-**c.** $\tilde y=\tilde y_i$. **Dist. predictiva posterior:** $0.3786\,\text{BN}_1(16,22)+0.6214\,\text{BN}_2(17,23)$
+**c.** $\tilde y=\tilde y_i$. **Dist. predictiva posterior:** $0.3786\,\mathcal{BN}_1(16,22)+0.6214\,\mathcal{BN}_2(17,23)$
 
 $$\Pr(\tilde y<2\mid\underline{y})=0.8301$$
 
@@ -1169,13 +1281,13 @@ $$\Pr(\tilde y<2\mid\underline{y})=0.8301$$
 
 **Dist. fundamental:** $y\mid\theta\sim\text{Poisson}(\theta)$
 
-**Dist. a priori:** $f(\theta)=0.2\,G_1(27,3)+0.8\,G_2(16,2)$
+**Dist. a priori:** $f(\theta)=0.2\,\mathcal G_1(27,3)+0.8\,\mathcal G_2(16,2)$
 
-**a. Dist. posterior:** $f(\theta\mid\underline{y})=0.0638\,G_1(67,11)+0.9362\,G_2(56,10)$
+**a. Dist. posterior:** $f(\theta\mid\underline{y})=0.0638\,\mathcal G_1(67,11)+0.9362\,\mathcal G_2(56,10)$
 
 **b.** $\Pr(3<\theta<6\mid\underline{y})=0.6987$
 
-**c.** $\tilde y=\sum_{i=1}^5\tilde y_i$. **Dist. predictiva posterior:** $0.0638\,\text{BN}_1\left(67,\tfrac{11}{5}\right)+0.9362\,\text{BN}_2\left(56,\tfrac{10}{5}\right)$
+**c.** $\tilde y=\sum_{i=1}^5\tilde y_i$. **Dist. predictiva posterior:** $0.0638\,\mathcal{BN}_1\left(67,\tfrac{11}{5}\right)+0.9362\,\mathcal{BN}_2\left(56,\tfrac{10}{5}\right)$
 
 $$\Pr(\tilde y>23\mid\underline{y})=0.7549$$
 
@@ -1191,13 +1303,13 @@ $$\Pr(\tilde y>23\mid\underline{y})=0.7549$$
 
 **Dist. fundamental:** $y\mid\theta\sim N(\theta,\,0.3^2)$
 
-**Dist. a priori:** $f(\theta)=0.6\,N_1(1.5,\,0.2^2)+0.4\,N_2(1.0,\,0.1^2)$
+**Dist. a priori:** $f(\theta)=0.6\,\mathcal N_1(1.5,\,0.2^2)+0.4\,\mathcal N_2(1.0,\,0.1^2)$
 
-**a. Dist. posterior:** $f(\theta\mid\underline{y})=0.2185\,N_1(1.1833,\,0.00735)+0.7815\,N_2(1.0589,\,0.00474)$
+**a. Dist. posterior:** $f(\theta\mid\underline{y})=0.2185\,\mathcal N_1(1.1833,\,0.00735)+0.7815\,\mathcal N_2(1.0589,\,0.00474)$
 
 **b.** $\Pr(\theta>1.1\mid\underline{y})=0.3976$
 
-**c. Dist. predictiva posterior:** $0.2185\,N_1(1.1833,\,0.00735+0.09)+0.7815\,N_2(1.0589,\,0.00474+0.09)$
+**c. Dist. predictiva posterior:** $0.2185\,\mathcal N_1(1.1833,\,0.00735+0.09)+0.7815\,\mathcal N_2(1.0589,\,0.00474+0.09)$
 
 $$\Pr(\tilde y<1.008\mid\underline{y})=0.4021$$
 
@@ -1209,13 +1321,17 @@ $$\Pr(\tilde y<1.008\mid\underline{y})=0.4021$$
 
 $$\begin{gathered}y=\begin{cases}1&\text{resistente al antibiótico}\\0&\text{no resistente}\end{cases}\\n=20,\;\;\sum y_i=9\end{gathered}$$
 
-**Dominio:** $y\in\{0,1\}$. [[f Dist. fundamental]] $\fu{y\mid\theta\sim\text{Bernoulli}(\theta)}$
+**Dominio:** $y\in\{0,1\}$. [[f Dist. fundamental]] $\fu{y\mid\theta\sim\mathcal B(\theta)}$
 
-[[a Dist. a priori]] $\ap{f(\theta)=0.7\,\text{Be}_1(5,15)+0.3\,\text{Be}_2(12,4)}$
+[[a Dist. a priori]] $\ap{f(\theta)=0.7\,\mathcal{BE}_1(5,15)+0.3\,\mathcal{BE}_2(12,4)}$
 
-[[p a. Dist. posterior]] $\po{f(\theta\mid\underline{y})=0.8515\,\text{Be}_1(14,26)+0.1485\,\text{Be}_2(21,15)}$, con $\po{\Pr(\theta<0.3\mid\underline{y})=0.2217}$
+[[v F.V.]] $\ve{L(\theta\mid\y)=\theta^{9}(1-\theta)^{11}}$
 
-**b.** $\tilde y=\sum_{i=1}^{10}\tilde y_i$. [[r Dist. predictiva posterior]] $\pr{0.8515\,\text{BB}_1(10,14,26)+0.1485\,\text{BB}_2(10,21,15)}$
+Con $m_i=B(\alpha_i+9,\beta_i+11)/B(\alpha_i,\beta_i)$ y $w_i^*=w_im_i/\sum_jw_jm_j$:
+
+[[p a. Dist. posterior]] $\po{f(\theta\mid\underline{y})=0.8515\,\mathcal{BE}_1(14,26)+0.1485\,\mathcal{BE}_2(21,15)}$, con $\po{\Pr(\theta<0.3\mid\underline{y})=0.2217}$
+
+**b.** $\tilde y=\sum_{i=1}^{10}\tilde y_i$. [[r Dist. predictiva posterior]] $\pr{0.8515\,\mathcal{BB}_1(10,14,26)+0.1485\,\mathcal{BB}_2(10,21,15)}$
 
 $$\pr{\Pr(\tilde y>5\mid\underline{y})=0.1886}$$
 
@@ -1231,13 +1347,15 @@ $$\pr{\Pr(\tilde y>5\mid\underline{y})=0.1886}$$
 
 $$y=\begin{cases}1&\text{la muestra supera el límite de concentración}\\0&\text{caso contrario}\end{cases},\qquad n=60,\;\;\sum y_i=18$$
 
-**Dominio:** $y\in\{0,1\}$. [[f Dist. fundamental]] $\fu{y\mid\theta\sim\text{Bernoulli}(\theta)}$
+**Dominio:** $y\in\{0,1\}$. [[f Dist. fundamental]] $\fu{y\mid\theta\sim\mathcal B(\theta)}$
 
-[[a Dist. a priori]] $\ap{\theta\sim\text{Beta}(6,14)}$
+[[a Dist. a priori]] $\ap{\theta\sim\mathcal{BE}(6,14)}$
 
-[[p a. Dist. posterior]] $\po{\theta\mid\underline{y}\sim\text{Beta}(24,56)}$
+[[v F.V.]] $\ve{L(\theta\mid\y)=\theta^{18}(1-\theta)^{42}}$
 
-**b.** $\tilde y=\sum_{i=1}^8\tilde y_i$. [[r Dist. predictiva posterior]] $\pr{\tilde y\mid\underline{y}\sim\text{BB}(8,24,56)}$
+[[p a. Dist. posterior]] $\po{f(\theta\mid\y)}\propto\ap{\theta^{5}(1-\theta)^{13}}\,\ve{\theta^{18}(1-\theta)^{42}}$, es decir $\po{\theta\mid\underline{y}\sim\mathcal{BE}(24,56)}$
+
+**b.** $\tilde y=\sum_{i=1}^8\tilde y_i$. [[r Dist. predictiva posterior]] $\pr{\tilde y\mid\underline{y}\sim\mathcal{BB}(8,24,56)}$
 
 $$\pr{\Pr(\tilde y=3\mid\underline{y})=0.2430}$$
 
@@ -1262,6 +1380,8 @@ $$\fu{f(y\mid\mu)=\frac{1}{\sqrt\pi}\,\frac{\exp\{-1/(y-\mu)\}}{(y-\mu)^{3/2}}}$
 **a. Distribución marginal:** $f(y)=0.5f(y\mid2)+0.3f(y\mid4)+0.2f(y\mid6)=f_1(y)+f_2(y)+f_3(y)$
 
 [[p b. Dist. posterior]] $\po{f(\mu\mid y)=f_j(y)/f(y)}$ para cada valor de $\po{\mu}$.
+
+Si $y\le\mu$ la densidad vale 0: ese valor de $\mu$ queda descartado.
 
 **c.** $\Pr(\mu=4\mid y=8)=0.2895$
 
@@ -1299,7 +1419,9 @@ La parte de arriba de la foto es la deducción de la predictiva binomial negativ
 
 [[a Dist. a priori]] $\ap{\theta\sim\text{GI}(\alpha,\beta)}$
 
-[[p Dist. posterior]]
+[[p Dist. posterior]] priori × verosimilitud, y se juntan las bases iguales
+
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}\;\ve{\theta^{-n}e^{-\sum y_i/\theta}}=\theta^{-(\alpha+n+1)}e^{-(\beta+\sum y_i)/\theta}$$
 
 $$\po{\boxed{\theta\mid\underline{y}\sim\text{GI}\left(\alpha+n,\;\;\beta+\sum y_i\right)}}$$
 
@@ -1315,7 +1437,9 @@ $$\po{\boxed{\theta\mid\underline{y}\sim\text{GI}\left(\alpha+n,\;\;\beta+\sum y
 
 [[a Dist. a priori]] $\ap{\theta\sim\text{GI}(\alpha,\beta)}$
 
-[[p Dist. posterior]]
+[[p Dist. posterior]] priori × verosimilitud, y se juntan las bases iguales
+
+$$\po{f(\theta\mid\y)}\propto\ap{\theta^{-(\alpha+1)}e^{-\beta/\theta}}\;\ve{\theta^{-n}e^{-\sum|y_i|/\theta}}=\theta^{-(\alpha+n+1)}e^{-(\beta+\sum|y_i|)/\theta}$$
 
 $$\po{\boxed{\theta\mid\underline{y}\sim\text{GI}\left(\alpha+n,\;\;\beta+\sum|y_i|\right)}}$$
 
@@ -1333,7 +1457,7 @@ $$\po{\boxed{\theta\mid\underline{y}\sim\text{GI}\left(\alpha+n,\;\;\beta+\sum|y
 
 **b.** $\Pr(\sigma<0.03\mid\underline{y})=0.3773$
 
-**c.** $\tilde y=\sum_{i=1}^5\tilde y_i$. [[r Dist. predictiva posterior]] $\pr{\tilde y\mid\underline{y}\sim t_{21}(1,\;5\times0.00095957)}$
+**c.** $\tilde y=\sum_{i=1}^5\tilde y_i$. [[r Dist. predictiva posterior]] $\pr{\tilde y\mid\underline{y}\sim\mathcal T_{21}(1,\;5\times0.00095957)}$
 
 $$\pr{\Pr(\tilde y>1.005\mid\underline{y})=0.4716}$$
 
@@ -1399,8 +1523,12 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(36,\;59)}}$$
 
 :::paso r c. Predictiva posterior
 ? $\Pr(\tilde y<3\mid\y)$ con $\tilde y=\sum_{i=1}^{6}\tilde y_i$.
-+ Suma de Bernoullis con priori Beta: beta binomial
-$$\pr{\tilde y\mid\y\sim\text{BB}(6,\,36,\,59)}$$
++ Lo nuevo: $\fu{\tilde y\mid\theta\sim\mathcal{BI}(6,\theta)}$. Reemplazamos en la integral
+$$\pr{f(\tilde y\mid\y)}=\int_0^1\fu{\binom{6}{\tilde y}\theta^{\tilde y}(1-\theta)^{6-\tilde y}}\;\po{\frac{\theta^{35}(1-\theta)^{58}}{B(36,59)}}\,d\theta$$
++ Se juntan las bases: es el núcleo de una Beta
+$$=\binom{6}{\tilde y}\frac{B(36+\tilde y,\;65-\tilde y)}{B(36,59)}$$
++ Queda una beta-binomial
+$$\pr{\tilde y\mid\y\sim\mathcal{BB}(6,\,36,\,59)}$$
 + «Menos de la mitad» de 6 es $\tilde y\le2$
 ```r
 library(extraDistr)
@@ -1410,7 +1538,7 @@ pbbinom(2, size = 6, alpha = 36, beta = 59)
 + Queda: $\pr{\Pr(\tilde y<3\mid\y)=0.5868}$
 :::
 
-> [!warning] La hoja fotografiada está marcada como errada. Usó $E(\theta)=\beta/(\alpha-1)$, que es la media de la gamma inversa, y obtuvo $\mathcal{BE}(53.5,\,59)$, 0.9968 y 0.30385.
+⚠️ **Ojo con la foto:** la hoja fotografiada está marcada como errada. Usó $E(\theta)=\beta/(\alpha-1)$, que es la media de la gamma inversa, y obtuvo $\mathcal{BE}(53.5,\,59)$, 0.9968 y 0.30385.
 
 ### 38. Distribución de Lévy con σ discreto (examen)
 
@@ -1459,4 +1587,4 @@ $$\boxed{\po{\Pr(\sigma\ge2\mid y=5)=1}}$$
 $$\begin{gathered}\po{\Pr(\sigma>2\mid y=5)}\\=0.2908+0.1440=0.4349\end{gathered}$$
 :::
 
-> [!warning] El enunciado impreso dice $\sigma\ge2$, cuya respuesta es 1. Probablemente se quiso pedir $\sigma>2$.
+⚠️ **Revisa el enunciado:** el texto impreso dice $\sigma\ge2$, cuya respuesta es 1. Probablemente se quiso pedir $\sigma>2$.

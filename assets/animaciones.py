@@ -237,7 +237,7 @@ def cap5():
 
 
 def cap6():
-    """Ejemplo 23: muestreo de rechazo con m = 2 y propuesta Gamma(2, escala 0.5)."""
+    """Ejemplo 25: muestreo de rechazo con m = 2 y propuesta Gamma(2, escala 0.5)."""
     L = Lienzo('Muestreo de rechazo', 'Bajo la curva verde se acepta; entre las dos, se rechaza')
     f = lambda t: 114.5456 * t**3 * np.exp(-5 * t - t**2 / 8)
     prop = stats.gamma(2, scale=.5)

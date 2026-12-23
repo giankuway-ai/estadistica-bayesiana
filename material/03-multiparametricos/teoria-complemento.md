@@ -24,6 +24,15 @@
 
 > [!note] Tabla de **resumen para estudiar**. En el examen no se puede dar por sabida: solo valen las diapositivas, el código del profesor y las distribuciones de Gelman; lo demás se deduce.
 
+**Las predictivas** de una observación nueva:
+
+| Modelo | [[r Predictiva]] | ¿Se recuerda? |
+|---|---|---|
+| Normal, no informativa | $\pr{t_{n-1}\left(\bar y,(1+\tfrac1n)s^2\right)}$ | sí, está en las diapositivas |
+| Normal, conjugada | $\pr{t_{\nu_n}\left(\mu_n,(1+\tfrac1{k_n})\sigma_n^2\right)}$ | no: se deduce |
+
+En la multinomial, $\alpha_j^*=\alpha_j+y_j$ y $\alpha_0^*=\sum_j\alpha_j^*$. Su marginal Beta tampoco está en las diapositivas: se deduce.
+
 ### 0. Qué piden y con qué se responde
 
 | Si piden | Se usa |
@@ -31,4 +40,5 @@
 | algo sobre **un** parámetro | su marginal |
 | algo que combina varios, como $\theta_1-\theta_3$ | simular de la conjunta |
 | algo sobre un dato nuevo | la predictiva |
-| «sin información previa» | Jeffreys o la priori no informativa |
+| «sin información previa», en la normal | $\ap{\sigma^{-2}}$, la no informativa de las diapositivas (Jeffreys con independencia) |
+| «hallar la priori de Jeffreys» | la matriz $J$, salvo que diga «considerando independencia» |

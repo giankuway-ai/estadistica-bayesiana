@@ -303,8 +303,8 @@
      "Ese es el complemento."
     ],
     [
-     "0.0000",
-     "Revisa los parámetros de la posterior."
+     "0.3978",
+     "Esa usa $\\mathcal{BE}(437,\\,543)$: falta sumar la priori."
     ]
    ]
   ],
@@ -335,8 +335,8 @@
      "Ese es el complemento."
     ],
     [
-     "nan",
-     "Revisa los parámetros de la posterior."
+     "0.2535",
+     "Esa usa $\\mathcal{BE}(437,\\,543)$: falta sumar la priori."
     ]
    ]
   ]
@@ -449,8 +449,8 @@
      "Ese es el complemento."
     ],
     [
-     "0.5436",
-     "Revisa la varianza."
+     "0.5450",
+     "Esa usa la varianza de una sola observación: falta dividir σ² entre 5."
     ]
    ]
   ]
@@ -492,7 +492,7 @@
    "a",
    "Dist. a priori",
    "¿Cuál es la priori?",
-   "$\\mathcal N(0,\\,9.0000\\times10^{-4})$",
+   "$\\mathcal N(0,\\,8.9958\\times10^{-4})$",
    [
     [
      "$\\mathcal N(0,\\,0.03)$",
@@ -508,14 +508,14 @@
    "p",
    "Dist. posterior",
    "Combina priori y datos.",
-   "$\\mathcal N(-0.00583,\\,4.9234\\times10^{-5})$",
+   "$\\mathcal N(-0.00583,\\,4.9233\\times10^{-5})$",
    [
     [
      "$\\mathcal N(-0.00617,\\,5.2083\\times10^{-5})$",
      "Eso ignora la priori."
     ],
     [
-     "$\\mathcal N(-0.00583,\\,9.5208\\times10^{-4})$",
+     "$\\mathcal N(-0.00583,\\,9.5166\\times10^{-4})$",
      "Las precisiones se suman, no las varianzas."
     ]
    ]
@@ -543,7 +543,7 @@
    "$6.7423\\times10^{-4}$",
    [
     [
-     "$4.9234\\times10^{-5}$",
+     "$4.9233\\times10^{-5}$",
      "Esa es la de θ; a la predictiva se le suma σ²."
     ],
     [
@@ -2179,8 +2179,8 @@
    ]
   ],
   [
-   "r",
-   "Resultado",
+   "p",
+   "Probabilidad posterior",
    "Pr(θ < 0.6).",
    "0.2374",
    [
@@ -2191,6 +2191,38 @@
     [
      "0.1899",
      "Hay que ponderar cada componente con su peso posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "¿Qué distribución tienen los accidentes de una nueva semana?",
+   "$0.3786\\,\\mathcal{BN}(16,\\,22)+0.6214\\,\\mathcal{BN}(17,\\,23)$",
+   [
+    [
+     "$0.6667\\,\\mathcal{BN}(16,\\,22)+0.3333\\,\\mathcal{BN}(17,\\,23)$",
+     "Se pondera con los pesos posteriores, no con los de la priori."
+    ],
+    [
+     "$0.3786\\,\\mathcal G(16,\\,22)+0.6214\\,\\mathcal G(17,\\,23)$",
+     "Esa es la posterior de θ, no de datos nuevos."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Pr(ỹ < 2).",
+   "0.8301",
+   [
+    [
+     "0.1699",
+     "Ese es el complemento."
+    ],
+    [
+     "0.9580",
+     "Esa incluye ỹ = 2: menos de 2 es 0 o 1."
     ]
    ]
   ]
@@ -2245,8 +2277,8 @@
    ]
   ],
   [
-   "r",
-   "Resultado",
+   "p",
+   "Probabilidad posterior",
    "Pr(3 < θ < 6).",
    "0.6987",
    [
@@ -2257,6 +2289,38 @@
     [
      "0.5590",
      "Hay que ponderar cada componente con su peso posterior."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Predictiva posterior",
+   "Total de vehículos en 5 días nuevos: ¿qué distribución tiene?",
+   "$0.0638\\,\\mathcal{BN}\\left(67,\\,\\frac{11}{5}\\right)+0.9362\\,\\mathcal{BN}\\left(56,\\,\\frac{10}{5}\\right)$",
+   [
+    [
+     "$0.0638\\,\\mathcal{BN}(67,\\,11)+0.9362\\,\\mathcal{BN}(56,\\,10)$",
+     "Esa es la de un solo día: con la suma, la tasa se divide entre 5."
+    ],
+    [
+     "$0.0638\\,\\mathcal{BN}(67,\\,55)+0.9362\\,\\mathcal{BN}(56,\\,50)$",
+     "La tasa se divide entre m, no se multiplica."
+    ]
+   ]
+  ],
+  [
+   "r",
+   "Probabilidad predictiva",
+   "Pr(ỹ > 23) en 5 días.",
+   "0.7549",
+   [
+    [
+     "0.2451",
+     "Ese es el complemento."
+    ],
+    [
+     "0.8044",
+     "Esa incluye ỹ = 23: más de 23 empieza en 24."
     ]
    ]
   ]
@@ -2311,8 +2375,8 @@
    ]
   ],
   [
-   "r",
-   "Resultado",
+   "p",
+   "Probabilidad posterior",
    "Pr(θ < 1).",
    "0.8212",
    [
@@ -2377,8 +2441,8 @@
    ]
   ],
   [
-   "r",
-   "Resultado",
+   "p",
+   "Probabilidad posterior",
    "Pr(θ > 5).",
    "0.3342",
    [
@@ -2443,8 +2507,8 @@
    ]
   ],
   [
-   "r",
-   "Resultado",
+   "p",
+   "Probabilidad posterior",
    "Pr(θ > 1.1).",
    "0.3976",
    [
@@ -2545,7 +2609,7 @@
   [
    "r",
    "Predictiva",
-   "¿Qué forma tiene?",
+   "Suma de m observaciones nuevas: ¿qué forma tiene?",
    "$w_1^*\\mathcal{BN}(\\alpha_1+k,\\frac{\\beta_1+n}{m})+w_2^*\\mathcal{BN}(\\alpha_2+k,\\frac{\\beta_2+n}{m})$",
    [
     [

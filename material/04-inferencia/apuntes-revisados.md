@@ -50,7 +50,7 @@ $$\rho=\int_{-\infty}^{a}(a-\theta)f(\theta\mid y)\,d\theta+\int_a^{\infty}(\the
 $$\frac{d\rho}{da}=\int_{-\infty}^{a}f(\theta\mid y)\,d\theta-\int_a^{\infty}f(\theta\mid y)\,d\theta$$
 + Son las dos colas de la posterior
 $$F(a)-[1-F(a)]=0$$
-+ Queda
++ La segunda derivada es $2f(a\mid y)\ge0$: es un mínimo. Queda
 $$\boxed{F(\hat\theta)=\tfrac12\;\Rightarrow\;\hat\theta=\text{Med}[\theta\mid y]}$$
 :::
 
@@ -78,21 +78,31 @@ $$\boxed{\hat\theta=\text{Moda}[\theta\mid y]}$$
 | $\theta_1$ | 0.35 | 0.30 | 0.21 | 0.14 |
 | $\theta_2$ | 0.09 | 0.17 | 0.25 | 0.49 |
 
-:::paso a Priori y pérdida
-? los datos del problema.
-+ A priori
+:::paso f Dist. fundamental
+? la probabilidad de cada reacción en cada estado.
++ Son las filas de la tabla (cada una suma 1). Con una persona, la F.V. es la misma tabla leída por columnas.
+:::
+
+:::paso a Dist. a priori
+? la probabilidad de cada estado antes de la prueba.
++ El 60 % ya está inmunizado
 $$\ap{f(\theta_1)=0.6,\qquad f(\theta_2)=0.4}$$
-+ Pérdidas: vacunar a un inmune cuesta 8 y no vacunar a un vulnerable 20
-$$L(\theta_1,a_1)=8,\qquad L(\theta_2,a_2)=20$$
+:::
+
+:::paso n Función pérdida
+? cuánto cuesta cada error.
++ Vacunar a un inmune cuesta 8 y no vacunar a un vulnerable 20; acertar no cuesta
+$$L(\theta_1,a_1)=8,\quad L(\theta_2,a_2)=20,\quad L(\theta_2,a_1)=L(\theta_1,a_2)=0$$
 :::
 
 :::paso p Posterior
 ? $f(\theta\mid y)$ para cada reacción.
 + Partimos de Bayes
-$$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{f(y)}$$
+$$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{\pr{f(y)}}$$
 + Marginal: se suman las dos conjuntas de cada columna
-$$f(y)=0.6\,(0.35,0.30,0.21,0.14)+0.4\,(0.09,0.17,0.25,0.49)=(0.246,\;0.248,\;0.226,\;0.280)$$
-+ Dividimos
+$$0.6\,(0.35,\,0.30,\,0.21,\,0.14)+0.4\,(0.09,\,0.17,\,0.25,\,0.49)$$
+$$\pr{f(y)=(0.246,\;0.248,\;0.226,\;0.280)}$$
++ Dividimos la conjunta de inmune (0.210, 0.180, 0.126, 0.084) entre la marginal
 $$\po{f(\theta_1\mid y)=(0.854,\;0.726,\;0.558,\;0.300)}$$
 + Lo que falta para 1. Queda
 $$\po{f(\theta_2\mid y)=(0.146,\;0.274,\;0.442,\;0.700)}$$
@@ -122,17 +132,33 @@ $$\boxed{RB(d)=3.76\text{ soles}}$$
 
 **Variable:** $y$: resultado de someter el material a una prueba. **Dominio:** $y>\theta$
 
-:::paso p Posterior
+:::paso f Dist. fundamental
+? cómo se genera el resultado de la prueba.
++ Exponencial que empieza en θ
+$$\fu{f(y\mid\theta)=e^{-(y-\theta)}},\qquad y>\theta$$
+:::
+
+:::paso v F.V.
+? lo que el dato dice de θ.
++ Con una observación es la misma función vista en θ; la condición $y>\theta$ ahora limita a θ por arriba
+$$\ve{L(\theta\mid y)=e^{-y+\theta}},\qquad\theta<y$$
+:::
+
+:::paso a Dist. a priori
+? la $E(1)$.
++ Función completa
+$$\ap{f(\theta)=e^{-\theta}},\qquad\theta>0$$
+:::
+
+:::paso p Dist. posterior
 ? $f(\theta\mid y)$.
-+ Fundamental y F.V. (una observación)
-$$\fu{f(y\mid\theta)=e^{-(y-\theta)}},\quad y>\theta$$
-+ A priori $E(1)$
-$$\ap{f(\theta)=e^{-\theta}},\quad\theta>0$$
-+ Multiplicamos: los exponentes de θ se cancelan
-$$\po{f(\theta\mid y)}\propto e^{-y+\theta}\,e^{-\theta}=e^{-y}$$
-+ No depende de θ, pero θ debe cumplir $0<\theta<y$
-$$f(\theta\mid y)=c,\quad0<\theta<y$$
-+ La constante es el inverso del largo. Queda
++ Partimos de verosimilitud × priori: los exponentes de θ se cancelan
+$$\po{f(\theta\mid y)}\propto\ve{e^{-y+\theta}}\;\ap{e^{-\theta}}=e^{-y}$$
++ $e^{-y}$ no depende de θ (es una constante), pero θ debe cumplir las dos condiciones
+$$\po{f(\theta\mid y)=c},\qquad0<\theta<y$$
++ El área debe ser 1
+$$\int_0^yc\,d\theta=c\,y=1\;\Rightarrow\;c=\frac1y$$
++ Es la densidad de una uniforme. Queda
 $$\boxed{\po{\theta\mid y\sim U(0,\;y)}}$$
 :::
 
@@ -213,6 +239,8 @@ Se clasifica en etapa **crítica**. ✅ Recalculado (la foto muestra $\rho(a_1,y
 **Estados:** $\theta$ = desgaste alto, medio o bajo. **Observación:** antigüedad menor de 5 años ($y_1$), de 5 a 10 ($y_2$), más de 10 ($y_3$). **Acciones:** $a_1$ = no hacer mantenimiento, $a_2$ = hacerlo.
 
 **Dist. a priori:** 0.40, 0.35, 0.25
+
+**Pérdidas** (deducidas en la revisión a partir de las tablas de abajo): no hacer mantenimiento cuesta 15 si el desgaste es alto, 7 si es medio y 0 si es bajo; hacerlo cuesta 3, 4 y 10.
 
 **a. Dist. posterior.** Para $y_1$: conjuntas $0.15(0.40)=0.06$, $0.30(0.35)=0.105$, $0.45(0.25)=0.1125$; suman $f(y_1)=0.2775$.
 
@@ -295,19 +323,23 @@ Se clasifica como **moderada**.
 :::dist
 Fundamental @ P @ y\mid\theta @ \theta
 A priori @ G @ \theta @ \alpha @ \beta
-Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+Posterior+E @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 ```r
- # código del profesor (Ejemplo 20: estimadores, intervalos)
+ # código del profesor (Ejemplo 20, capítulo 4: posterior)
  # Distribucion posterior
 
 y <- c(0, 2, 0, 0, 0, 1, 0, 0, 0, 1)
+sum(y)
 n <- length(y)
 alpha <- 2
 beta <- 1
 
 alpha.n <- alpha + sum(y)
 beta.n <- beta + n
+alpha.n
+beta.n
 
+ # código del profesor (Ejemplo 20, capítulo 4: estimadores)
  # Funcion perdida cuadratica
 
 theta.est.1 <- alpha.n/beta.n
@@ -323,6 +355,7 @@ theta.est.2
 theta.est.3 <- (alpha.n - 1)/beta.n
 theta.est.3
 
+ # código del profesor (Ejemplo 20, capítulo 4: intervalos)
  # Intervalo de credibilidad central posterior al 98% para el parametro
 
 q1 <- qgamma(0.01, shape = alpha.n, rate = beta.n)
@@ -346,13 +379,31 @@ shadeDist(c(0.1262341, 1.1174434), "dgamma", parm1 = alpha.n, parm2 = beta.n,
 ```
 :::
 
-:::paso p Posterior
-? $f(\theta\mid\y)$.
-+ F.V. (lo que tiene θ)
-$$\ve{L(\theta\mid\y)\propto\theta^{\sum y_i}e^{-n\theta}=\theta^{4}e^{-10\theta}}$$
-+ A priori $G(2,1)$
+:::paso f Dist. fundamental
+? cómo se genera el número de incendios de **una** semana.
++ Poisson con media θ
+$$\fu{f(y\mid\theta)=\frac{\theta^{y}e^{-\theta}}{y!}},\qquad y=0,1,2,\dots$$
+:::
+
+:::paso v F.V.
+? la información de las 10 semanas.
++ Partimos del producto y juntamos las bases iguales
+$$\ve{L(\theta\mid\y)}=\prod_{i=1}^{10}\fu{\frac{\theta^{y_i}e^{-\theta}}{y_i!}}=\frac{\theta^{\sum y_i}e^{-10\theta}}{\prod y_i!}$$
++ Tachamos $\prod y_i!$ (no depende de θ) y reemplazamos $\sum y_i=4$. Queda
+$$\ve{L(\theta\mid\y)\propto\theta^{4}e^{-10\theta}}$$
+:::
+
+:::paso a Dist. a priori
+? la $G(2,1)$ sin su constante.
++ Tachamos $1^2/\Gamma(2)$
 $$\ap{f(\theta)\propto\theta^{2-1}e^{-\theta}}$$
-+ Multiplicamos
+:::
+
+:::paso p Dist. posterior
+? $f(\theta\mid\y)$.
++ Partimos de verosimilitud × priori
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{4}e^{-10\theta}}\;\ap{\theta^{2-1}e^{-\theta}}$$
++ Sumamos exponentes: es el núcleo de una Gamma
 $$\po{f(\theta\mid\y)\propto\theta^{6-1}e^{-11\theta}}$$
 + Queda
 $$\boxed{\po{\theta\mid\y\sim G(6,\;11)}}$$
@@ -364,7 +415,8 @@ $$\boxed{\po{\theta\mid\y\sim G(6,\;11)}}$$
 $$E=\frac{6}{11}=0.5455,\qquad\text{Moda}=\frac{5}{11}=0.4545$$
 ```r
 y <- c(0,2,0,0,0,1,0,0,0,1)
-alpha.n <- 2 + sum(y); beta.n <- 1 + length(y)
+alpha.n <- 2 + sum(y)
+beta.n <- 1 + length(y)
 alpha.n/beta.n
 qgamma(0.5, shape = alpha.n, rate = beta.n)
 (alpha.n - 1)/beta.n
@@ -384,6 +436,7 @@ hpd(qgamma, shape = alpha.n, rate = beta.n, conf = 0.98)
 #> [1] 0.1622986 1.1916803
 #> [1] 0.1262341 1.1174434
 ```
++ Los gráficos de `shadeDist` del código del profesor usan estos mismos límites.
 + Queda: central **(0.162, 1.192)** y HPD **(0.126, 1.117)**.
 :::
 
@@ -405,12 +458,18 @@ $$\frac{3^2}{\alpha-2}=9\;\Rightarrow\;\alpha=3$$
 $$\ap{\beta=3(\alpha-1)=6,\qquad\theta\sim\mathcal{GI}(3,6)}$$
 :::
 
-:::paso p Posterior
+:::paso v F.V.
+? la información de los cinco datos.
++ Producto de las fundamentales; $\prod y_i$ no tiene θ y se tacha
+$$\ve{L(\theta\mid\y)\propto\theta^{-5}\exp\left\{-\frac{27.8943}{2\theta}\right\}},\qquad\sum y_i^2=27.8943$$
+:::
+
+:::paso p Dist. posterior
 ? $f(\theta\mid\y)$.
-+ F.V.: $\prod y_i$ no tiene θ
-$$\ve{L(\theta\mid\y)\propto\theta^{-5}e^{-\sum y_i^2/(2\theta)}}$$
-+ Multiplicamos con la priori
-$$\po{f(\theta\mid\y)\propto\theta^{-(8+1)}e^{-(6+27.8943/2)/\theta}}$$
++ Partimos de verosimilitud × priori
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{-5}e^{-27.8943/(2\theta)}}\;\ap{\theta^{-(3+1)}e^{-6/\theta}}$$
++ Sumamos exponentes: $5+3+1=8+1$ y $6+13.9472=19.9472$
+$$\po{f(\theta\mid\y)\propto\theta^{-(8+1)}e^{-19.9472/\theta}}$$
 + Queda
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(8,\;19.947)}}$$
 :::
@@ -449,7 +508,7 @@ hpd(qinvgamma, alpha = 8, beta = 19.94715, conf = 0.90)
 
 **c.** Intervalo central del 90 %: (2.262, 9.728). Máxima densidad posterior: (1.743, 8.171).
 
-**d.** $H_0:\theta\le2$ contra $H_1:2<\theta\le4$. Odds posterior 18.24, factor de Bayes 9.90: evidencia moderada a favor de $H_1$.
+**d.** $H_0:\theta\le2$ contra $H_1:2<\theta\le4$. Odds posterior 18.24, factor de Bayes 9.90: evidencia moderada a favor de $H_1$. (Las hipótesis no cubren $\theta>4$, que tiene probabilidad 0.567.)
 
 > [!note] La transcripción tenía $\beta_n=\beta+\sum y_i^2$ (falta dividir entre 2) y $\beta_5=27.25$. La práctica y el cálculo dan 22.25.
 
@@ -504,7 +563,82 @@ Por debajo de 1 la evidencia favorece a $H_0$, con la escala invertida (0.3, 0.1
 
 **Ejemplo 20: ¿el número medio de incendios es menor que 1?** $H_0:\theta\ge1$, $H_1:\theta<1$
 
-Odds a priori 0.359, odds posterior 25.65, $B=71.43$: evidencia **muy fuerte** a favor de $H_1$.
+:::dist
+A priori @ G @ \theta @ \alpha @ \beta
+Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
+```r
+ # código del profesor (Ejemplo 20, capítulo 4: pruebas de hipótesis)
+ # Odds a priori
+
+pi.1 <- pgamma(1, shape = alpha, rate = beta)
+pi.1
+pi.0 <- 1 - pi.1
+pi.0
+odds.priori <- pi.1/pi.0
+odds.priori
+
+ # Odds posterior
+
+alpha.1 <- pgamma(1, shape = alpha.n, rate = beta.n)
+alpha.1
+alpha.0 <- 1 - alpha.1
+alpha.0
+odds.posterior <- alpha.1/alpha.0
+odds.posterior
+
+ # Factor de Bayes
+
+B <- odds.posterior/odds.priori
+B
+```
+:::
+
+:::paso a Odds a priori
+? cuántas veces más probable era $H_1$ antes de los datos, con $\theta\sim G(2,1)$.
++ Partimos de
+$$\ap{\pi_1=\Pr(\theta<1)},\qquad\ap{\pi_0=1-\pi_1},\qquad\text{odds a priori}=\frac{\pi_1}{\pi_0}$$
+```r
+alpha <- 2
+beta <- 1
+pi.1 <- pgamma(1, shape = alpha, rate = beta)
+pi.0 <- 1 - pi.1
+odds.priori <- pi.1/pi.0
+c(pi.0, pi.1)
+odds.priori
+#> [1] 0.7357589 0.2642411
+#> [1] 0.3591409
+```
+:::
+
+:::paso p Odds posterior
+? lo mismo después de los datos, con $\theta\mid\y\sim G(6,11)$.
++ Partimos de
+$$\po{\alpha_1=\Pr(\theta<1\mid\y)},\qquad\po{\alpha_0=1-\alpha_1},\qquad\text{odds posterior}=\frac{\alpha_1}{\alpha_0}$$
+```r
+alpha.n <- 6
+beta.n <- 11
+alpha.1 <- pgamma(1, shape = alpha.n, rate = beta.n)
+alpha.0 <- 1 - alpha.1
+odds.posterior <- alpha.1/alpha.0
+c(alpha.0, alpha.1)
+odds.posterior
+#> [1] 0.03751981 0.96248019
+#> [1] 25.65258
+```
+:::
+
+:::paso n Factor de Bayes y decisión
+? cuánto cambiaron los datos la creencia.
++ Partimos de
+$$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
+```r
+B <- odds.posterior/odds.priori
+B
+#> [1] 71.42763
+```
++ Queda: odds a priori **0.359**, odds posterior **25.65**, $B=$ **71.43**.
++ **Decisión:** $H_1$, con probabilidad posterior 0.962 y evidencia **muy fuerte** a su favor: sí se puede afirmar que el número medio es menor que 1.
+:::
 
 ### 17. Lubricante: hipótesis y estimador (examen)
 
@@ -516,41 +650,57 @@ Odds a priori 0.359, odds posterior 25.65, $B=71.43$: evidencia **muy fuerte** a
 ? $\alpha$ y $\beta$ de la Beta.
 + Media y moda
 $$\frac{\alpha}{\alpha+\beta}=\frac13,\qquad\frac{\alpha-1}{\alpha+\beta-2}=\frac4{13}$$
-+ De la primera $\beta=2\alpha$; se reemplaza
++ De la primera $\alpha+\beta=3\alpha$, o sea $\beta=2\alpha$; se reemplaza en la segunda
 $$13(\alpha-1)=4(3\alpha-2)$$
++ Abrimos y despejamos
+$$13\alpha-13=12\alpha-8\;\Rightarrow\;\alpha=5$$
 + Queda
 $$\ap{\alpha=5,\;\beta=10}$$
 :::
 
-:::paso p Posterior
+:::paso v F.V.
+? la información de los 20 vehículos.
++ Producto de Bernoulli: 12 éxitos y 8 fracasos
+$$\ve{L(\theta\mid\y)=\prod_{i=1}^{20}\theta^{y_i}(1-\theta)^{1-y_i}=\theta^{12}(1-\theta)^{8}}$$
+:::
+
+:::paso p Dist. posterior
 ? $f(\theta\mid\y)$.
-+ Multiplicamos
-$$\po{f(\theta\mid\y)}\propto\ve{\theta^{12}(1-\theta)^{8}}\,\ap{\theta^{4}(1-\theta)^{9}}=\theta^{16}(1-\theta)^{17}$$
++ Partimos de verosimilitud × priori
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{12}(1-\theta)^{8}}\;\ap{\theta^{5-1}(1-\theta)^{10-1}}$$
++ Sumamos exponentes
+$$\po{f(\theta\mid\y)\propto\theta^{17-1}(1-\theta)^{18-1}}$$
 + Queda
 $$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(17,\;18)}}$$
 :::
 
 :::paso n Parte a: hipótesis
 ? $H_0:\theta\le0.45$ contra $H_1:\theta>0.45$.
++ Cociente de probabilidades con la priori, con la posterior, y $B$
 ```r
-o0 <- pbeta(0.45, 5, 10, lower.tail = FALSE)/pbeta(0.45, 5, 10)
-o1 <- pbeta(0.45, 17, 18, lower.tail = FALSE)/pbeta(0.45, 17, 18)
-o0
-o1
-o1/o0
+pi.1 <- pbeta(0.45, 5, 10, lower.tail = FALSE)      # cambia: Beta y H1 es theta > 0.45
+odds.priori <- pi.1/(1 - pi.1)
+alpha.1 <- pbeta(0.45, 17, 18, lower.tail = FALSE)  # cambia: Beta y H1 es theta > 0.45
+odds.posterior <- alpha.1/(1 - alpha.1)
+B <- odds.posterior/odds.priori
+odds.priori
+odds.posterior
+B
 #> [1] 0.2007485
 #> [1] 1.957599
 #> [1] 9.751501
 ```
-+ Queda: odds a priori 0.201, odds posterior 1.958, $B=9.75$: evidencia moderada a favor de $H_1$.
++ Queda: odds a priori 0.201, odds posterior 1.958, $B=9.75$: se elige $H_1$, con evidencia moderada.
 :::
 
 :::paso n Parte b: estimador
-? minimizar $\rho$ con $L=\theta^{-4}+a(a-2\theta)\theta^{-6}$.
+? minimizar $\rho$ con $L=\theta^{-4}+a(a-2\theta)\theta^{-6}$. No está en las diapositivas: se deduce.
 + Derivamos respecto de $a$
 $$E[(2a-2\theta)\theta^{-6}]=0\;\Rightarrow\;\hat\theta=\frac{E[\theta^{-5}\mid\y]}{E[\theta^{-6}\mid\y]}$$
-+ En la Beta, $E[\theta^{-k}]=B(\alpha-k,\beta)/B(\alpha,\beta)$; al dividir se cancela casi todo
-$$\hat\theta=\frac{\alpha-6}{\alpha-6+\beta}$$
++ Con la $\mathcal{BE}(17,18)$; la constante se cancela
+$$\hat\theta=\frac{\int_0^1\theta^{12-1}(1-\theta)^{18-1}d\theta}{\int_0^1\theta^{11-1}(1-\theta)^{18-1}d\theta}$$
++ Cada integral es $\Gamma(a)\Gamma(b)/\Gamma(a+b)$; se cancela $\Gamma(18)$
+$$\hat\theta=\frac{\Gamma(12)}{\Gamma(11)}\cdot\frac{\Gamma(29)}{\Gamma(30)}$$
 + Queda
 $$\boxed{\hat\theta=\frac{11}{29}=0.3793}$$
 :::
@@ -563,12 +713,18 @@ $$\boxed{\hat\theta=\frac{11}{29}=0.3793}$$
 
 **Variable:** $y$: horas de operación continua, $n=10$, con $\fu{f(y\mid\theta)=\dfrac{2m^m}{\Gamma(m)\theta^m}y^{2m-1}e^{-my^2/\theta}}$ (Nakagami, $m=2$), $\ap{\theta\sim\mathcal{GI}(8,700)}$ y datos 7.4, 8.2, 7.8, 6.9, 8.1, 7.3, 8.4, 7.6, 7.9, 8.0.
 
-:::paso p Posterior (viene del capítulo 2)
+:::paso v F.V.
+? la información de los 10 datos.
++ Con $m=2$ cada dato aporta $\theta^{-2}$; lo que no tiene θ se tacha
+$$\ve{L(\theta\mid\y)\propto\prod_{i=1}^{10}\theta^{-2}e^{-2y_i^2/\theta}=\theta^{-20}e^{-2(604.08)/\theta}},\qquad\sum y_i^2=604.08$$
+:::
+
+:::paso p Dist. posterior (viene del capítulo 2)
 ? $f(\theta\mid\y)$.
-+ F.V.: con $m=2$ cada dato aporta $\theta^{-2}$
-$$\ve{L(\theta\mid\y)\propto\theta^{-20}e^{-2\sum y_i^2/\theta}},\qquad\sum y_i^2=604.08$$
-+ Multiplicamos con la priori
-$$\po{f(\theta\mid\y)\propto\theta^{-(28+1)}e^{-(700+2(604.08))/\theta}}$$
++ Partimos de verosimilitud × priori
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^{-20}e^{-1208.16/\theta}}\;\ap{\theta^{-(8+1)}e^{-700/\theta}}$$
++ Sumamos exponentes
+$$\po{f(\theta\mid\y)\propto\theta^{-(28+1)}e^{-1908.16/\theta}}$$
 + Queda
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(28,\;1908.16)}}$$
 :::
@@ -587,6 +743,7 @@ a1/a0
 #> [1] 20.11571
 ```
 + Queda: odds posterior **20.12**: el desempeño adecuado es unas 20 veces más probable que el insuficiente.
++ Las hipótesis no cubren $\theta\ge80$, que tiene probabilidad $1-0.0368-0.7403=0.223$.
 :::
 
 ✅ Recalculado; la foto deja la conclusión sin escribir.
@@ -597,10 +754,18 @@ a1/a0
 
 **Variable:** $y$: resultados positivos en 10 pruebas, $y\in\{0,\dots,10\}$. **Fundamental:** $\fu{y\mid\theta\sim\mathcal{BI}(10,\theta)}$. **A priori:** $\ap{\theta\sim\mathcal{BE}(5,2)}$.
 
+:::paso v Parte a: F.V. con y = 4
+? lo que el dato dice de θ.
++ Tachamos $\binom{10}{4}$
+$$\ve{L(\theta\mid y)\propto\theta^{4}(1-\theta)^{6}}$$
+:::
+
 :::paso p Parte a: posterior con y = 4
 ? $f(\theta\mid y)$.
-+ Multiplicamos
-$$\po{f(\theta\mid y)}\propto\ve{\theta^4(1-\theta)^6}\,\ap{\theta^{4}(1-\theta)^{1}}=\theta^{8}(1-\theta)^{7}$$
++ Partimos de verosimilitud × priori
+$$\po{f(\theta\mid y)}\propto\ve{\theta^{4}(1-\theta)^{6}}\;\ap{\theta^{5-1}(1-\theta)^{2-1}}$$
++ Sumamos exponentes
+$$\po{f(\theta\mid y)\propto\theta^{9-1}(1-\theta)^{8-1}}$$
 + Queda
 $$\boxed{\po{\theta\mid y\sim\mathcal{BE}(9,\;8)}}$$
 :::
@@ -615,6 +780,7 @@ $$\boxed{\po{\theta\mid y\sim\mathcal{BE}(9,\;8)}}$$
 
 :::paso n Parte b: decisión
 ? la clasificación de menor pérdida.
++ Probabilidad de cada tramo con la posterior, y luego $\rho(a,y)=\sum_iL(\theta_i,a)\,\po{\Pr(\theta_i\mid y)}$ por columnas
 ```r
 p <- diff(c(0, pbeta(c(0.3, 0.5), 9, 8), 1)); p
 as.vector(p %*% rbind(c(0,2,3), c(1,0,1), c(3,4,0)))

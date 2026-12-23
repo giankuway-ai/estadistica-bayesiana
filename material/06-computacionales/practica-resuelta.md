@@ -6,9 +6,9 @@
 
 > **Enunciado**
 >
-> Existen $N$ teleféricos en San Francisco numerados de 1 a $N$. Se observó al azar el teleférico número 203. La priori para $N$ es geométrica con media 100 y $y\mid N\sim\mathcal{UD}(N)$.
+> Suponga que existen $N$ teleféricos en San Francisco numerados secuencialmente de 1 a $N$. Se desea estimar $N$ habiendo observado al azar un teleférico numerado con 203. La distribución a priori para $N$ es geométrica con media 100.
 >
-> **a.** Hallar la distribución posterior para $N$.
+> **a.** Hallar la distribución posterior para $N$ considerando que $y\mid N\sim\mathcal{UD}(N)$.
 >
 > Respuesta: $f(N\mid y=203)=21.46829\,(0.99)^N/N$, $N=203,204,\dots$
 
@@ -98,9 +98,9 @@ $$\boxed{\begin{gathered}\po{f(N\mid y=203)=21.46829\,\frac{(0.99)^N}{N}}\\N=203
 
 > **Enunciado**
 >
-> Existen $N$ teleféricos en San Francisco numerados de 1 a $N$. Se observó al azar el teleférico número 203. La priori para $N$ es geométrica con media 100 y $y\mid N\sim\mathcal{UD}(N)$.
+> Suponga que existen $N$ teleféricos en San Francisco numerados secuencialmente de 1 a $N$. Se desea estimar $N$ habiendo observado al azar un teleférico numerado con 203. La distribución a priori para $N$ es geométrica con media 100.
 >
-> **b.** Calcular la media y la varianza posterior de $N$.
+> **b.** Calcular la media y varianza posterior de $N$.
 >
 > Respuesta: 279.0885 y 6394.33
 
@@ -186,11 +186,11 @@ for (N in 203:5000){   # cambia: N empieza en 203; el 5000 es "infinito"
   suma <- suma + p
 }
 k <- 1/suma
-N <- 203:5000
-f.post <- k*(0.99^N)/N
-E <- sum(N*f.post)
+N <- 203:5000   # cambia: los valores de N
+f.post <- k*(0.99^N)/N   # cambia: todas las probabilidades juntas
+E <- sum(N*f.post)   # cambia: con f.post, sin otro for
 E
-E.2 <- sum(N^2*f.post)
+E.2 <- sum(N^2*f.post)   # cambia: con f.post, sin otro for
 E.2 - E^2
 #> [1] 279.0885
 #> [1] 6394.333
@@ -204,9 +204,9 @@ $$\boxed{\begin{gathered}E[N\mid y]=279.0885\\Var(N\mid y)=6394.33\end{gathered}
 
 > **Enunciado**
 >
-> Existen $N$ teleféricos en San Francisco numerados de 1 a $N$. Se observó al azar el teleférico número 203. La priori para $N$ es geométrica con media 100 y $y\mid N\sim\mathcal{UD}(N)$.
+> Suponga que existen $N$ teleféricos en San Francisco numerados secuencialmente de 1 a $N$. Se desea estimar $N$ habiendo observado al azar un teleférico numerado con 203. La distribución a priori para $N$ es geométrica con media 100.
 >
-> **c.** Calcular la mediana y la moda posterior de $N$.
+> **c.** Calcular la mediana y moda posterior de $N$.
 >
 > Respuesta: 254 y 203
 
@@ -288,8 +288,8 @@ for (N in 203:5000){   # cambia: N empieza en 203; el 5000 es "infinito"
   suma <- suma + p
 }
 k <- 1/suma
-N <- 203:5000
-f.post <- k*(0.99^N)/N
+N <- 203:5000   # cambia: los valores de N
+f.post <- k*(0.99^N)/N   # cambia: todas las probabilidades juntas
 N[which(cumsum(f.post) >= 0.5)[1]]   # mediana
 N[which.max(f.post)]   # moda
 #> [1] 254
@@ -305,9 +305,9 @@ $$\boxed{\begin{gathered}\text{mediana}=254\\\text{moda}=203\end{gathered}}$$
 
 > **Enunciado**
 >
-> Un programa tiene $N$ errores durante su ejecución. La priori para $N$ es binomial negativa con $\alpha=8$ y $\beta=2$, y $y\mid N\sim\mathcal{UD}(N)$. Se observaron $y=5$ errores.
+> Suponga que, durante su ejecución, un programa de software tiene $N$ errores. La distribución a priori para $N$ es binomial negativa con parámetros $\alpha=8$ y $\beta=2$. Se considera que $y\mid N\sim\mathcal{UD}(N)$ y durante su ejecución se observaron $y=5$ errores.
 >
-> **a.** Hallar la distribución posterior.
+> **a.** Hallar la distribución posterior para $N$.
 >
 > Respuesta: $f(N\mid y=5)=\frac{1}{6558.958}\frac{(N+7)!}{(N+1)!\,3^N}$, $N=5,6,\dots$
 
@@ -347,7 +347,7 @@ k
 ? la probabilidad de observar y errores.
 + Se puede haber visto cualquier cantidad de 0 a N: son N + 1 valores
 $$\begin{gathered}\fu{f(y\mid N)=\frac{1}{N+1}}\\\fu{y=0,1,\dots,N}\end{gathered}$$
-+ La respuesta de la hoja, $(N+7)!/(N+1)!$, solo sale con $N+1$ en el denominador.
++ **Ojo:** el enunciado escribe $\mathcal{UD}(N)$ igual que en la pregunta 1, donde era $1/N$. Aquí se puede observar $y=0$ (ningún error), así que son $N+1$ valores; además, la respuesta de la hoja, $(N+7)!/(N+1)!$, solo sale así. Con $1/N$ cambiaría la constante (1/7658.794), pero la mediana y la moda seguirían siendo 6 y 5.
 :::
 
 :::paso v Paso (a). Verosimilitud
@@ -393,9 +393,9 @@ $$\boxed{\begin{gathered}\po{f(N\mid y=5)=\frac{1}{6558.958}\,\frac{(N+7)!}{(N+1
 
 > **Enunciado**
 >
-> Un programa tiene $N$ errores durante su ejecución. La priori para $N$ es binomial negativa con $\alpha=8$ y $\beta=2$, y $y\mid N\sim\mathcal{UD}(N)$. Se observaron $y=5$ errores.
+> Suponga que, durante su ejecución, un programa de software tiene $N$ errores. La distribución a priori para $N$ es binomial negativa con parámetros $\alpha=8$ y $\beta=2$. Se considera que $y\mid N\sim\mathcal{UD}(N)$ y durante su ejecución se observaron $y=5$ errores.
 >
-> **b.** Estimar $N$ con la función pérdida valor absoluto.
+> **b.** Estimar $N$ usando la función pérdida valor absoluto.
 >
 > Respuesta: 6
 
@@ -437,7 +437,7 @@ for (n in 5:50){
 ? la probabilidad de observar y errores.
 + Se puede haber visto cualquier cantidad de 0 a N: son N + 1 valores
 $$\begin{gathered}\fu{f(y\mid N)=\frac{1}{N+1}}\\\fu{y=0,1,\dots,N}\end{gathered}$$
-+ La respuesta de la hoja, $(N+7)!/(N+1)!$, solo sale con $N+1$ en el denominador.
++ **Ojo:** el enunciado escribe $\mathcal{UD}(N)$ igual que en la pregunta 1, donde era $1/N$. Aquí se puede observar $y=0$ (ningún error), así que son $N+1$ valores; además, la respuesta de la hoja, $(N+7)!/(N+1)!$, solo sale así. Con $1/N$ cambiaría la constante (1/7658.794), pero la mediana y la moda seguirían siendo 6 y 5.
 :::
 
 :::paso v Paso (b). Verosimilitud
@@ -473,10 +473,10 @@ for (N in 5:100){   # cambia: N desde 5; el 100 es "infinito"
   suma <- suma + p
 }
 k <- 1/suma
-N <- 5:100
-f.post <- k*factorial(N + 7)/(factorial(N + 1)*3^N)
-head(cumsum(f.post), 3)
-N[which(cumsum(f.post) >= 0.5)[1]]
+N <- 5:100   # cambia: los valores de N
+f.post <- k*factorial(N + 7)/(factorial(N + 1)*3^N)   # cambia: todas las probabilidades juntas
+head(cumsum(f.post), 3)   # cambia: con f.post, sin otro for
+N[which(cumsum(f.post) >= 0.5)[1]]   # cambia: con f.post, sin otro for
 #> [1] 0.4174105 0.6758074 0.8265390
 #> [1] 6
 ```
@@ -489,9 +489,9 @@ $$\boxed{\hat N=6}$$
 
 > **Enunciado**
 >
-> Un programa tiene $N$ errores durante su ejecución. La priori para $N$ es binomial negativa con $\alpha=8$ y $\beta=2$, y $y\mid N\sim\mathcal{UD}(N)$. Se observaron $y=5$ errores.
+> Suponga que, durante su ejecución, un programa de software tiene $N$ errores. La distribución a priori para $N$ es binomial negativa con parámetros $\alpha=8$ y $\beta=2$. Se considera que $y\mid N\sim\mathcal{UD}(N)$ y durante su ejecución se observaron $y=5$ errores.
 >
-> **c.** Estimar $N$ con la función pérdida 0-1.
+> **c.** Estimar $N$ usando la función pérdida 0-1.
 
 :::dist
 = Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
@@ -532,7 +532,7 @@ for (n in 5:50){
 ? la probabilidad de observar y errores.
 + Se puede haber visto cualquier cantidad de 0 a N: son N + 1 valores
 $$\begin{gathered}\fu{f(y\mid N)=\frac{1}{N+1}}\\\fu{y=0,1,\dots,N}\end{gathered}$$
-+ La respuesta de la hoja, $(N+7)!/(N+1)!$, solo sale con $N+1$ en el denominador.
++ **Ojo:** el enunciado escribe $\mathcal{UD}(N)$ igual que en la pregunta 1, donde era $1/N$. Aquí se puede observar $y=0$ (ningún error), así que son $N+1$ valores; además, la respuesta de la hoja, $(N+7)!/(N+1)!$, solo sale así. Con $1/N$ cambiaría la constante (1/7658.794), pero la mediana y la moda seguirían siendo 6 y 5.
 :::
 
 :::paso v Paso (c). Verosimilitud
@@ -570,9 +570,9 @@ for (N in 5:100){   # cambia: N desde 5; el 100 es "infinito"
   suma <- suma + p
 }
 k <- 1/suma
-N <- 5:100
-f.post <- k*factorial(N + 7)/(factorial(N + 1)*3^N)
-N[which.max(f.post)]
+N <- 5:100   # cambia: los valores de N
+f.post <- k*factorial(N + 7)/(factorial(N + 1)*3^N)   # cambia: todas las probabilidades juntas
+N[which.max(f.post)]   # cambia: con f.post, sin otro for
 #> [1] 5
 ```
 + Queda
@@ -584,11 +584,11 @@ $$\boxed{\hat N=5}$$
 
 > **Enunciado**
 >
-> El número $N$ de transacciones fallidas en un día tiene a priori una distribución Poisson con $\lambda=3$. El monitoreo registra $y\mid N\sim$ binomial$(N,0.4)$, y registró $y=2$.
+> En una plataforma de comercio electrónico, el número total $N$ de transacciones fallidas que ocurren durante un día tiene, a priori, una distribución Poisson con parámetro $\lambda=3$. El sistema de monitoreo solo registra las transacciones fallidas que ocurren durante el día. Se asume que $y\mid N$ tiene distribución binomial$(N,0.4)$, siendo $y$ el número de transacciones fallidas observadas. El sistema de monitoreo registró $y=2$ transacciones fallidas.
 >
-> **a.** Hallar la distribución posterior.
+> **a.** Hallar la distribución posterior para $N$.
 >
-> Respuesta: $f(N\mid y=2)=0.05101817\,(1.8)^N/(N-2)!$, $N=2,3,\dots$
+> Respuesta: $f(N\mid y=203)=0.05101817\,(1.8)^N/(N-2)!$, $N=2,3,\dots$
 
 :::dist
 = Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
@@ -644,10 +644,12 @@ $$\ap{f(N)=\frac{3^N e^{-3}}{N!}}$$
 ? priori por verosimilitud, y reconocer el núcleo.
 + Multiplicamos y tachamos las constantes $2!$, $e^{-\lambda}$ y las potencias sin N
 $$\po{f(N\mid y)\propto\frac{N!}{(N-2)!}\,(0.6)^{N}\,\frac{3^N}{N!}}$$
-+ $N!$ se cancela
++ $N!$ se cancela y $0.6\times3=1.8$
 $$\begin{gathered}\po{f(N\mid y)=k\,\frac{(1.8)^N}{(N-2)!}}\\\po{N=2,3,\dots}\end{gathered}$$
 + Con $M=N-2$ se ve una Poisson
 $$\begin{gathered}\po{f(M\mid y)\propto\frac{(1.8)^M}{M!}}\\M=N-2=0,1,\dots\end{gathered}$$
++ La constante sale de que las probabilidades sumen 1
+$$\begin{gathered}\sum_{M=0}^\infty\frac{(1.8)^M}{M!}=e^{1.8}\\k\,(1.8)^2e^{1.8}=1\end{gathered}$$
 + Es decir
 $$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1.8)}\\k=\frac{e^{-1.8}}{(1.8)^2}\end{gathered}$$
 + Esto no está en las diapositivas: se deduce. Es una Poisson desplazada 2 unidades.
@@ -667,7 +669,7 @@ k
 ```
 + Queda
 $$\boxed{\begin{gathered}\po{f(N\mid y=2)=0.05101817\,\frac{(1.8)^N}{(N-2)!}}\\N=2,3,\dots\end{gathered}}$$
-+ La hoja escribe «$y=203$» en la respuesta: es un error de tipeo, va $y=2$.
++ **Ojo:** la hoja escribe «$y=203$» en la respuesta: es un error de tipeo, va $y=2$.
 :::
 
 
@@ -675,9 +677,9 @@ $$\boxed{\begin{gathered}\po{f(N\mid y=2)=0.05101817\,\frac{(1.8)^N}{(N-2)!}}\\N
 
 > **Enunciado**
 >
-> El número $N$ de transacciones fallidas en un día tiene a priori una distribución Poisson con $\lambda=3$. El monitoreo registra $y\mid N\sim$ binomial$(N,0.4)$, y registró $y=2$.
+> En una plataforma de comercio electrónico, el número total $N$ de transacciones fallidas que ocurren durante un día tiene, a priori, una distribución Poisson con parámetro $\lambda=3$. El sistema de monitoreo solo registra las transacciones fallidas que ocurren durante el día. Se asume que $y\mid N$ tiene distribución binomial$(N,0.4)$, siendo $y$ el número de transacciones fallidas observadas. El sistema de monitoreo registró $y=2$ transacciones fallidas.
 >
-> **b.** Calcular la media y la varianza posterior.
+> **b.** Calcular la media y varianza posterior de $N$.
 >
 > Respuesta: 3.8 y 1.800001
 
@@ -741,10 +743,12 @@ $$\ap{f(N)=\frac{3^N e^{-3}}{N!}}$$
 ? priori por verosimilitud, y reconocer el núcleo.
 + Multiplicamos y tachamos las constantes $2!$, $e^{-\lambda}$ y las potencias sin N
 $$\po{f(N\mid y)\propto\frac{N!}{(N-2)!}\,(0.6)^{N}\,\frac{3^N}{N!}}$$
-+ $N!$ se cancela
++ $N!$ se cancela y $0.6\times3=1.8$
 $$\begin{gathered}\po{f(N\mid y)=k\,\frac{(1.8)^N}{(N-2)!}}\\\po{N=2,3,\dots}\end{gathered}$$
 + Con $M=N-2$ se ve una Poisson
 $$\begin{gathered}\po{f(M\mid y)\propto\frac{(1.8)^M}{M!}}\\M=N-2=0,1,\dots\end{gathered}$$
++ La constante sale de que las probabilidades sumen 1
+$$\begin{gathered}\sum_{M=0}^\infty\frac{(1.8)^M}{M!}=e^{1.8}\\k\,(1.8)^2e^{1.8}=1\end{gathered}$$
 + Es decir
 $$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1.8)}\\k=\frac{e^{-1.8}}{(1.8)^2}\end{gathered}$$
 + Esto no está en las diapositivas: se deduce. Es una Poisson desplazada 2 unidades.
@@ -763,11 +767,11 @@ for (N in 2:60){   # cambia: N desde 2
   suma <- suma + p
 }
 k <- 1/suma
-N <- 2:60
-f.post <- k*(1.8^N)/factorial(N - 2)
-E <- sum(N*f.post)
+N <- 2:60   # cambia: los valores de N
+f.post <- k*(1.8^N)/factorial(N - 2)   # cambia: todas las probabilidades juntas
+E <- sum(N*f.post)   # cambia: con f.post, sin otro for
 E
-sum(N^2*f.post) - E^2
+sum(N^2*f.post) - E^2   # cambia: con f.post, sin otro for
 #> [1] 3.8
 #> [1] 1.8
 ```
@@ -781,9 +785,9 @@ $$\boxed{\begin{gathered}E[N\mid y]=2+1.8=3.8\\Var(N\mid y)=1.8\end{gathered}}$$
 
 > **Enunciado**
 >
-> El número $N$ de transacciones fallidas en un día tiene a priori una distribución Poisson con $\lambda=3$. El monitoreo registra $y\mid N\sim$ binomial$(N,0.4)$, y registró $y=2$.
+> En una plataforma de comercio electrónico, el número total $N$ de transacciones fallidas que ocurren durante un día tiene, a priori, una distribución Poisson con parámetro $\lambda=3$. El sistema de monitoreo solo registra las transacciones fallidas que ocurren durante el día. Se asume que $y\mid N$ tiene distribución binomial$(N,0.4)$, siendo $y$ el número de transacciones fallidas observadas. El sistema de monitoreo registró $y=2$ transacciones fallidas.
 >
-> **c.** Estimar $N$ con las funciones pérdida valor absoluto y 0-1.
+> **c.** Estimar $N$ usando la función pérdida valor absoluto y 0-1.
 >
 > Respuesta: 4 y 2
 
@@ -844,10 +848,12 @@ $$\ap{f(N)=\frac{3^N e^{-3}}{N!}}$$
 ? priori por verosimilitud, y reconocer el núcleo.
 + Multiplicamos y tachamos las constantes $2!$, $e^{-\lambda}$ y las potencias sin N
 $$\po{f(N\mid y)\propto\frac{N!}{(N-2)!}\,(0.6)^{N}\,\frac{3^N}{N!}}$$
-+ $N!$ se cancela
++ $N!$ se cancela y $0.6\times3=1.8$
 $$\begin{gathered}\po{f(N\mid y)=k\,\frac{(1.8)^N}{(N-2)!}}\\\po{N=2,3,\dots}\end{gathered}$$
 + Con $M=N-2$ se ve una Poisson
 $$\begin{gathered}\po{f(M\mid y)\propto\frac{(1.8)^M}{M!}}\\M=N-2=0,1,\dots\end{gathered}$$
++ La constante sale de que las probabilidades sumen 1
+$$\begin{gathered}\sum_{M=0}^\infty\frac{(1.8)^M}{M!}=e^{1.8}\\k\,(1.8)^2e^{1.8}=1\end{gathered}$$
 + Es decir
 $$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1.8)}\\k=\frac{e^{-1.8}}{(1.8)^2}\end{gathered}$$
 + Esto no está en las diapositivas: se deduce. Es una Poisson desplazada 2 unidades.
@@ -857,7 +863,9 @@ $$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1.8)}\\k=\frac{e^{-1.8}}{(1.8)^2}\
 ? el valor central y el más probable.
 + **Mediana:** el primer N cuya probabilidad acumulada llega a 0.5
 $$\Pr(N\le\tilde N\mid y)\ge0.5$$
-+ **Moda:** el N con la mayor $f(N\mid y)$. Como N es discreto, no se deriva: se comparan los valores.
++ **Moda:** el N con la mayor $f(N\mid y)$. Como N es discreto, no se deriva: se comparan dos valores seguidos.
+$$\frac{f(N+1\mid y)}{f(N\mid y)}=\frac{1.8}{N-1}$$
++ Para $N=2$ vale 1.8 (sube) y para $N=3$ vale 0.9 (baja): el máximo está en 3.
 ```r
 suma <- 0
 for (N in 2:60){   # cambia: N desde 2
@@ -865,8 +873,8 @@ for (N in 2:60){   # cambia: N desde 2
   suma <- suma + p
 }
 k <- 1/suma
-N <- 2:60
-f.post <- k*(1.8^N)/factorial(N - 2)
+N <- 2:60   # cambia: los valores de N
+f.post <- k*(1.8^N)/factorial(N - 2)   # cambia: todas las probabilidades juntas
 round(head(f.post, 4), 4)
 N[which(cumsum(f.post) >= 0.5)[1]]   # mediana
 N[which.max(f.post)]   # moda
@@ -884,9 +892,9 @@ $$\boxed{\text{mediana}=4,\qquad\text{moda}=3}$$
 
 > **Enunciado**
 >
-> El número $N$ de mutaciones en un cultivo sigue a priori una Poisson con $\lambda=4$. El secuenciador detecta $Y\mid N\sim$ binomial$(N,0.75)$ y detectó 2.
+> En un laboratorio de genética de poblaciones, se estudia una colonia de bacterias expuesta a un mutágeno. El número total $N$ de mutaciones espontáneas que ocurren en un cultivo durante un ciclo de reproducción sigue, a priori, una distribución de Poisson con parámetro $\lambda=4$. Sin embargo, el secuenciador genético del laboratorio no es perfecto y solo detecta una fracción de las mutaciones reales. Sea $Y$ el número de mutaciones detectadas por el secuenciador. Se asume que, dado el número real de mutaciones $N$, la cantidad detectada sigue una distribución binomial con probabilidad de detección $p=0.75$. Tras un ciclo de reproducción el secuenciador ha detectado 2 mutaciones.
 >
-> **a.** Hallar la distribución posterior para $N$. ¿Pertenece a una familia conocida?
+> **a.** Hallar la distribución posterior para $N$. ¿Pertenece a una familia de distribuciones conocida?
 
 :::dist
 = Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
@@ -942,12 +950,14 @@ $$\ap{f(N)=\frac{4^N e^{-4}}{N!}}$$
 ? priori por verosimilitud, y reconocer el núcleo.
 + Multiplicamos y tachamos las constantes $2!$, $e^{-\lambda}$ y las potencias sin N
 $$\po{f(N\mid y)\propto\frac{N!}{(N-2)!}\,(0.25)^{N}\,\frac{4^N}{N!}}$$
-+ $N!$ se cancela
++ $N!$ se cancela y $0.25\times4=1$
 $$\begin{gathered}\po{f(N\mid y)=k\,\frac{(1)^N}{(N-2)!}}\\\po{N=2,3,\dots}\end{gathered}$$
 + Con $M=N-2$ se ve una Poisson
 $$\begin{gathered}\po{f(M\mid y)\propto\frac{(1)^M}{M!}}\\M=N-2=0,1,\dots\end{gathered}$$
++ La constante sale de que las probabilidades sumen 1
+$$\begin{gathered}\sum_{M=0}^\infty\frac{1}{M!}=e\\k\,e=1\end{gathered}$$
 + Es decir
-$$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1)}\\k=\frac{e^{-1}}{(1)^2}\end{gathered}$$
+$$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1)}\\k=e^{-1}\end{gathered}$$
 + Esto no está en las diapositivas: se deduce. Es una Poisson desplazada 2 unidades.
 :::
 
@@ -975,9 +985,9 @@ $$\boxed{\begin{gathered}\po{f(N\mid y=2)=\frac{e^{-1}}{(N-2)!}}\\N=2,3,\dots\en
 
 > **Enunciado**
 >
-> El número $N$ de mutaciones en un cultivo sigue a priori una Poisson con $\lambda=4$. El secuenciador detecta $Y\mid N\sim$ binomial$(N,0.75)$ y detectó 2.
+> En un laboratorio de genética de poblaciones, se estudia una colonia de bacterias expuesta a un mutágeno. El número total $N$ de mutaciones espontáneas que ocurren en un cultivo durante un ciclo de reproducción sigue, a priori, una distribución de Poisson con parámetro $\lambda=4$. Sin embargo, el secuenciador genético del laboratorio no es perfecto y solo detecta una fracción de las mutaciones reales. Sea $Y$ el número de mutaciones detectadas por el secuenciador. Se asume que, dado el número real de mutaciones $N$, la cantidad detectada sigue una distribución binomial con probabilidad de detección $p=0.75$. Tras un ciclo de reproducción el secuenciador ha detectado 2 mutaciones.
 >
-> **b.** Estimar $N$ con las funciones pérdida cuadrática, valor absoluto y 0-1.
+> **b.** Estimar $N$ usando la función pérdida cuadrática, valor absoluto y 0-1.
 
 :::dist
 = Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
@@ -1057,12 +1067,14 @@ $$\ap{f(N)=\frac{4^N e^{-4}}{N!}}$$
 ? priori por verosimilitud, y reconocer el núcleo.
 + Multiplicamos y tachamos las constantes $2!$, $e^{-\lambda}$ y las potencias sin N
 $$\po{f(N\mid y)\propto\frac{N!}{(N-2)!}\,(0.25)^{N}\,\frac{4^N}{N!}}$$
-+ $N!$ se cancela
++ $N!$ se cancela y $0.25\times4=1$
 $$\begin{gathered}\po{f(N\mid y)=k\,\frac{(1)^N}{(N-2)!}}\\\po{N=2,3,\dots}\end{gathered}$$
 + Con $M=N-2$ se ve una Poisson
 $$\begin{gathered}\po{f(M\mid y)\propto\frac{(1)^M}{M!}}\\M=N-2=0,1,\dots\end{gathered}$$
++ La constante sale de que las probabilidades sumen 1
+$$\begin{gathered}\sum_{M=0}^\infty\frac{1}{M!}=e\\k\,e=1\end{gathered}$$
 + Es decir
-$$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1)}\\k=\frac{e^{-1}}{(1)^2}\end{gathered}$$
+$$\begin{gathered}\po{N-2\mid y\sim\mathcal P(1)}\\k=e^{-1}\end{gathered}$$
 + Esto no está en las diapositivas: se deduce. Es una Poisson desplazada 2 unidades.
 :::
 
@@ -1077,11 +1089,11 @@ for (N in 2:60){   # cambia: N desde 2
   suma <- suma + p
 }
 k <- 1/suma
-N <- 2:60
-f.post <- k*(1^N)/factorial(N - 2)
-sum(N*f.post)
+N <- 2:60   # cambia: los valores de N
+f.post <- k*(1^N)/factorial(N - 2)   # cambia: todas las probabilidades juntas
+sum(N*f.post)   # cambia: con f.post, sin otro for
 round(head(f.post, 3), 4)
-N[which(cumsum(f.post) >= 0.5)[1]]
+N[which(cumsum(f.post) >= 0.5)[1]]   # cambia: con f.post, sin otro for
 #> [1] 3
 #> [1] 0.3679 0.3679 0.1839
 #> [1] 3
@@ -1097,7 +1109,7 @@ $$\boxed{\begin{gathered}\text{cuadrática: }3,\qquad\text{absoluta: }3\\\text{0
 
 > **Enunciado**
 >
-> El tiempo de respuesta de un microservicio tiene distribución gamma con forma $\theta$ y «escala» conocida 0.5. La priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Tiempos observados: 0.8, 1.4, 0.6, 1.0 y 0.9.
+> En un sistema distribuido de procesamiento de datos, se estudia el tiempo de respuesta (en segundos) de un microservicio crítico cuando recibe solicitudes bajo alta carga. Estudios previos indican que el tiempo de respuesta tiene distribución gamma con parámetro de forma $\theta$ y parámetro de escala conocido igual a 0.5, asociado a la capacidad de cómputo del servidor. Se tiene información previa, proveniente de sistemas similares, que consideran que la distribución a priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Los tiempos observados (en segundos) en una muestra de cinco solicitudes fueron: 0.8, 1.4, 0.6, 1.0 y 0.9.
 >
 > **a.** Obtener la distribución posterior.
 >
@@ -1144,9 +1156,9 @@ curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posteri
 
 :::paso f Paso (a). Fundamental
 ? la densidad de cada tiempo.
-+ Para que salga la respuesta de la hoja, el 0.5 entra como **tasa** (escala inversa)
++ Tomamos el 0.5 como **tasa** (escala inversa): así entra en la pizarra y así sale la respuesta de la hoja
 $$\fu{f(y\mid\theta)=\frac{(0.5)^\theta}{\Gamma(\theta)}\,y^{\theta-1}e^{-0.5y}}$$
-+ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja. Conviene preguntar al profesor.
++ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja (1.046).
 :::
 
 :::paso v Paso (a). Verosimilitud
@@ -1159,12 +1171,16 @@ $$\begin{gathered}\ve{L(\theta\mid\y)\propto\frac{(0.6048\times0.5^5)^{\theta}}{
 
 :::paso a Paso (a). A priori
 ? Weibull(2, 3).
-+ De Gelman, quitando constantes
++ De Gelman, con forma 2 y escala 3
+$$\ap{f(\theta)=\frac{2}{3^2}\,\theta^{2-1}e^{-(\theta/3)^2}}$$
++ $2/9$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-(\theta/3)^2}=\theta\,e^{-\theta^2/9}}$$
 :::
 
 :::paso p Paso (a). Posterior
 ? el producto y la constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\frac{(0.0189)^\theta}{\Gamma^5(\theta)}}\;\ap{\theta\,e^{-\theta^2/9}}}$$
 + Queda el núcleo
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{\theta\,(0.0189)^\theta}{\Gamma^5(\theta)}\,e^{-\theta^2/9}}\\\po{\theta>0}\end{gathered}$$
 + No es ninguna distribución conocida: la priori no es conjugada y k se calcula numéricamente.
@@ -1190,9 +1206,9 @@ $$\boxed{\po{f(\theta\mid\y)=74.2627\,\frac{\theta\,(0.0189)^\theta}{\Gamma^5(\t
 
 > **Enunciado**
 >
-> El tiempo de respuesta de un microservicio tiene distribución gamma con forma $\theta$ y «escala» conocida 0.5. La priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Tiempos observados: 0.8, 1.4, 0.6, 1.0 y 0.9.
+> En un sistema distribuido de procesamiento de datos, se estudia el tiempo de respuesta (en segundos) de un microservicio crítico cuando recibe solicitudes bajo alta carga. Estudios previos indican que el tiempo de respuesta tiene distribución gamma con parámetro de forma $\theta$ y parámetro de escala conocido igual a 0.5, asociado a la capacidad de cómputo del servidor. Se tiene información previa, proveniente de sistemas similares, que consideran que la distribución a priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Los tiempos observados (en segundos) en una muestra de cinco solicitudes fueron: 0.8, 1.4, 0.6, 1.0 y 0.9.
 >
-> **b.** Estimar $\theta$ con las pérdidas cuadrática, valor absoluto y 0-1.
+> **b.** Estimar $\theta$ bajo la función pérdida cuadrática, valor absoluto y 0-1.
 >
 > Respuesta: 1.046119, 1.02066 y 0.9685003
 
@@ -1251,9 +1267,9 @@ abline(v = 0.4957732, col = 'red')
 
 :::paso f Paso (b). Fundamental
 ? la densidad de cada tiempo.
-+ Para que salga la respuesta de la hoja, el 0.5 entra como **tasa** (escala inversa)
++ Tomamos el 0.5 como **tasa** (escala inversa): así entra en la pizarra y así sale la respuesta de la hoja
 $$\fu{f(y\mid\theta)=\frac{(0.5)^\theta}{\Gamma(\theta)}\,y^{\theta-1}e^{-0.5y}}$$
-+ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja. Conviene preguntar al profesor.
++ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja (1.046).
 :::
 
 :::paso v Paso (b). Verosimilitud
@@ -1266,12 +1282,16 @@ $$\begin{gathered}\ve{L(\theta\mid\y)\propto\frac{(0.6048\times0.5^5)^{\theta}}{
 
 :::paso a Paso (b). A priori
 ? Weibull(2, 3).
-+ De Gelman, quitando constantes
++ De Gelman, con forma 2 y escala 3
+$$\ap{f(\theta)=\frac{2}{3^2}\,\theta^{2-1}e^{-(\theta/3)^2}}$$
++ $2/9$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-(\theta/3)^2}=\theta\,e^{-\theta^2/9}}$$
 :::
 
 :::paso p Paso (b). Posterior
 ? el producto y la constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\frac{(0.0189)^\theta}{\Gamma^5(\theta)}}\;\ap{\theta\,e^{-\theta^2/9}}}$$
 + Queda el núcleo
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{\theta\,(0.0189)^\theta}{\Gamma^5(\theta)}\,e^{-\theta^2/9}}\\\po{\theta>0}\end{gathered}$$
 + No es ninguna distribución conocida: la priori no es conjugada y k se calcula numéricamente.
@@ -1280,9 +1300,9 @@ $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{\theta\,(0.0189)^\theta}{\Gamma^5
 :::paso p Paso (b). Qué estimador pide cada pérdida
 ? se ve en el capítulo 4.
 + Cuadrática: la media
-$$E[\theta\mid\y]=\int\theta\,\po{f(\theta\mid\y)}\,d\theta$$
+$$E[\theta\mid\y]=\int_0^\infty\theta\,\po{f(\theta\mid\y)}\,d\theta$$
 + Valor absoluto: la mediana, que resuelve
-$$\int_{-\infty}^{\tilde\theta}\po{f(\theta\mid\y)}\,d\theta=0.5$$
+$$\int_0^{\tilde\theta}\po{f(\theta\mid\y)}\,d\theta=0.5$$
 + 0-1: la moda, el máximo de la posterior. Ninguna de las tres sale a mano: `integrate`, `uniroot` y `optimize`.
 :::
 
@@ -1299,9 +1319,9 @@ print(E, digits = 7)
 cuantiles <- function(theta, q){
   integrate(posterior, lower = 0, upper = theta)$value - q
 }
-mediana <- uniroot(cuantiles, interval = c(0.1, 6), q = 0.5, tol = 1e-10)$root
+mediana <- uniroot(cuantiles, interval = c(0.1, 6), q = 0.5, tol = 1e-10)$root   # cambia: el intervalo y q
 mediana
-optimize(posterior, interval = c(0, 4), maximum = TRUE, tol = 1e-10)$maximum
+optimize(posterior, interval = c(0, 4), maximum = TRUE, tol = 1e-10)$maximum   # cambia: el intervalo
 #> [1] 1.046119
 #> [1] 1.02066
 #> [1] 0.9685003
@@ -1315,9 +1335,9 @@ $$\boxed{\begin{gathered}\text{cuadrática: }1.046119\\\text{absoluta: }1.02066\
 
 > **Enunciado**
 >
-> El tiempo de respuesta de un microservicio tiene distribución gamma con forma $\theta$ y «escala» conocida 0.5. La priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Tiempos observados: 0.8, 1.4, 0.6, 1.0 y 0.9.
+> En un sistema distribuido de procesamiento de datos, se estudia el tiempo de respuesta (en segundos) de un microservicio crítico cuando recibe solicitudes bajo alta carga. Estudios previos indican que el tiempo de respuesta tiene distribución gamma con parámetro de forma $\theta$ y parámetro de escala conocido igual a 0.5, asociado a la capacidad de cómputo del servidor. Se tiene información previa, proveniente de sistemas similares, que consideran que la distribución a priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Los tiempos observados (en segundos) en una muestra de cinco solicitudes fueron: 0.8, 1.4, 0.6, 1.0 y 0.9.
 >
-> **c.** Obtener un intervalo de credibilidad central posterior del 95 %.
+> **c.** Obtener un intervalo de credibilidad central posterior del 95 % para $\theta$.
 >
 > Respuesta: (0.942254, 1.742615)
 
@@ -1349,9 +1369,9 @@ uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
 :::paso f Paso (c). Fundamental
 ? la densidad de cada tiempo.
-+ Para que salga la respuesta de la hoja, el 0.5 entra como **tasa** (escala inversa)
++ Tomamos el 0.5 como **tasa** (escala inversa): así entra en la pizarra y así sale la respuesta de la hoja
 $$\fu{f(y\mid\theta)=\frac{(0.5)^\theta}{\Gamma(\theta)}\,y^{\theta-1}e^{-0.5y}}$$
-+ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja. Conviene preguntar al profesor.
++ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja (1.046).
 :::
 
 :::paso v Paso (c). Verosimilitud
@@ -1364,12 +1384,16 @@ $$\begin{gathered}\ve{L(\theta\mid\y)\propto\frac{(0.6048\times0.5^5)^{\theta}}{
 
 :::paso a Paso (c). A priori
 ? Weibull(2, 3).
-+ De Gelman, quitando constantes
++ De Gelman, con forma 2 y escala 3
+$$\ap{f(\theta)=\frac{2}{3^2}\,\theta^{2-1}e^{-(\theta/3)^2}}$$
++ $2/9$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-(\theta/3)^2}=\theta\,e^{-\theta^2/9}}$$
 :::
 
 :::paso p Paso (c). Posterior
 ? el producto y la constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\frac{(0.0189)^\theta}{\Gamma^5(\theta)}}\;\ap{\theta\,e^{-\theta^2/9}}}$$
 + Queda el núcleo
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{\theta\,(0.0189)^\theta}{\Gamma^5(\theta)}\,e^{-\theta^2/9}}\\\po{\theta>0}\end{gathered}$$
 + No es ninguna distribución conocida: la priori no es conjugada y k se calcula numéricamente.
@@ -1388,14 +1412,15 @@ posterior <- function(theta) k*f(theta)
 cuantiles <- function(theta, q){
   integrate(posterior, lower = 0, upper = theta)$value - q
 }
-uniroot(cuantiles, interval = c(0.01, 1), q = 0.025, tol = 1e-10)$root
-uniroot(cuantiles, interval = c(1, 6), q = 0.975, tol = 1e-10)$root
+uniroot(cuantiles, interval = c(0.01, 1), q = 0.025, tol = 1e-10)$root   # cambia: el intervalo y q
+uniroot(cuantiles, interval = c(1, 6), q = 0.975, tol = 1e-10)$root   # cambia: el intervalo y q
 #> [1] 0.4942351
 #> [1] 1.742645
 ```
 + Queda
 $$\boxed{(0.494235,\;1.742645)}$$
-+ La hoja da 0.942254 como límite inferior: parece que se cruzaron los dígitos de 0.494254. Con 0.94 quedaría por debajo mucho más del 2.5 %.
++ **Ojo:** la hoja da 0.942254 como límite inferior: parece que se cruzaron los dígitos de 0.494254. Por debajo de 0.942254 queda el 40 % de la posterior, no el 2.5 %.
++ El límite superior de la hoja, 1.742615, difiere en el quinto decimal por la tolerancia de `uniroot`.
 :::
 
 
@@ -1403,9 +1428,9 @@ $$\boxed{(0.494235,\;1.742645)}$$
 
 > **Enunciado**
 >
-> El tiempo de respuesta de un microservicio tiene distribución gamma con forma $\theta$ y «escala» conocida 0.5. La priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Tiempos observados: 0.8, 1.4, 0.6, 1.0 y 0.9.
+> En un sistema distribuido de procesamiento de datos, se estudia el tiempo de respuesta (en segundos) de un microservicio crítico cuando recibe solicitudes bajo alta carga. Estudios previos indican que el tiempo de respuesta tiene distribución gamma con parámetro de forma $\theta$ y parámetro de escala conocido igual a 0.5, asociado a la capacidad de cómputo del servidor. Se tiene información previa, proveniente de sistemas similares, que consideran que la distribución a priori para $\theta$ es Weibull$(\alpha=2,\beta=3)$. Los tiempos observados (en segundos) en una muestra de cinco solicitudes fueron: 0.8, 1.4, 0.6, 1.0 y 0.9.
 >
-> **d.** Hallar el tercer cuartil de la posterior.
+> **d.** Hallar el tercer cuartil de la distribución posterior de $\theta$.
 >
 > Respuesta: 1.248132
 
@@ -1435,9 +1460,9 @@ uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
 :::paso f Paso (d). Fundamental
 ? la densidad de cada tiempo.
-+ Para que salga la respuesta de la hoja, el 0.5 entra como **tasa** (escala inversa)
++ Tomamos el 0.5 como **tasa** (escala inversa): así entra en la pizarra y así sale la respuesta de la hoja
 $$\fu{f(y\mid\theta)=\frac{(0.5)^\theta}{\Gamma(\theta)}\,y^{\theta-1}e^{-0.5y}}$$
-+ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja. Conviene preguntar al profesor.
++ **Ojo:** el enunciado dice «escala 0.5», que sería tasa 2. Con eso la media posterior sería 2.35 y no coincide con la hoja (1.046).
 :::
 
 :::paso v Paso (d). Verosimilitud
@@ -1450,12 +1475,16 @@ $$\begin{gathered}\ve{L(\theta\mid\y)\propto\frac{(0.6048\times0.5^5)^{\theta}}{
 
 :::paso a Paso (d). A priori
 ? Weibull(2, 3).
-+ De Gelman, quitando constantes
++ De Gelman, con forma 2 y escala 3
+$$\ap{f(\theta)=\frac{2}{3^2}\,\theta^{2-1}e^{-(\theta/3)^2}}$$
++ $2/9$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-(\theta/3)^2}=\theta\,e^{-\theta^2/9}}$$
 :::
 
 :::paso p Paso (d). Posterior
 ? el producto y la constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\frac{(0.0189)^\theta}{\Gamma^5(\theta)}}\;\ap{\theta\,e^{-\theta^2/9}}}$$
 + Queda el núcleo
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{\theta\,(0.0189)^\theta}{\Gamma^5(\theta)}\,e^{-\theta^2/9}}\\\po{\theta>0}\end{gathered}$$
 + No es ninguna distribución conocida: la priori no es conjugada y k se calcula numéricamente.
@@ -1474,7 +1503,7 @@ posterior <- function(theta) k*f(theta)
 cuantiles <- function(theta, q){
   integrate(posterior, lower = 0, upper = theta)$value - q
 }
-uniroot(cuantiles, interval = c(0.5, 4), q = 0.75, tol = 1e-10)$root
+uniroot(cuantiles, interval = c(0.5, 4), q = 0.75, tol = 1e-10)$root   # cambia: el intervalo y q
 #> [1] 1.248133
 ```
 + Queda
@@ -1487,11 +1516,11 @@ $$\boxed{q_3=1.248133}$$
 
 > **Enunciado**
 >
-> La resistencia de un concreto (MPa) es normal con media desconocida $\theta$ y varianza 4. Diez probetas: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. La priori es $\theta\sim$ Cauchy(0, 1).
+> Suponga que un ingeniero civil está evaluando la resistencia a la compresión (en MPa) de un nuevo tipo de concreto utilizado en elementos estructurales prefabricados. Se toman diez probetas cilíndricas del concreto y se ensayan en laboratorio, obteniéndose las siguientes resistencias: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. Se asume que las mediciones provienen de una distribución normal con media desconocida $\theta$ (resistencia media real del concreto en obra) y varianza conocida igual a 4, que representa la variabilidad inherente al proceso de fabricación y ensayo. Además, el ingeniero incorpora información previa basada en experiencias con concretos similares utilizados en proyectos anteriores. Sin embargo, dado que estas experiencias son muy variables y pueden contener valores atípicos, decide modelar la media $\theta$ mediante una distribución a priori Cauchy(0, 1), que es robusta frente a posibles valores extremos.
 >
 > **a.** Hallar la distribución posterior.
 >
-> Respuesta: $f(\theta\mid y)=19.03967\,\frac{\exp\{-1.25(\theta-5.51)^2\}}{1+\theta^2}$
+> Respuesta: $f(\theta\mid y)=19.03967\,\frac{\exp\{-1.25(\theta-5.51)^2\}}{1+\theta^2}$, o también $f(\theta\mid y)=6.282456\times10^{-16}\,\frac{\exp\{-\frac14(5\theta^2-55.1\theta)\}}{1+\theta^2}$, $-\infty<\theta<\infty$
 
 :::dist
 = Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
@@ -1530,7 +1559,7 @@ curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posteri
 
 **Solución**
 
-**Variable:** $y$: resistencia (MPa), $y\in\mathbb R$; $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
+**Variable:** $y$: resistencia a la compresión (MPa), $y\in\mathbb R$; $\y=(7.1,\,6.2,\,\dots,\,6.9)$, $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
 
 :::paso f Paso (a). Fundamental
 ? cada medición.
@@ -1542,7 +1571,7 @@ $$\fu{f(y\mid\theta)=\frac{1}{\sqrt{8\pi}}\,e^{-(y-\theta)^2/8}}$$
 ? las 10 probetas.
 + Multiplicamos y quitamos la constante
 $$\ve{L(\theta\mid\y)\propto\exp\left\{-\frac{\sum(y_i-\theta)^2}{8}\right\}}$$
-+ Sumamos y restamos $\bar y$; el término cruzado vale cero
++ Sumamos y restamos $\bar y$; el término cruzado vale cero porque $\sum(y_i-\bar y)=0$
 $$\sum(y_i-\theta)^2=\sum(y_i-\bar y)^2+10\,(\theta-\bar y)^2$$
 + La primera suma no tiene θ; $10/8=1.25$
 $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
@@ -1550,12 +1579,14 @@ $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
 
 :::paso a Paso (a). A priori
 ? Cauchy.
-+ Sin la constante $1/\pi$
++ La Cauchy(0, 1) es $\frac{1}{\pi(1+\theta^2)}$; se tacha $1/\pi$
 $$\ap{f(\theta)\propto\frac{1}{1+\theta^2}}$$
 :::
 
 :::paso p Paso (a). Posterior
 ? producto y constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{e^{-1.25(\theta-5.51)^2}}\;\ap{\frac{1}{1+\theta^2}}}$$
 + Queda
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\theta^2}}\\\po{-\infty<\theta<\infty}\end{gathered}$$
 + La Cauchy no es conjugada de la normal: k sale numéricamente.
@@ -1567,7 +1598,7 @@ $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\thet
 f <- function(theta){   # cambia: el núcleo de la posterior
   exp(-1.25*(theta - 5.51)^2)/(1 + theta^2)
 }
-k <- 1/integrate(f, lower = -Inf, upper = Inf)$value
+k <- 1/integrate(f, lower = -Inf, upper = Inf)$value   # cambia: los límites de θ
 k
 posterior <- function(theta) k*f(theta)
 1/integrate(function(theta) exp(-(5*theta^2 - 55.1*theta)/4)/(1 + theta^2), -Inf, Inf)$value
@@ -1584,9 +1615,9 @@ $$\boxed{\po{f(\theta\mid\y)=19.03967\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\theta^
 
 > **Enunciado**
 >
-> La resistencia de un concreto (MPa) es normal con media desconocida $\theta$ y varianza 4. Diez probetas: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. La priori es $\theta\sim$ Cauchy(0, 1).
+> Suponga que un ingeniero civil está evaluando la resistencia a la compresión (en MPa) de un nuevo tipo de concreto utilizado en elementos estructurales prefabricados. Se toman diez probetas cilíndricas del concreto y se ensayan en laboratorio, obteniéndose las siguientes resistencias: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. Se asume que las mediciones provienen de una distribución normal con media desconocida $\theta$ (resistencia media real del concreto en obra) y varianza conocida igual a 4, que representa la variabilidad inherente al proceso de fabricación y ensayo. Además, el ingeniero incorpora información previa basada en experiencias con concretos similares utilizados en proyectos anteriores. Sin embargo, dado que estas experiencias son muy variables y pueden contener valores atípicos, decide modelar la media $\theta$ mediante una distribución a priori Cauchy(0, 1), que es robusta frente a posibles valores extremos.
 >
-> **b.** Estimar $\theta$ con las pérdidas cuadrática, valor absoluto y 0-1.
+> **b.** Estimar $\theta$ bajo la función pérdida cuadrática, valor absoluto y 0-1.
 >
 > Respuesta: 5.364097, 5.36471 y 5.365933
 
@@ -1640,7 +1671,7 @@ abline(v = 0.4957732, col = 'red')
 
 **Solución**
 
-**Variable:** $y$: resistencia (MPa), $y\in\mathbb R$; $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
+**Variable:** $y$: resistencia a la compresión (MPa), $y\in\mathbb R$; $\y=(7.1,\,6.2,\,\dots,\,6.9)$, $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
 
 :::paso f Paso (b). Fundamental
 ? cada medición.
@@ -1652,7 +1683,7 @@ $$\fu{f(y\mid\theta)=\frac{1}{\sqrt{8\pi}}\,e^{-(y-\theta)^2/8}}$$
 ? las 10 probetas.
 + Multiplicamos y quitamos la constante
 $$\ve{L(\theta\mid\y)\propto\exp\left\{-\frac{\sum(y_i-\theta)^2}{8}\right\}}$$
-+ Sumamos y restamos $\bar y$; el término cruzado vale cero
++ Sumamos y restamos $\bar y$; el término cruzado vale cero porque $\sum(y_i-\bar y)=0$
 $$\sum(y_i-\theta)^2=\sum(y_i-\bar y)^2+10\,(\theta-\bar y)^2$$
 + La primera suma no tiene θ; $10/8=1.25$
 $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
@@ -1660,12 +1691,14 @@ $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
 
 :::paso a Paso (b). A priori
 ? Cauchy.
-+ Sin la constante $1/\pi$
++ La Cauchy(0, 1) es $\frac{1}{\pi(1+\theta^2)}$; se tacha $1/\pi$
 $$\ap{f(\theta)\propto\frac{1}{1+\theta^2}}$$
 :::
 
 :::paso p Paso (b). Posterior
 ? producto y constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{e^{-1.25(\theta-5.51)^2}}\;\ap{\frac{1}{1+\theta^2}}}$$
 + Queda
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\theta^2}}\\\po{-\infty<\theta<\infty}\end{gathered}$$
 + La Cauchy no es conjugada de la normal: k sale numéricamente.
@@ -1686,23 +1719,23 @@ $$\int_{-\infty}^{\tilde\theta}\po{f(\theta\mid\y)}\,d\theta=0.5$$
 f <- function(theta){   # cambia: el núcleo de la posterior
   exp(-1.25*(theta - 5.51)^2)/(1 + theta^2)
 }
-k <- 1/integrate(f, lower = -Inf, upper = Inf)$value
+k <- 1/integrate(f, lower = -Inf, upper = Inf)$value   # cambia: los límites de θ
 posterior <- function(theta) k*f(theta)
 E <- integrate(function(theta) theta*posterior(theta), lower = -Inf, upper = Inf)$value
 print(E, digits = 7)
 cuantiles <- function(theta, q){
-  integrate(posterior, lower = -Inf, upper = theta)$value - q
+  integrate(posterior, lower = -Inf, upper = theta)$value - q   # cambia: el límite inferior
 }
-mediana <- uniroot(cuantiles, interval = c(0, 12), q = 0.5, tol = 1e-10)$root
+mediana <- uniroot(cuantiles, interval = c(0, 12), q = 0.5, tol = 1e-10)$root   # cambia: el intervalo y q
 mediana
-optimize(posterior, interval = c(0, 10), maximum = TRUE, tol = 1e-10)$maximum
+optimize(posterior, interval = c(0, 10), maximum = TRUE, tol = 1e-10)$maximum   # cambia: el intervalo
 #> [1] 5.364095
 #> [1] 5.36471
 #> [1] 5.365915
 ```
 + Queda
 $$\boxed{\begin{gathered}\text{cuadrática: }5.364095\\\text{absoluta: }5.36471\\\text{0-1: }5.365915\end{gathered}}$$
-+ La hoja trae 5.364097 y 5.365933: difieren en el quinto decimal por la tolerancia numérica.
++ La hoja trae 5.364097 y 5.365933: difieren en el sexto y en el quinto decimal por la tolerancia numérica.
 + Los datos mandan: la priori está centrada en 0, pero sus colas pesadas dejan que la posterior se quede cerca de $\bar y=5.51$.
 :::
 
@@ -1711,9 +1744,9 @@ $$\boxed{\begin{gathered}\text{cuadrática: }5.364095\\\text{absoluta: }5.36471\
 
 > **Enunciado**
 >
-> La resistencia de un concreto (MPa) es normal con media desconocida $\theta$ y varianza 4. Diez probetas: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. La priori es $\theta\sim$ Cauchy(0, 1).
+> Suponga que un ingeniero civil está evaluando la resistencia a la compresión (en MPa) de un nuevo tipo de concreto utilizado en elementos estructurales prefabricados. Se toman diez probetas cilíndricas del concreto y se ensayan en laboratorio, obteniéndose las siguientes resistencias: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. Se asume que las mediciones provienen de una distribución normal con media desconocida $\theta$ (resistencia media real del concreto en obra) y varianza conocida igual a 4, que representa la variabilidad inherente al proceso de fabricación y ensayo. Además, el ingeniero incorpora información previa basada en experiencias con concretos similares utilizados en proyectos anteriores. Sin embargo, dado que estas experiencias son muy variables y pueden contener valores atípicos, decide modelar la media $\theta$ mediante una distribución a priori Cauchy(0, 1), que es robusta frente a posibles valores extremos.
 >
-> **c.** Obtener un intervalo de credibilidad central posterior del 92 %.
+> **c.** Obtener un intervalo de credibilidad central posterior del 92 % para $\theta$.
 >
 > Respuesta: (4.240949, 6.484704)
 
@@ -1740,7 +1773,7 @@ uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
 **Solución**
 
-**Variable:** $y$: resistencia (MPa), $y\in\mathbb R$; $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
+**Variable:** $y$: resistencia a la compresión (MPa), $y\in\mathbb R$; $\y=(7.1,\,6.2,\,\dots,\,6.9)$, $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
 
 :::paso f Paso (c). Fundamental
 ? cada medición.
@@ -1752,7 +1785,7 @@ $$\fu{f(y\mid\theta)=\frac{1}{\sqrt{8\pi}}\,e^{-(y-\theta)^2/8}}$$
 ? las 10 probetas.
 + Multiplicamos y quitamos la constante
 $$\ve{L(\theta\mid\y)\propto\exp\left\{-\frac{\sum(y_i-\theta)^2}{8}\right\}}$$
-+ Sumamos y restamos $\bar y$; el término cruzado vale cero
++ Sumamos y restamos $\bar y$; el término cruzado vale cero porque $\sum(y_i-\bar y)=0$
 $$\sum(y_i-\theta)^2=\sum(y_i-\bar y)^2+10\,(\theta-\bar y)^2$$
 + La primera suma no tiene θ; $10/8=1.25$
 $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
@@ -1760,12 +1793,14 @@ $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
 
 :::paso a Paso (c). A priori
 ? Cauchy.
-+ Sin la constante $1/\pi$
++ La Cauchy(0, 1) es $\frac{1}{\pi(1+\theta^2)}$; se tacha $1/\pi$
 $$\ap{f(\theta)\propto\frac{1}{1+\theta^2}}$$
 :::
 
 :::paso p Paso (c). Posterior
 ? producto y constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{e^{-1.25(\theta-5.51)^2}}\;\ap{\frac{1}{1+\theta^2}}}$$
 + Queda
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\theta^2}}\\\po{-\infty<\theta<\infty}\end{gathered}$$
 + La Cauchy no es conjugada de la normal: k sale numéricamente.
@@ -1777,13 +1812,13 @@ $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\thet
 f <- function(theta){   # cambia: el núcleo de la posterior
   exp(-1.25*(theta - 5.51)^2)/(1 + theta^2)
 }
-k <- 1/integrate(f, lower = -Inf, upper = Inf)$value
+k <- 1/integrate(f, lower = -Inf, upper = Inf)$value   # cambia: los límites de θ
 posterior <- function(theta) k*f(theta)
 cuantiles <- function(theta, q){
-  integrate(posterior, lower = -Inf, upper = theta)$value - q
+  integrate(posterior, lower = -Inf, upper = theta)$value - q   # cambia: el límite inferior
 }
-uniroot(cuantiles, interval = c(0, 12), q = 0.04, tol = 1e-10)$root
-uniroot(cuantiles, interval = c(0, 12), q = 0.96, tol = 1e-10)$root
+uniroot(cuantiles, interval = c(0, 12), q = 0.04, tol = 1e-10)$root   # cambia: el intervalo y q
+uniroot(cuantiles, interval = c(0, 12), q = 0.96, tol = 1e-10)$root   # cambia: el intervalo y q
 #> [1] 4.240947
 #> [1] 6.484705
 ```
@@ -1796,9 +1831,9 @@ $$\boxed{(4.240947,\;6.484705)}$$
 
 > **Enunciado**
 >
-> La resistencia de un concreto (MPa) es normal con media desconocida $\theta$ y varianza 4. Diez probetas: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. La priori es $\theta\sim$ Cauchy(0, 1).
+> Suponga que un ingeniero civil está evaluando la resistencia a la compresión (en MPa) de un nuevo tipo de concreto utilizado en elementos estructurales prefabricados. Se toman diez probetas cilíndricas del concreto y se ensayan en laboratorio, obteniéndose las siguientes resistencias: 7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7 y 6.9. Se asume que las mediciones provienen de una distribución normal con media desconocida $\theta$ (resistencia media real del concreto en obra) y varianza conocida igual a 4, que representa la variabilidad inherente al proceso de fabricación y ensayo. Además, el ingeniero incorpora información previa basada en experiencias con concretos similares utilizados en proyectos anteriores. Sin embargo, dado que estas experiencias son muy variables y pueden contener valores atípicos, decide modelar la media $\theta$ mediante una distribución a priori Cauchy(0, 1), que es robusta frente a posibles valores extremos.
 >
-> **d.** Obtener un intervalo de máxima densidad posterior del 95 %.
+> **d.** Obtener un intervalo de máxima densidad posterior del 95 % para $\theta$.
 >
 > Respuesta: (4.107062, 6.620192)
 
@@ -1826,7 +1861,7 @@ uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
 **Solución**
 
-**Variable:** $y$: resistencia (MPa), $y\in\mathbb R$; $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
+**Variable:** $y$: resistencia a la compresión (MPa), $y\in\mathbb R$; $\y=(7.1,\,6.2,\,\dots,\,6.9)$, $n=10$, $\bar y=5.51$. Parámetro $\theta\in\mathbb R$.
 
 :::paso f Paso (d). Fundamental
 ? cada medición.
@@ -1838,7 +1873,7 @@ $$\fu{f(y\mid\theta)=\frac{1}{\sqrt{8\pi}}\,e^{-(y-\theta)^2/8}}$$
 ? las 10 probetas.
 + Multiplicamos y quitamos la constante
 $$\ve{L(\theta\mid\y)\propto\exp\left\{-\frac{\sum(y_i-\theta)^2}{8}\right\}}$$
-+ Sumamos y restamos $\bar y$; el término cruzado vale cero
++ Sumamos y restamos $\bar y$; el término cruzado vale cero porque $\sum(y_i-\bar y)=0$
 $$\sum(y_i-\theta)^2=\sum(y_i-\bar y)^2+10\,(\theta-\bar y)^2$$
 + La primera suma no tiene θ; $10/8=1.25$
 $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
@@ -1846,12 +1881,14 @@ $$\ve{L(\theta\mid\y)\propto e^{-1.25(\theta-5.51)^2}}$$
 
 :::paso a Paso (d). A priori
 ? Cauchy.
-+ Sin la constante $1/\pi$
++ La Cauchy(0, 1) es $\frac{1}{\pi(1+\theta^2)}$; se tacha $1/\pi$
 $$\ap{f(\theta)\propto\frac{1}{1+\theta^2}}$$
 :::
 
 :::paso p Paso (d). Posterior
 ? producto y constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{e^{-1.25(\theta-5.51)^2}}\;\ap{\frac{1}{1+\theta^2}}}$$
 + Queda
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\theta^2}}\\\po{-\infty<\theta<\infty}\end{gathered}$$
 + La Cauchy no es conjugada de la normal: k sale numéricamente.
@@ -1864,10 +1901,10 @@ $$\begin{gathered}\po{f(\theta\mid\y)=k\,\frac{e^{-1.25(\theta-5.51)^2}}{1+\thet
 f <- function(theta){   # cambia: el núcleo de la posterior
   exp(-1.25*(theta - 5.51)^2)/(1 + theta^2)
 }
-k <- 1/integrate(f, lower = -Inf, upper = Inf)$value
+k <- 1/integrate(f, lower = -Inf, upper = Inf)$value   # cambia: los límites de θ
 posterior <- function(theta) k*f(theta)
 cuantiles <- function(theta, q){
-  integrate(posterior, lower = -Inf, upper = theta)$value - q
+  integrate(posterior, lower = -Inf, upper = theta)$value - q   # cambia: el límite inferior
 }
 qposterior <- function(p){
   uniroot(cuantiles, interval = c(-5, 15), q = p, tol = 1e-10)$root
@@ -1877,8 +1914,8 @@ hpd(qposterior, conf = 0.95)
 #> [1] 4.107539 6.619665
 ```
 + Queda
-$$\boxed{(4.107,\;6.620)}$$
-+ Las diferencias en el cuarto decimal frente a la hoja son de la tolerancia numérica.
+$$\boxed{(4.107539,\;6.619665)}$$
++ La hoja da (4.107062, 6.620192): difiere en 0.0005, probablemente por la tolerancia numérica. En el nuestro la densidad es igual en los dos extremos (0.0911), que es lo que define al HPD.
 :::
 
 
@@ -1886,9 +1923,9 @@ $$\boxed{(4.107,\;6.620)}$$
 
 > **Enunciado**
 >
-> Los tiempos (horas) para calibrar una prensa tienen distribución gamma con tasa $\beta=2$ y forma $\theta$. La priori para $\theta$ es Rayleigh con $\sigma=3$. Tiempos: 0.9667, 0.1213, 0.1075, 0.1354, 0.1257, 0.1153, 0.0958 y 0.1233.
+> Una empresa de envases metálicos estudia los tiempos (horas) requeridos para calibrar una prensa hidráulica al inicio de cada turno. Estudios anteriores muestran que los tiempos de calibración pueden modelarse mediante una distribución gamma con parámetro de escala inversa $\beta=2$. El parámetro de forma está relacionado con la estabilidad del proceso de calibración y se asume que su distribución a priori es Rayleigh con parámetro de escala $\sigma=3$. Se registran los tiempos de calibración, en horas, de ocho turnos seleccionados aleatoriamente: 0.9667, 0.1213, 0.1075, 0.1354, 0.1257, 0.1153, 0.0958 y 0.1233.
 >
-> **a.** Obtener la distribución posterior, justificando el procedimiento. Para la constante integrar de 0 a 4.
+> **a.** Obtener la distribución posterior. Presentar el procedimiento que justifica los resultados obtenidos. Para hallar la constante integrar desde 0 hasta 4.
 
 :::dist
 = Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
@@ -1927,7 +1964,7 @@ curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posteri
 
 **Solución**
 
-**Variable:** $y$: tiempo de calibración (h), $y>0$; $n=8$. Parámetro $\theta>0$.
+**Variable:** $y$: tiempo de calibración (h), $y>0$; $\y=(0.9667,\,0.1213,\,\dots,\,0.1233)$, $n=8$. Parámetro $\theta>0$.
 
 :::paso f Paso (a). Fundamental
 ? cada tiempo.
@@ -1939,18 +1976,22 @@ $$\fu{f(y\mid\theta)=\frac{2^\theta}{\Gamma(\theta)}\,y^{\theta-1}e^{-2y}}$$
 ? las 8 observaciones.
 + Multiplicamos
 $$\ve{L(\theta\mid\y)=\frac{2^{8\theta}}{\Gamma^8(\theta)}\Big(\prod y_i\Big)^{\theta-1}e^{-2\sum y_i}}$$
-+ Se tacha lo que no tiene θ; $2^8\prod y_i=0.0000748$
++ Se tacha lo que no tiene θ: $e^{-2\sum y_i}$ y $(\prod y_i)^{-1}$. Queda la base $2^8\prod y_i=0.0000748$
 $$\ve{L(\theta\mid\y)\propto\frac{(0.0000748)^\theta}{\Gamma^8(\theta)}}$$
 :::
 
 :::paso a Paso (a). A priori
 ? Rayleigh(3).
-+ Con $\sigma^2=9$, sin constantes
++ Con $\sigma^2=9$
+$$\ap{f(\theta)=\frac{\theta}{9}\,e^{-\theta^2/18}}$$
++ $1/9$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-\theta^2/18}}$$
 :::
 
 :::paso p Paso (a). Posterior
 ? producto y constante, integrando de 0 a 4.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\frac{(0.0000748)^\theta}{\Gamma^8(\theta)}}\;\ap{\theta\,e^{-\theta^2/18}}}$$
 + Queda
 $$\po{f(\theta\mid\y)=k\,\frac{\theta\,(0.0000748)^\theta}{\Gamma^8(\theta)}\,e^{-\theta^2/18}}$$
 + La constante, como pide el enunciado
@@ -1965,14 +2006,15 @@ prod(y)*2^8
 f <- function(theta){   # cambia: el núcleo de la posterior
   theta*((prod(y)*2^8)^theta)/(gamma(theta)^8)*exp(-theta^2/18)
 }
-k <- 1/integrate(f, lower = 0, upper = 4)$value
+k <- 1/integrate(f, lower = 0, upper = 4)$value   # cambia: los límites de θ
 k
 posterior <- function(theta) k*f(theta)
 #> [1] 7.480193e-05
 #> [1] 15987.9
 ```
 + Queda
-$$\boxed{\begin{gathered}\po{f(\theta\mid\y)\approx15988\,\frac{\theta\,(0.0000748)^\theta}{\Gamma^8(\theta)}e^{-\theta^2/18}}\\0<\theta\le4\end{gathered}}$$
+$$\boxed{\begin{gathered}\po{f(\theta\mid\y)\approx15988\,\frac{\theta\,(0.0000748)^\theta}{\Gamma^8(\theta)}e^{-\theta^2/18}}\\\theta>0\end{gathered}}$$
++ El dominio de θ es toda la recta positiva; el 4 solo sirve para integrar. No se pierde nada: por encima de 4 la probabilidad es del orden de $10^{-20}$.
 + La hoja no trae respuesta. La constante cambia según qué factores sin θ se dejen dentro; la distribución es la misma.
 :::
 
@@ -1981,9 +2023,9 @@ $$\boxed{\begin{gathered}\po{f(\theta\mid\y)\approx15988\,\frac{\theta\,(0.00007
 
 > **Enunciado**
 >
-> Los tiempos (horas) para calibrar una prensa tienen distribución gamma con tasa $\beta=2$ y forma $\theta$. La priori para $\theta$ es Rayleigh con $\sigma=3$. Tiempos: 0.9667, 0.1213, 0.1075, 0.1354, 0.1257, 0.1153, 0.0958 y 0.1233.
+> Una empresa de envases metálicos estudia los tiempos (horas) requeridos para calibrar una prensa hidráulica al inicio de cada turno. Estudios anteriores muestran que los tiempos de calibración pueden modelarse mediante una distribución gamma con parámetro de escala inversa $\beta=2$. El parámetro de forma está relacionado con la estabilidad del proceso de calibración y se asume que su distribución a priori es Rayleigh con parámetro de escala $\sigma=3$. Se registran los tiempos de calibración, en horas, de ocho turnos seleccionados aleatoriamente: 0.9667, 0.1213, 0.1075, 0.1354, 0.1257, 0.1153, 0.0958 y 0.1233.
 >
-> **b.** Estimar el parámetro con la pérdida valor absoluto, presentando los códigos.
+> **b.** Estimar el parámetro usando la función pérdida valor absoluto. Presentar los códigos en R usados para obtener su respuesta.
 
 :::dist
 = Posterior con constante (diapositiva) @ \po{f(\theta\mid\y)=k\,f(\y\mid\theta)\,f(\theta)}
@@ -2014,7 +2056,7 @@ abline(v = 0.4957732, col = 'red')
 
 **Solución**
 
-**Variable:** $y$: tiempo de calibración (h), $y>0$; $n=8$. Parámetro $\theta>0$.
+**Variable:** $y$: tiempo de calibración (h), $y>0$; $\y=(0.9667,\,0.1213,\,\dots,\,0.1233)$, $n=8$. Parámetro $\theta>0$.
 
 :::paso f Paso (b). Fundamental
 ? cada tiempo.
@@ -2026,18 +2068,22 @@ $$\fu{f(y\mid\theta)=\frac{2^\theta}{\Gamma(\theta)}\,y^{\theta-1}e^{-2y}}$$
 ? las 8 observaciones.
 + Multiplicamos
 $$\ve{L(\theta\mid\y)=\frac{2^{8\theta}}{\Gamma^8(\theta)}\Big(\prod y_i\Big)^{\theta-1}e^{-2\sum y_i}}$$
-+ Se tacha lo que no tiene θ; $2^8\prod y_i=0.0000748$
++ Se tacha lo que no tiene θ: $e^{-2\sum y_i}$ y $(\prod y_i)^{-1}$. Queda la base $2^8\prod y_i=0.0000748$
 $$\ve{L(\theta\mid\y)\propto\frac{(0.0000748)^\theta}{\Gamma^8(\theta)}}$$
 :::
 
 :::paso a Paso (b). A priori
 ? Rayleigh(3).
-+ Con $\sigma^2=9$, sin constantes
++ Con $\sigma^2=9$
+$$\ap{f(\theta)=\frac{\theta}{9}\,e^{-\theta^2/18}}$$
++ $1/9$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-\theta^2/18}}$$
 :::
 
 :::paso p Paso (b). Posterior
 ? producto y constante, integrando de 0 a 4.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\frac{(0.0000748)^\theta}{\Gamma^8(\theta)}}\;\ap{\theta\,e^{-\theta^2/18}}}$$
 + Queda
 $$\po{f(\theta\mid\y)=k\,\frac{\theta\,(0.0000748)^\theta}{\Gamma^8(\theta)}\,e^{-\theta^2/18}}$$
 + La constante, como pide el enunciado
@@ -2054,12 +2100,12 @@ prod(y)*2^8
 f <- function(theta){   # cambia: el núcleo de la posterior
   theta*((prod(y)*2^8)^theta)/(gamma(theta)^8)*exp(-theta^2/18)
 }
-k <- 1/integrate(f, lower = 0, upper = 4)$value
+k <- 1/integrate(f, lower = 0, upper = 4)$value   # cambia: los límites de θ
 posterior <- function(theta) k*f(theta)
 cuantiles <- function(theta, q){
   integrate(posterior, lower = 0, upper = theta)$value - q
 }
-mediana <- uniroot(cuantiles, interval = c(0.1, 3.9), q = 0.5, tol = 1e-10)$root
+mediana <- uniroot(cuantiles, interval = c(0.1, 3.9), q = 0.5, tol = 1e-10)$root   # cambia: el intervalo y q
 mediana
 #> [1] 7.480193e-05
 #> [1] 0.8022209
@@ -2073,7 +2119,7 @@ $$\boxed{\hat\theta=0.8022}$$
 
 > **Enunciado**
 >
-> El tiempo de trabajo voluntario (miles de horas) es exponencial con parámetro $\theta$, con priori $f(\theta)\propto\theta^3e^{-2\theta}$. En 5 estudiantes la media fue de 8 horas.
+> Una organización sin fines de lucro evalúa el tiempo (en miles de horas) que los estudiantes dedican a realizar trabajo voluntario cada mes. Se toma una muestra aleatoria de 5 estudiantes y se pregunta cuánto tiempo dedicaron a trabajar voluntariamente el mes pasado encontrando una media de ocho horas. Se sabe que la distribución fundamental es exponencial con parámetro $\theta$, cuya distribución a priori es proporcional a $\theta^3\exp\{-2\theta\}$.
 >
 > **a.** Hallar la distribución posterior.
 >
@@ -2093,7 +2139,7 @@ A priori @ G @ \theta @ 4 @ 2
 
 **Solución**
 
-**Variable:** $y$: tiempo (miles de horas), $y>0$; $n=5$, $\bar y=8$ horas $=0.008$ miles de horas, así que $\sum y_i=0.04$.
+**Variable:** $y$: tiempo de trabajo voluntario al mes (miles de horas), $y>0$; $\y=(y_1,\dots,y_5)$, $\bar y=8$ horas $=0.008$ miles de horas, así que $\sum y_i=0.04$.
 
 :::paso f Paso (a). Fundamental
 ? exponencial.
@@ -2114,10 +2160,10 @@ $$\ap{\theta\sim\mathcal G(4,\,2)}$$
 :::
 
 :::paso p Paso (a). Posterior
-? aquí sí es conjugada.
-+ Multiplicamos
+? multiplicar y reconocer el núcleo.
++ Multiplicamos la verosimilitud por la priori; se suman los exponentes
 $$\po{f(\theta\mid\y)\propto\theta^{5+3}e^{-(2+0.04)\theta}=\theta^8e^{-2.04\theta}}$$
-+ Es el núcleo de una gamma
++ Es el núcleo de una gamma: $\alpha_5-1=8$ y $\beta_5=2.04$
 $$\boxed{\po{\theta\mid\y\sim\mathcal G(9,\,2.04)}}$$
 :::
 
@@ -2126,9 +2172,9 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal G(9,\,2.04)}}$$
 
 > **Enunciado**
 >
-> El tiempo de trabajo voluntario (miles de horas) es exponencial con parámetro $\theta$, con priori $f(\theta)\propto\theta^3e^{-2\theta}$. En 5 estudiantes la media fue de 8 horas.
+> Una organización sin fines de lucro evalúa el tiempo (en miles de horas) que los estudiantes dedican a realizar trabajo voluntario cada mes. Se toma una muestra aleatoria de 5 estudiantes y se pregunta cuánto tiempo dedicaron a trabajar voluntariamente el mes pasado encontrando una media de ocho horas. Se sabe que la distribución fundamental es exponencial con parámetro $\theta$, cuya distribución a priori es proporcional a $\theta^3\exp\{-2\theta\}$.
 >
-> **b.** Estimar $h(\theta)=e^{-\theta}$ por Monte Carlo con 4000 valores de la posterior y `set.seed(5863)`.
+> **b.** Usar el método de Montecarlo para estimar $h(\theta)=\exp\{-\theta\}$ usando una muestra de 4000 valores simulados desde la distribución posterior con `set.seed(5863)`.
 >
 > Respuesta: 0.0291472
 
@@ -2175,7 +2221,7 @@ hist(log(theta), freq = FALSE)
 
 **Solución**
 
-**Variable:** $y$: tiempo (miles de horas), $y>0$; $n=5$, $\bar y=8$ horas $=0.008$ miles de horas, así que $\sum y_i=0.04$.
+**Variable:** $y$: tiempo de trabajo voluntario al mes (miles de horas), $y>0$; $\y=(y_1,\dots,y_5)$, $\bar y=8$ horas $=0.008$ miles de horas, así que $\sum y_i=0.04$.
 
 :::paso f Paso (b). Fundamental
 ? exponencial.
@@ -2196,10 +2242,10 @@ $$\ap{\theta\sim\mathcal G(4,\,2)}$$
 :::
 
 :::paso p Paso (b). Posterior
-? aquí sí es conjugada.
-+ Multiplicamos
+? multiplicar y reconocer el núcleo.
++ Multiplicamos la verosimilitud por la priori; se suman los exponentes
 $$\po{f(\theta\mid\y)\propto\theta^{5+3}e^{-(2+0.04)\theta}=\theta^8e^{-2.04\theta}}$$
-+ Es el núcleo de una gamma
++ Es el núcleo de una gamma: $\alpha_5-1=8$ y $\beta_5=2.04$
 $$\boxed{\po{\theta\mid\y\sim\mathcal G(9,\,2.04)}}$$
 :::
 
@@ -2213,13 +2259,16 @@ set.seed(5863)   # cambia: la semilla
 theta <- rgamma(4000, shape = 9, rate = 2.04)   # cambia: la posterior
 h <- mean(exp(-theta))   # cambia: h(theta)
 h
-ee.h <- sqrt(var(exp(-theta))/4000)
+ee.h <- sqrt(var(exp(-theta))/4000)   # cambia: h(theta) y m
 ee.h
 #> [1] 0.0291472
 #> [1] 0.0006426316
 ```
 + Queda
 $$\boxed{\bar h=0.0291472,\qquad EE_h=0.00064}$$
++ Comprobación. No está en las diapositivas: se deduce. Aquí la integral sí sale a mano, porque queda el núcleo de una $\mathcal G(9,\,3.04)$
+$$\begin{gathered}E[e^{-\theta}\mid\y]=\frac{2.04^9}{\Gamma(9)}\int_0^\infty\theta^8e^{-3.04\,\theta}\,d\theta\\=\left(\frac{2.04}{3.04}\right)^9=0.0276\end{gathered}$$
++ La diferencia con 0.0291 es error de simulación (unos 2.4 errores estándar).
 :::
 
 
@@ -2227,7 +2276,7 @@ $$\boxed{\bar h=0.0291472,\qquad EE_h=0.00064}$$
 
 > **Enunciado**
 >
-> Se toman 5 observaciones de $f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\exp\left\{-\frac{y}{2\theta}\right\}$: 1.31, 2.16, 1.83, 3.21 y 2.91. La priori de $\theta$ es gamma inversa con media 4 y moda 2.
+> Para obtener una medida de calidad particular se toman 5 observaciones independientes desde la distribución $f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\exp\left\{-\frac{y}{2\theta}\right\}$. De experiencias pasadas se sabe que la distribución de $\theta$ es sesgada hacia la derecha cuya media es 4 y su punto más alto se obtiene cuando $\theta=2$. Suponga que se decide utilizar una distribución gamma inversa $(\alpha,\beta)$ para $\theta$. Sugerencia: usar la función `rinvgamma(q = , alpha = , beta = )` dentro de la librería `extraDistr`. Las observaciones obtenidas en la muestra fueron: 1.31, 2.16, 1.83, 3.21 y 2.91.
 >
 > **a.** Hallar la distribución posterior.
 >
@@ -2248,13 +2297,13 @@ A priori @ GI @ \theta @ \alpha @ \beta
 
 **Solución**
 
-**Variable:** $y>0$; $n=5$, $\sum y_i=11.42$. Parámetro $\theta>0$.
+**Variable:** $y$: medida de calidad, $y>0$; $\y=(1.31,\,2.16,\,1.83,\,3.21,\,2.91)$, $n=5$, $\sum y_i=11.42$. Parámetro $\theta>0$.
 
 :::paso f Paso (a). Fundamental
 ? la del enunciado.
 + Como la dan
 $$\fu{f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\,e^{-y/(2\theta)}}$$
-+ **Ojo:** así escrita no integra 1. Probablemente era $y^2$ en el exponente (media normal). Se resuelve como está, porque así salen las respuestas de la hoja.
++ **Ojo:** así escrita no integra 1. Con $y^2$ en el exponente sí integra 1 para $y>0$ (es la mitad de una normal), y la posterior sería $\mathcal{GI}(5.5,\,22.25)$. Se resuelve como está, porque así sale la respuesta de la hoja.
 :::
 
 :::paso v Paso (a). Verosimilitud
@@ -2267,15 +2316,17 @@ $$\begin{gathered}\ve{L(\theta\mid\y)\propto\theta^{-5/2}\,e^{-\sum y_i/(2\theta
 ? sacar α y β de la media y la moda.
 + Las dos condiciones
 $$\begin{gathered}\frac{\beta}{\alpha-1}=4\\\frac{\beta}{\alpha+1}=2\end{gathered}$$
-+ Igualamos β
-$$4\alpha-4=2\alpha+2\;\Rightarrow\;\alpha=3,\;\;\beta=8$$
-+ Queda
++ Despejamos β en las dos e igualamos
+$$\begin{gathered}4(\alpha-1)=2(\alpha+1)\\2\alpha=6\;\Rightarrow\;\alpha=3\\\beta=4(3-1)=8\end{gathered}$$
++ Queda $\theta\sim\mathcal{GI}(3,\,8)$; sin su constante
 $$\ap{f(\theta)\propto\theta^{-4}e^{-8/\theta}}$$
 :::
 
 :::paso p Paso (a). Posterior
 ? reconocer el núcleo.
-+ Multiplicamos
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)\propto\ve{\theta^{-5/2}e^{-5.71/\theta}}\;\ap{\theta^{-4}e^{-8/\theta}}}$$
++ Sumamos exponentes: $\tfrac52+4=6.5=5.5+1$ y $5.71+8=13.71$
 $$\po{f(\theta\mid\y)\propto\theta^{-(5.5+1)}e^{-13.71/\theta}}$$
 + Gamma inversa
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(5.5,\;13.71)}}$$
@@ -2286,9 +2337,9 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(5.5,\;13.71)}}$$
 
 > **Enunciado**
 >
-> Se toman 5 observaciones de $f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\exp\left\{-\frac{y}{2\theta}\right\}$: 1.31, 2.16, 1.83, 3.21 y 2.91. La priori de $\theta$ es gamma inversa con media 4 y moda 2.
+> Para obtener una medida de calidad particular se toman 5 observaciones independientes desde la distribución $f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\exp\left\{-\frac{y}{2\theta}\right\}$. De experiencias pasadas se sabe que la distribución de $\theta$ es sesgada hacia la derecha cuya media es 4 y su punto más alto se obtiene cuando $\theta=2$. Suponga que se decide utilizar una distribución gamma inversa $(\alpha,\beta)$ para $\theta$. Sugerencia: usar la función `rinvgamma(q = , alpha = , beta = )` dentro de la librería `extraDistr`. Las observaciones obtenidas en la muestra fueron: 1.31, 2.16, 1.83, 3.21 y 2.91.
 >
-> **b.** Estimar $h(\theta)=\log\sqrt\theta$ por Monte Carlo con 4000 valores y `set.seed(4217)`.
+> **b.** Usar el método de Monte Carlo para estimar $h(\theta)=\log\sqrt\theta$ usando una muestra de 4000 valores simulados desde la distribución posterior y `set.seed(4217)`.
 >
 > Respuesta: 0.5105757
 
@@ -2336,13 +2387,13 @@ hist(log(theta), freq = FALSE)
 
 **Solución**
 
-**Variable:** $y>0$; $n=5$, $\sum y_i=11.42$. Parámetro $\theta>0$.
+**Variable:** $y$: medida de calidad, $y>0$; $\y=(1.31,\,2.16,\,1.83,\,3.21,\,2.91)$, $n=5$, $\sum y_i=11.42$. Parámetro $\theta>0$.
 
 :::paso f Paso (b). Fundamental
 ? la del enunciado.
 + Como la dan
 $$\fu{f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\,e^{-y/(2\theta)}}$$
-+ **Ojo:** así escrita no integra 1. Probablemente era $y^2$ en el exponente (media normal). Se resuelve como está, porque así salen las respuestas de la hoja.
++ **Ojo:** así escrita no integra 1. Con $y^2$ en el exponente sí integra 1 para $y>0$ (es la mitad de una normal), y la posterior sería $\mathcal{GI}(5.5,\,22.25)$. Se resuelve como está, porque así sale la respuesta de la hoja.
 :::
 
 :::paso v Paso (b). Verosimilitud
@@ -2355,15 +2406,17 @@ $$\begin{gathered}\ve{L(\theta\mid\y)\propto\theta^{-5/2}\,e^{-\sum y_i/(2\theta
 ? sacar α y β de la media y la moda.
 + Las dos condiciones
 $$\begin{gathered}\frac{\beta}{\alpha-1}=4\\\frac{\beta}{\alpha+1}=2\end{gathered}$$
-+ Igualamos β
-$$4\alpha-4=2\alpha+2\;\Rightarrow\;\alpha=3,\;\;\beta=8$$
-+ Queda
++ Despejamos β en las dos e igualamos
+$$\begin{gathered}4(\alpha-1)=2(\alpha+1)\\2\alpha=6\;\Rightarrow\;\alpha=3\\\beta=4(3-1)=8\end{gathered}$$
++ Queda $\theta\sim\mathcal{GI}(3,\,8)$; sin su constante
 $$\ap{f(\theta)\propto\theta^{-4}e^{-8/\theta}}$$
 :::
 
 :::paso p Paso (b). Posterior
 ? reconocer el núcleo.
-+ Multiplicamos
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)\propto\ve{\theta^{-5/2}e^{-5.71/\theta}}\;\ap{\theta^{-4}e^{-8/\theta}}}$$
++ Sumamos exponentes: $\tfrac52+4=6.5=5.5+1$ y $5.71+8=13.71$
 $$\po{f(\theta\mid\y)\propto\theta^{-(5.5+1)}e^{-13.71/\theta}}$$
 + Gamma inversa
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(5.5,\;13.71)}}$$
@@ -2380,12 +2433,12 @@ set.seed(4217)   # cambia: la semilla
 theta <- rinvgamma(4000, alpha = 5.5, beta = 13.71)   # cambia: la posterior
 h <- mean(log(sqrt(theta)))   # cambia: h(theta)
 h
-sqrt(var(log(sqrt(theta)))/4000)
+sqrt(var(log(sqrt(theta)))/4000)   # cambia: h(theta) y m
 #> [1] 0.5105757
 #> [1] 0.003507062
 ```
 + Queda
-$$\boxed{\bar h=0.5105757}$$
+$$\boxed{\bar h=0.5105757,\qquad EE_h=0.0035}$$
 :::
 
 
@@ -2393,9 +2446,9 @@ $$\boxed{\bar h=0.5105757}$$
 
 > **Enunciado**
 >
-> Se toman 5 observaciones de $f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\exp\left\{-\frac{y}{2\theta}\right\}$: 1.31, 2.16, 1.83, 3.21 y 2.91. La priori de $\theta$ es gamma inversa con media 4 y moda 2.
+> Para obtener una medida de calidad particular se toman 5 observaciones independientes desde la distribución $f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\exp\left\{-\frac{y}{2\theta}\right\}$. De experiencias pasadas se sabe que la distribución de $\theta$ es sesgada hacia la derecha cuya media es 4 y su punto más alto se obtiene cuando $\theta=2$. Suponga que se decide utilizar una distribución gamma inversa $(\alpha,\beta)$ para $\theta$. Sugerencia: usar la función `rinvgamma(q = , alpha = , beta = )` dentro de la librería `extraDistr`. Las observaciones obtenidas en la muestra fueron: 1.31, 2.16, 1.83, 3.21 y 2.91.
 >
-> **c.** Muestreo de rechazo con 8000 valores de una envolvente gamma inversa(2, 1) y `set.seed(6903)`. ¿Cuántos se aceptan? Estimar $h(\theta)=1-e^{-\theta}$ por Monte Carlo.
+> **c.** Implementar el muestreo de rechazo usando 8000 valores simulados desde una distribución envolvente gamma inversa con parámetros $\alpha=2$, $\beta=1$ y `set.seed(6903)`. ¿Cuántos valores son aceptados como pertenecientes a la distribución posterior? Aplicar el método de Monte Carlo para estimar $h(\theta)=1-\exp\{-\theta\}$.
 >
 > Respuesta de la hoja: 3988 y 0.4326076
 
@@ -2462,13 +2515,13 @@ curve(posterior, from = 0, to = 3, add = TRUE, col = "blue")
 
 **Solución**
 
-**Variable:** $y>0$; $n=5$, $\sum y_i=11.42$. Parámetro $\theta>0$.
+**Variable:** $y$: medida de calidad, $y>0$; $\y=(1.31,\,2.16,\,1.83,\,3.21,\,2.91)$, $n=5$, $\sum y_i=11.42$. Parámetro $\theta>0$.
 
 :::paso f Paso (c). Fundamental
 ? la del enunciado.
 + Como la dan
 $$\fu{f(y\mid\theta)=\frac{\sqrt2}{\sqrt{\theta\pi}}\,e^{-y/(2\theta)}}$$
-+ **Ojo:** así escrita no integra 1. Probablemente era $y^2$ en el exponente (media normal). Se resuelve como está, porque así salen las respuestas de la hoja.
++ **Ojo:** así escrita no integra 1. Con $y^2$ en el exponente sí integra 1 para $y>0$ (es la mitad de una normal), y la posterior sería $\mathcal{GI}(5.5,\,22.25)$. Se resuelve como está, porque así sale la respuesta de la hoja.
 :::
 
 :::paso v Paso (c). Verosimilitud
@@ -2481,15 +2534,17 @@ $$\begin{gathered}\ve{L(\theta\mid\y)\propto\theta^{-5/2}\,e^{-\sum y_i/(2\theta
 ? sacar α y β de la media y la moda.
 + Las dos condiciones
 $$\begin{gathered}\frac{\beta}{\alpha-1}=4\\\frac{\beta}{\alpha+1}=2\end{gathered}$$
-+ Igualamos β
-$$4\alpha-4=2\alpha+2\;\Rightarrow\;\alpha=3,\;\;\beta=8$$
-+ Queda
++ Despejamos β en las dos e igualamos
+$$\begin{gathered}4(\alpha-1)=2(\alpha+1)\\2\alpha=6\;\Rightarrow\;\alpha=3\\\beta=4(3-1)=8\end{gathered}$$
++ Queda $\theta\sim\mathcal{GI}(3,\,8)$; sin su constante
 $$\ap{f(\theta)\propto\theta^{-4}e^{-8/\theta}}$$
 :::
 
 :::paso p Paso (c). Posterior
 ? reconocer el núcleo.
-+ Multiplicamos
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)\propto\ve{\theta^{-5/2}e^{-5.71/\theta}}\;\ap{\theta^{-4}e^{-8/\theta}}}$$
++ Sumamos exponentes: $\tfrac52+4=6.5=5.5+1$ y $5.71+8=13.71$
 $$\po{f(\theta\mid\y)\propto\theta^{-(5.5+1)}e^{-13.71/\theta}}$$
 + Gamma inversa
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(5.5,\;13.71)}}$$
@@ -2505,32 +2560,63 @@ theta <- seq(0.05, 60, 0.001)
 max(dinvgamma(theta, 5.5, 13.71)/dinvgamma(theta, 2, 1))
 #> [1] 11.33828
 ```
-+ Queda
++ Tomamos el entero siguiente
 $$m=12$$
 :::
 
 :::paso r Paso (c). Muestreo de rechazo
 ? aceptar, contar y promediar.
 ```r
+library(extraDistr)
 RNGkind(sample.kind = "Rejection")
 set.seed(6903)   # cambia: la semilla
 theta <- rinvgamma(8000, alpha = 2, beta = 1)   # cambia: la envolvente
-m <- 12
+m <- 12   # cambia: la m que cubre
+aceptacion <- c()
+for (i in 1:8000){   # cambia: el número de valores
+  R <- dinvgamma(theta[i], 5.5, 13.71)/(m*dinvgamma(theta[i], 2, 1))   # cambia: la posterior y la envolvente
+  u <- runif(1, min = 0, max = 1)
+  ifelse (u < R, aceptacion[i] <- 1, aceptacion[i] <- 0)
+}
+muestra.si <- theta[aceptacion == 1]
+length(muestra.si)
+mean(1 - exp(-muestra.si))   # cambia: h(theta)
+sqrt(var(1 - exp(-muestra.si))/length(muestra.si))   # cambia: h(theta) y m
+#> [1] 666
+#> [1] 0.912377
+#> [1] 0.003016477
+```
++ Queda, con una envolvente que sí cubre
+$$\boxed{\begin{gathered}666\ \text{aceptados}\\\bar h=0.9124,\qquad EE_h=0.0030\end{gathered}}$$
++ La fracción aceptada, $666/8000=0.083$, es $1/m=1/12$. El valor exacto de $E[h(\theta)\mid\y]$, con `integrate`, es 0.9093.
+:::
+
+:::paso n Paso (c). De dónde sale la respuesta de la hoja
+? por qué dice 3988 y 0.4326076.
++ **Ojo:** esos números no son de esta posterior. Salen exactos si en el código queda la posterior del **Ejemplo 23** (tiempos de respuesta), con $m=2$
+$$\po{f(\theta\mid\y)=7527.968\,\frac{\theta^5e^{-9.29\,\theta}}{1+\theta^2}}$$
+```r
+library(extraDistr)
+posterior <- function(theta){   # la del Ejemplo 23, no la de esta pregunta
+  7527.968*(theta^5)*exp(-9.29*theta)/(1 + theta^2)
+}
+m <- 2
+RNGkind(sample.kind = "Rejection")
+set.seed(6903)
+theta <- rinvgamma(8000, alpha = 2, beta = 1)
 aceptacion <- c()
 for (i in 1:8000){
-  R <- dinvgamma(theta[i], 5.5, 13.71)/(m*dinvgamma(theta[i], 2, 1))
+  R <- posterior(theta[i])/(m*dinvgamma(theta[i], alpha = 2, beta = 1))
   u <- runif(1, min = 0, max = 1)
   ifelse (u < R, aceptacion[i] <- 1, aceptacion[i] <- 0)
 }
 muestra.si <- theta[aceptacion == 1]
 length(muestra.si)
 mean(1 - exp(-muestra.si))
-#> [1] 666
-#> [1] 0.912377
+#> [1] 3988
+#> [1] 0.4326076
 ```
-+ Queda, con una envolvente que sí cubre
-$$\boxed{\begin{gathered}666\ \text{aceptados}\\\bar h=0.9124\end{gathered}}$$
-+ **La respuesta de la hoja (3988 y 0.4326076) no se puede reproducir** con esos datos. Con $m=2$, el de su ejemplo, salen 1403 aceptados y 0.857, y además la envolvente no cubre (haría falta $m\ge11.34$). Conviene consultarlo con el profesor.
++ Con la posterior de esta pregunta, $\mathcal{GI}(5.5,\,13.71)$, y $m=2$ saldrían 1403 aceptados y 0.857, pero la envolvente no cubre (hace falta $m\ge11.34$). La respuesta que corresponde al enunciado es la del paso anterior.
 :::
 
 
@@ -2538,7 +2624,7 @@ $$\boxed{\begin{gathered}666\ \text{aceptados}\\\bar h=0.9124\end{gathered}}$$
 
 > **Enunciado**
 >
-> Sea $f(y\mid\theta)=e^{-(y-\theta)}$ para $y\ge\theta$ y la priori $f(\theta)=\frac{2}{\pi(1+\theta^2)}$, $\theta\ge0$. Se observó $y=4$.
+> Suponga que $f(y\mid\theta)=\exp\{-(y-\theta)\}$ para $y\ge\theta$ y que la distribución a priori es $f(\theta)=\frac{2}{\pi(1+\theta^2)}$, $\theta\ge0$. Se considera $y=4$.
 >
 > **a.** Obtener la distribución posterior.
 >
@@ -2581,7 +2667,7 @@ curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posteri
 
 **Solución**
 
-**Variable:** $y\ge\theta$; una sola observación, $y=4$. Parámetro $0\le\theta\le4$.
+**Variable:** $y$: la variable observada (el enunciado no dice qué mide), $y\ge\theta$; una sola observación, $y=4$. Parámetro $0\le\theta\le4$.
 
 :::paso f Paso (a). Fundamental
 ? la del enunciado.
@@ -2591,7 +2677,7 @@ $$\begin{gathered}\fu{f(y\mid\theta)=e^{-(y-\theta)}}\\\fu{y\ge\theta}\end{gathe
 
 :::paso v Paso (a). Verosimilitud
 ? con y = 4.
-+ $e^{-4}$ es constante y $y\ge\theta$ obliga a $\theta\le4$
++ $e^{-(4-\theta)}=e^{-4}e^{\theta}$: $e^{-4}$ es constante, y $y\ge\theta$ obliga a $\theta\le4$
 $$\begin{gathered}\ve{L(\theta\mid y=4)\propto e^{\theta}}\\\ve{\theta\le4}\end{gathered}$$
 :::
 
@@ -2603,7 +2689,9 @@ $$\begin{gathered}\ap{f(\theta)\propto\frac{1}{1+\theta^2}}\\\ap{\theta\ge0}\end
 
 :::paso p Paso (a). Posterior
 ? juntando los dos dominios.
-+ Queda
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid y=4)=k\;\ve{e^{\theta-4}}\;\ap{\frac{1}{1+\theta^2}}}$$
++ Se deja $e^{-4}$ dentro, como en la hoja. La verosimilitud pide $\theta\le4$ y la priori $\theta\ge0$
 $$\begin{gathered}\po{f(\theta\mid y=4)=k\,\frac{e^{\theta-4}}{1+\theta^2}}\\\po{0\le\theta\le4}\end{gathered}$$
 :::
 
@@ -2613,7 +2701,7 @@ $$\begin{gathered}\po{f(\theta\mid y=4)=k\,\frac{e^{\theta-4}}{1+\theta^2}}\\\po
 f <- function(theta){   # cambia: el núcleo de la posterior
   exp(theta - 4)/(1 + theta^2)
 }
-k <- 1/integrate(f, lower = 0, upper = 4)$value
+k <- 1/integrate(f, lower = 0, upper = 4)$value   # cambia: los límites de θ
 k
 posterior <- function(theta) k*f(theta)
 #> [1] 7.912262
@@ -2627,9 +2715,9 @@ $$\boxed{\begin{gathered}\po{f(\theta\mid y=4)=7.912262\,\frac{e^{\theta-4}}{1+\
 
 > **Enunciado**
 >
-> Sea $f(y\mid\theta)=e^{-(y-\theta)}$ para $y\ge\theta$ y la priori $f(\theta)=\frac{2}{\pi(1+\theta^2)}$, $\theta\ge0$. Se observó $y=4$.
+> Suponga que $f(y\mid\theta)=\exp\{-(y-\theta)\}$ para $y\ge\theta$ y que la distribución a priori es $f(\theta)=\frac{2}{\pi(1+\theta^2)}$, $\theta\ge0$. Se considera $y=4$.
 >
-> **b.** Obtener un intervalo de máxima densidad posterior del 94 %.
+> **b.** Obtener un intervalo de máxima densidad posterior del 94 % para $\theta$.
 >
 > Respuesta: (0.3596917, 4)
 
@@ -2657,7 +2745,7 @@ uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
 **Solución**
 
-**Variable:** $y\ge\theta$; una sola observación, $y=4$. Parámetro $0\le\theta\le4$.
+**Variable:** $y$: la variable observada (el enunciado no dice qué mide), $y\ge\theta$; una sola observación, $y=4$. Parámetro $0\le\theta\le4$.
 
 :::paso f Paso (b). Fundamental
 ? la del enunciado.
@@ -2667,7 +2755,7 @@ $$\begin{gathered}\fu{f(y\mid\theta)=e^{-(y-\theta)}}\\\fu{y\ge\theta}\end{gathe
 
 :::paso v Paso (b). Verosimilitud
 ? con y = 4.
-+ $e^{-4}$ es constante y $y\ge\theta$ obliga a $\theta\le4$
++ $e^{-(4-\theta)}=e^{-4}e^{\theta}$: $e^{-4}$ es constante, y $y\ge\theta$ obliga a $\theta\le4$
 $$\begin{gathered}\ve{L(\theta\mid y=4)\propto e^{\theta}}\\\ve{\theta\le4}\end{gathered}$$
 :::
 
@@ -2679,7 +2767,9 @@ $$\begin{gathered}\ap{f(\theta)\propto\frac{1}{1+\theta^2}}\\\ap{\theta\ge0}\end
 
 :::paso p Paso (b). Posterior
 ? juntando los dos dominios.
-+ Queda
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid y=4)=k\;\ve{e^{\theta-4}}\;\ap{\frac{1}{1+\theta^2}}}$$
++ Se deja $e^{-4}$ dentro, como en la hoja. La verosimilitud pide $\theta\le4$ y la priori $\theta\ge0$
 $$\begin{gathered}\po{f(\theta\mid y=4)=k\,\frac{e^{\theta-4}}{1+\theta^2}}\\\po{0\le\theta\le4}\end{gathered}$$
 :::
 
@@ -2698,16 +2788,17 @@ $$\int_0^{c}\po{f(\theta\mid y)}\,d\theta=0.06$$
 f <- function(theta){   # cambia: el núcleo de la posterior
   exp(theta - 4)/(1 + theta^2)
 }
-k <- 1/integrate(f, lower = 0, upper = 4)$value
+k <- 1/integrate(f, lower = 0, upper = 4)$value   # cambia: los límites de θ
 posterior <- function(theta) k*f(theta)
 cuantiles <- function(theta, q){
   integrate(posterior, lower = 0, upper = theta)$value - q
 }
-uniroot(cuantiles, interval = c(0, 4), q = 0.06, tol = 1e-10)$root
+uniroot(cuantiles, interval = c(0, 4), q = 0.06, tol = 1e-10)$root   # cambia: el intervalo y q
 #> [1] 0.3597033
 ```
 + Queda
 $$\boxed{(0.3597,\;4)}$$
++ La hoja da 0.3596917: es la tolerancia por defecto de `uniroot`.
 + Aquí no sirve el intervalo central: dejaría fuera justo los valores más probables, cerca de 4.
 :::
 
@@ -2716,7 +2807,7 @@ $$\boxed{(0.3597,\;4)}$$
 
 > **Enunciado**
 >
-> El número de accidentes diarios es Poisson con parámetro $\theta$, con priori Rayleigh $\sigma=2$. En cinco días hubo en total dos accidentes.
+> El número de accidentes automovilísticos diarios ocurridos en una intersección del centro de la ciudad tiene distribución de Poisson con parámetro $\theta$, cuya distribución a priori es Rayleigh con parámetro $\sigma=2$. En una muestra de cinco días se observaron en total dos accidentes.
 >
 > **a.** Hallar la distribución posterior.
 >
@@ -2782,7 +2873,7 @@ curve(posterior, from = 0, to = 3, add = TRUE, col = "blue")
 
 **Solución**
 
-**Variable:** $y$: accidentes por día, $y\in\{0,1,2,\dots\}$; $n=5$, $\sum y_i=2$.
+**Variable:** $y$: accidentes por día, $y\in\{0,1,2,\dots\}$; $\y=(y_1,\dots,y_5)$, $\sum y_i=2$. Parámetro $\theta>0$.
 
 :::paso f Paso (a). Fundamental
 ? accidentes de un día.
@@ -2799,11 +2890,15 @@ $$\ve{L(\theta\mid\y)\propto\theta^{\sum y_i}e^{-5\theta}=\theta^2e^{-5\theta}}$
 :::paso a Paso (a). A priori
 ? Rayleigh(2).
 + Con $\sigma^2=4$
+$$\ap{f(\theta)=\frac{\theta}{4}\,e^{-\theta^2/8}}$$
++ $1/4$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-\theta^2/8}}$$
 :::
 
 :::paso p Paso (a). Posterior
 ? producto y constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\theta^2e^{-5\theta}}\;\ap{\theta\,e^{-\theta^2/8}}}$$
 + Queda
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\theta^3\exp\left\{-5\theta-\frac{\theta^2}{8}\right\}}\\\po{\theta>0}\end{gathered}$$
 :::
@@ -2828,9 +2923,9 @@ $$\boxed{\po{f(\theta\mid\y)=114.5456\,\theta^3e^{-5\theta-\theta^2/8}}}$$
 
 > **Enunciado**
 >
-> El número de accidentes diarios es Poisson con parámetro $\theta$, con priori Rayleigh $\sigma=2$. En cinco días hubo en total dos accidentes.
+> El número de accidentes automovilísticos diarios ocurridos en una intersección del centro de la ciudad tiene distribución de Poisson con parámetro $\theta$, cuya distribución a priori es Rayleigh con parámetro $\sigma=2$. En una muestra de cinco días se observaron en total dos accidentes.
 >
-> **b.** Muestreo de rechazo con 6000 valores de una envolvente Laplace($\mu=0.5$, $\sigma=0.5$) y `set.seed(4572)`. ¿Cuántos se aceptan?
+> **b.** Implementar el muestreo de rechazo usando 6000 valores simulados desde una distribución envolvente de Laplace con parámetros $\mu=0.5$, $\sigma=0.5$ y `set.seed(4572)`. ¿Cuántos valores son aceptados como pertenecientes a la distribución posterior? Sugerencia: usar las funciones `dlaplace( , mu = , sigma = )` y `rlaplace( , mu = , sigma = )` dentro de la librería `extraDistr`.
 >
 > Respuesta: 2990
 
@@ -2897,7 +2992,7 @@ curve(posterior, from = 0, to = 3, add = TRUE, col = "blue")
 
 **Solución**
 
-**Variable:** $y$: accidentes por día, $y\in\{0,1,2,\dots\}$; $n=5$, $\sum y_i=2$.
+**Variable:** $y$: accidentes por día, $y\in\{0,1,2,\dots\}$; $\y=(y_1,\dots,y_5)$, $\sum y_i=2$. Parámetro $\theta>0$.
 
 :::paso f Paso (b). Fundamental
 ? accidentes de un día.
@@ -2914,11 +3009,15 @@ $$\ve{L(\theta\mid\y)\propto\theta^{\sum y_i}e^{-5\theta}=\theta^2e^{-5\theta}}$
 :::paso a Paso (b). A priori
 ? Rayleigh(2).
 + Con $\sigma^2=4$
+$$\ap{f(\theta)=\frac{\theta}{4}\,e^{-\theta^2/8}}$$
++ $1/4$ no tiene θ: se tacha
 $$\ap{f(\theta)\propto\theta\,e^{-\theta^2/8}}$$
 :::
 
 :::paso p Paso (b). Posterior
 ? producto y constante.
++ Multiplicamos la verosimilitud por la priori
+$$\po{f(\theta\mid\y)=k\;\ve{\theta^2e^{-5\theta}}\;\ap{\theta\,e^{-\theta^2/8}}}$$
 + Queda
 $$\begin{gathered}\po{f(\theta\mid\y)=k\,\theta^3\exp\left\{-5\theta-\frac{\theta^2}{8}\right\}}\\\po{\theta>0}\end{gathered}$$
 :::
@@ -2933,13 +3032,14 @@ theta <- seq(0.001, 15, 0.001)
 max(114.5456*theta^3*exp(-5*theta - theta^2/8)/dlaplace(theta, mu = 0.5, sigma = 0.5))
 #> [1] 1.868534
 ```
-+ Queda
++ El máximo es 1.87: con $m=1$ no cubriría. Tomamos el entero siguiente, como en su Ejemplo 25
 $$m=2$$
 :::
 
 :::paso r Paso (b). Muestreo de rechazo
 ? contar los aceptados.
 ```r
+library(extraDistr)
 posterior <- function(x){
   114.5456*(x^3)*exp(-5*x - (x^2)/8)
 }
@@ -2949,7 +3049,7 @@ set.seed(4572)
 theta <- rlaplace(6000, mu = 0.5, sigma = 0.5)   # cambia: la envolvente
 aceptacion <- c()
 for (i in 1:6000){   # cambia: 6000 valores
-  R <- posterior(theta[i])/(m*dlaplace(theta[i], mu = 0.5, sigma = 0.5))
+  R <- posterior(theta[i])/(m*dlaplace(theta[i], mu = 0.5, sigma = 0.5))   # cambia: la envolvente
   u <- runif(1, min = 0, max = 1)
   ifelse (u < R, aceptacion[i] <- 1, aceptacion[i] <- 0)
 }

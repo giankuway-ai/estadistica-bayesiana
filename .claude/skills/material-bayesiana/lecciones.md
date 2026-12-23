@@ -25,7 +25,7 @@
 - En la multinomial la pizarra usa J de 3×3; con la restricción es 2×2 y da la misma priori: mostrar las dos.
 
 ## Capítulo 4 (2026-12-13)
-- Recalcular en R encontró cosas del enunciado que se avisan dentro de la solución: P5 (el «riesgo de Bayes» 77.8 es el de la muestra observada; el estricto es ~18.7), P7 (0.1/300000 debe ser 0.1/30000), P17 (dice media 4 con datos cercanos a 5; se usa 4), P21 (son 4 mil horas).
+- Recalcular en R encontró cosas del enunciado que se avisan dentro de la solución: P5 (el «riesgo de Bayes» 77.8 es el de la muestra observada; el estricto es ~18.7), P7 (principal: 300000 en constante y exponente, riesgo −82 550; alternativa 30000), P17 (dice media 4 con datos cercanos a 5: resolver con ambas, la decisión cambia), P21 (son 4 mil horas).
 - En P2 la tabla viene como f(θ | y), al revés que las demás.
 - La Pareto como priori no está en las diapositivas del cap. 4 ni en Gelman: se indica en las pistas que su función la da la pregunta 17 de la práctica 1.
 - Odds posterior y factor de Bayes pueden apuntar distinto (P18, P19, P21): decidir con la probabilidad posterior y explicar qué dice B.
@@ -37,7 +37,7 @@
 - Partir desde el principio con `gathered` las fórmulas largas (verosimilitud, predictiva, resultados en caja): se revisa a 390 px con todo abierto.
 
 ## Capítulo 6 (2026-12-14)
-- Errores de la hoja que se avisan en la solución: 3c moda es 3 (dice 2); 5 usa 0.5 como tasa aunque dice «escala»; 5c límite inferior 0.494 (dice 0.942); 9 la densidad no integra 1 (sería y²); 9c no se reproduce (3988; 0.43) y la envolvente no cubre (m ≥ 11.34).
+- Errores de la hoja que se avisan en la solución: 3c moda es 3 (dice 2); 5 usa 0.5 como tasa aunque dice «escala»; 5c límite inferior 0.494 (dice 0.942); 9 la densidad no integra 1 (sería y²); 9c: 3988 y 0.43 salen con la posterior del Ejemplo 23 y m = 2; lo correcto usa m ≥ 11.34.
 - En el muestreo de rechazo comprobar siempre max(f/g) antes de usar m.
 - En las opciones de `retos.json`, `<` y `>` dentro de `$…$` siempre como `\lt` `\gt`.
 - Geométrica, Rayleigh y Cauchy no salen con ese nombre en Gelman: se presentan como caso de binomial negativa, Weibull y t.
@@ -46,3 +46,8 @@
 ## Celular (2026-12-14)
 - `ver_apuntes.py` parte o encoge las fórmulas anchas **solo cuando entran en pantalla**. Para medir en celular hay que desplazarse por toda la página a 390 px antes de comparar `scrollWidth` con `clientWidth`; medir sin desplazarse da cientos de falsas alarmas. La columna «anchas» de `comprobar.py` tampoco sirve para esto.
 - Se espera: 0 fórmulas por deslizar. Vigilar las que quedan por debajo del 75 % del tamaño y partirlas en la fuente con `gathered` si cuesta leerlas.
+
+## Revisión completa (2026-12-21)
+- `rdirichlet` de `extraDistr` y de `LaplacesDemon` dan valores distintos con la misma semilla; las respuestas del profesor salen con `extraDistr`.
+- El recordatorio no debe traer el resultado pedido ni código de otro modelo.
+- Los avisos `> [!warning]` se pierden en el HTML: escribirlos como párrafo con ⚠️.

@@ -11,6 +11,14 @@ Para dos eventos $A$ y $B$ con $\Pr(B)>0$:
 
 $$\po{\Pr(A\mid B)}=\frac{\fu{\Pr(B\mid A)}\,\ap{\Pr(A)}}{\Pr(B)}$$
 
+Sale de escribir la probabilidad conjunta de dos maneras, $\Pr(A\cap B)=\Pr(A\mid B)\Pr(B)=\Pr(B\mid A)\Pr(A)$, y despejar $\Pr(A\mid B)$.
+
+Si $A_1,\dots,A_k$ forman una **partición** del espacio muestral (no se cruzan y lo cubren todo), $B$ se reparte entre ellos y el denominador es la **probabilidad total**:
+
+$$\Pr(B)=\sum_{j=1}^k\Pr(B\cap A_j)=\sum_{j=1}^k\fu{\Pr(B\mid A_j)}\,\ap{\Pr(A_j)}$$
+
+$$\po{\Pr(A_i\mid B)}=\frac{\fu{\Pr(B\mid A_i)}\,\ap{\Pr(A_i)}}{\sum_{j=1}^k\fu{\Pr(B\mid A_j)}\,\ap{\Pr(A_j)}}$$
+
 En términos de un parámetro $\theta$ y datos $y$:
 
 $$\po{f(\theta\mid y)}=\frac{\fu{f(y\mid\theta)}\,\ap{f(\theta)}}{f(y)}$$
@@ -49,19 +57,27 @@ $$\ap{\underbrace{f(\theta)}_{\text{a priori}}}\;+\;\ve{\underbrace{L(\theta\mid
 
 ![foto 3](fotos-revisados/04-261203-WA0140.jpg)
 
-Una señal (0 o 1) pasa por dos relevadores. Cada uno la invierte con probabilidad 0.10, de forma independiente. El 60 % de las señales enviadas son 1. **Si se recibe un 1, ¿cuál es la probabilidad de que se haya enviado un 1?**
+> **Enunciado** (diapositiva 5)
+>
+> Un transmisor está enviando un mensaje mediante un código binario con señales de 0 y 1. Cada señal transmitida debe pasar por dos relevadores antes de llegar finalmente al receptor. En cada relevador, la probabilidad de que la señal enviada sea diferente de la señal recibida (inversión de señal) es de 0,10. Los relevadores funcionan independientemente uno de otro. El 60 % de todas las señales enviadas desde el transmisor son 1. Si un 1 es recibido por el receptor ¿cuál es la probabilidad de que haya sido enviado realmente un 1?
 
 Sean $A_j$: se envía $j$; $B_j$: se recibe $j$; $I_k$: el relevador $k$ invierte.
+
+**A priori:** $\ap{\Pr(A_1)=0.60}$ y $\ap{\Pr(A_0)=1-0.60=0.40}$.
 
 Se recibe algo distinto de lo enviado solo si invierte **exactamente uno**:
 
 $$\fu{\Pr(B_1\mid A_0)}=\Pr(I_1)\Pr(I_2^c)+\Pr(I_1^c)\Pr(I_2)=(0.1)(0.9)+(0.9)(0.1)=0.18$$
 
-$$\fu{\Pr(B_1\mid A_1)}=1-0.18=\fu{0.82}$$
+Se recibe lo mismo que se envió si no invierte ninguno o si invierten los dos:
 
-Por Bayes:
+$$\fu{\Pr(B_1\mid A_1)}=(0.9)(0.9)+(0.1)(0.1)=\fu{0.82}$$
 
-$$\po{\Pr(A_1\mid B_1)}=\frac{\fu{(0.82)}\ap{(0.60)}}{\fu{(0.82)}\ap{(0.60)}+\fu{(0.18)}\ap{(0.40)}}=\po{\mathbf{0.8723}}$$
+Por Bayes, con la probabilidad total en el denominador:
+
+$$\po{\Pr(A_1\mid B_1)}=\frac{\fu{(0.82)}\ap{(0.60)}}{\fu{(0.82)}\ap{(0.60)}+\fu{(0.18)}\ap{(0.40)}}=\frac{0.492}{0.492+0.072}=\po{\mathbf{0.8723}}$$
+
+Recibir un 1 sube la probabilidad de que se haya enviado un 1 de 0.60 a 0.87.
 
 ## Distribuciones posteriores
 
@@ -79,6 +95,10 @@ Todos los ejercicios siguen el mismo orden:
 ### 5. Ejemplo 2: Bernoulli con priori Beta
 
 ![foto 4](fotos-revisados/05-261203-WA0137.jpg)
+
+> **Enunciado** (diapositiva 9)
+>
+> Suponga que se toma una muestra aleatoria de tamaño $n$ desde la distribución $y\mid\theta\sim\mathcal B(\theta)$ y que a priori $\theta\sim\mathcal{BE}(\alpha,\beta)$. Hallar la distribución posterior.
 
 :::dist
 Fundamental @ B @ y\mid\theta @ \theta
@@ -143,6 +163,10 @@ $$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\be
 ### 6. Ejemplo 3: Poisson con priori Gamma
 
 ![foto 5](fotos-revisados/08-261203-WA0132.jpg)
+
+> **Enunciado** (diapositiva 9)
+>
+> Suponga que se toma una muestra aleatoria de tamaño $n$ desde la distribución $y\mid\lambda\sim\mathcal P(\lambda)$ y que a priori $\lambda\sim\mathcal G(\alpha,\beta)$. Hallar la distribución posterior.
 
 :::dist
 Fundamental @ P @ y\mid\lambda @ \lambda
@@ -213,14 +237,21 @@ Sirve para predecir una observación futura $\tilde y$ (o una suma o promedio de
 
 $$\pr{f(\tilde y\mid\underline{y})}=\begin{cases}\sum_{\theta} \fu{f(\tilde y\mid\theta)}\po{f(\theta\mid\underline{y})} & \theta\text{ discreto}\\[4pt] \int \fu{f(\tilde y\mid\theta)}\po{f(\theta\mid\underline{y})}\,d\theta & \theta\text{ continuo}\end{cases}$$
 
+**De dónde sale:** se suma o integra $\theta$ en la conjunta de $\tilde y$ y $\theta$, y se usa que, conocido $\theta$, lo nuevo no depende de la muestra: $f(\tilde y\mid\theta,\underline{y})=f(\tilde y\mid\theta)$.
+
+$$\pr{f(\tilde y\mid\underline{y})}=\int f(\tilde y,\theta\mid\underline{y})\,d\theta=\int\underbrace{f(\tilde y\mid\theta,\underline{y})}_{\fu{f(\tilde y\mid\theta)}}\,\po{f(\theta\mid\underline{y})}\,d\theta$$
+
 **Truco que se repite en todo el curso:** dentro de la integral queda el núcleo de una distribución conocida; se completa su constante para que integre 1.
 
 ### 8. Ejemplo 4: predictiva del modelo Bernoulli
 
+> **Enunciado** (diapositiva 11)
+>
+> Considerar el modelo Bernoulli del ejemplo 2. Hallar la distribución predictiva posterior para $\tilde y=\tilde y_i$, un nuevo ensayo de Bernoulli.
+
 :::dist
 Fundamental @ B @ \tilde y\mid\theta @ \theta
 Posterior @ BE @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
-Predictiva @ B @ \tilde y\mid\underline{y} @ \frac{\alpha_n}{\alpha_n+\beta_n}
 :::
 
 > [!note] Desarrollo añadido en la revisión: no apareció en las fotos transcritas.
@@ -262,7 +293,9 @@ $$\pr{f(\tilde y\mid\y)}=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(
 $$\pr{f(1\mid\y)}=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\cdot\frac{\alpha_n\Gamma(\alpha_n)\,\Gamma(\beta_n)}{(\alpha_n+\beta_n)\Gamma(\alpha_n+\beta_n)}$$
 + Tachamos las gammas que están arriba y abajo
 $$\pr{f(1\mid\y)}=\frac{\cancel{\Gamma(\alpha_n+\beta_n)}}{\cancel{\Gamma(\alpha_n)}\,\cancel{\Gamma(\beta_n)}}\cdot\frac{\alpha_n\cancel{\Gamma(\alpha_n)}\,\cancel{\Gamma(\beta_n)}}{(\alpha_n+\beta_n)\cancel{\Gamma(\alpha_n+\beta_n)}}=\frac{\alpha_n}{\alpha_n+\beta_n}$$
-+ Queda
++ Evaluamos en $\tilde y=0$ y tachamos igual, ahora con $\Gamma(\beta_n+1)=\beta_n\Gamma(\beta_n)$
+$$\pr{f(0\mid\y)}=\frac{\cancel{\Gamma(\alpha_n+\beta_n)}}{\cancel{\Gamma(\alpha_n)}\,\cancel{\Gamma(\beta_n)}}\cdot\frac{\cancel{\Gamma(\alpha_n)}\,\beta_n\cancel{\Gamma(\beta_n)}}{(\alpha_n+\beta_n)\cancel{\Gamma(\alpha_n+\beta_n)}}=\frac{\beta_n}{\alpha_n+\beta_n}$$
++ Queda, juntando los dos valores (suman 1)
 $$\boxed{\pr{f(\tilde y\mid\y)=\left(\frac{\alpha_n}{\alpha_n+\beta_n}\right)^{\tilde y}\left(\frac{\beta_n}{\alpha_n+\beta_n}\right)^{1-\tilde y}}},\quad\tilde y=0,1$$
 :::
 
@@ -272,10 +305,14 @@ $$\boxed{\pr{\tilde y\mid\y\sim\mathcal B\left(\frac{\alpha_n}{\alpha_n+\beta_n}
 
 ![foto 8](fotos-revisados/11-261203-WA0134.jpg)
 
+> **Enunciado** (diapositiva 11)
+>
+> Considerar el modelo de Poisson del ejemplo 3. Hallar la distribución predictiva posterior para $\tilde y=\sum_{i=1}^m\tilde y_i$, el número total de eventos de interés en una nueva muestra $\tilde y_1,\dots,\tilde y_m$. Asumir que $\alpha$ es un número entero.
+
 :::dist
 Fundamental @ P @ \tilde y\mid\lambda @ m\lambda
 Posterior @ G @ \lambda\mid\underline{y} @ \alpha_n @ \beta_n
-Predictiva @ BN @ \tilde y\mid\underline{y} @ \alpha_n @ \beta_n/m
+Binomial negativa (forma general) @ BN @ x @ a @ b
 :::
 
 **Variable**
@@ -289,8 +326,12 @@ $$\underline{y}=(y_1,y_2,\dots,y_n),\qquad \tilde y=\sum_{i=1}^m\tilde y_i$$
 Se quiere el total $\tilde y=\sum_{i=1}^m\tilde y_i$.
 
 :::paso f Paso 1. Dist. fundamental de lo nuevo
-? el **total** de $m$ observaciones nuevas. Escenario: la suma, por eso es $\mathcal P(m\lambda)$.
-+ Partimos de
+? el **total** de $m$ observaciones nuevas. Escenario: la suma. Que sea $\mathcal P(m\lambda)$ no está en las diapositivas: se deduce.
++ Partimos de dos observaciones: el total es $x$ si la primera vale $j$ y la segunda $x-j$
+$$\sum_{j=0}^x\fu{\frac{e^{-\lambda}\lambda^j}{j!}}\cdot\fu{\frac{e^{-\lambda}\lambda^{x-j}}{(x-j)!}}=\frac{e^{-2\lambda}}{x!}\sum_{j=0}^x\binom xj\lambda^j\lambda^{x-j}$$
++ La suma es el binomio $(\lambda+\lambda)^x$: queda una Poisson con media $2\lambda$. Cada observación añade otra $\lambda$, así que con $m$ la media es $m\lambda$
+$$\frac{e^{-2\lambda}(2\lambda)^x}{x!}\;\Rightarrow\;\fu{\tilde y\mid\lambda\sim\mathcal P(m\lambda)}$$
++ Queda
 $$\fu{f(\tilde y\mid\lambda)=\frac{e^{-m\lambda}(m\lambda)^{\tilde y}}{\tilde y!}},\qquad\tilde y=0,1,2,\dots$$
 :::
 
@@ -313,7 +354,7 @@ $$\pr{f(\tilde y\mid\y)}=\fu{\frac{m^{\tilde y}}{\tilde y!}}\,\po{\frac{\beta_n^
 + La integral: adentro quedó la forma de una Gamma, $\lambda^{a-1}e^{-b\lambda}$, con $a=\tilde y+\alpha_n$ y $b=m+\beta_n$, y se sabe que
 $$\int_0^\infty \lambda^{a-1}e^{-b\lambda}\,d\lambda=\frac{\Gamma(a)}{b^a}$$
 $$\pr{f(\tilde y\mid\y)}=\frac{m^{\tilde y}}{\tilde y!}\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\tilde y+\alpha_n)}{(m+\beta_n)^{\tilde y+\alpha_n}}$$
-+ Ordenamos: con $\alpha_n$ entero las gammas forman un combinatorio, y se separa la potencia de $(m+\beta_n)$
++ Ordenamos: como $\alpha$ es entero, $\alpha_n=\alpha+\sum y_i$ también lo es y las gammas forman un combinatorio, y se separa la potencia de $(m+\beta_n)$
 $$\pr{f(\tilde y\mid\y)}=\underbrace{\frac{\Gamma(\tilde y+\alpha_n)}{\tilde y!\,\Gamma(\alpha_n)}}_{\binom{\tilde y+\alpha_n-1}{\alpha_n-1}}\left(\frac{\beta_n}{m+\beta_n}\right)^{\alpha_n}\left(\frac{m}{m+\beta_n}\right)^{\tilde y}$$
 + Dividimos arriba y abajo entre $m$
 $$\frac{\beta_n}{m+\beta_n}=\frac{\beta_n/m}{1+\beta_n/m},\qquad\frac{m}{m+\beta_n}=\frac{1}{1+\beta_n/m}$$
@@ -329,6 +370,7 @@ $$\boxed{\pr{\tilde y\mid\y\sim\mathcal{BN}\left(\alpha_n,\;\frac{\beta_n}{m}\ri
 
 :::dist
 Fundamental @ E @ \tilde y\mid\theta @ \theta
+A priori @ G @ \theta @ \alpha @ \beta
 Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
@@ -337,6 +379,8 @@ Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 $\tilde y$: nueva observación del tiempo hasta que ocurre un evento.
 
 $$\underline{y}=(y_1,y_2,\dots,y_n)$$
+
+Este caso no está en las diapositivas: se deduce. Se quiere la predictiva de $\tilde y$ y la distribución de $\tilde w=\tilde y+\beta_n$.
 
 **Dominio:** $\tilde y>0$. **Parámetro:** $\theta$, tasa, $\theta>0$
 
@@ -347,8 +391,10 @@ $$\fu{f(\tilde y\mid\theta)=\theta e^{-\theta\tilde y}},\qquad\tilde y>0$$
 :::
 
 :::paso p Paso 2. Dist. posterior
-? la posterior de la tasa.
-+ Partimos de la Gamma completa
+? la posterior de la tasa, con priori $\ap{\mathcal G(\alpha,\beta)}$.
++ Partimos de verosimilitud × priori
+$$\po{f(\theta\mid\y)}\propto\ve{\theta^ne^{-\theta\sum y_i}}\cdot\ap{\theta^{\alpha-1}e^{-\beta\theta}}=\theta^{(\ap\alpha+\ve n)-1}e^{-(\ap\beta+\ve{\sum y_i})\theta}$$
++ Queda: es el núcleo de una Gamma con $\alpha_n=\alpha+n$ y $\beta_n=\beta+\sum y_i$
 $$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}$$
 :::
 
@@ -374,7 +420,7 @@ $$\boxed{\pr{f(\tilde y\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde y+\beta
 :::
 
 :::paso r Paso 4. Cambio de variable
-? la distribución de $\tilde w$, una transformación de $\tilde y$. No está en las diapositivas: se deduce.
+? la distribución de $\tilde w=\tilde y+\beta_n$. No está en las diapositivas: se deduce.
 + Partimos de la fórmula del cambio de variable
 $$f(\tilde w\mid\y)=\pr{f_{\tilde y}\big(\tilde y(\tilde w)\mid\y\big)}\left|\frac{d\tilde y}{d\tilde w}\right|$$
 + Reemplazamos: primero se despeja $\tilde y$ y se deriva
@@ -382,7 +428,7 @@ $$\tilde y=\tilde w-\beta_n,\qquad \frac{d\tilde y}{d\tilde w}=1$$
 $$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde w-\beta_n+\beta_n)^{\alpha_n+1}}}$$
 + Tachamos lo que se anula o se simplifica
 $$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde w\,\cancel{-\beta_n}\,\cancel{+\beta_n})^{\alpha_n+1}}}$$
-+ Queda
++ Como $\tilde y>0$, entonces $\tilde w>\beta_n$. Es la densidad Pareto que da el enunciado de la pregunta 17 de la práctica. Queda
 $$\boxed{\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}},\qquad\tilde w>\beta_n$$
 :::
 
@@ -394,7 +440,7 @@ $$\boxed{\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}},\qquad\tilde w>
 
 :::dist
 Fundamental @ E @ y\mid\theta @ \theta
-Suma de m exponenciales @ G @ \tilde y\mid\theta @ m @ \theta
+Gamma (forma general) @ G @ x @ a @ b
 :::
 
 **Variable**
@@ -405,19 +451,25 @@ $y$: observación con distribución exponencial.
 
 Se observó $y=2$ y se quiere predecir la suma $\tilde y=\sum_{i=1}^m\tilde y_i$.
 
-**Dist. muestral:** $y\mid\theta\sim\text{Exp}(\theta)$
+**Dist. fundamental:** $\fu{y\mid\theta\sim\mathcal E(\theta)}$, con $\fu{f(y\mid\theta)=\theta e^{-\theta y}}$
 
-**Dist. a priori:** $\theta\in\{1,2,3\}$ con probabilidades 0.2, 0.3 y 0.5.
+**Dist. a priori:** $\ap{f(\theta)=0.2,\;0.3,\;0.5}$ para $\theta=1,2,3$.
 
-**Dist. posterior:** $f(\theta\mid y)\propto\theta e^{-2\theta}f(\theta)$
+**Dist. posterior:** como $y=2$ es el único dato, la fundamental es también la verosimilitud.
+
+$$\po{f(\theta\mid y=2)}=\frac{\fu{\theta e^{-2\theta}}\,\ap{f(\theta)}}{\sum_{\theta=1}^3\fu{\theta e^{-2\theta}}\,\ap{f(\theta)}}$$
 
 > [!note] Añadido en la revisión, la posterior no se ve en la foto: da 0.648, 0.263 y 0.089 para θ = 1, 2, 3. Cuadra con la respuesta de la práctica, Pr(θ>1 | y=2) = 0.3521.
 
-**Dist. predictiva posterior.** Para observaciones independientes, $\tilde y\mid\theta\sim\text{Gamma}(m,\theta)$:
+**Dist. predictiva posterior.** Para observaciones independientes, $\fu{\tilde y\mid\theta\sim\mathcal G(m,\theta)}$. No está en las diapositivas: se deduce en la pregunta 4 de la práctica resuelta.
 
-$$f(\tilde y\mid\theta)=\frac{\theta^m}{\Gamma(m)}\,\tilde y^{\,m-1}e^{-\theta\tilde y},\qquad\tilde y>0$$
+$$\fu{f(\tilde y\mid\theta)=\frac{\theta^m}{\Gamma(m)}\,\tilde y^{\,m-1}e^{-\theta\tilde y}},\qquad\tilde y>0$$
 
-$$f(\tilde y\mid y)=\sum_{\theta=1}^{3}f(\tilde y\mid\theta)\,f(\theta\mid y)$$
+$$\pr{f(\tilde y\mid y)}=\sum_{\theta=1}^{3}\fu{f(\tilde y\mid\theta)}\,\po{f(\theta\mid y)}$$
+
+Reemplazando la posterior y sacando lo que no depende de θ:
+
+$$\boxed{\pr{\begin{gathered}f(\tilde y\mid y=2)=\frac{\tilde y^{m-1}}{\Gamma(m)}\big[0.6479e^{-\tilde y}\\+0.2631(2^m)e^{-2\tilde y}\\+0.0890(3^m)e^{-3\tilde y}\big]\end{gathered}}}$$
 
 ### 12. Ejercicio 11: verosimilitud del modelo Laplace
 
@@ -435,21 +487,24 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $y\in\mathbb{R}$. **Parámetro:** $\theta$, escala, $\theta>0$
 
-**Dist. muestral**
+**Dist. fundamental**
 
-$$f(y\mid\theta)=\frac{1}{2\theta}\exp\left\{-\frac{|y|}{\theta}\right\},\qquad y\in\mathbb R$$
+$$\fu{f(y\mid\theta)=\frac{1}{2\theta}\exp\left\{-\frac{|y|}{\theta}\right\}},\qquad y\in\mathbb R$$
 
 **F.V.**
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{1}{2\theta}\exp\left\{-\frac{|y_i|}{\theta}\right\}=(2\theta)^{-n}\exp\left\{-\frac{\sum|y_i|}{\theta}\right\}$$
+$$\ve{L(\theta\mid\underline{y})}=\prod_{i=1}^n\fu{\frac{1}{2\theta}\exp\left\{-\frac{|y_i|}{\theta}\right\}}=(2\theta)^{-n}\exp\left\{-\frac{\sum|y_i|}{\theta}\right\}$$
 
-$$\boxed{L(\theta\mid\underline{y})\propto\theta^{-n}\exp\left\{-\frac{\sum|y_i|}{\theta}\right\}}$$
+Se tacha $2^{-n}$, que no depende de $\theta$:
+
+$$\boxed{\ve{L(\theta\mid\underline{y})\propto\theta^{-n}\exp\left\{-\frac{\sum|y_i|}{\theta}\right\}}}$$
 
 ### 13. Ejercicio 12: variable transformada con distribución Pareto
 
 ![foto 12](fotos-revisados/12-261203-WA0091.jpg)
 
 :::dist
+= Fundamental, la del enunciado @ \fu{f(y\mid\sigma)=\frac y\sigma\exp\left\{-\frac{y^2}{2\sigma}\right\}},\quad y>0
 A priori @ GI @ \sigma @ \alpha @ \beta
 :::
 
@@ -461,19 +516,41 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $y>0$. **Parámetro:** $\sigma>0$
 
-$f(y\mid\sigma)=\dfrac{y}{\sigma}\exp\left\{-\dfrac{y^2}{2\sigma}\right\}$ con priori gamma inversa. La predictiva es:
+**Dist. fundamental**
 
-$$f(\tilde y\mid\underline{y})=\tilde y\;\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+1)}{\left(\frac{\tilde y^2}{2}+\beta_n\right)^{\alpha_n+1}},\qquad\tilde y>0$$
+$$\fu{f(y\mid\sigma)=\frac{y}{\sigma}\exp\left\{-\frac{y^2}{2\sigma}\right\}},\qquad y>0$$
 
-**Probar** que $\tilde w=\frac{\tilde y^2}{2}+\beta_n$ es Pareto. Se despeja $\tilde y=\sqrt{2(\tilde w-\beta_n)}$ y el jacobiano es:
+**F.V.** (se tacha $\prod y_i$, que no depende de $\sigma$)
+
+$$\ve{L(\sigma\mid\underline{y})}=\prod_{i=1}^n\fu{\frac{y_i}{\sigma}\exp\left\{-\frac{y_i^2}{2\sigma}\right\}}\propto\ve{\sigma^{-n}\exp\left\{-\frac{\sum y_i^2}{2\sigma}\right\}}$$
+
+**Dist. a priori:** $\ap{f(\sigma)\propto\sigma^{-(\alpha+1)}e^{-\beta/\sigma}}$
+
+**Dist. posterior**
+
+$$\po{f(\sigma\mid\underline{y})}\propto\sigma^{-(\ap\alpha+\ve n+1)}\exp\left\{-\frac{\ap\beta+\ve{\frac12\sum y_i^2}}{\sigma}\right\}$$
+
+$$\boxed{\po{\sigma\mid\underline{y}\sim\mathcal{GI}\left(\alpha_n=\alpha+n,\;\beta_n=\beta+\tfrac12\textstyle\sum y_i^2\right)}}$$
+
+**Dist. predictiva posterior**
+
+$$\pr{f(\tilde y\mid\underline{y})}=\int_0^\infty\fu{\frac{\tilde y}{\sigma}e^{-\tilde y^2/(2\sigma)}}\cdot\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\sigma^{-(\alpha_n+1)}e^{-\beta_n/\sigma}}\,d\sigma$$
+
+Sale lo que no tiene $\sigma$ y adentro queda la forma de una gamma inversa con $a=\alpha_n+1$ y $b=\frac{\tilde y^2}{2}+\beta_n$, cuya integral es $\Gamma(a)/b^a$:
+
+$$\pr{f(\tilde y\mid\underline{y})}=\tilde y\,\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\sigma^{-(\alpha_n+1+1)}\exp\left\{-\frac{\tilde y^2/2+\beta_n}{\sigma}\right\}d\sigma$$
+
+$$\pr{f(\tilde y\mid\underline{y})}=\tilde y\;\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\Gamma(\alpha_n+1)}{\left(\frac{\tilde y^2}{2}+\beta_n\right)^{\alpha_n+1}}=\frac{\alpha_n\beta_n^{\alpha_n}\,\tilde y}{\left(\frac{\tilde y^2}{2}+\beta_n\right)^{\alpha_n+1}},\qquad\tilde y>0$$
+
+**Probar** que $\tilde w=\frac{\tilde y^2}{2}+\beta_n$ es Pareto. No está en las diapositivas: se deduce. Se despeja $\tilde y=\sqrt{2(\tilde w-\beta_n)}$ y el jacobiano es:
 
 $$\frac{d\tilde y}{d\tilde w}=\frac{1}{\sqrt{2(\tilde w-\beta_n)}}=\frac{1}{\tilde y}$$
 
 Al multiplicar, el $\tilde y$ se cancela:
 
-$$f(\tilde w\mid\underline{y})=\frac{\alpha_n\,\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n$$
+$$\pr{f(\tilde w\mid\underline{y})}=\frac{\alpha_n\,\beta_n^{\alpha_n}\,\cancel{\tilde y}}{\tilde w^{\alpha_n+1}}\cdot\frac{1}{\cancel{\tilde y}}=\frac{\alpha_n\,\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}},\qquad\tilde w>\beta_n$$
 
-$$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}$$
+$$\boxed{\pr{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}}$$
 
 ### 14. Ejercicio 14: Poisson con exposición
 
@@ -482,7 +559,7 @@ $$\boxed{\tilde w\mid\underline{y}\sim\text{Pareto}(\alpha_n,\beta_n)}$$
 :::dist
 Fundamental @ P @ y_i\mid\theta @ t_i\theta
 A priori @ G @ \theta @ \alpha @ \beta
-Posterior @ G @ \theta\mid\underline{y} @ \alpha+\sum y_i @ \beta+\sum t_i
+Posterior @ G @ \theta\mid\underline{y} @ \alpha_n @ \beta_n
 :::
 
 **Variable**
@@ -495,29 +572,35 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **a)**
 
-**Dist. muestral:** $y_i\mid\theta\sim\text{Poisson}(t_i\theta)$, con $t_i$ conocidos.
+**Dist. fundamental:** $\fu{y_i\mid\theta\sim\mathcal P(t_i\theta)}$, con $t_i$ conocidos.
 
-**F.V.**
+**F.V.** (se tachan los $t_i^{y_i}$ y los factoriales, que no dependen de $\theta$)
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\frac{(t_i\theta)^{y_i}e^{-t_i\theta}}{y_i!}\propto\theta^{\sum y_i}\exp\left\{-\theta\sum t_i\right\}$$
+$$\ve{L(\theta\mid\underline{y})}=\prod_{i=1}^n\fu{\frac{(t_i\theta)^{y_i}e^{-t_i\theta}}{y_i!}}\propto\ve{\theta^{\sum y_i}\exp\left\{-\theta\sum t_i\right\}}$$
 
-**Dist. a priori:** $\theta\sim\text{Gamma}(\alpha,\beta)$
+**Dist. a priori:** $\ap{\theta\sim\mathcal G(\alpha,\beta)}$, con núcleo $\ap{\theta^{\alpha-1}e^{-\beta\theta}}$
 
 **Dist. posterior**
 
-$$\boxed{\theta\mid\underline{y}\sim\text{Gamma}\left(\alpha_n=\alpha+\sum y_i,\;\;\beta_n=\beta+\sum t_i\right)}$$
+$$\po{f(\theta\mid\underline{y})}\propto\ve{\theta^{\sum y_i}e^{-\theta\sum t_i}}\cdot\ap{\theta^{\alpha-1}e^{-\beta\theta}}=\theta^{(\ap\alpha+\ve{\sum y_i})-1}e^{-(\ap\beta+\ve{\sum t_i})\theta}$$
+
+$$\boxed{\po{\theta\mid\underline{y}\sim\mathcal G\left(\alpha_n=\alpha+\textstyle\sum y_i,\;\;\beta_n=\beta+\sum t_i\right)}}$$
 
 **b)**
 
-**Dist. predictiva posterior** para una nueva observación con exposición $\tilde t$:
+**Dist. predictiva posterior** para una nueva observación con exposición $\tilde t$ (la práctica no la pide; es de la pizarra):
 
-$$f(\tilde y\mid\underline{y})=\int_0^\infty\frac{(\tilde t\theta)^{\tilde y}e^{-\tilde t\theta}}{\tilde y!}\;\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}\,d\theta$$
+$$\pr{f(\tilde y\mid\underline{y})}=\int_0^\infty\fu{\frac{(\tilde t\theta)^{\tilde y}e^{-\tilde t\theta}}{\tilde y!}}\;\po{\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\theta^{\alpha_n-1}e^{-\beta_n\theta}}\,d\theta$$
 
-Con $\alpha^*=\tilde y+\alpha_n$ y $\beta^*=\tilde t+\beta_n$, la integral es un núcleo Gamma:
+Sale lo que no tiene $\theta$ y se juntan las potencias:
 
-$$f(\tilde y\mid\underline{y})=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\tilde t^{\,\tilde y}}{\tilde y!}\cdot\frac{\Gamma(\alpha^*)}{(\beta^*)^{\alpha^*}}$$
+$$\pr{f(\tilde y\mid\underline{y})}=\frac{\tilde t^{\,\tilde y}}{\tilde y!}\cdot\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\int_0^\infty\theta^{(\tilde y+\alpha_n)-1}e^{-(\tilde t+\beta_n)\theta}\,d\theta$$
 
-> [!note] Añadido en la revisión: la pizarra llega hasta aquí. Reordenando como en el ejemplo 5 (con $\alpha_n$ entero), $\tilde y\mid\underline{y}\sim\text{BinNeg}(\alpha_n,\beta_n/\tilde t)$.
+Con $\alpha^*=\tilde y+\alpha_n$ y $\beta^*=\tilde t+\beta_n$, la integral es un núcleo Gamma y vale $\Gamma(\alpha^*)/(\beta^*)^{\alpha^*}$:
+
+$$\pr{f(\tilde y\mid\underline{y})}=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\cdot\frac{\tilde t^{\,\tilde y}}{\tilde y!}\cdot\frac{\Gamma(\alpha^*)}{(\beta^*)^{\alpha^*}}$$
+
+> [!note] Añadido en la revisión: la pizarra llega hasta aquí. Reordenando como en el ejemplo 5 (con $\alpha_n$ entero), $\tilde y\mid\underline{y}\sim\mathcal{BN}(\alpha_n,\beta_n/\tilde t)$.
 
 ### 15. Ejercicio 15: Binomial con priori Beta
 
@@ -537,14 +620,16 @@ $$\underline{y}=(y_1,y_2,\dots,y_n)$$
 
 **Dominio:** $y_i\in\{0,1,\dots,N_i\}$. **Parámetro:** $\theta$, probabilidad de éxito, $0\le\theta\le1$
 
-**Dist. muestral:** $y_i\mid\theta\sim\text{Binomial}(N_i,\theta)$, con $N_i$ conocidos.
+**Dist. fundamental:** $\fu{y_i\mid\theta\sim\mathcal{BI}(N_i,\theta)}$, con $N_i$ conocidos.
 
-**F.V.**
+**F.V.** (se tachan los combinatorios, que no dependen de $\theta$)
 
-$$L(\theta\mid\underline{y})=\prod_{i=1}^n\binom{N_i}{y_i}\theta^{y_i}(1-\theta)^{N_i-y_i}\propto\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}$$
+$$\ve{L(\theta\mid\underline{y})}=\prod_{i=1}^n\fu{\binom{N_i}{y_i}\theta^{y_i}(1-\theta)^{N_i-y_i}}\propto\ve{\theta^{\sum y_i}(1-\theta)^{\sum(N_i-y_i)}}$$
 
-**Dist. a priori:** $\theta\sim\text{Beta}(\alpha,\beta)$
+**Dist. a priori:** $\ap{\theta\sim\mathcal{BE}(\alpha,\beta)}$, con núcleo $\ap{\theta^{\alpha-1}(1-\theta)^{\beta-1}}$
 
 **Dist. posterior**
 
-$$\boxed{\theta\mid\underline{y}\sim\text{Beta}\left(\alpha_n=\alpha+\sum y_i,\;\;\beta_n=\beta+\sum(N_i-y_i)\right)}$$
+$$\po{f(\theta\mid\underline{y})}\propto\theta^{(\ap\alpha+\ve{\sum y_i})-1}(1-\theta)^{(\ap\beta+\ve{\sum(N_i-y_i)})-1}$$
+
+$$\boxed{\po{\theta\mid\underline{y}\sim\mathcal{BE}\left(\alpha_n=\alpha+\textstyle\sum y_i,\;\;\beta_n=\beta+\sum(N_i-y_i)\right)}}$$
