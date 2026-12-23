@@ -88,5 +88,5 @@ Cuando el usuario corrija algo o aparezca un patrón nuevo del profesor, anótal
 Están en el Release `material` del repositorio privado. Tras regenerarlos, y con el visto bueno del usuario:
 
 ```bash
-gh release upload material compartir/*.html --clobber
+gh release upload material compartir/*.html compartir/libros/*.html --clobber
 ```

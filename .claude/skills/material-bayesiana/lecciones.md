@@ -51,3 +51,9 @@
 - `rdirichlet` de `extraDistr` y de `LaplacesDemon` dan valores distintos con la misma semilla; las respuestas del profesor salen con `extraDistr`.
 - El recordatorio no debe traer el resultado pedido ni código de otro modelo.
 - Los avisos `> [!warning]` se pierden en el HTML: escribirlos como párrafo con ⚠️.
+
+## Ejercicios de libros (2026-12-23)
+- Lo extra de cada capítulo va en un HTML aparte: `complemento-libros.md` → `complemento-libros.html` y `compartir/libros/`. No se une al material del profesor.
+- Enunciados reescritos en español y citados (libro y número). Comparar con el solucionario; si no coincide, avisar con ⚠️ y explicar por qué.
+- Se escribe en `libros-fuente.md`: los números salen de R con `⟦expr|decimales⟧` y las citas `{G2.1}` / `{L2.3}` se completan con la página de `scripts/paginas-libros.json`. La edición electrónica de Lee no trae páginas: se cita capítulo, ejercicio y página del solucionario.
+- Los solucionarios tienen errores: recalcular siempre en R. No se repiten los ejercicios que ya están en la práctica del profesor.

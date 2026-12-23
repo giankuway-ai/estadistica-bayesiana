@@ -27,6 +27,8 @@ Capítulos, en `material/<carpeta>/`: `01-introduccion`, `02-uniparametricos`, `
 | `retos.json` | modo «Resolverla yo» | sí |
 | `diagramas/` | SVG | se generan con `scripts/diagramas.py` |
 | `apuntes-clase.md` | transcripción sin revisar | se genera con `scripts/armar_apuntes.py` |
+| `libros-fuente.md` | ejercicios de Gelman y Lee, con R y citas `{G2.1}` `{L2.3}` | sí |
+| `complemento-libros.md` | lo anterior con salidas de R y páginas | se genera con `scripts/armar_libros.py` |
 | `super.md`, `*.html` | material armado | se generan |
 
 `fotos/` tiene las originales, con nombres y notas: no se suben ni se comparten. Las que usa el material están en `fotos-revisados/`.
@@ -35,6 +37,7 @@ Capítulos, en `material/<carpeta>/`: `01-introduccion`, `02-uniparametricos`, `
 
 ```bash
 uv run python scripts/armar_super.py   # une teoría, apuntes y práctica
+uv run python scripts/armar_libros.py  # ejercicios de libros (o solo uno: 02)
 uv run python scripts/ver_apuntes.py   # páginas HTML
 uv run scripts/compartir.py            # un archivo por capítulo en compartir/
 uv run --with playwright scripts/comprobar.py

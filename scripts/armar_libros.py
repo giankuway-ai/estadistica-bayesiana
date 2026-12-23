@@ -1,0 +1,62 @@
+"""Arma material/<cap>/complemento-libros.md desde libros-fuente.md.
+
+En la fuente, cada ejercicio empieza con «### Título» y puede usar:
+  {G2.1} {L2.3}   cita con página (Gelman, Lee)
+  ```r / ```rh    código que se ejecuta; con rh no se muestra
+  ⟦expr|3⟧        valor de R con 3 decimales, calculado con el código del ejercicio
+Uso: uv run python scripts/armar_libros.py [02 03 ...]
+"""
+import glob, json, os, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PAG = json.load(open('scripts/paginas-libros.json'))
+usadas = set()
+
+def cita(m):
+    k = m[1] + m[2]
+    usadas.add(k)
+    cap, num = m[2].split('.')
+    if m[1] == 'G':
+        t = f'Gelman y otros, 2014, ejercicio {m[2]}, p. {PAG[k]}'
+    else:
+        t = f'Lee, 2012, cap. {cap}, ejercicio {num}'
+        if k in PAG: t += f'; respuesta en su solucionario, p. {PAG[k]}'
+    return f'(📖 adaptado de {t})'
+
+def ejercicio(t):
+    bloques = re.findall(r'```(rh?)\n(.*?)```', t, flags=re.S)
+    inl = re.findall(r'⟦(.+?)\|(\d+)⟧', t)
+    if bloques or inl:
+        with tempfile.TemporaryDirectory() as d:
+            s = 'options(digits=7, width=70)\nRNGkind(sample.kind="Rejection")\nsuppressWarnings(suppressMessages(library(TeachingDemos)))\n.e <- new.env()\n'
+            for i, (_, c) in enumerate(bloques):
+                open(f'{d}/{i}.R', 'w').write(c)
+                s += f'cat("@@B{i}\\n"); source("{d}/{i}.R", local=.e, print.eval=TRUE, echo=FALSE)\ncat("\\n")\n'
+            s += 'cat("@@I\\n")\n'
+            for e, n in inl:
+                s += f'cat(formatC(eval(quote({e}), .e), digits={n}, format="f", big.mark=""), "\\n")\n'
+            open(f'{d}/x.R', 'w').write(s)
+            r = subprocess.run(['Rscript', f'{d}/x.R'], capture_output=True, text=True, cwd=d)
+        if r.returncode: raise SystemExit(t[:80] + '\n' + r.stderr)
+        partes = re.split(r'@@(?:B\d+|I)\n', r.stdout)[1:]
+        sal = iter(partes[:-1]); val = iter(partes[-1].split())
+        def b(m):
+            o = next(sal).rstrip()
+            if m[1] == 'rh': return ''
+            return '```r\n' + m[2].rstrip() + ('\n' + '\n'.join(('#> ' + l).rstrip() for l in o.split('\n')) if o else '') + '\n```'
+        t = re.sub(r'```(rh?)\n(.*?)```\n?', lambda m: b(m) + ('\n' if m[1] == 'r' else ''), t, flags=re.S)
+        t = re.sub(r'⟦(.+?)\|(\d+)⟧', lambda m: next(val), t)
+    return re.sub(r'\{([GL])(\d+\.\d+)\}', cita, t).strip()
+
+FIN = open('scripts/fuentes-libros.md').read()
+for f in sorted(glob.glob('material/*/libros-fuente.md')):
+    if sys.argv[1:] and not any(os.path.basename(os.path.dirname(f)).startswith(a) for a in sys.argv[1:]): continue
+    partes = re.split(r'(?m)^(?=### |## )', open(f).read() + '\n\n' + FIN)
+    with ThreadPoolExecutor(4) as ex: partes = list(ex.map(ejercicio, partes))
+    n = 0; out = []
+    for p in partes:
+        if p.startswith('### '): n += 1; p = f'### {n}. ' + p[4:]
+        out.append(p)
+    open(f.replace('libros-fuente', 'complemento-libros'), 'w').write('\n\n'.join(out) + '\n')
+    print(f, n, 'apartados')
+print(len(usadas), 'ejercicios citados')

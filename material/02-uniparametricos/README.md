@@ -16,5 +16,6 @@ Conjugadas, Jeffreys y mixturas.
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
 | Script del profesor (R) | [codigo.R](codigo.R) |
+| Ejercicios de libros, resueltos y citados con página (HTML) | [descargar](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html) |
 
 [← 1. Introducción](../01-introduccion/README.md) · [Inicio](../../README.md) · [3. Modelos multiparamétricos →](../03-multiparametricos/README.md)

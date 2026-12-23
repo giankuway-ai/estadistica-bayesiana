@@ -267,7 +267,8 @@ document.addEventListener('click',e=>{ if(e.target.closest('figure img, .txt img
 window.MathJax={tex:{inlineMath:[['$','$']],macros:{fu:['\\textcolor[RGB]{29,78,216}{#1}',1],ve:['\\textcolor[RGB]{8,145,178}{#1}',1],ap:['\\textcolor[RGB]{194,65,12}{#1}',1],po:['\\textcolor[RGB]{21,128,61}{#1}',1],pr:['\\textcolor[RGB]{126,34,206}{#1}',1],y:'\\underline{y}'}}};
 const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'; document.body.appendChild(s);
 </script></html>'''
-for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md') + glob.glob('material/*/super.md')):
+for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md') + glob.glob('material/*/super.md') + glob.glob('material/*/complemento-libros.md')):
+    libros = 'complemento-libros' in md
     t = expandir(open(md).read())
     titulo = t.split('\n',1)[0].lstrip('# ').split(':')[0]
     secciones = []
@@ -278,15 +279,15 @@ for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/
         texto = t[m.end(): ms[i+1].start() if i + 1 < len(ms) else len(t)]
         aviso = '> [!warning]' in texto
         texto = texto.replace('> [!note] ', '> 📝 ')
-        texto = re.split(r'^## [^\n]+\n\n(?=### \d)', texto, flags=re.M)[0] if 'revisados' in md or 'super' in md else texto
+        texto = re.split(r'^## [^\n]+\n\n(?=### \d)', texto, flags=re.M)[0] if 'revisados' in md or 'super' in md or libros else texto
         texto = re.sub(r'^> \[!warning\].*\n', '', texto, flags=re.M).strip()
         if m['sec']: secciones.append({'nombre': m['sec'], 'apuntes': []})
         secciones[-1]['apuntes'].append({'titulo': m['tit'], 'foto': m['foto'], 'texto': texto, 'aviso': aviso})
     print(len(ms), end=' ')
     html = PLANTILLA.replace('__RETOS__', json.dumps(json.load(open(os.path.join(os.path.dirname(md), 'retos.json'))) if 'super' in md and os.path.exists(os.path.join(os.path.dirname(md), 'retos.json')) else {}).replace('</', '<\\/')).replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
-    rev = 'revisados' in md or 'super' in md
+    rev = 'revisados' in md or 'super' in md or libros
     html = html.replace('__FLUJO__', 'true' if rev else 'false')
     if rev:
-        html = html.replace('Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.', 'Versión revisada y corregida. Lo marcado con 📝 se añadió en la revisión.')
-    open(os.path.join(os.path.dirname(md), 'super.html' if 'super' in md else 'apuntes-revisados.html' if rev else 'apuntes.html'), 'w').write(html)
+        html = html.replace('Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.', 'Ejercicios de libros, aparte del material del profesor. Enunciados reescritos y citados.' if libros else 'Versión revisada y corregida. Lo marcado con 📝 se añadió en la revisión.')
+    open(os.path.join(os.path.dirname(md), 'complemento-libros.html' if libros else 'super.html' if 'super' in md else 'apuntes-revisados.html' if rev else 'apuntes.html'), 'w').write(html)
     print(os.path.dirname(md))
