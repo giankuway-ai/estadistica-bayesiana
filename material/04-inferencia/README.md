@@ -1,0 +1,20 @@
+# 4. Inferencia bayesiana
+
+Decisión, estimación, intervalos e hipótesis.
+
+<p align="center"><img src="../../assets/cap-4.svg" width="640" alt="Ejemplo 20: la línea baja hasta encerrar el 98 % de la posterior Gamma(6, 11)."></p>
+
+<p align="center"><sub>Ejemplo 20: la línea baja hasta encerrar el 98 % de la posterior Gamma(6, 11).</sub></p>
+
+**[⬇️ Descargar el capítulo completo](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html)** (HTML, funciona sin internet)
+
+| Material | Archivo |
+|---|---|
+| Apuntes revisados | [apuntes-revisados.md](apuntes-revisados.md) |
+| Práctica resuelta | [practica-resuelta.md](practica-resuelta.md) |
+| Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
+| Diapositivas | [teoria.pdf](teoria.pdf) |
+| Práctica dirigida | [practica.pdf](practica.pdf) |
+| Código R | [codigo.R](codigo.R) |
+
+[← 3. Modelos multiparamétricos](../03-multiparametricos/README.md) · [Inicio](../../README.md) · [5. Regresión bayesiana →](../05-regresion/README.md)

@@ -35,17 +35,19 @@ for i, (n, k) in enumerate(DATOS):
     rotulos += (f'<text x="840" y="62" text-anchor="end" fill="#e6edf3" font-size="17" opacity="{int(i == 0)}">'
                 f'{texto} · media = {a / (a + b):.2f}'
                 f'<animate attributeName="opacity" calcMode="discrete" values="{op}" keyTimes="{kt}" {anim}/></text>\n')
+    if n:  # la proporción observada solo existe cuando ya hay datos
+        x = X0 + ANCHO * k / n
+        rotulos += (f'<g opacity="0"><line x1="{x:.1f}" y1="80" x2="{x:.1f}" y2="{BASE}" stroke="#22d3ee" stroke-dasharray="3 5"/>'
+                    f'<text x="{x + 8:.1f}" y="92" fill="#22d3ee" font-size="13">proporción observada = {k / n:.2f}</text>'
+                    f'<animate attributeName="opacity" calcMode="discrete" values="{op}" keyTimes="{kt}" {anim}/></g>\n')
 
-x_obs = X0 + ANCHO * 0.7
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="system-ui,sans-serif">
 <rect width="900" height="300" rx="14" fill="#0d1117"/>
 <text x="60" y="40" fill="#e6edf3" font-size="24" font-weight="700">Estadística Bayesiana</text>
 <text x="60" y="62" fill="#8b949e" font-size="15">priori Beta(3, 7) + datos → posteriori</text>
 {rotulos}<line x1="{X0}" y1="{BASE}" x2="{X0 + ANCHO}" y2="{BASE}" stroke="#30363d"/>
-<line x1="{x_obs}" y1="80" x2="{x_obs}" y2="{BASE}" stroke="#f0883e" stroke-dasharray="3 5"/>
-<text x="{x_obs + 8}" y="92" fill="#f0883e" font-size="13">proporción observada ≈ 0,7</text>
-<path d="{curvas[0]}" fill="none" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="6 5"/>
-<path d="{curvas[0]}" fill="#58a6ff" fill-opacity="0.18" stroke="#58a6ff" stroke-width="2.5">
+<path d="{curvas[0]}" fill="none" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="{curvas[0]}" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80" stroke-width="2.5">
 <animate attributeName="d" values="{";".join(valores)}" keyTimes="{";".join(tiempos)}" {anim}/></path>
 <text x="{X0}" y="274" fill="#8b949e" font-size="13" text-anchor="middle">0</text>
 <text x="{X0 + ANCHO / 2}" y="274" fill="#8b949e" font-size="13" text-anchor="middle">θ</text>

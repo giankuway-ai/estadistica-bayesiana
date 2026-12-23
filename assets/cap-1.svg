@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="system-ui,sans-serif">
+<title>Teorema de Bayes: Llega un 1: ¿de verdad enviaron un 1?</title>
+<style>[class^=sy]{transform-box:fill-box;transform-origin:bottom}@keyframes op4_95{0%,4%{opacity:0}6%,95%{opacity:1}97%,100%{opacity:0}}@keyframes sy4_95{0%,4%{transform:scaleY(0)}11%,95%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}@keyframes op10_95{0%,10%{opacity:0}12%,95%{opacity:1}97%,100%{opacity:0}}@keyframes op28_95{0%,28%{opacity:0}30%,95%{opacity:1}97%,100%{opacity:0}}@keyframes sy28_95{0%,28%{transform:scaleY(0)}35%,95%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}@keyframes op34_95{0%,34%{opacity:0}36%,95%{opacity:1}97%,100%{opacity:0}}@keyframes op54_95{0%,54%{opacity:0}56%,95%{opacity:1}97%,100%{opacity:0}}@keyframes sy54_95{0%,54%{transform:scaleY(0)}61%,95%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}@keyframes op60_95{0%,60%{opacity:0}62%,95%{opacity:1}97%,100%{opacity:0}}@keyframes op26_95{0%,26%{opacity:0}28%,95%{opacity:1}97%,100%{opacity:0}}@keyframes op50_95{0%,50%{opacity:0}52%,95%{opacity:1}97%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.op4_95{animation:op4_95 12s linear infinite}.sy4_95{animation:sy4_95 12s linear infinite}.op10_95{animation:op10_95 12s linear infinite}.op28_95{animation:op28_95 12s linear infinite}.sy28_95{animation:sy28_95 12s linear infinite}.op34_95{animation:op34_95 12s linear infinite}.op54_95{animation:op54_95 12s linear infinite}.sy54_95{animation:sy54_95 12s linear infinite}.op60_95{animation:op60_95 12s linear infinite}.op26_95{animation:op26_95 12s linear infinite}.op50_95{animation:op50_95 12s linear infinite}}</style>
+<rect width="440" height="260" rx="12" fill="#0d1117"/>
+<text x="20" y="30" fill="#e6edf3" font-size="17" font-weight="700">Teorema de Bayes</text>
+<text x="20" y="49" fill="#8b949e" font-size="12.5">Llega un 1: ¿de verdad enviaron un 1?</text>
+<path d="M30,206H134" stroke="#30363d"/>
+<g class="op4_95"><text x="82.0" y="246.0" fill="#fb923c" font-size="13" text-anchor="middle">A priori</text></g>
+<rect class="sy4_95" x="38" y="134.0" width="40" height="72.0" rx="3" fill="#fb923c" fill-opacity="1"/>
+<g class="op10_95"><text x="58.0" y="128.0" fill="#e6edf3" font-size="13" text-anchor="middle">0.60</text></g>
+<text x="58.0" y="222.0" fill="#8b949e" font-size="11" text-anchor="middle">envió 1</text>
+<rect class="sy4_95" x="86" y="158.0" width="40" height="48.0" rx="3" fill="#fb923c" fill-opacity="0.4"/>
+<g class="op10_95"><text x="106.0" y="152.0" fill="#e6edf3" font-size="13" text-anchor="middle">0.40</text></g>
+<text x="106.0" y="222.0" fill="#8b949e" font-size="11" text-anchor="middle">envió 0</text>
+<path d="M168,206H272" stroke="#30363d"/>
+<g class="op28_95"><text x="220.0" y="246.0" fill="#79a8ff" font-size="13" text-anchor="middle">Pr(recibir 1)</text></g>
+<rect class="sy28_95" x="176" y="107.6" width="40" height="98.4" rx="3" fill="#79a8ff" fill-opacity="1"/>
+<g class="op34_95"><text x="196.0" y="101.6" fill="#e6edf3" font-size="13" text-anchor="middle">0.82</text></g>
+<text x="196.0" y="222.0" fill="#8b949e" font-size="11" text-anchor="middle">envió 1</text>
+<rect class="sy28_95" x="224" y="184.4" width="40" height="21.6" rx="3" fill="#79a8ff" fill-opacity="0.4"/>
+<g class="op34_95"><text x="244.0" y="178.4" fill="#e6edf3" font-size="13" text-anchor="middle">0.18</text></g>
+<text x="244.0" y="222.0" fill="#8b949e" font-size="11" text-anchor="middle">envió 0</text>
+<path d="M306,206H410" stroke="#30363d"/>
+<g class="op54_95"><text x="358.0" y="246.0" fill="#4ade80" font-size="13" text-anchor="middle">Posterior</text></g>
+<rect class="sy54_95" x="314" y="101.3" width="40" height="104.7" rx="3" fill="#4ade80" fill-opacity="1"/>
+<g class="op60_95"><text x="334.0" y="95.3" fill="#e6edf3" font-size="13" text-anchor="middle">0.87</text></g>
+<text x="334.0" y="222.0" fill="#8b949e" font-size="11" text-anchor="middle">envió 1</text>
+<rect class="sy54_95" x="362" y="190.7" width="40" height="15.3" rx="3" fill="#4ade80" fill-opacity="0.4"/>
+<g class="op60_95"><text x="382.0" y="184.7" fill="#e6edf3" font-size="13" text-anchor="middle">0.13</text></g>
+<text x="382.0" y="222.0" fill="#8b949e" font-size="11" text-anchor="middle">envió 0</text>
+<g class="op26_95"><text x="151.0" y="150.0" fill="#e6edf3" font-size="22" text-anchor="middle">×</text></g>
+<g class="op50_95"><text x="289.0" y="150.0" fill="#e6edf3" font-size="22" text-anchor="middle">∝</text></g>
+</svg>

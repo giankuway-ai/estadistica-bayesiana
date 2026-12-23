@@ -1,0 +1,20 @@
+# 5. Regresión bayesiana
+
+Regresión, predicción y datos atípicos.
+
+<p align="center"><img src="../../assets/cap-5.svg" width="640" alt="Datos simulados: rectas de la posterior, banda del promedio y banda de una observación nueva."></p>
+
+<p align="center"><sub>Datos simulados: rectas de la posterior, banda del promedio y banda de una observación nueva.</sub></p>
+
+**[⬇️ Descargar el capítulo completo](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html)** (HTML, funciona sin internet)
+
+| Material | Archivo |
+|---|---|
+| Apuntes revisados | [apuntes-revisados.md](apuntes-revisados.md) |
+| Práctica resuelta | [practica-resuelta.md](practica-resuelta.md) |
+| Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
+| Diapositivas | [teoria.pdf](teoria.pdf) |
+| Práctica dirigida | [practica.pdf](practica.pdf) |
+| Código R | [codigo.R](codigo.R) |
+
+[← 4. Inferencia bayesiana](../04-inferencia/README.md) · [Inicio](../../README.md) · [6. Métodos computacionales →](../06-computacionales/README.md)

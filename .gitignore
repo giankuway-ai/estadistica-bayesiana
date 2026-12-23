@@ -20,6 +20,7 @@ material/*/*
 !material/*/practica-resuelta.md
 !material/*/retos.json
 !material/*/teoria-complemento.md
+!material/*/README.md
 
 # Página de inicio local, se genera con scripts/hacer_inicio.py
 inicio.html

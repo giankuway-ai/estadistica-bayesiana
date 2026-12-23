@@ -1,0 +1,20 @@
+# 3. Modelos multiparamétricos
+
+Normal con dos parámetros y multinomial.
+
+<p align="center"><img src="../../assets/cap-3.svg" width="640" alt="Ejemplo 15: se simulan pares (μ, σ²) y de los puntos salen las marginales."></p>
+
+<p align="center"><sub>Ejemplo 15: se simulan pares (μ, σ²) y de los puntos salen las marginales.</sub></p>
+
+**[⬇️ Descargar el capítulo completo](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html)** (HTML, funciona sin internet)
+
+| Material | Archivo |
+|---|---|
+| Apuntes revisados | [apuntes-revisados.md](apuntes-revisados.md) |
+| Práctica resuelta | [practica-resuelta.md](practica-resuelta.md) |
+| Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
+| Diapositivas | [teoria.pdf](teoria.pdf) |
+| Práctica dirigida | [practica.pdf](practica.pdf) |
+| Código R | [codigo.R](codigo.R) |
+
+[← 2. Modelos uniparamétricos](../02-uniparametricos/README.md) · [Inicio](../../README.md) · [4. Inferencia bayesiana →](../04-inferencia/README.md)

@@ -1,23 +1,71 @@
-# Estadística Bayesiana: índice del material
+<h1 align="center">Estadística Bayesiana</h1>
 
-![Animación del curso](assets/banner.svg)
+<p align="center"><img src="assets/banner.svg" width="100%" alt="La priori Beta(3, 7) se convierte en posterior a medida que llegan datos"></p>
 
-## Descargar el material completo
+<p align="center">Material del curso (UNALM) en seis capítulos: teoría, apuntes revisados y práctica resuelta paso a paso.</p>
 
-Un archivo HTML por capítulo: teoría, apuntes revisados, práctica resuelta y «Resolverla yo». Se abre en el navegador del celular o de la PC y no necesita internet.
+<p align="center">
+<a href="#capítulos"><b>Capítulos</b></a> ·
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material"><b>Todas las descargas</b></a> ·
+<a href="material/00-curso/silabo.pdf"><b>Sílabo</b></a> ·
+<a href="material/00-curso/distribuciones-gelman.pdf"><b>Distribuciones</b></a>
+</p>
 
-| Capítulo | Contiene | Descargar |
-|---|---|---|
-| 1. Introducción | Teorema de Bayes, posterior y predictiva · práctica 1 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html) |
-| 2. Modelos uniparamétricos | conjugadas, Jeffreys, mixturas · práctica 2 y examen | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-02-uniparametricos.html) |
-| 3. Modelos multiparamétricos | normal, multinomial · práctica 3 y examen | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html) |
-| 4. Inferencia bayesiana | decisión, estimación, intervalos, hipótesis · práctica 4 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html) |
-| 5. Regresión bayesiana | regresión y datos atípicos · práctica 5 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html) |
-| 6. Métodos computacionales | Monte Carlo y rechazo · práctica 6 | [⬇️ HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html) |
+## Capítulos
 
-[Ver los seis juntos en la página de descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material).
+Cada descarga es un archivo HTML con la teoría, los apuntes, la práctica resuelta y «Resolverla yo». Se abre en el navegador del celular o de la PC y no necesita internet.
 
-## Índice del material
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html"><img src="assets/cap-1.svg" width="100%" alt="Barras: la priori por la verosimilitud da la posterior"></a>
+<h3><a href="material/01-introduccion/README.md">1. Introducción</a></h3>
+<p>Teorema de Bayes, posterior y predictiva · práctica 1</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html"><b>⬇️ Descargar</b></a> · <a href="material/01-introduccion/apuntes-revisados.md">Apuntes</a> · <a href="material/01-introduccion/teoria.pdf">Teoría</a> · <a href="material/01-introduccion/practica.pdf">Práctica</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-02-uniparametricos.html"><img src="assets/cap-2.svg" width="100%" alt="La posterior normal se estrecha con cada dato"></a>
+<h3><a href="material/02-uniparametricos/README.md">2. Modelos uniparamétricos</a></h3>
+<p>Conjugadas, Jeffreys, mixturas · práctica 2 y examen</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-02-uniparametricos.html"><b>⬇️ Descargar</b></a> · <a href="material/02-uniparametricos/apuntes-revisados.md">Apuntes</a> · <a href="material/02-uniparametricos/teoria.pdf">Teoría</a> · <a href="material/02-uniparametricos/practica.pdf">Práctica</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html"><img src="assets/cap-3.svg" width="100%" alt="Puntos simulados de la media y la varianza, con sus marginales"></a>
+<h3><a href="material/03-multiparametricos/README.md">3. Modelos multiparamétricos</a></h3>
+<p>Normal, multinomial · práctica 3 y examen</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html"><b>⬇️ Descargar</b></a> · <a href="material/03-multiparametricos/apuntes-revisados.md">Apuntes</a> · <a href="material/03-multiparametricos/teoria.pdf">Teoría</a> · <a href="material/03-multiparametricos/practica.pdf">Práctica</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html"><img src="assets/cap-4.svg" width="100%" alt="Una línea baja hasta encerrar el 98 % de la posterior"></a>
+<h3><a href="material/04-inferencia/README.md">4. Inferencia bayesiana</a></h3>
+<p>Decisión, estimación, intervalos, hipótesis · práctica 4</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html"><b>⬇️ Descargar</b></a> · <a href="material/04-inferencia/apuntes-revisados.md">Apuntes</a> · <a href="material/04-inferencia/teoria.pdf">Teoría</a> · <a href="material/04-inferencia/practica.pdf">Práctica</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html"><img src="assets/cap-5.svg" width="100%" alt="Rectas de la posterior y bandas del promedio y de una observación nueva"></a>
+<h3><a href="material/05-regresion/README.md">5. Regresión bayesiana</a></h3>
+<p>Regresión y datos atípicos · práctica 5</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html"><b>⬇️ Descargar</b></a> · <a href="material/05-regresion/apuntes-revisados.md">Apuntes</a> · <a href="material/05-regresion/teoria.pdf">Teoría</a> · <a href="material/05-regresion/practica.pdf">Práctica</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html"><img src="assets/cap-6.svg" width="100%" alt="Puntos aceptados y rechazados bajo la curva propuesta"></a>
+<h3><a href="material/06-computacionales/README.md">6. Métodos computacionales</a></h3>
+<p>Monte Carlo y rechazo · práctica 6</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html"><b>⬇️ Descargar</b></a> · <a href="material/06-computacionales/apuntes-revisados.md">Apuntes</a> · <a href="material/06-computacionales/teoria.pdf">Teoría</a> · <a href="material/06-computacionales/practica.pdf">Práctica</a></p>
+</td>
+</tr>
+</table>
+
+En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental y datos · 🟢 posterior · 🟣 predictiva.
+
+## Más material
+
+<details>
+<summary><b>Índice completo</b>: PDF, texto, código R, apuntes y fotos</summary>
 
 | Capítulo | Teoría | Práctica | Código | Apuntes de clase | Fotos |
 |---|---|---|---|---|---|
@@ -30,7 +78,10 @@ Un archivo HTML por capítulo: teoría, apuntes revisados, práctica resuelta y 
 
 Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](material/00-curso/trabajo-encargado.pdf) · [distribuciones](material/00-curso/distribuciones-gelman.pdf)
 
-## Estado
+</details>
+
+<details>
+<summary><b>Estado y pendientes</b></summary>
 
 - [x] Material del profesor ordenado por capítulo
 - [x] 215 de 215 fotos transcritas y ubicadas en su capítulo
@@ -41,8 +92,13 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 **Pendiente:** [puntos por consultar con el profesor](material/00-curso/pendientes-profesor.md); [rediseñar el plan de estudio](plan-de-estudio.md), en conjunto y con Opus.
 
-## Qué abre en GitHub y qué solo en tu PC
+</details>
+
+<details>
+<summary><b>Qué abre en GitHub y qué solo en tu PC</b></summary>
 
 - **Abre en GitHub:** apuntes (con las fotos de los revisados), teoría y práctica en PDF y texto, código R, transcripciones y scripts.
 - **Para descargar:** los HTML de cada capítulo, en la tabla de arriba.
 - **Solo en tu PC:** la página `inicio.html` y las fotos originales, que no se suben porque tienen nombres y notas de alumnos.
+
+</details>
