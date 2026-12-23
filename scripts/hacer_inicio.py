@@ -20,7 +20,7 @@ for nombre, d in cap:
 <div class="b"><b>Fotos ({fotos})</b>{a("Carpeta", m+"fotos/")}</div></div></section>'''
 gen = "".join(f"<li>{a(t,r)}</li>" for t, r in [("Sílabo","material/00-curso/silabo.pdf"),("Trabajo encargado","material/00-curso/trabajo-encargado.pdf"),
         ("Distribuciones (Gelman)","material/00-curso/distribuciones-gelman.pdf"),("Plan de estudio","plan-de-estudio.md"),
-        ("Diagrama del flujo","diagrama-flujo.html"),("Fotos junto a su transcripción","comparar.html")])
+        ("Cómo se construyó","assets/proceso.svg"),("Fotos junto a su transcripción","comparar.html")])
 open("inicio.html","w").write(f'''<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estadística Bayesiana</title>
 <style>body{{margin:0;background:#f6f5f1;color:#1f2430;font:16px/1.5 system-ui,sans-serif;padding:32px clamp(16px,5vw,64px)}}
 h1{{font:700 30px Georgia,serif;margin:0 0 4px}}p{{color:#6b7280;margin:0 0 24px}}

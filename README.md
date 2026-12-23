@@ -90,3 +90,27 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 </details>
 
 **Por hacer:** [consultar 11 dudas con el profesor](material/00-curso/pendientes-profesor.md), contrastar los apuntes con las fotos originales, revisar el orden de los temas y [rediseñar el plan de estudio](plan-de-estudio.md).
+
+## Cómo se construyó
+
+<picture>
+<source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
+<img src="assets/proceso.svg" width="100%" alt="Nueve pasos: reunir, filtrar, transcribir, ordenar, revisar apuntes, resolver, armar la página, comprobar y publicar">
+</picture>
+
+<details>
+<summary><b>Cada paso y su script</b></summary>
+
+| Paso | Qué se hizo | Con qué |
+|---|---|---|
+| 1. Reunir | 348 fotos de clase, diapositivas, prácticas, código R y distribuciones de Gelman | fotos recibidas y material del curso |
+| 2. Filtrar | subir el contraste y quitar repetidas: quedan 215 | en la PC, sin script publicado |
+| 3. Transcribir | cada foto a Markdown y LaTeX | [`transcribir.py`](scripts/transcribir.py), con Gemini |
+| 4. Ordenar | un archivo de apuntes por capítulo; diapositivas a texto | [`armar_apuntes.py`](scripts/armar_apuntes.py), [`convertir_teoria.py`](scripts/convertir_teoria.py) |
+| 5. Revisar apuntes | rehacer el álgebra y recalcular las cifras | Claude y R |
+| 6. Resolver | práctica paso a paso, con recordatorios y pistas | Claude y R; [`distribuciones.py`](scripts/distribuciones.py) |
+| 7. Armar la página | unir todo, dibujar diagramas y generar el HTML | [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py) |
+| 8. Comprobar | abrir cada capítulo y completar todos los «Resolverla yo» | [`comprobar.py`](scripts/comprobar.py) |
+| 9. Publicar | un archivo por capítulo, que funciona sin internet | [`compartir.py`](scripts/compartir.py) |
+
+</details>
