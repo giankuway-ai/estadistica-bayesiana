@@ -81,20 +81,6 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 </details>
 
 <details>
-<summary><b>Estado y pendientes</b></summary>
-
-- [x] Material del profesor ordenado por capítulo
-- [x] 215 de 215 fotos transcritas y ubicadas en su capítulo
-- [x] Apuntes revisados al día con las fotos nuevas
-- [x] Material completo (teoría + apuntes + práctica resuelta) de los seis capítulos
-- [ ] Revisar el orden dentro de cada capítulo
-- [ ] Revisar las fórmulas contra las fotos
-
-**Pendiente:** [puntos por consultar con el profesor](material/00-curso/pendientes-profesor.md); [rediseñar el plan de estudio](plan-de-estudio.md), en conjunto y con Opus.
-
-</details>
-
-<details>
 <summary><b>Qué abre en GitHub y qué solo en tu PC</b></summary>
 
 - **Abre en GitHub:** apuntes (con las fotos de los revisados), teoría y práctica en PDF y texto, código R, transcripciones y scripts.
@@ -102,3 +88,5 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 - **Solo en tu PC:** la página `inicio.html` y las fotos originales, que no se suben porque tienen nombres y notas de alumnos.
 
 </details>
+
+**Por hacer:** [consultar 11 dudas con el profesor](material/00-curso/pendientes-profesor.md), contrastar los apuntes con las fotos originales, revisar el orden de los temas y [rediseñar el plan de estudio](plan-de-estudio.md).
