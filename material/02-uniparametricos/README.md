@@ -15,6 +15,6 @@ Conjugadas, Jeffreys y mixturas.
 | Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
-| Código R | [codigo.R](codigo.R) |
+| Script del profesor (R) | [codigo.R](codigo.R) |
 
 [← 1. Introducción](../01-introduccion/README.md) · [Inicio](../../README.md) · [3. Modelos multiparamétricos →](../03-multiparametricos/README.md)

@@ -15,6 +15,6 @@ Monte Carlo y muestreo de rechazo.
 | Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
-| Código R | [codigo.R](codigo.R) |
+| Script del profesor (R) | [codigo.R](codigo.R) |
 
 [← 5. Regresión bayesiana](../05-regresion/README.md) · [Inicio](../../README.md)

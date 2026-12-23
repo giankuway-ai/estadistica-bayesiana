@@ -15,6 +15,6 @@ Regresión, predicción y datos atípicos.
 | Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
-| Código R | [codigo.R](codigo.R) |
+| Script del profesor (R) | [codigo.R](codigo.R) |
 
 [← 4. Inferencia bayesiana](../04-inferencia/README.md) · [Inicio](../../README.md) · [6. Métodos computacionales →](../06-computacionales/README.md)

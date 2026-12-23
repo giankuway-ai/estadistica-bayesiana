@@ -15,6 +15,6 @@ Normal con dos parámetros y multinomial.
 | Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
-| Código R | [codigo.R](codigo.R) |
+| Script del profesor (R) | [codigo.R](codigo.R) |
 
 [← 2. Modelos uniparamétricos](../02-uniparametricos/README.md) · [Inicio](../../README.md) · [4. Inferencia bayesiana →](../04-inferencia/README.md)
