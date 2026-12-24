@@ -121,15 +121,33 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Doce pasos en cuatro fases: leer las fotos, explicar y resolver, mostrar en una página y compartir">
+<img src="assets/proceso.svg" width="100%" alt="Ocho fuentes y doce pasos en cuatro fases: leer, explicar, mostrar y compartir. Cada paso indica qué fuentes usó">
 </picture>
+
+<details>
+<summary><b>Las fuentes y qué aportó cada una</b></summary>
+
+| | Fuente | Qué aportó |
+|---|---|---|
+| A | 348 fotos de clase: pizarras, cuadernos y exámenes | los apuntes, la forma de resolver del profesor y las preguntas de examen |
+| B | Diapositivas del profesor (6 capítulos, 84 páginas) | la teoría y los ejemplos |
+| C | Prácticas dirigidas (6 hojas) | las preguntas resueltas paso a paso |
+| D | Código en R del profesor (5 scripts) y 4 bases de datos | los cálculos, adaptados a cada problema |
+| E | [Tabla de distribuciones](material/00-curso/distribuciones-gelman.pdf) de Gelman | los recordatorios de cada distribución |
+| F | Gelman y otros (2014), Lee (2012) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
+| G | Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo) |
+| H | [Sílabo](material/00-curso/silabo.pdf) del curso | qué entra en el curso y qué queda fuera |
+
+Las fotos originales y los libros no están en el repositorio.
+
+</details>
 
 <details>
 <summary><b>Cada paso y su script</b></summary>
 
 | Paso | Qué se hizo | Con qué |
 |---|---|---|
-| 1. Reunir | 348 fotos de clase, diapositivas, prácticas, código R y distribuciones de Gelman | fotos recibidas y material del curso |
+| 1. Reunir | las ocho fuentes de la tabla de arriba; los libros se sumaron al final | fotos recibidas, material del curso y libros |
 | 2. Filtrar | subir el contraste y quitar repetidas: quedan 215 | en la PC, sin script publicado |
 | 3. Transcribir | cada foto a Markdown y LaTeX | [`transcribir.py`](scripts/transcribir.py), con Gemini |
 | 4. Ordenar | un archivo de apuntes por capítulo; diapositivas a texto | [`armar_apuntes.py`](scripts/armar_apuntes.py), [`convertir_teoria.py`](scripts/convertir_teoria.py) |

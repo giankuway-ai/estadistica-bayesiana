@@ -4,14 +4,26 @@ from pathlib import Path
 N, C, V, M = '#fb923c', '#22d3ee', '#4ade80', '#c084fc'     # fuentes, lectura, contenido, publicación
 TXT, GRIS, EJE, FONDO, CAJA = '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
 DUR = 18
+# letra, color, nombre, dos líneas
+FUENTES = [
+    ('A', '#fb923c', 'Fotos de clase', '348: pizarras,', 'cuadernos y exámenes'),
+    ('B', '#facc15', 'Diapositivas', '6 capítulos,', '84 páginas'),
+    ('C', '#4ade80', 'Prácticas dirigidas', '6 hojas de', 'ejercicios'),
+    ('D', '#22d3ee', 'Código en R', '5 scripts del profesor', 'y 4 bases de datos'),
+    ('E', '#60a5fa', 'Distribuciones', 'la tabla de Gelman', 'que se usa en clase'),
+    ('F', '#c084fc', 'Gelman y Lee', '2 libros y sus', '2 solucionarios'),
+    ('G', '#f472b6', 'Otros 10 libros', 'Kruschke, Berger,', 'Barber, Lesaffre…'),
+    ('H', '#a3acb7', 'Sílabo', 'las 6 unidades', 'y sus temas'),
+]
+USA = ['ABCDEFGH', 'A', 'A', 'ABC', 'ABDE', 'CDE', 'F', 'ABCDEF', 'B', '', '', 'FGH']      # fuentes de cada paso
 FASES = ['Leer', 'Explicar', 'Mostrar', 'Compartir y seguir']
 PASOS = [
-    (N, 'Reunir', '348 fotos de clase', 'y el material del profesor'),
+    (N, 'Reunir', 'Lo del curso y, después,', 'los 12 libros'),
     (N, 'Filtrar', 'Más contraste, sin repetidas:', 'quedan 215 fotos'),
     (N, 'Transcribir', 'Gemini pasa cada foto', 'a texto y LaTeX'),
     (C, 'Ordenar', 'Cada foto a su lugar', 'en los 6 capítulos'),
-    (C, 'Revisar apuntes', 'Teoría y ejemplos, con las', 'cifras recalculadas en R'),
-    (C, 'Resolver', '135 preguntas, con las', 'etapas del profesor'),
+    (C, 'Revisar apuntes', 'Teoría, ejemplos y exámenes,', 'recalculados en R'),
+    (C, 'Resolver', '135 preguntas de práctica,', 'con las etapas del profesor'),
     (V, 'Sumar libros', '182 ejercicios más, citados', 'con libro y página'),
     (V, 'Armar la página', 'Colores, diagramas y el', 'modo «Resolverla yo»'),
     (V, 'Animar', 'Un ejemplo en movimiento', 'por cada capítulo'),
@@ -63,9 +75,17 @@ MINI = {
 }
 
 
-def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
+def ficha(x, y, letra, col, r=9):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}"/><text x="{x}" y="{y+r*.48:.1f}" fill="{FONDO}" font-size="{r*1.35:.1f}" '
+            f'font-weight="700" text-anchor="middle">{letra}</text>')
+
+
+def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0, fcols):
+    fw, fh = (w - 2 * x0 - (fcols - 1) * 12) / fcols, 84
+    fy = y0 - 18
+    y0 += -(-len(FUENTES) // fcols) * (fh + 12) + 44
     filas = -(-len(PASOS) // cols)
-    h = y0 + filas * ch + (filas - 1) * gy + 24
+    h = y0 + filas * ch + (filas - 1) * gy + 58
     css, cajas, flechas, xy = [], [], [], []
     for i in range(len(PASOS)):
         f, c = divmod(i, cols)
@@ -84,6 +104,7 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
             f'<text x="{x+54}" y="{y+37}" fill="{TXT}" font-size="18" font-weight="700">{titulo}</text>'
             f'<text x="{x+18}" y="{y+68}" fill="{GRIS}" font-size="15">{a}</text>'
             f'<text x="{x+18}" y="{y+88}" fill="{GRIS}" font-size="15">{b}</text>'
+            + ''.join(ficha(x + 27 + 23 * k, y + 110, l, dict((f[0], f[1]) for f in FUENTES)[l]) for k, l in enumerate(USA[i])) +
             f'<g class="ico" transform="translate({x+cw-50},{y+15})" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
             f'{ICONOS[i].replace("{c}", col)}</g>')
         if i:
@@ -98,7 +119,16 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
                 d = f'M{cx},{py+ch+5}V{fin}M{cx-5},{fin-6}L{cx},{fin}L{cx+5},{fin-6}'
             linea = f'<path d="{d}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke="'
             flechas.append(f'{linea}{EJE}"/><g class="p{i}">{linea}{col}"/></g>')
-    fases = []
+    fases = [f'<text x="{x0}" y="{fy-10}" fill="{TXT}" font-size="17" font-weight="700">Las fuentes</text>']
+    for k, (letra, col, nombre, a, b) in enumerate(FUENTES):
+        x, y = x0 + k % fcols * (fw + 12), fy + k // fcols * (fh + 12)
+        fases.append(f'<rect x="{x:.1f}" y="{y}" width="{fw:.1f}" height="{fh}" rx="10" fill="{CAJA}" stroke="{col}" stroke-opacity=".6" stroke-width="1.5"/>'
+                     + ficha(x + 19, y + 21, letra, col, 10)
+                     + f'<text x="{x+36:.1f}" y="{y+26}" fill="{TXT}" font-size="15.5" font-weight="700">{nombre}</text>'
+                     f'<text x="{x+12:.1f}" y="{y+51}" fill="{GRIS}" font-size="14">{a}</text><text x="{x+12:.1f}" y="{y+70}" fill="{GRIS}" font-size="14">{b}</text>')
+    pie = ['Con ayuda de: Gemini (leer las fotos),', 'Claude (revisar y resolver) y R (calcular)']
+    for k, l in enumerate([' '.join(pie)] if cols > 1 else pie):
+        fases.append(f'<text x="{x0}" y="{h - (22 if cols > 1 else 36) + 19*k}" fill="{GRIS}" font-size="15">{l}</text>')
     for k, nombre in enumerate(FASES):
         x, y = min(xy[3*k:3*k+3])[0], min(b for _, b in xy[3*k:3*k+3]) - 14
         lado = cols > 1 and k and k % 2 == 0
@@ -113,9 +143,9 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
         f'<title>Cómo se construyó este repositorio, en doce pasos</title>\n'
         f'<style>{fijo}{"".join(css)}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n'
-        f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">De 348 fotos a este repositorio</text>\n'
+        f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">De ocho fuentes a este repositorio</text>\n'
         + '\n'.join(fases + flechas + cajas) + '\n</svg>\n', encoding='utf-8')
 
 
-genera('proceso.svg', 900, 3, 256, 108, 30, 52, 36, 98)
-genera('proceso-celular.svg', 440, 1, 392, 104, 0, 34, 24, 98)
+genera('proceso.svg', 900, 3, 256, 130, 30, 52, 36, 98, 4)
+genera('proceso-celular.svg', 440, 1, 392, 130, 0, 34, 24, 98, 2)
