@@ -75,6 +75,15 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 
 [1. Introducción](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html) (27) · [2. Uniparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html) (44) · [3. Multiparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html) (30) · [4. Inferencia](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html) (35) · [5. Regresión](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html) (21) · [6. Computacionales](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html) (25)
 
+## Más allá del sílabo
+
+<a href="material/00-curso/mas-alla-del-silabo.md"><picture>
+<source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
+<img src="assets/mapa.svg" width="100%" alt="Mapa: del curso salen decisión avanzada, revisar modelos, MCMC y JAGS; luego regresión avanzada, logística, datos faltantes y jerárquicos; al final, ocho ramas">
+</picture></a>
+
+16 temas que siguen al curso y el libro para empezar cada uno. **[Ver el mapa con páginas, requisitos y los 12 libros](material/00-curso/mas-alla-del-silabo.md)**.
+
 ## Más material
 
 <details>
