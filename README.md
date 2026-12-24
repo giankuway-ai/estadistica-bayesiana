@@ -121,7 +121,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Ocho fuentes y doce pasos en cuatro fases: leer, explicar, mostrar y compartir. Cada paso indica qué fuentes usó">
+<img src="assets/proceso.svg" width="100%" alt="Ocho fuentes y doce pasos en cuatro fases: leer, explicar, mostrar y compartir. Cada paso indica qué fuentes usó. Próximos pasos: videos, clips cortos y un sistema de estudio">
 </picture>
 
 <details>
@@ -159,6 +159,8 @@ Las fotos originales y los libros no están en el repositorio.
 | 10. Comprobar | abrir cada capítulo y completar todos los «Resolverla yo» | [`comprobar.py`](scripts/comprobar.py) |
 | 11. Publicar | dos archivos por capítulo (material y libros), que funcionan sin internet | [`compartir.py`](scripts/compartir.py) |
 | 12. Trazar el mapa | ubicar todos los capítulos de 12 libros en el curso o en una ruta | [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) |
+
+**Próximos pasos, todavía sin hacer:** videos para YouTube, clips cortos para TikTok y llevar todo el material a un sistema de estudio.
 
 Este diagrama sale de [`proceso.py`](assets/proceso.py).
 

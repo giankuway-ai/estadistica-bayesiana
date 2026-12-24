@@ -1,7 +1,7 @@
 """Genera proceso.svg y proceso-celular.svg: cómo se construyó el repositorio. Uso: python3 assets/proceso.py"""
 from pathlib import Path
 
-N, C, V, M = '#fb923c', '#22d3ee', '#4ade80', '#c084fc'     # fuentes, lectura, contenido, publicación
+N, C, V, M, P = '#fb923c', '#22d3ee', '#4ade80', '#c084fc', '#f472b6'     # un color por fase
 TXT, GRIS, EJE, FONDO, CAJA = '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
 DUR = 18
 # letra, color, nombre, dos líneas
@@ -15,8 +15,9 @@ FUENTES = [
     ('G', '#f472b6', 'Otros 10 libros', 'Kruschke, Berger,', 'Barber, Lesaffre…'),
     ('H', '#a3acb7', 'Sílabo', 'las 6 unidades', 'y sus temas'),
 ]
-USA = ['ABCDEFGH', 'A', 'A', 'ABC', 'ABDE', 'CDE', 'F', 'ABCDEF', 'B', '', '', 'FGH']      # fuentes de cada paso
-FASES = ['Leer', 'Explicar', 'Mostrar', 'Compartir y seguir']
+USA = ['ABCDEFGH', 'A', 'A', 'ABC', 'ABDE', 'CDE', 'F', 'ABCDEF', 'B', '', '', 'FGH', '', '', '']      # fuentes de cada paso
+FASES = ['Leer', 'Explicar', 'Mostrar', 'Compartir y seguir', 'Próximos pasos']
+HECHOS = 12      # de aquí en adelante, los pasos van punteados
 PASOS = [
     (N, 'Reunir', 'Lo del curso y, después,', 'los 12 libros'),
     (N, 'Filtrar', 'Más contraste, sin repetidas:', 'quedan 215 fotos'),
@@ -30,6 +31,9 @@ PASOS = [
     (M, 'Comprobar', 'Fórmulas, botones y vista', 'en celular, en el navegador'),
     (M, 'Publicar', 'GitHub y 12 archivos HTML', 'que abren sin internet'),
     (M, 'Trazar el mapa', '71 temas en 11 rutas,', 'sacados de 12 libros'),
+    (P, 'Videos', 'Explicar cada capítulo', 'en YouTube'),
+    (P, 'Clips cortos', 'Una idea por video,', 'para TikTok'),
+    (P, 'Estudiar', 'Todo el material en un', 'sistema de estudio'),
 ]
 
 # icono animado de cada paso, en 36 x 30; {c} es el color. Sin animación queda dibujado completo
@@ -64,6 +68,12 @@ ICONOS = [
     # rutas que salen de un punto
     '<path class="raya a" pathLength="1" d="M5,15H14L22,5H31"/><path class="raya b" pathLength="1" d="M5,15H31"/><path class="raya d" pathLength="1" d="M5,15H14L22,25H31"/>'
     '<circle cx="5" cy="15" r="3.5" fill="{c}"/><circle cx="31" cy="5" r="2.5" fill="{c}"/><circle cx="31" cy="15" r="2.5" fill="{c}"/><circle cx="31" cy="25" r="2.5" fill="{c}"/>',
+    # pantalla con botón de reproducir
+    '<rect x="1" y="3" width="34" height="23" rx="5"/><path class="vuela" d="M14,9V20L23,14.5Z" fill="{c}"/>',
+    # celular con reproducir
+    '<rect x="9" y="0" width="18" height="29" rx="3"/><path class="vuela" d="M15,9V19L23,14Z" fill="{c}"/>',
+    # lista que se va marcando
+    '<path class="raya a" pathLength="1" d="M2,5l3,3l5,-6"/><path class="raya b" pathLength="1" d="M2,15l3,3l5,-6"/><path class="raya d" pathLength="1" d="M2,25l3,3l5,-6"/><path d="M16,6H34M16,16H34M16,26H34"/>',
 ]
 MINI = {
     'cae': '0%,8%{opacity:0;transform:translateY(-8px)}22%,92%{opacity:1;transform:none}100%{opacity:0}',
@@ -93,12 +103,13 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0, fcols):
         xy.append((x0 + c * (cw + gx), y0 + f * (ch + gy)))
     for i, (col, titulo, a, b) in enumerate(PASOS):
         x, y = xy[i]
-        t = 2 + 7 * i
+        t = 2 + 6 * i
+        punt = ' stroke-dasharray="7 6"' if i >= HECHOS else ''
         css.append(f'@keyframes p{i}{{0%,{t}%{{opacity:0}}{t+3}%,96%{{opacity:1}}99%,100%{{opacity:0}}}}')
         cajas.append(
-            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{CAJA}" stroke="{EJE}"/>'
+            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{FONDO if punt else CAJA}" stroke="{EJE}"{punt}/>'
             f'<circle cx="{x+30}" cy="{y+31}" r="15" fill="{EJE}"/>'
-            f'<g class="p{i}"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{col}" fill-opacity=".08" stroke="{col}" stroke-width="2"/>'
+            f'<g class="p{i}"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{col}" fill-opacity="{.03 if punt else .08}" stroke="{col}" stroke-width="2"{punt}/>'
             f'<circle cx="{x+30}" cy="{y+31}" r="15" fill="{col}" fill-opacity=".3" stroke="{col}" stroke-width="1.5"/></g>'
             f'<text x="{x+30}" y="{y+36.5}" fill="{TXT}" font-size="15" font-weight="700" text-anchor="middle">{i+1}</text>'
             f'<text x="{x+54}" y="{y+37}" fill="{TXT}" font-size="18" font-weight="700">{titulo}</text>'
@@ -117,7 +128,7 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0, fcols):
             else:
                 cx, fin = x + cw / 2, y - 5
                 d = f'M{cx},{py+ch+5}V{fin}M{cx-5},{fin-6}L{cx},{fin}L{cx+5},{fin-6}'
-            linea = f'<path d="{d}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke="'
+            linea = f'<path{punt} d="{d}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke="'
             flechas.append(f'{linea}{EJE}"/><g class="p{i}">{linea}{col}"/></g>')
     fases = [f'<text x="{x0}" y="{fy-10}" fill="{TXT}" font-size="17" font-weight="700">Las fuentes</text>']
     for k, (letra, col, nombre, a, b) in enumerate(FUENTES):
@@ -140,7 +151,7 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0, fcols):
     fijo = '.raya{stroke-dasharray:1}.sube{transform-box:fill-box;transform-origin:bottom;fill-opacity:.35}.cae{fill:#161b22}'
     Path(__file__).with_name(archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
-        f'<title>Cómo se construyó este repositorio, en doce pasos</title>\n'
+        f'<title>Cómo se construyó este repositorio, en doce pasos, y tres que vienen</title>\n'
         f'<style>{fijo}{"".join(css)}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n'
         f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">De ocho fuentes a este repositorio</text>\n'
