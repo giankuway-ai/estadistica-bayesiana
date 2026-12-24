@@ -2,7 +2,7 @@
 
 Qué estudiar después del curso: **108 temas**, por dónde empezar y qué ya puedes leer aquí.
 
-[Lo que ya puedes leer](#lo-que-ya-puedes-leer) · [Por dónde ir](#por-dónde-ir) · [Cuánto hay hecho](#cuánto-hay-hecho) · [El mapa](#el-mapa) · [Los 108 temas](#los-108-temas) · [Los 12 libros](los-12-libros.md) · [Símbolos](../00-curso/como-leer.md)
+[Lo que ya puedes leer](#lo-que-ya-puedes-leer) · [Por dónde ir](#por-dónde-ir) · [Cuánto hay para estudiar](#cuánto-hay-para-estudiar) · [El mapa](#el-mapa) · [Los 108 temas](#los-108-temas) · [Los 12 libros](los-12-libros.md) · [Símbolos](../00-curso/como-leer.md)
 
 ## Lo que ya puedes leer
 
@@ -36,16 +36,20 @@ Nadie necesita los 108. Elige una fila; si dudas, la primera. **MCMC (6.2)** es 
 
 El número es el del tema en la lista de abajo: 6.2 es el segundo del bloque 6.
 
-## Cuánto hay hecho
+## Cuánto hay para estudiar
 
-<!-- avance -->
+<!-- inventario -->
+<a href="#los-108-temas">
 <picture>
-<source media="(max-width: 600px)" srcset="../../assets/avance-celular.svg">
-<img src="../../assets/avance.svg" width="100%" alt="40 de 108 temas del mapa ya tienen material, por bloque">
+<source media="(max-width: 600px)" srcset="../../assets/inventario-celular.svg">
+<img src="../../assets/inventario.svg" width="100%" alt="133 temas en 11 capítulos: 25 del profesor, 40 extra para leer aquí y 68 extra con enlace a su fuente. Introducción: 3, 1 y 6; Un parámetro: 7, 1 y 4; Varios parámetros: 4, 3 y 3; Inferencia: 5, 2 y 5; Regresión: 3, 6 y 13; Simulación: 3, 6 y 3; Machine learning: 0, 4 y 15; Diseños experimentales: 0, 9 y 4; No paramétrica: 0, 2 y 9; Series de tiempo: 0, 5 y 3; Más lejos del curso: 0, 1 y 3">
 </picture>
-<!-- /avance -->
+</a>
 
-Cada tema se cuenta una vez, por lo más completo que tiene. **Tema extra:** explicado de principio a fin. **Caso en R:** una situación resuelta. **Solo ejercicios:** al menos uno de libro, sin la teoría.
+- **Del profesor (25):** lo que enseña en sus seis capítulos. Es lo primero.
+- **Extra, para leer aquí (40):** 25 tienen explicación o casos en R; los otros 15, por ahora, solo ejercicios resueltos.
+- **Extra, con enlace a su fuente (68):** aquí está la pregunta que responde y en qué libro o paper estudiarlo. En 44, al menos un libro se lee gratis y completo; en los demás suele ser una vista previa.
+<!-- /inventario -->
 
 ## El mapa
 

@@ -11,43 +11,41 @@
 <a href="#más-allá-del-sílabo"><b>🗺️ Mapa</b></a>
 </p>
 
-## En números
+## Cuánto hay para estudiar
 
-<!-- numeros -->
-<a href="material/mas-alla/README.md#cuánto-hay-hecho">
+<!-- inventario -->
+<a href="material/mas-alla/README.md#los-108-temas">
 <picture>
-<source media="(max-width: 600px)" srcset="assets/numeros-celular.svg">
-<img src="assets/numeros.svg" width="100%" alt="Práctica del profesor: 100 %, 107 de 107 preguntas, resueltas paso a paso; Soluciones sin dudas: 92 %, 125 de 135 soluciones, 10 esperan al profesor; Más allá del sílabo: 37 %, 40 de 108 temas empezados, 3 con tema extra completo. Además, 548 pasos en «Resolverla yo», 182 ejercicios de libros, 18 casos en R">
+<source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
+<img src="assets/inventario.svg" width="100%" alt="133 temas en 11 capítulos: 25 del profesor, 40 extra para leer aquí y 68 extra con enlace a su fuente. Introducción: 3, 1 y 6; Un parámetro: 7, 1 y 4; Varios parámetros: 4, 3 y 3; Inferencia: 5, 2 y 5; Regresión: 3, 6 y 13; Simulación: 3, 6 y 3; Machine learning: 0, 4 y 15; Diseños experimentales: 0, 9 y 4; No paramétrica: 0, 2 y 9; Series de tiempo: 0, 5 y 3; Más lejos del curso: 0, 1 y 3">
 </picture>
 </a>
 
-<a href="material/mas-alla/README.md#cuánto-hay-hecho">
-<picture>
-<source media="(max-width: 600px)" srcset="assets/embudo-celular.svg">
-<img src="assets/embudo.svg" width="100%" alt="Cascada de problemas resueltos: práctica del profesor +135, ejercicios de libros +182, en MCMC y JAGS +9, casos en R +18, esperan al profesor -10; quedan 334 sin dudas. Embudo del mapa: en el mapa 108, con algún material 40, con caso en R o más 25, con tema extra completo 3">
-</picture>
-</a>
+- **Del profesor (25):** lo que enseña en sus seis capítulos. Es lo primero.
+- **Extra, para leer aquí (40):** 25 tienen explicación o casos en R; los otros 15, por ahora, solo ejercicios resueltos.
+- **Extra, con enlace a su fuente (68):** aquí está la pregunta que responde y en qué libro o paper estudiarlo. En 44, al menos un libro se lee gratis y completo; en los demás suele ser una vista previa.
 
 <details>
-<summary><b>Capítulo por capítulo</b>, y qué mide cada número</summary>
+<summary><b>Qué material extra hay en cada capítulo</b></summary>
 
-| Capítulo | Preguntas de la hoja | Soluciones con duda | Ejercicios de libros | Más allá del sílabo |
-|---|---|---|---|---|
-| [1. Introducción](material/01-introduccion/README.md) | 17 de 17 | - | 27 | 1 de 7 temas |
-| [2. Un parámetro](material/02-uniparametricos/README.md) | 33 de 33 | - | 44 | 1 de 5 temas |
-| [3. Varios parámetros](material/03-multiparametricos/README.md) | 16 de 16 | - | 30 | 3 de 6 temas |
-| [4. Inferencia](material/04-inferencia/README.md) | 26 de 26 | 5 | 35 | 2 de 7 temas |
-| [5. Regresión](material/05-regresion/README.md) | 4 de 4 | 2 | 21 | 6 de 19 temas |
-| [6. Simulación](material/06-computacionales/README.md) | 11 de 11 | 3 | 25 | 6 de 9 temas |
+| Capítulo | Material extra para leer aquí |
+|---|---|
+| 1. Introducción | [27 ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html) |
+| 2. Un parámetro | [44 ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html) |
+| 3. Varios parámetros | [30 ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html) |
+| 4. Inferencia | [35 ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html) |
+| 5. Regresión | [21 ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html) · [casos en R: machine learning](material/mas-alla/machine-learning-bayesiano.md) |
+| 6. Simulación | [25 ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html) · [tema extra: MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) · [tema extra: JAGS](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-jags.html) |
+| 7. Machine learning | [casos en R: machine learning](material/mas-alla/machine-learning-bayesiano.md) |
+| 8. Diseños experimentales | [casos en R: diseño de experimentos](material/mas-alla/diseno-de-experimentos.md) · [casos en R: prueba A/B y Mann-Whitney](material/mas-alla/bayes-experimentos-no-parametrica.md) · [casos en R: pruebas A/B que fallan](material/mas-alla/ab-cuando-algo-falla.md) |
+| 9. No paramétrica | [casos en R: prueba A/B y Mann-Whitney](material/mas-alla/bayes-experimentos-no-parametrica.md) |
+| 10. Series de tiempo | [casos en R: series de tiempo](material/mas-alla/series-de-tiempo-bayesianas.md) · [casos en R: pruebas A/B que fallan](material/mas-alla/ab-cuando-algo-falla.md) |
+| 11. Más lejos del curso | [casos en R: machine learning](material/mas-alla/machine-learning-bayesiano.md) |
 
-- **Práctica del profesor:** preguntas de sus seis hojas que ya están resueltas.
-- **Soluciones sin dudas:** las que no dependen de [preguntarle algo al profesor](planes/dudas-para-el-profesor.md). Hay 11 dudas abiertas, contando un examen y una diapositiva. Son más soluciones que preguntas porque en los capítulos 5 y 6 cada parte va por separado.
-- **Más allá del sílabo:** temas del mapa con algo para leer aquí, aunque sea un solo ejercicio.
-- **Cascada:** se lee de arriba abajo; cada barra empieza donde terminó la anterior, y la roja resta. Cuenta las 135 soluciones de la práctica, no las 107 preguntas.
-- **Embudo:** cada nivel incluye a los de abajo. Donde más se angosta es donde más falta.
+Aparte están los [papers](#papers).
 
 </details>
-<!-- /numeros -->
+<!-- /inventario -->
 
 ## Capítulos
 
