@@ -1,83 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2116" font-family="system-ui,sans-serif">
-<title>Árbol de cómo se construyó este repositorio: entradas, proceso, salidas y próximos pasos</title>
-<style>.sav{stroke-dasharray:4 200;stroke-dashoffset:5;opacity:0}@keyframes sav{0%{stroke-dashoffset:5;opacity:0}10%,85%{opacity:.9}100%{stroke-dashoffset:-100;opacity:0}}@media (prefers-reduced-motion:no-preference){.sav{animation:sav 3.4s linear infinite}}</style>
-<rect width="440" height="2116" rx="14" fill="#0d1117"/>
-<path d="M22,82V1706" stroke="#30363d" stroke-width="5" stroke-linecap="round"/><path class="sav" pathLength="100" d="M22,82V1706" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-<path d="M22,78C22,202.0 28,208.0 46,208.0" fill="none" stroke="#facc15" stroke-width="2.6"/>
-<path d="M22,326C22,466.0 28,472.0 46,472.0" fill="none" stroke="#fb923c" stroke-width="2.6"/>
-<path d="M22,606C22,730.0 28,736.0 46,736.0" fill="none" stroke="#4ade80" stroke-width="2.6"/>
-<path d="M22,854C22,978.0 28,984.0 46,984.0" fill="none" stroke="#c084fc" stroke-width="2.6"/>
-<path d="M22,1102C22,1273.0 28,1279.0 46,1279.0" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
-<path d="M22,1444C22,1568.0 28,1574.0 46,1574.0" fill="none" stroke="#f87171" stroke-width="2.6"/>
-<path d="M22,1802C22,1841.0 28,1847.0 46,1847.0" fill="none" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M22,1876C22,1915.0 28,1921.0 46,1921.0" fill="none" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M22,1950C22,1989.0 28,1995.0 46,1995.0" fill="none" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M22,2024C22,2063.0 28,2069.0 46,2069.0" fill="none" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M22,1768V2038" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<text x="20.0" y="40" fill="#e6edf3" font-size="23" font-weight="700">Qué entró, cómo se</text>
-<text x="20.0" y="68" fill="#e6edf3" font-size="23" font-weight="700">procesó y qué salió</text>
-<rect x="48" y="92" width="376" height="232" rx="14" fill="#161b22" stroke="#facc15" stroke-width="1.8"/><text x="62.0" y="116" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
-<rect x="60.0" y="125" width="111.2" height="25" rx="12.5" fill="#facc15" fill-opacity=".16" stroke="#facc15"/><text x="115.6" y="142.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Diapositivas</text>
-<text x="62.0" y="176" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
-<text x="140.0" y="176" fill="#facc15" font-size="15.5" font-weight="700">Animar, con Python</text>
-<text x="62.0" y="198" fill="#e6edf3" font-size="15">Dibujar ejemplos con</text>
-<text x="62.0" y="217" fill="#e6edf3" font-size="15">las cifras del curso</text>
-<text x="62.0" y="250" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
-<rect x="60" y="258" width="352" height="54" rx="9" fill="#facc15"/><text x="74.0" y="281" fill="#0d1117" font-size="16.5" font-weight="700">7 animaciones</text><text x="74.0" y="301" fill="#0d1117" font-size="14.5">La portada y una por capítulo</text>
-<rect x="48" y="340" width="376" height="264" rx="14" fill="#161b22" stroke="#fb923c" stroke-width="1.8"/><text x="62.0" y="364" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
-<rect x="60.0" y="373" width="111.2" height="25" rx="12.5" fill="#facc15" fill-opacity=".16" stroke="#facc15"/><text x="115.6" y="390.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Diapositivas</text>
-<rect x="179.2" y="373" width="126.4" height="25" rx="12.5" fill="#fb923c" fill-opacity=".16" stroke="#fb923c"/><text x="242.4" y="390.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Fotos de clase</text>
-<rect x="60.0" y="405" width="103.6" height="25" rx="12.5" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee"/><text x="111.8" y="422.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Código en R</text>
-<rect x="171.6" y="405" width="126.4" height="25" rx="12.5" fill="#60a5fa" fill-opacity=".16" stroke="#60a5fa"/><text x="234.8" y="422.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Distribuciones</text>
-<text x="62.0" y="456" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
-<text x="140.0" y="456" fill="#fb923c" font-size="15.5" font-weight="700">Revisar, con Gemini, Claude y R</text>
-<text x="62.0" y="478" fill="#e6edf3" font-size="15">Leer las fotos (quedan 215), rehacer</text>
-<text x="62.0" y="497" fill="#e6edf3" font-size="15">el álgebra y recalcular las cifras</text>
-<text x="62.0" y="530" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
-<rect x="60" y="538" width="352" height="54" rx="9" fill="#fb923c"/><text x="74.0" y="561" fill="#0d1117" font-size="16.5" font-weight="700">Apuntes revisados</text><text x="74.0" y="581" fill="#0d1117" font-size="14.5">Teoría, ejemplos y exámenes resueltos</text>
-<rect x="48" y="620" width="376" height="232" rx="14" fill="#161b22" stroke="#4ade80" stroke-width="1.8"/><text x="62.0" y="644" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
-<rect x="60.0" y="653" width="103.6" height="25" rx="12.5" fill="#22d3ee" fill-opacity=".16" stroke="#22d3ee"/><text x="111.8" y="670.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Código en R</text>
-<rect x="171.6" y="653" width="126.4" height="25" rx="12.5" fill="#60a5fa" fill-opacity=".16" stroke="#60a5fa"/><text x="234.8" y="670.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Distribuciones</text>
-<rect x="306.0" y="653" width="88.4" height="25" rx="12.5" fill="#4ade80" fill-opacity=".16" stroke="#4ade80"/><text x="350.2" y="670.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Prácticas</text>
-<text x="62.0" y="704" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
-<text x="140.0" y="704" fill="#4ade80" font-size="15.5" font-weight="700">Resolver, con Claude y R</text>
-<text x="62.0" y="726" fill="#e6edf3" font-size="15">Seguir las etapas del</text>
-<text x="62.0" y="745" fill="#e6edf3" font-size="15">profesor, con pistas</text>
-<text x="62.0" y="778" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
-<rect x="60" y="786" width="352" height="54" rx="9" fill="#4ade80"/><text x="74.0" y="809" fill="#0d1117" font-size="16.5" font-weight="700">Práctica resuelta</text><text x="74.0" y="829" fill="#0d1117" font-size="14.5">135 preguntas, paso a paso</text>
-<rect x="48" y="868" width="376" height="232" rx="14" fill="#161b22" stroke="#c084fc" stroke-width="1.8"/><text x="62.0" y="892" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
-<rect x="60.0" y="901" width="111.2" height="25" rx="12.5" fill="#c084fc" fill-opacity=".16" stroke="#c084fc"/><text x="115.6" y="918.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Gelman y Lee</text>
-<text x="62.0" y="952" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
-<text x="140.0" y="952" fill="#c084fc" font-size="15.5" font-weight="700">Adaptar, con Claude y R</text>
-<text x="62.0" y="974" fill="#e6edf3" font-size="15">Reescribir en español,</text>
-<text x="62.0" y="993" fill="#e6edf3" font-size="15">recalcular y citar</text>
-<text x="62.0" y="1026" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
-<rect x="60" y="1034" width="352" height="54" rx="9" fill="#c084fc"/><text x="74.0" y="1057" fill="#0d1117" font-size="16.5" font-weight="700">Ejercicios de libros</text><text x="74.0" y="1077" fill="#0d1117" font-size="14.5">182, con libro y página</text>
-<rect x="48" y="1116" width="376" height="326" rx="14" fill="#161b22" stroke="#22d3ee" stroke-width="1.8"/><text x="62.0" y="1140" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
-<rect x="60.0" y="1149" width="149.2" height="25" rx="12.5" fill="#fb923c" fill-opacity=".16" stroke="#fb923c"/><text x="134.6" y="1166.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Apuntes revisados</text>
-<rect x="217.2" y="1149" width="149.2" height="25" rx="12.5" fill="#4ade80" fill-opacity=".16" stroke="#4ade80"/><text x="291.8" y="1166.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Práctica resuelta</text>
-<rect x="60.0" y="1181" width="172.0" height="25" rx="12.5" fill="#c084fc" fill-opacity=".16" stroke="#c084fc"/><text x="146.0" y="1198.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Ejercicios de libros</text>
-<text x="62.0" y="1232" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
-<text x="140.0" y="1232" fill="#22d3ee" font-size="15.5" font-weight="700">Armar y comprobar, con Python</text>
-<text x="62.0" y="1254" fill="#e6edf3" font-size="15">Unir todo, dibujar diagramas y probar</text>
-<text x="62.0" y="1273" fill="#e6edf3" font-size="15">en computadora, celular y sin internet</text>
-<text x="62.0" y="1306" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
-<rect x="60" y="1314" width="352" height="54" rx="9" fill="#22d3ee"/><text x="74.0" y="1337" fill="#0d1117" font-size="16.5" font-weight="700">6 capítulos completos</text><text x="74.0" y="1357" fill="#0d1117" font-size="14.5">Teoría, apuntes, práctica y «Resolverla yo»</text>
-<rect x="60" y="1376" width="352" height="54" rx="9" fill="#22d3ee"/><text x="74.0" y="1399" fill="#0d1117" font-size="16.5" font-weight="700">6 HTML de libros</text><text x="74.0" y="1419" fill="#0d1117" font-size="14.5">Los ejercicios extra de cada capítulo</text>
-<rect x="48" y="1458" width="376" height="232" rx="14" fill="#161b22" stroke="#f87171" stroke-width="1.8"/><text x="62.0" y="1482" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
-<rect x="60.0" y="1491" width="111.2" height="25" rx="12.5" fill="#c084fc" fill-opacity=".16" stroke="#c084fc"/><text x="115.6" y="1508.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Gelman y Lee</text>
-<rect x="179.2" y="1491" width="134.0" height="25" rx="12.5" fill="#f87171" fill-opacity=".16" stroke="#f87171"/><text x="246.2" y="1508.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Otros 10 libros</text>
-<rect x="321.2" y="1491" width="65.6" height="25" rx="12.5" fill="#a3acb7" fill-opacity=".16" stroke="#a3acb7"/><text x="354.0" y="1508.5" fill="#e6edf3" font-size="13.5" text-anchor="middle">Sílabo</text>
-<text x="62.0" y="1542" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
-<text x="140.0" y="1542" fill="#f87171" font-size="15.5" font-weight="700">Mapear, con Claude y Python</text>
-<text x="62.0" y="1564" fill="#e6edf3" font-size="15">Ubicar cada capítulo</text>
-<text x="62.0" y="1583" fill="#e6edf3" font-size="15">de los 12 libros</text>
-<text x="62.0" y="1616" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
-<rect x="60" y="1624" width="352" height="54" rx="9" fill="#f87171"/><text x="74.0" y="1647" fill="#0d1117" font-size="16.5" font-weight="700">Mapa de lo que sigue</text><text x="74.0" y="1667" fill="#0d1117" font-size="14.5">71 temas en 11 rutas, con página</text>
-<rect x="12" y="1706" width="416" height="62" rx="14" fill="#161b22" stroke="#e6edf3" stroke-width="2.4"/><text x="220.0" y="1733" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="middle">Este repositorio</text><text x="220.0" y="1755" fill="#a3acb7" font-size="15" text-anchor="middle">todo junto, público y con descargas</text>
-<text x="48.0" y="1802" fill="#f472b6" font-size="15.5" font-weight="700">Próximos pasos, todavía sin hacer</text>
-<rect x="48" y="1816" width="376" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/><text x="62.0" y="1842" fill="#e6edf3" font-size="17" font-weight="700">Videos</text><text x="62.0" y="1864" fill="#a3acb7" font-size="15">Cada capítulo, en YouTube</text>
-<rect x="48" y="1890" width="376" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/><text x="62.0" y="1916" fill="#e6edf3" font-size="17" font-weight="700">Clips cortos</text><text x="62.0" y="1938" fill="#a3acb7" font-size="15">Una idea por video, para TikTok</text>
-<rect x="48" y="1964" width="376" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/><text x="62.0" y="1990" fill="#e6edf3" font-size="17" font-weight="700">Sistema de estudio</text><text x="62.0" y="2012" fill="#a3acb7" font-size="15">Todo el material para practicar</text>
-<rect x="48" y="2038" width="376" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/><text x="62.0" y="2064" fill="#e6edf3" font-size="17" font-weight="700">Nuevas rutas</text><text x="62.0" y="2086" fill="#a3acb7" font-size="15">Del mapa a material con ejercicios</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2697" font-family="system-ui,sans-serif">
+<title>Seis etapas, del 11 al 24 de diciembre de 2026: qué entró, cómo se procesó y qué salió en cada una, y los próximos pasos</title>
+<style>.sav{stroke-dasharray:6 200;stroke-dashoffset:7;opacity:0}.aro{opacity:0}@keyframes sav{0%{stroke-dashoffset:7;opacity:0}1%{opacity:1}8.4%{opacity:1}9.4%,100%{stroke-dashoffset:-100;opacity:0}}@keyframes aro{0%,15.4%,100%{opacity:0}2%,11.4%{opacity:1}}@media (prefers-reduced-motion:no-preference){.sav{animation:sav 16s linear infinite}.aro{animation:aro 16s linear infinite}}</style>
+<rect width="440" height="2697" rx="14" fill="#0d1117"/>
+<path d="M26,146V2287" stroke="#30363d" stroke-width="5"/>
+<path d="M26,2428H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2502H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2576H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2650H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2349V2650" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<text x="16.0" y="40" fill="#e6edf3" font-size="23" font-weight="700">Seis etapas, de las fotos</text>
+<text x="16.0" y="68" fill="#e6edf3" font-size="23" font-weight="700">a este repositorio</text>
+<text x="16.0" y="94" fill="#a3acb7" font-size="15">Diciembre de 2026. Las etapas 2 a 4 se</text>
+<text x="16.0" y="114" fill="#a3acb7" font-size="15">repitieron capítulo por capítulo.</text>
+<circle cx="26" cy="152" r="15" fill="#fb923c"/><circle class="aro" style="animation-delay:0.00s" cx="26" cy="152" r="20" fill="none" stroke="#fb923c" stroke-width="2.5"/><text x="26.0" y="158" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<text x="56.0" y="158" fill="#e6edf3" font-size="19" font-weight="700">Leer</text>
+<text text-anchor="end" x="426.0" y="158" fill="#a3acb7" font-size="15">11 al 13 dic</text>
+<rect x="56" y="176" width="370" height="219" rx="14" fill="#161b22" stroke="#fb923c" stroke-width="1.8"/>
+<text x="70.0" y="199" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
+<rect class="ent" x="68" y="208" width="250" height="26" rx="13" fill="#fb923c" fill-opacity="0.14" stroke="#fb923c" stroke-width="1.5"/><text x="193.0" y="226" fill="#e6edf3" font-size="14.5" text-anchor="middle">Fotos de clase: 348</text>
+<text x="70.0" y="261" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
+<text x="148.0" y="261" fill="#fb923c" font-size="15.5" font-weight="700">Leer las fotos, con Gemini</text>
+<text x="70.0" y="283" fill="#e6edf3" font-size="15">Quitar repetidas, pasar a</text>
+<text x="70.0" y="302" fill="#e6edf3" font-size="15">texto y ordenar por capítulo</text>
+<text x="70.0" y="325" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
+<rect x="68" y="333" width="346" height="52" rx="9" fill="#fb923c"/>
+<text x="82.0" y="355" fill="#0d1117" font-size="16.5" font-weight="700">Fotos en texto</text>
+<text x="82.0" y="375" fill="#0d1117" font-size="14.5">215, repartidas en los 6 capítulos</text>
+<circle cx="26" cy="429" r="15" fill="#facc15"/><circle class="aro" style="animation-delay:2.10s" cx="26" cy="429" r="20" fill="none" stroke="#facc15" stroke-width="2.5"/><text x="26.0" y="435" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<text x="56.0" y="435" fill="#e6edf3" font-size="19" font-weight="700">Revisar</text>
+<text text-anchor="end" x="426.0" y="435" fill="#a3acb7" font-size="15">11 al 14 dic</text>
+<rect x="56" y="453" width="370" height="312" rx="14" fill="#161b22" stroke="#facc15" stroke-width="1.8"/>
+<text x="70.0" y="476" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
+<rect class="ent" x="68" y="485" width="250" height="26" rx="13" fill="#fb923c" fill-opacity="1" stroke="#fb923c" stroke-width="1.5"/><text x="193.0" y="503" fill="#0d1117" font-size="14.5" font-weight="700" text-anchor="middle">Fotos en texto (etapa 1)</text>
+<rect class="ent" x="68" y="516" width="250" height="26" rx="13" fill="#facc15" fill-opacity="0.14" stroke="#facc15" stroke-width="1.5"/><text x="193.0" y="534" fill="#e6edf3" font-size="14.5" text-anchor="middle">Diapositivas: 84 páginas</text>
+<rect class="ent" x="68" y="547" width="250" height="26" rx="13" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-width="1.5"/><text x="193.0" y="565" fill="#e6edf3" font-size="14.5" text-anchor="middle">Código en R: 5 scripts</text>
+<rect class="ent" x="68" y="578" width="250" height="26" rx="13" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-width="1.5"/><text x="193.0" y="596" fill="#e6edf3" font-size="14.5" text-anchor="middle">Distribuciones de Gelman</text>
+<text x="70.0" y="631" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
+<text x="148.0" y="631" fill="#facc15" font-size="15.5" font-weight="700">Revisar, con Claude y R</text>
+<text x="70.0" y="653" fill="#e6edf3" font-size="15">Rehacer el álgebra y</text>
+<text x="70.0" y="672" fill="#e6edf3" font-size="15">recalcular las cifras</text>
+<text x="70.0" y="695" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
+<rect x="68" y="703" width="346" height="52" rx="9" fill="#facc15"/>
+<text x="82.0" y="725" fill="#0d1117" font-size="16.5" font-weight="700">Apuntes revisados</text>
+<text x="82.0" y="745" fill="#0d1117" font-size="14.5">Teoría, ejemplos y exámenes resueltos</text>
+<circle cx="26" cy="799" r="15" fill="#4ade80"/><circle class="aro" style="animation-delay:4.20s" cx="26" cy="799" r="20" fill="none" stroke="#4ade80" stroke-width="2.5"/><text x="26.0" y="805" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">3</text>
+<text x="56.0" y="805" fill="#e6edf3" font-size="19" font-weight="700">Resolver</text>
+<text text-anchor="end" x="426.0" y="805" fill="#a3acb7" font-size="15">13 y 14 dic</text>
+<rect x="56" y="823" width="370" height="281" rx="14" fill="#161b22" stroke="#4ade80" stroke-width="1.8"/>
+<text x="70.0" y="846" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
+<rect class="ent" x="68" y="855" width="250" height="26" rx="13" fill="#4ade80" fill-opacity="0.14" stroke="#4ade80" stroke-width="1.5"/><text x="193.0" y="873" fill="#e6edf3" font-size="14.5" text-anchor="middle">Prácticas: 6 hojas</text>
+<rect class="ent" x="68" y="886" width="250" height="26" rx="13" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-width="1.5"/><text x="193.0" y="904" fill="#e6edf3" font-size="14.5" text-anchor="middle">Código en R: 5 scripts</text>
+<rect class="ent" x="68" y="917" width="250" height="26" rx="13" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-width="1.5"/><text x="193.0" y="935" fill="#e6edf3" font-size="14.5" text-anchor="middle">Distribuciones de Gelman</text>
+<text x="70.0" y="970" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
+<text x="148.0" y="970" fill="#4ade80" font-size="15.5" font-weight="700">Resolver, con Claude y R</text>
+<text x="70.0" y="992" fill="#e6edf3" font-size="15">Seguir las etapas del</text>
+<text x="70.0" y="1011" fill="#e6edf3" font-size="15">profesor, con pistas</text>
+<text x="70.0" y="1034" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
+<rect x="68" y="1042" width="346" height="52" rx="9" fill="#4ade80"/>
+<text x="82.0" y="1064" fill="#0d1117" font-size="16.5" font-weight="700">Práctica resuelta</text>
+<text x="82.0" y="1084" fill="#0d1117" font-size="14.5">135 preguntas, paso a paso</text>
+<circle cx="26" cy="1138" r="15" fill="#22d3ee"/><circle class="aro" style="animation-delay:6.30s" cx="26" cy="1138" r="20" fill="none" stroke="#22d3ee" stroke-width="2.5"/><text x="26.0" y="1144" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">4</text>
+<text x="56.0" y="1144" fill="#e6edf3" font-size="19" font-weight="700">Armar</text>
+<text text-anchor="end" x="426.0" y="1144" fill="#a3acb7" font-size="15">13 y 14 dic</text>
+<rect x="56" y="1162" width="370" height="250" rx="14" fill="#161b22" stroke="#22d3ee" stroke-width="1.8"/>
+<text x="70.0" y="1185" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
+<rect class="ent" x="68" y="1194" width="250" height="26" rx="13" fill="#facc15" fill-opacity="1" stroke="#facc15" stroke-width="1.5"/><text x="193.0" y="1212" fill="#0d1117" font-size="14.5" font-weight="700" text-anchor="middle">Apuntes revisados (etapa 2)</text>
+<rect class="ent" x="68" y="1225" width="250" height="26" rx="13" fill="#4ade80" fill-opacity="1" stroke="#4ade80" stroke-width="1.5"/><text x="193.0" y="1243" fill="#0d1117" font-size="14.5" font-weight="700" text-anchor="middle">Práctica resuelta (etapa 3)</text>
+<text x="70.0" y="1278" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
+<text x="148.0" y="1278" fill="#22d3ee" font-size="15.5" font-weight="700">Armar y comprobar, con Python</text>
+<text x="70.0" y="1300" fill="#e6edf3" font-size="15">Unir, dibujar diagramas y</text>
+<text x="70.0" y="1319" fill="#e6edf3" font-size="15">probar en PC y celular</text>
+<text x="70.0" y="1342" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
+<rect x="68" y="1350" width="346" height="52" rx="9" fill="#22d3ee"/>
+<text x="82.0" y="1372" fill="#0d1117" font-size="16.5" font-weight="700">6 capítulos completos</text>
+<text x="82.0" y="1392" fill="#0d1117" font-size="14.5">Un HTML por capítulo, con «Resolverla yo»</text>
+<circle cx="26" cy="1446" r="15" fill="#c084fc"/><circle class="aro" style="animation-delay:8.40s" cx="26" cy="1446" r="20" fill="none" stroke="#c084fc" stroke-width="2.5"/><text x="26.0" y="1452" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">5</text>
+<text x="56.0" y="1452" fill="#e6edf3" font-size="19" font-weight="700">Ampliar</text>
+<text text-anchor="end" x="426.0" y="1452" fill="#a3acb7" font-size="15">23 dic</text>
+<rect x="56" y="1470" width="370" height="219" rx="14" fill="#161b22" stroke="#c084fc" stroke-width="1.8"/>
+<text x="70.0" y="1493" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
+<rect class="ent" x="68" y="1502" width="250" height="26" rx="13" fill="#c084fc" fill-opacity="0.14" stroke="#c084fc" stroke-width="1.5"/><text x="193.0" y="1520" fill="#e6edf3" font-size="14.5" text-anchor="middle">Gelman y Lee: 2 libros</text>
+<text x="70.0" y="1555" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
+<text x="148.0" y="1555" fill="#c084fc" font-size="15.5" font-weight="700">Adaptar, con Claude y R</text>
+<text x="70.0" y="1577" fill="#e6edf3" font-size="15">Reescribir en español,</text>
+<text x="70.0" y="1596" fill="#e6edf3" font-size="15">recalcular y citar</text>
+<text x="70.0" y="1619" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
+<rect x="68" y="1627" width="346" height="52" rx="9" fill="#c084fc"/>
+<text x="82.0" y="1649" fill="#0d1117" font-size="16.5" font-weight="700">Ejercicios de libros</text>
+<text x="82.0" y="1669" fill="#0d1117" font-size="14.5">182 con página, en 6 HTML aparte</text>
+<rect x="56" y="1701" width="370" height="219" rx="14" fill="#161b22" stroke="#c084fc" stroke-width="1.8"/>
+<text x="70.0" y="1724" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
+<rect class="ent" x="68" y="1733" width="250" height="26" rx="13" fill="#facc15" fill-opacity="0.14" stroke="#facc15" stroke-width="1.5"/><text x="193.0" y="1751" fill="#e6edf3" font-size="14.5" text-anchor="middle">Diapositivas: 84 páginas</text>
+<text x="70.0" y="1786" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
+<text x="148.0" y="1786" fill="#c084fc" font-size="15.5" font-weight="700">Animar, con Python</text>
+<text x="70.0" y="1808" fill="#e6edf3" font-size="15">Dibujar ejemplos con</text>
+<text x="70.0" y="1827" fill="#e6edf3" font-size="15">las cifras del curso</text>
+<text x="70.0" y="1850" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
+<rect x="68" y="1858" width="346" height="52" rx="9" fill="#c084fc"/>
+<text x="82.0" y="1880" fill="#0d1117" font-size="16.5" font-weight="700">7 animaciones</text>
+<text x="82.0" y="1900" fill="#0d1117" font-size="14.5">La portada y una por capítulo</text>
+<circle cx="26" cy="1954" r="15" fill="#f87171"/><circle class="aro" style="animation-delay:10.50s" cx="26" cy="1954" r="20" fill="none" stroke="#f87171" stroke-width="2.5"/><text x="26.0" y="1960" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">6</text>
+<text x="56.0" y="1960" fill="#e6edf3" font-size="19" font-weight="700">Mapear</text>
+<text text-anchor="end" x="426.0" y="1960" fill="#a3acb7" font-size="15">23 y 24 dic</text>
+<rect x="56" y="1978" width="370" height="281" rx="14" fill="#161b22" stroke="#f87171" stroke-width="1.8"/>
+<text x="70.0" y="2001" fill="#a3acb7" font-size="13" font-weight="700">ENTRA</text>
+<rect class="ent" x="68" y="2010" width="250" height="26" rx="13" fill="#c084fc" fill-opacity="0.14" stroke="#c084fc" stroke-width="1.5"/><text x="193.0" y="2028" fill="#e6edf3" font-size="14.5" text-anchor="middle">Gelman y Lee: 2 libros</text>
+<rect class="ent" x="68" y="2041" width="250" height="26" rx="13" fill="#f87171" fill-opacity="0.14" stroke="#f87171" stroke-width="1.5"/><text x="193.0" y="2059" fill="#e6edf3" font-size="14.5" text-anchor="middle">Otros 10 libros</text>
+<rect class="ent" x="68" y="2072" width="250" height="26" rx="13" fill="#a3acb7" fill-opacity="0.14" stroke="#a3acb7" stroke-width="1.5"/><text x="193.0" y="2090" fill="#e6edf3" font-size="14.5" text-anchor="middle">Sílabo: 6 unidades</text>
+<text x="70.0" y="2125" fill="#a3acb7" font-size="13" font-weight="700">PROCESO</text>
+<text x="148.0" y="2125" fill="#f87171" font-size="15.5" font-weight="700">Mapear, con Claude y Python</text>
+<text x="70.0" y="2147" fill="#e6edf3" font-size="15">Ubicar cada capítulo</text>
+<text x="70.0" y="2166" fill="#e6edf3" font-size="15">de los 12 libros</text>
+<text x="70.0" y="2189" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
+<rect x="68" y="2197" width="346" height="52" rx="9" fill="#f87171"/>
+<text x="82.0" y="2219" fill="#0d1117" font-size="16.5" font-weight="700">Mapa de lo que sigue</text>
+<text x="82.0" y="2239" fill="#0d1117" font-size="14.5">71 temas en 11 rutas, con página</text>
+<rect class="cj" x="12" y="2287" width="416" height="62" rx="14" fill="#161b22" stroke="#e6edf3" stroke-width="2.4"/><text x="220.0" y="2314" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="middle">Este repositorio</text><text x="220.0" y="2336" fill="#a3acb7" font-size="15" text-anchor="middle">todo junto, público y con descargas</text>
+<text x="56.0" y="2383" fill="#f472b6" font-size="15.5" font-weight="700">Lo que viene después, sin hacer</text>
+<rect x="56" y="2397" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2423" fill="#e6edf3" font-size="17" font-weight="700">Videos</text>
+<text x="70.0" y="2445" fill="#a3acb7" font-size="15">Cada capítulo, en YouTube</text>
+<rect x="56" y="2471" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2497" fill="#e6edf3" font-size="17" font-weight="700">Clips cortos</text>
+<text x="70.0" y="2519" fill="#a3acb7" font-size="15">Una idea por video, para TikTok</text>
+<rect x="56" y="2545" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2571" fill="#e6edf3" font-size="17" font-weight="700">Sistema de estudio</text>
+<text x="70.0" y="2593" fill="#a3acb7" font-size="15">Todo el material para practicar</text>
+<rect x="56" y="2619" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2645" fill="#e6edf3" font-size="17" font-weight="700">Nuevas rutas</text>
+<text x="70.0" y="2667" fill="#a3acb7" font-size="15">Del mapa a material con ejercicios</text>
 </svg>
