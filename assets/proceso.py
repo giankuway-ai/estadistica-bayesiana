@@ -23,6 +23,12 @@ ETAPAS = [
 ]
 PROXIMOS = [('Videos', 'Cada capítulo,', 'en YouTube'), ('Clips cortos', 'Una idea por video,', 'para TikTok'),
             ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Nuevas rutas', 'Del mapa a material', 'con ejercicios')]
+# lo que ya se puede abrir: (color, para qué, cantidad, qué es, detalle en dos líneas)
+HOY = [('#c084fc', 'Para ver', '7', 'animaciones', 'En la portada y', 'en cada capítulo'),
+       ('#facc15', 'Para leer aquí', '6', 'apuntes revisados', 'Teoría, ejemplos y', 'exámenes resueltos'),
+       ('#22d3ee', 'Para descargar', '6', 'HTML de capítulo', '135 preguntas resueltas', 'y 23 diagramas'),
+       ('#22d3ee', 'Para descargar', '6', 'HTML de libros', '182 ejercicios resueltos,', 'con libro y página'),
+       ('#f87171', 'Para explorar', '1', 'mapa de lo que sigue', '71 temas en 11 rutas,', 'con libro y página')]
 NOTA = 'Las etapas 2 a 4 se repitieron capítulo por capítulo.'
 CICLO, PASO = 16, 2.1       # segundos: la luz recorre una etapa tras otra
 
@@ -55,11 +61,6 @@ def numero(x, y, n, col, s, r=17):
             + t(x, y + 6, n, FONDO, 18, True))
 
 
-def repo(x, y, w):
-    return (f'<rect class="cj" x="{x}" y="{y}" width="{w}" height="62" rx="14" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>' + t(x + w / 2, y + 27, 'Este repositorio', TXT, 19, True)
-            + t(x + w / 2, y + 49, 'todo junto, público y con descargas', GRIS, 15))
-
-
 def guarda(archivo, w, h, cuerpo):
     a = 100 * 1.5 / CICLO
     css = (f'.sav{{stroke-dasharray:6 200;stroke-dashoffset:7;opacity:0}}.aro{{opacity:0}}'
@@ -86,7 +87,7 @@ def escritorio():
     fin = w - 20
     fw = (fin - x0 - 7 * g) / 8
     caj, lin, num, cx = [], [], [], {}
-    Y = dict(ent=92, leer=218, pro=386, sal=548, arm=680, htm=844, repo=966, prox=1092)
+    Y = dict(ent=92, leer=218, pro=386, sal=548, arm=680, repo=858, prox=1142)
     E = dict(zip(('leer', 'apu', 'res', 'arm', 'eje', 'ani', 'map'), ETAPAS))
     seg = lambda n, mas=0: (n - 1) * PASO + mas
 
@@ -138,18 +139,28 @@ def escritorio():
     proceso('arm', ax, Y['arm'], aw, '13 y 14 dic; los libros, el 23', ('Unir todo, dibujar diagramas y probar', 'en computadora, celular y sin internet'))
     for i, (c, n) in enumerate((('apu', 4), ('res', 4), ('eje', 5))):
         une(cx[c], Y['sal'] + 78, ax + aw * (i + 1) / 4, Y['arm'], E[c][3], seg(n, 0 if n == 4 else 1))
-    for k, (n, txt) in enumerate(((4, ('6 capítulos completos', 'Teoría, apuntes, práctica', 'y «Resolverla yo»')), (5, ('6 HTML de libros', 'Los ejercicios extra', 'de cada capítulo')))):
-        x = 358 + k * 236
-        salida(x, Y['htm'], 210, cian, *txt)
-        une(ax + aw * (k + 1) / 3, Y['arm'] + P, x + 105, Y['htm'], cian, seg(n, .6 if n == 4 else 1.4))
-        une(x + 105, Y['htm'] + 78, x + 105, Y['repo'], cian, seg(n, 1 if n == 4 else 1.8))
-    for c in ('ani', 'map'):
-        une(cx[c], Y['sal'] + 78, cx[c], Y['repo'], E[c][3], seg(E[c][0], 1.2))
-    caj.append(repo(x0, Y['repo'], fin - x0))
+    # el repositorio, por dentro: cada rama baja hasta lo que produjo
+    alto, ancho = 218, (fin - x0 - 28 - 4 * 12) / 5
+    caj.append(f'<rect class="panel" x="{x0}" y="{Y["repo"]}" width="{fin-x0}" height="{alto}" rx="16" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>')
+    meta = []
+    for k, (col, para, cant, que, l1, l2) in enumerate(HOY):
+        x, y = x0 + 14 + k * (ancho + 12), Y['repo'] + 14
+        m = x + ancho / 2
+        meta.append(m)
+        caj += [f'<rect class="cj" x="{x:.1f}" y="{y}" width="{ancho:.1f}" height="142" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(m, y + 22, para, col, 13.5, True),
+                t(m, y + 60, cant, col, 34, True), t(m, y + 84, que, TXT, 15.5, True), t(m, y + 106, l1, GRIS, 13), t(m, y + 124, l2, GRIS, 13)]
+    caj += [t((x0 + fin) / 2, Y['repo'] + 181, 'Este repositorio, hoy', TXT, 19, True),
+            t((x0 + fin) / 2, Y['repo'] + 204, 'Introducción · Uniparamétricos · Multiparamétricos · Inferencia · Regresión · Métodos computacionales', GRIS, 14.5)]
+    yh = Y['repo'] + 14
+    une(cx['ani'], Y['sal'] + 78, meta[0], yh, E['ani'][3], seg(5, 1.2))
+    une(cx['apu'] - 30, Y['sal'] + 78, meta[1] - 20, yh, E['apu'][3], seg(2, 1.2))
+    une(ax + aw / 3, Y['arm'] + P, meta[2], yh, cian, seg(4, .6))
+    une(ax + aw * 2 / 3, Y['arm'] + P, meta[3], yh, cian, seg(5, 1.4))
+    une(cx['map'], Y['sal'] + 78, meta[4], yh, E['map'][3], seg(6, 1.2))
     pw = 226
     for k, (n, a, b) in enumerate(PROXIMOS):
         x = x0 + k * (fin - x0 - pw) / 3
-        x1, m, y1, y2 = (x0 + fin) / 2 + (k - 1.5) * 90, x + pw / 2, Y['repo'] + 62, Y['prox']
+        x1, m, y1, y2 = (x0 + fin) / 2 + (k - 1.5) * 90, x + pw / 2, Y['repo'] + alto, Y['prox']
         lin.append(f'<path class="une" d="M{x1},{y1}C{x1},{y1+36} {m:.1f},{y2-36} {m:.1f},{y2}" fill="none" stroke="{FUTURO}" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>')
         caj += [f'<rect class="cj" x="{x:.1f}" y="{y2}" width="{pw}" height="80" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>',
                 t(m, y2 + 26, n, TXT, 16, True), t(m, y2 + 48, a, GRIS), t(m, y2 + 66, b, GRIS)]
@@ -157,9 +168,9 @@ def escritorio():
     franja(Y['leer'], Y['pro'] + P, 'Proceso', TXT)
     franja(Y['sal'], Y['sal'] + 78, 'Salidas', '#4ade80')
     franja(Y['arm'], Y['arm'] + P, 'Proceso', TXT)
-    franja(Y['htm'], Y['repo'] + 62, 'Salidas finales', '#4ade80')
+    franja(Y['repo'], Y['repo'] + alto, 'Salidas finales', '#4ade80')
     franja(Y['prox'], Y['prox'] + 80, 'Falta', FUTURO)
-    guarda('proceso.svg', w, 1192, [t(x0, 38, 'Qué entró, cómo se procesó y qué salió', TXT, 23, True, False),
+    guarda('proceso.svg', w, 1242, [t(x0, 38, 'Qué entró, cómo se procesó y qué salió', TXT, 23, True, False),
            t(x0, 66, f'Los números, del 1 al 6, dan el orden. {NOTA}', GRIS, 15, False, False)] + lin + caj + num)
 
 
@@ -182,8 +193,13 @@ def celular():
               f'<rect x="{x0+12}" y="{yp+86}" width="{cw-24}" height="52" rx="9" fill="{col}"/>', t(x0 + 26, yp + 108, sal, FONDO, 16.5, True, False), t(x0 + 26, yp + 128, f'{c} {d}', FONDO, 14.5, False, False)]
         y += h + (12 if k + 1 < len(ETAPAS) and ETAPAS[k + 1][0] == n else 28)
     lin.append(f'<path d="M{tx},{ini}V{y}" stroke="{EJE}" stroke-width="5"/>')
-    s.append(repo(12, y, w - 24))
-    y += 62
+    alto = 44 + 70 * len(HOY)
+    s += [f'<rect x="12" y="{y}" width="{w-24}" height="{alto}" rx="14" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>', t(w / 2, y + 28, 'Este repositorio, hoy', TXT, 19, True)]
+    for k, (col, para, cant, que, l1, l2) in enumerate(HOY):
+        yy = y + 42 + 70 * k
+        s += [f'<rect x="22" y="{yy}" width="{w-44}" height="62" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(46, yy + 41, cant, col, 30, True), t(72, yy + 25, que, TXT, 16, True, False),
+              t(w - 32, yy + 25, para, col, 13, True, False).replace('<text', '<text text-anchor="end"'), t(72, yy + 47, f'{l1} {l2}', GRIS, 13.5, False, False)]
+    y += alto
     ini, y = y, y + 48
     s.append(t(x0, y - 14, 'Lo que viene después, sin hacer', FUTURO, 15.5, True, False))
     for n, a, b in PROXIMOS:

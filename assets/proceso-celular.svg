@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2697" font-family="system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 3029" font-family="system-ui,sans-serif">
 <title>Seis etapas, del 11 al 24 de diciembre de 2026: qué entró, cómo se procesó y qué salió en cada una, y los próximos pasos</title>
 <style>.sav{stroke-dasharray:6 200;stroke-dashoffset:7;opacity:0}.aro{opacity:0}@keyframes sav{0%{stroke-dashoffset:7;opacity:0}1%{opacity:1}8.4%{opacity:1}9.4%,100%{stroke-dashoffset:-100;opacity:0}}@keyframes aro{0%,15.4%,100%{opacity:0}2%,11.4%{opacity:1}}@media (prefers-reduced-motion:no-preference){.sav{animation:sav 16s linear infinite}.aro{animation:aro 16s linear infinite}}</style>
-<rect width="440" height="2697" rx="14" fill="#0d1117"/>
+<rect width="440" height="3029" rx="14" fill="#0d1117"/>
 <path d="M26,146V2287" stroke="#30363d" stroke-width="5"/>
-<path d="M26,2428H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M26,2502H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M26,2576H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M26,2650H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
-<path d="M26,2349V2650" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2760H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2834H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2908H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2982H56" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
+<path d="M26,2681V2982" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
 <text x="16.0" y="40" fill="#e6edf3" font-size="23" font-weight="700">Seis etapas, de las fotos</text>
 <text x="16.0" y="68" fill="#e6edf3" font-size="23" font-weight="700">a este repositorio</text>
 <text x="16.0" y="94" fill="#a3acb7" font-size="15">Diciembre de 2026. Las etapas 2 a 4 se</text>
@@ -115,18 +115,44 @@
 <rect x="68" y="2197" width="346" height="52" rx="9" fill="#f87171"/>
 <text x="82.0" y="2219" fill="#0d1117" font-size="16.5" font-weight="700">Mapa de lo que sigue</text>
 <text x="82.0" y="2239" fill="#0d1117" font-size="14.5">71 temas en 11 rutas, con página</text>
-<rect class="cj" x="12" y="2287" width="416" height="62" rx="14" fill="#161b22" stroke="#e6edf3" stroke-width="2.4"/><text x="220.0" y="2314" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="middle">Este repositorio</text><text x="220.0" y="2336" fill="#a3acb7" font-size="15" text-anchor="middle">todo junto, público y con descargas</text>
-<text x="56.0" y="2383" fill="#f472b6" font-size="15.5" font-weight="700">Lo que viene después, sin hacer</text>
-<rect x="56" y="2397" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="70.0" y="2423" fill="#e6edf3" font-size="17" font-weight="700">Videos</text>
-<text x="70.0" y="2445" fill="#a3acb7" font-size="15">Cada capítulo, en YouTube</text>
-<rect x="56" y="2471" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="70.0" y="2497" fill="#e6edf3" font-size="17" font-weight="700">Clips cortos</text>
-<text x="70.0" y="2519" fill="#a3acb7" font-size="15">Una idea por video, para TikTok</text>
-<rect x="56" y="2545" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="70.0" y="2571" fill="#e6edf3" font-size="17" font-weight="700">Sistema de estudio</text>
-<text x="70.0" y="2593" fill="#a3acb7" font-size="15">Todo el material para practicar</text>
-<rect x="56" y="2619" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="70.0" y="2645" fill="#e6edf3" font-size="17" font-weight="700">Nuevas rutas</text>
-<text x="70.0" y="2667" fill="#a3acb7" font-size="15">Del mapa a material con ejercicios</text>
+<rect x="12" y="2287" width="416" height="394" rx="14" fill="#161b22" stroke="#e6edf3" stroke-width="2.4"/>
+<text x="220.0" y="2315" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="middle">Este repositorio, hoy</text>
+<rect x="22" y="2329" width="396" height="62" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.8"/>
+<text x="46.0" y="2370" fill="#c084fc" font-size="30" font-weight="700" text-anchor="middle">7</text>
+<text x="72.0" y="2354" fill="#e6edf3" font-size="16" font-weight="700">animaciones</text>
+<text text-anchor="end" x="408.0" y="2354" fill="#c084fc" font-size="13" font-weight="700">Para ver</text>
+<text x="72.0" y="2376" fill="#a3acb7" font-size="13.5">En la portada y en cada capítulo</text>
+<rect x="22" y="2399" width="396" height="62" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.8"/>
+<text x="46.0" y="2440" fill="#facc15" font-size="30" font-weight="700" text-anchor="middle">6</text>
+<text x="72.0" y="2424" fill="#e6edf3" font-size="16" font-weight="700">apuntes revisados</text>
+<text text-anchor="end" x="408.0" y="2424" fill="#facc15" font-size="13" font-weight="700">Para leer aquí</text>
+<text x="72.0" y="2446" fill="#a3acb7" font-size="13.5">Teoría, ejemplos y exámenes resueltos</text>
+<rect x="22" y="2469" width="396" height="62" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.8"/>
+<text x="46.0" y="2510" fill="#22d3ee" font-size="30" font-weight="700" text-anchor="middle">6</text>
+<text x="72.0" y="2494" fill="#e6edf3" font-size="16" font-weight="700">HTML de capítulo</text>
+<text text-anchor="end" x="408.0" y="2494" fill="#22d3ee" font-size="13" font-weight="700">Para descargar</text>
+<text x="72.0" y="2516" fill="#a3acb7" font-size="13.5">135 preguntas resueltas y 23 diagramas</text>
+<rect x="22" y="2539" width="396" height="62" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.8"/>
+<text x="46.0" y="2580" fill="#22d3ee" font-size="30" font-weight="700" text-anchor="middle">6</text>
+<text x="72.0" y="2564" fill="#e6edf3" font-size="16" font-weight="700">HTML de libros</text>
+<text text-anchor="end" x="408.0" y="2564" fill="#22d3ee" font-size="13" font-weight="700">Para descargar</text>
+<text x="72.0" y="2586" fill="#a3acb7" font-size="13.5">182 ejercicios resueltos, con libro y página</text>
+<rect x="22" y="2609" width="396" height="62" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.8"/>
+<text x="46.0" y="2650" fill="#f87171" font-size="30" font-weight="700" text-anchor="middle">1</text>
+<text x="72.0" y="2634" fill="#e6edf3" font-size="16" font-weight="700">mapa de lo que sigue</text>
+<text text-anchor="end" x="408.0" y="2634" fill="#f87171" font-size="13" font-weight="700">Para explorar</text>
+<text x="72.0" y="2656" fill="#a3acb7" font-size="13.5">71 temas en 11 rutas, con libro y página</text>
+<text x="56.0" y="2715" fill="#f472b6" font-size="15.5" font-weight="700">Lo que viene después, sin hacer</text>
+<rect x="56" y="2729" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2755" fill="#e6edf3" font-size="17" font-weight="700">Videos</text>
+<text x="70.0" y="2777" fill="#a3acb7" font-size="15">Cada capítulo, en YouTube</text>
+<rect x="56" y="2803" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2829" fill="#e6edf3" font-size="17" font-weight="700">Clips cortos</text>
+<text x="70.0" y="2851" fill="#a3acb7" font-size="15">Una idea por video, para TikTok</text>
+<rect x="56" y="2877" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2903" fill="#e6edf3" font-size="17" font-weight="700">Sistema de estudio</text>
+<text x="70.0" y="2925" fill="#a3acb7" font-size="15">Todo el material para practicar</text>
+<rect x="56" y="2951" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="70.0" y="2977" fill="#e6edf3" font-size="17" font-weight="700">Nuevas rutas</text>
+<text x="70.0" y="2999" fill="#a3acb7" font-size="15">Del mapa a material con ejercicios</text>
 </svg>
