@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["numpy", "scipy", "pandas", "matplotlib"]
+# dependencies = ["numpy", "scipy", "pandas", "matplotlib", "sympy"]
 # ///
 """Ejecuta los bloques ```python del material, escribe su salida como `#> valor` y la compara con la de R.
 

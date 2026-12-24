@@ -80,6 +80,6 @@ En el mapa, los papers y «Cómo se construyó», los colores solo separan bloqu
 | **(añadido)** | no viene en el enunciado original |
 | `# cambia:` | la línea que difiere del código del profesor |
 | `#>` | lo que responde R o Python |
-| 🐍 | lo mismo que el código en R de arriba, en Python. Es un añadido: el profesor enseña R. Si hay simulación, sale parecido, no igual |
+| 🐍 | «Ver en Python»: lo mismo que el código en R de arriba. «Comprobar en Python»: en una demostración, el resultado se recalcula por otro camino. Es un añadido: el profesor enseña R. Si hay simulación, sale parecido, no igual |
 
 Notación: $\underline{y}$ es la muestra completa, $\tilde{y}$ una observación nueva y $\propto$ «proporcional a».

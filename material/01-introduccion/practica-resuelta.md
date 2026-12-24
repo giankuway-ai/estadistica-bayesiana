@@ -74,6 +74,19 @@ $$\boxed{\po{\Pr(\theta=1\mid y_1=0,y_2=0)}=\frac{1/4}{1/4+1}=\frac15=\mathbf{0.
 
 Cada hijo sano hace menos probable que sea portadora.
 
+```python
+# Comprobación con fracciones: la solución es la de arriba
+from fractions import Fraction as F
+priori = {1: F(1, 2), 0: F(1, 2)}   # 1 = portadora, 0 = no
+sano = {1: F(1, 2), 0: F(1)}        # Pr(hijo sano) en cada caso
+for n in [1, 2]:                    # hijos sanos observados
+    peso = {t: sano[t]**n * priori[t] for t in priori}   # verosimilitud x priori
+    post = peso[1] / sum(peso.values())
+    print(n, post, round(float(post), 4))
+#> 1 1/3 0.3333
+#> 2 1/5 0.2
+```
+
 ### 2. Pregunta 2: funciones de verosimilitud
 
 > **Enunciado**
@@ -199,6 +212,30 @@ $$\sum(y_i-\mu)^2=(n-1)s^2+n(\bar y-\mu)^2$$
 + Queda
 $$\boxed{\ve{L(\mu,\sigma^2\mid\y)\propto(\sigma^2)^{-n/2}\exp\left\{-\frac{(n-1)s^2+n(\bar y-\mu)^2}{2\sigma^2}\right\}}}$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+# El producto de densidades entre el resultado no debe depender del parámetro:
+# en cada línea, los dos números (dos valores del parámetro) tienen que ser iguales
+def cociente(densidad, resultado, valores):
+    print([float(f"{np.prod(densidad(p)) / resultado(p):.6g}") for p in valores])
+y = np.array([1, 0, 1, 1, 0]); n = len(y)      # a. Bernoulli
+cociente(lambda t: stats.bernoulli.pmf(y, t), lambda t: t**y.sum() * (1 - t)**(n - y.sum()), [0.3, 0.8])
+y = np.array([2, 0, 3, 1, 4]); n = len(y)      # b. Poisson
+cociente(lambda l: stats.poisson.pmf(y, l), lambda l: l**y.sum() * np.exp(-n * l), [1, 2.5])
+y = np.array([0.5, 1.2, 0.3, 2.1]); n = len(y) # c. exponencial (scale = 1/tasa)
+cociente(lambda l: stats.expon.pdf(y, scale=1/l), lambda l: l**n * np.exp(-l * y.sum()), [0.7, 2])
+y = np.array([4.1, 5.3, 6.0, 4.8]); n = len(y) # d. normal, con la media y la varianza muestral
+s2 = y.var(ddof=1)
+cociente(lambda p: stats.norm.pdf(y, p[0], np.sqrt(p[1])),
+         lambda p: p[1]**(-n/2) * np.exp(-((n - 1) * s2 + n * (y.mean() - p[0])**2) / (2 * p[1])), [(5, 1), (4, 2.5)])
+#> [1.0, 1.0]
+#> [0.00347222, 0.00347222]
+#> [1.0, 1.0]
+#> [0.0253303, 0.0253303]
+```
 
 ### 3. Pregunta 3: mezcla de dos normales
 
@@ -905,6 +942,30 @@ $$f(\tilde w\mid\y)=\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{(\tilde w\,\cancel{-\b
 $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}}}},\;\tilde w>\beta_n\;\Rightarrow\;\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}\;\;\blacksquare$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([1.2, 0.7, 3.1, 2.0]); n = len(y)   # datos inventados
+a, b = 3, 4
+fund = lambda y, t: np.exp(-y / t) / t
+priori = stats.invgamma(a, scale=b)
+an, bn = a + n, b + y.sum()
+post = stats.invgamma(an, scale=bn)
+# b. posterior en 2: verosimilitud x priori entre su integral, y la fórmula
+nucleo = lambda t: np.prod(fund(y, t)) * priori.pdf(t)
+print(round(nucleo(2) / quad(nucleo, 0, np.inf)[0], 5), round(post.pdf(2), 5))
+# c. predictiva en 1.5: la integral, y la fórmula
+pred = lambda v: an * bn**an / (v + bn)**(an + 1)
+print(round(quad(lambda t: fund(1.5, t) * post.pdf(t), 0, np.inf)[0], 5), round(pred(1.5), 5))
+# d. Pr(w <= 14), con w = y + bn: integrando la predictiva, y con la Pareto
+print(round(quad(pred, 0, 14 - bn)[0], 5), round(stats.pareto.cdf(14, an, scale=bn), 5))
+#> 0.43207 0.43207
+#> 0.22886 0.22886
+#> 0.81514 0.81514
+```
+
 ### 9. Pregunta 9: modelo Erlang
 
 > **Enunciado**
@@ -1044,6 +1105,31 @@ $$\begin{gathered}f(x)=\frac{\Gamma\left(\frac{\nu_1+\nu_2}{2}\right)}{\Gamma\le
 $$\boxed{\tilde w\mid\y\sim F(2k,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+from scipy.special import gamma
+y = np.array([1.2, 0.7, 3.1, 2.0]); n = len(y)   # datos inventados
+a, b = 3, 4; k = 2
+fund = lambda y, t: t * np.exp(-t * y) * (t * y)**(k - 1) / gamma(k)   # gamma(k) = (k-1)!
+priori = stats.gamma(a, scale=1/b)   # scale = 1/tasa
+an, bn = a + n * k, b + y.sum()
+post = stats.gamma(an, scale=1/bn)
+# b. posterior en 2: verosimilitud x priori entre su integral, y la fórmula
+nucleo = lambda t: np.prod(fund(y, t)) * priori.pdf(t)
+print(round(nucleo(2) / quad(nucleo, 0, np.inf)[0], 5), round(post.pdf(2), 5))
+# c. predictiva en 1.5: la integral, y la fórmula
+pred = lambda v: gamma(an + k) / (gamma(k) * gamma(an)) * bn**an * v**(k - 1) / (v + bn)**(an + k)
+print(round(quad(lambda t: fund(1.5, t) * post.pdf(t), 0, np.inf)[0], 5), round(pred(1.5), 5))
+# d. Pr(w <= 1.2), con w = an y / (k bn): integrando la predictiva, y con la F
+print(round(quad(pred, 0, 1.2 * k * bn / an)[0], 5), round(stats.f.cdf(1.2, 2 * k, 2 * an), 5))
+#> 0.02246 0.02246
+#> 0.31057 0.31057
+#> 0.6612 0.6612
+```
+
 ### 10. Pregunta 10: modelo de Maxwell
 
 > **Enunciado**
@@ -1167,6 +1253,31 @@ $$\begin{gathered}f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+\frac32)}{\Gamma(\frac
 $$\boxed{\tilde w\mid\y\sim F(3,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+from scipy.special import gamma
+y = np.array([1.2, 0.7, 2.1, 1.6]); n = len(y)   # datos inventados
+a, b = 3, 4
+fund = lambda y, t: np.sqrt(2 / np.pi) * t**1.5 * y**2 * np.exp(-t * y**2 / 2)
+priori = stats.gamma(a, scale=1/b)   # scale = 1/tasa
+an, bn = a + 3 * n / 2, b + (y**2).sum() / 2
+post = stats.gamma(an, scale=1/bn)
+# b. posterior en 2: verosimilitud x priori entre su integral, y la fórmula
+nucleo = lambda t: np.prod(fund(y, t)) * priori.pdf(t)
+print(round(nucleo(2) / quad(nucleo, 0, np.inf)[0], 5), round(post.pdf(2), 5))
+# c. predictiva en 1.5: la integral, y la fórmula
+pred = lambda v: np.sqrt(2 / np.pi) * v**2 * gamma(an + 1.5) / gamma(an) * bn**an / (bn + v**2 / 2)**(an + 1.5)
+print(round(quad(lambda t: fund(1.5, t) * post.pdf(t), 0, np.inf)[0], 5), round(pred(1.5), 5))
+# d. Pr(w <= 1.2), con w = an y^2 / (3 bn): integrando la predictiva, y con la F
+print(round(quad(pred, 0, np.sqrt(1.2 * 3 * bn / an))[0], 5), round(stats.f.cdf(1.2, 3, 2 * an), 5))
+#> 0.0638 0.0638
+#> 0.55296 0.55296
+#> 0.66192 0.66192
+```
+
 ### 11. Pregunta 11: modelo Laplace centrado en cero
 
 > **Enunciado**
@@ -1284,6 +1395,30 @@ $$f(\tilde w\mid\y)=\cancel2\cdot\pr{\frac{\alpha_n\beta_n^{\alpha_n}}{\cancel2\
 + Queda
 $$\boxed{\pr{f(\tilde w\mid\y)=\frac{\alpha_n\beta_n^{\alpha_n}}{\tilde w^{\alpha_n+1}}}},\;\tilde w>\beta_n\;\Rightarrow\;\pr{\tilde w\mid\y\sim\text{Pareto}(\alpha_n,\beta_n)}\;\;\blacksquare$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([1.2, -0.7, -3.1, 2.0]); n = len(y)   # datos inventados
+a, b = 3, 4
+fund = lambda y, t: np.exp(-abs(y) / t) / (2 * t)
+priori = stats.invgamma(a, scale=b)
+an, bn = a + n, b + abs(y).sum()
+post = stats.invgamma(an, scale=bn)
+# b. posterior en 2: verosimilitud x priori entre su integral, y la fórmula
+nucleo = lambda t: np.prod(fund(y, t)) * priori.pdf(t)
+print(round(nucleo(2) / quad(nucleo, 0, np.inf)[0], 5), round(post.pdf(2), 5))
+# c. predictiva en -1.5: la integral, y la fórmula
+pred = lambda v: an * bn**an / (2 * (abs(v) + bn)**(an + 1))
+print(round(quad(lambda t: fund(-1.5, t) * post.pdf(t), 0, np.inf)[0], 5), round(pred(-1.5), 5))
+# d. Pr(w <= 14), con w = |y| + bn: las dos ramas de la predictiva, y con la Pareto
+print(round(quad(pred, -(14 - bn), 0)[0] + quad(pred, 0, 14 - bn)[0], 5), round(stats.pareto.cdf(14, an, scale=bn), 5))
+#> 0.43207 0.43207
+#> 0.11443 0.11443
+#> 0.81514 0.81514
+```
 
 ### 12. Pregunta 12: modelo de Rayleigh
 
@@ -1426,6 +1561,33 @@ $$\frac{\Gamma(\alpha_n+1)}{\Gamma(1)\,\Gamma(\alpha_n)}\left(\frac{2}{2\alpha_n
 $$\boxed{\tilde z\mid\y\sim F(2,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([1.2, 0.7, 3.1, 2.0]); n = len(y)   # datos inventados
+a, b = 3, 4
+fund = lambda y, t: y / t * np.exp(-y**2 / (2 * t))   # t es sigma
+priori = stats.invgamma(a, scale=b)
+an, bn = a + n, b + (y**2).sum() / 2
+post = stats.invgamma(an, scale=bn)
+# b. posterior en 2: verosimilitud x priori entre su integral, y la fórmula
+nucleo = lambda t: np.prod(fund(y, t)) * priori.pdf(t)
+print(round(nucleo(2) / quad(nucleo, 0, np.inf)[0], 5), round(post.pdf(2), 5))
+# c. predictiva en 1.5: la integral, y la fórmula
+pred = lambda v: an * bn**an * v / (v**2 / 2 + bn)**(an + 1)
+print(round(quad(lambda t: fund(1.5, t) * post.pdf(t), 0, np.inf)[0], 5), round(pred(1.5), 5))
+# d. Pr(w <= 14), con w = y^2/2 + bn: integrando la predictiva, y con la Pareto
+print(round(quad(pred, 0, np.sqrt(2 * (14 - bn)))[0], 5), round(stats.pareto.cdf(14, an, scale=bn), 5))
+# e. Pr(z <= 1.2), con z = an y^2 / (2 bn): integrando la predictiva, y con la F
+print(round(quad(pred, 0, np.sqrt(1.2 * 2 * bn / an))[0], 5), round(stats.f.cdf(1.2, 2, 2 * an), 5))
+#> 0.47211 0.47211
+#> 0.42979 0.42979
+#> 0.70315 0.70315
+#> 0.66964 0.66964
+```
+
 ### 13. Pregunta 13: modelo de Nakagami
 
 > **Enunciado**
@@ -1546,6 +1708,31 @@ $$\begin{gathered}f(\tilde w\mid\y)=\frac{\Gamma(\alpha_n+m)}{\Gamma(m)\Gamma(\a
 $$\boxed{\tilde w\mid\y\sim F(2m,\,2\alpha_n)}\qquad\blacksquare$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+from scipy.special import gamma
+y = np.array([1.2, 0.7, 2.1, 1.6]); n = len(y)   # datos inventados
+a, b = 3, 4; m = 1.5
+fund = lambda y, t: 2 * m**m / (gamma(m) * t**m) * y**(2*m - 1) * np.exp(-m * y**2 / t)
+priori = stats.invgamma(a, scale=b)
+an, bn = a + n * m, b + m * (y**2).sum()
+post = stats.invgamma(an, scale=bn)
+# b. posterior en 2: verosimilitud x priori entre su integral, y la fórmula
+nucleo = lambda t: np.prod(fund(y, t)) * priori.pdf(t)
+print(round(nucleo(2) / quad(nucleo, 0, np.inf)[0], 5), round(post.pdf(2), 5))
+# c. predictiva en 1.5: la integral, y la fórmula
+pred = lambda v: 2 * m**m * gamma(an + m) / (gamma(m) * gamma(an)) * bn**an * v**(2*m - 1) / (m * v**2 + bn)**(an + m)
+print(round(quad(lambda t: fund(1.5, t) * post.pdf(t), 0, np.inf)[0], 5), round(pred(1.5), 5))
+# d. Pr(w <= 1.2), con w = an y^2 / bn: integrando la predictiva, y con la F
+print(round(quad(pred, 0, np.sqrt(1.2 * bn / an))[0], 5), round(stats.f.cdf(1.2, 2 * m, 2 * an), 5))
+#> 0.58935 0.58935
+#> 0.56121 0.56121
+#> 0.66192 0.66192
+```
+
 ### 14. Pregunta 14: Poisson con exposición
 
 > **Enunciado**
@@ -1615,6 +1802,22 @@ $$\boxed{\po{\theta\mid\y\sim \mathcal G(\alpha_n=\ap{\alpha}+\ve{\textstyle\sum
 $$\po{f(\theta\mid\y)=\frac{\beta_n^{\alpha_n}}{\Gamma(\alpha_n)}\,\theta^{\alpha_n-1}e^{-\beta_n \theta}}$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([3, 1, 4, 2]); t = np.array([1.5, 0.8, 2.0, 1.1])   # datos inventados: eventos y exposición
+a, b = 3, 2
+nucleo = lambda th: np.prod(stats.poisson.pmf(y, t * th)) * stats.gamma.pdf(th, a, scale=1/b)   # scale = 1/tasa
+k = quad(nucleo, 0, np.inf)[0]
+post = stats.gamma(a + y.sum(), scale=1 / (b + t.sum()))
+for th in [1, 2]:   # verosimilitud x priori entre su integral, y la fórmula
+    print(th, round(nucleo(th) / k, 5), round(post.pdf(th), 5))
+#> 1 0.25462 0.25462
+#> 2 0.6375 0.6375
+```
+
 ### 15. Pregunta 15: binomial con tamaños distintos
 
 > **Enunciado**
@@ -1683,6 +1886,22 @@ $$\po{f(\theta\mid\y)}\propto \theta^{(\ap{\alpha}+\ve{\sum y_i})-1}(1-\theta)^{
 $$\boxed{\po{\theta\mid\y\sim \mathcal{BE}(\alpha_n=\ap{\alpha}+\ve{\textstyle\sum y_i},\;\beta_n=\ap{\beta}+\ve{\textstyle\sum(N_i-y_i)})}}$$
 $$\po{f(\theta\mid\y)=\frac{\Gamma(\alpha_n+\beta_n)}{\Gamma(\alpha_n)\Gamma(\beta_n)}\,\theta^{\alpha_n-1}(1-\theta)^{\beta_n-1}}$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([3, 5, 2]); N = np.array([10, 12, 6])   # datos inventados: éxitos y ensayos
+a, b = 2, 3
+nucleo = lambda th: np.prod(stats.binom.pmf(y, N, th)) * stats.beta.pdf(th, a, b)
+k = quad(nucleo, 0, 1)[0]
+post = stats.beta(a + y.sum(), b + (N - y).sum())
+for th in [0.3, 0.5]:   # verosimilitud x priori entre su integral, y la fórmula
+    print(th, round(nucleo(th) / k, 5), round(post.pdf(th), 5))
+#> 0.3 3.82989 3.82989
+#> 0.5 1.26172 1.26172
+```
 
 ### 16. Pregunta 16: normal con media conocida
 
@@ -1807,6 +2026,27 @@ $$\pr{f(\tilde y\mid\y)=\frac{\Gamma(\frac{\nu+1}{2})}{\Gamma(\frac\nu2)\sqrt{\n
 $$\boxed{\pr{\tilde y\mid\y\sim\mathcal T_{2\alpha_n}\left(m\theta,\;\frac{m\beta_n}{\alpha_n}\right)}}\qquad\blacksquare$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([4.1, 5.3, 6.0, 4.8]); n = len(y)   # datos inventados
+theta, a, b = 5, 3, 4                            # theta: media conocida
+an, bn = n / 2 + a, b + ((y - theta)**2).sum() / 2
+post = stats.invgamma(an, scale=bn)
+# a. posterior de sigma2 en 2: verosimilitud x priori entre su integral, y la fórmula
+nucleo = lambda v: np.prod(stats.norm.pdf(y, theta, np.sqrt(v))) * stats.invgamma.pdf(v, a, scale=b)
+print(round(nucleo(2) / quad(nucleo, 0, np.inf)[0], 5), round(post.pdf(2), 5))
+# b. una observación en 6 y c. suma de m = 3 en 17: la integral, y la t (scale es la raíz de la escala)
+for m, x in [(1, 6), (3, 17)]:
+    integral = quad(lambda v: stats.norm.pdf(x, m * theta, np.sqrt(m * v)) * post.pdf(v), 0, np.inf)[0]
+    print(m, round(integral, 5), round(stats.t.pdf(x, 2 * an, m * theta, np.sqrt(m * bn / an)), 5))
+#> 0.1645 0.1645
+#> 1 0.23036 0.23036
+#> 3 0.11276 0.11276
+```
+
 ### 17. Pregunta 17: uniforme con priori Pareto
 
 > **Enunciado**
@@ -1923,3 +2163,29 @@ $$\frac{\alpha\beta^\alpha}{(\alpha+1)\,y^{\alpha+1}}$$
 + Queda juntando los dos casos: es la predictiva del paso 5 con $\alpha,\beta$ en lugar de $\alpha_n,\beta_n$
 $$\boxed{\begin{gathered}f(y)=\frac{\alpha}{(\alpha+1)\beta}I_{(0,\beta)}(y)\\ {}+\frac{\alpha\beta^\alpha}{(\alpha+1)y^{\alpha+1}}I_{(\beta,\infty)}(y)\end{gathered}}\qquad\blacksquare$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([1.2, 0.7, 3.1, 2.0]); n = len(y)   # datos inventados
+a, b = 3, 2.5
+an, bn = a + n, max(b, y.max())
+priori, post = stats.pareto(a, scale=b), stats.pareto(an, scale=bn)
+# a. posterior en 3.5: verosimilitud (theta mayor que el máximo) x priori entre su integral, y la fórmula
+nucleo = lambda t: t**-n * priori.pdf(t)
+print(round(nucleo(3.5) / quad(nucleo, bn, np.inf)[0], 5), round(post.pdf(3.5), 5))
+# b y c. un valor antes y otro después del corte: la integral, y la fórmula por tramos
+def tramos(v, a, b):
+    return a / ((a + 1) * b) if v < b else a * b**a / ((a + 1) * v**(a + 1))
+for nombre, dist, p, q in [("predictiva", post, an, bn), ("marginal", priori, a, b)]:
+    for v in [1, 4]:
+        integral = quad(lambda t: dist.pdf(t) / t, max(q, v), np.inf)[0]
+        print(nombre, v, round(integral, 5), round(tramos(v, p, q), 5))
+#> 0.85524 0.85524
+#> predictiva 1 0.28226 0.28226
+#> predictiva 4 0.03673 0.03673
+#> marginal 1 0.3 0.3
+#> marginal 4 0.04578 0.04578
+```

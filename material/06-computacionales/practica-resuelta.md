@@ -2818,6 +2818,22 @@ $$\po{f(\theta\mid\y)\propto\theta^{5+3}e^{-(2+0.04)\theta}=\theta^8e^{-2.04\the
 $$\boxed{\po{\theta\mid\y\sim\mathcal G(9,\,2.04)}}$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+n, suma = 5, 5 * 0.008                              # 8 horas = 0.008 miles de horas
+nucleo = lambda t: t**n * np.exp(-t * suma) * t**3 * np.exp(-2 * t)   # verosimilitud x priori
+k = quad(nucleo, 0, np.inf)[0]
+print(9, round(2 + suma, 2))                        # alfa y beta de la posterior
+for t in [3, 5]:                                    # el núcleo entre su integral, y la gamma
+    print(t, round(nucleo(t) / k, 5), round(stats.gamma.pdf(t, 9, scale=1 / 2.04), 5))
+#> 9 2.04
+#> 3 0.2189 0.2189
+#> 5 0.22035 0.22035
+```
+
 
 ### 23. Pregunta 8b: Monte Carlo para h(θ) = exp(−θ)
 
@@ -3010,6 +3026,27 @@ $$\po{f(\theta\mid\y)\propto\theta^{-(5.5+1)}e^{-13.71/\theta}}$$
 + Gamma inversa
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(5.5,\;13.71)}}$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([1.31, 2.16, 1.83, 3.21, 2.91]); n = len(y)
+# media b/(a-1) = 4 y moda b/(a+1) = 2: dos ecuaciones lineales en a y b
+a, b = np.linalg.solve([[4, -1], [2, -1]], [4, -2])
+print(round(a, 2), round(b, 2))
+an, bn = a + n / 2, b + y.sum() / 2
+print(round(an, 2), round(bn, 2))
+nucleo = lambda t: np.prod(np.sqrt(2 / (t * np.pi)) * np.exp(-y / (2 * t))) * stats.invgamma.pdf(t, a, scale=b)
+k = quad(nucleo, 0, np.inf)[0]
+for t in [2, 4]:   # verosimilitud x priori entre su integral, y la gamma inversa
+    print(t, round(nucleo(t) / k, 5), round(stats.invgamma.pdf(t, an, scale=bn), 5))
+#> 3.0 8.0
+#> 5.5 13.71
+#> 2 0.39909 0.39909
+#> 4 0.1358 0.1358
+```
 
 
 ### 25. Pregunta 9b: Monte Carlo para el log de la desviación

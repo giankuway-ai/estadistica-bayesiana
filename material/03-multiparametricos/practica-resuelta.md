@@ -198,6 +198,27 @@ $$\boxed{\ap{f(\alpha,\beta)\propto\text{trigamma}(\alpha)^{1/2}\,\beta^{-1}}}$$
 + **Impropia**, por el factor $\beta^{-1}$
 :::
 
+```python
+# Comprobación con álgebra: la solución es la de arriba
+import sympy as sp
+y, a, b, f = sp.symbols("y alpha beta phi", positive=True)   # f = sigma2
+mu, x = sp.symbols("mu x", real=True)
+# J de un parámetro = menos la esperanza de la segunda derivada (el otro parámetro queda fijo)
+def J(dens, p, var, inf):
+    d2 = sp.expand(sp.diff(sp.expand_log(sp.log(dens), force=True), p, 2))
+    return sp.simplify(-sp.integrate(sp.expand(d2 * dens), (var, inf, sp.oo)))
+normal = sp.exp(-(x - mu)**2 / (2*f)) / sp.sqrt(2*sp.pi*f)
+gama = b**a / sp.gamma(a) * y**(a - 1) * sp.exp(-b*y)
+ginv = b**a / sp.gamma(a) * y**(-a - 1) * sp.exp(-b/y)
+# la priori es la raíz del producto de las dos J; polygamma(1, alpha) es trigamma(alpha)
+print("a.", J(normal, mu, x, -sp.oo), "y", J(normal, f, x, -sp.oo))
+print("b.", J(gama, a, y, 0), "y", J(gama, b, y, 0))
+print("c.", J(ginv, a, y, 0), "y", J(ginv, b, y, 0))
+#> a. 1/phi y 1/(2*phi**2)
+#> b. polygamma(1, alpha) y alpha/beta**2
+#> c. polygamma(1, alpha) y alpha/beta**2
+```
+
 ### 3. Pregunta 3: Jeffreys multiparamétrica (matriz de información)
 
 > **Enunciado**
@@ -398,6 +419,30 @@ $$\det J=\frac1\phi\cdot\frac{1}{2\phi^2}=\frac{1}{2\phi^3}$$
 $$\boxed{\ap{f(\mu,\sigma^2)\propto(\sigma^2)^{-3/2}=\sigma^{-3}}}$$
 + **Impropia:** $\int_{-\infty}^{\infty}d\mu=\infty$, no integra a una constante
 :::
+
+```python
+# Comprobación con álgebra: la solución es la de arriba
+import sympy as sp
+y, a, b, f = sp.symbols("y alpha beta phi", positive=True)   # f = sigma2
+mu, x = sp.symbols("mu x", real=True)
+# det J, con J = menos la esperanza de la matriz de segundas derivadas; la priori es su raíz
+def detJ(logf, dens, p, var, inf):
+    H = sp.hessian(sp.expand_log(logf, force=True), p)
+    J = H.applyfunc(lambda h: -sp.integrate(sp.expand(sp.expand(h) * dens), (var, inf, sp.oo)))
+    return sp.factor(sp.simplify(J.det()))
+normal = sp.exp(-(x - mu)**2 / (2*f)) / sp.sqrt(2*sp.pi*f)
+gama = b**a / sp.gamma(a) * y**(a - 1) * sp.exp(-b*y)
+ginv = b**a / sp.gamma(a) * y**(-a - 1) * sp.exp(-b/y)
+print("a.", detJ(sp.log(normal), normal, (mu, f), x, -sp.oo))
+print("b.", detJ(sp.log(gama), gama, (a, b), y, 0))   # polygamma(1, alpha) es trigamma(alpha)
+print("c.", detJ(sp.log(ginv), ginv, (a, b), y, 0))
+# d. lognormal: con x = log y, su logaritmo es el de la normal menos x, y x es normal (la sugerencia)
+print("d.", detJ(sp.log(normal) - x, normal, (mu, f), x, -sp.oo))
+#> a. 1/(2*phi**3)
+#> b. (alpha*polygamma(1, alpha) - 1)/beta**2
+#> c. (alpha*polygamma(1, alpha) - 1)/beta**2
+#> d. 1/(2*phi**3)
+```
 
 ### 4. Pregunta 4: cloro en sedimentos
 
@@ -1609,6 +1654,26 @@ $$\alpha\big[(\alpha+1)(\alpha+\beta)-\alpha(\alpha+\beta+1)\big]=\alpha\big[\ca
 $$\boxed{\text{Var}(Z)=\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}}$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+from scipy.special import gamma
+a, b, m, n = 2.5, 4, 2, 3   # valores inventados
+z = stats.beta(a, b)
+# a. la integral, y la fórmula
+print(round(quad(lambda u: u**m * (1 - u)**n * z.pdf(u), 0, 1)[0], 6),
+      round(gamma(a + b) / (gamma(a) * gamma(b)) * gamma(a + m) * gamma(b + n) / gamma(a + b + m + n), 6))
+# b. media y varianza: con integrales, y con las fórmulas
+media = quad(lambda u: u * z.pdf(u), 0, 1)[0]
+print(round(media, 5), round(a / (a + b), 5))
+print(round(quad(lambda u: (u - media)**2 * z.pdf(u), 0, 1)[0], 5), round(a * b / ((a + b)**2 * (a + b + 1)), 5))
+#> 0.025403 0.025403
+#> 0.38462 0.38462
+#> 0.03156 0.03156
+```
+
 ### 10. Pregunta 10: marginales de la Dirichlet
 
 > **Enunciado**
@@ -1663,6 +1728,23 @@ $$\boxed{\theta_j\sim\mathcal{BE}(\alpha_j,\;\alpha_0-\alpha_j)}\;\;\blacksquare
 + Queda
 $$\boxed{(\theta_i,\theta_j,1-\theta_i-\theta_j)\sim D(\alpha_i,\;\alpha_j,\;\alpha_0-\alpha_i-\alpha_j)}\;\;\blacksquare$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad, dblquad
+al = np.array([2, 3, 1.5, 2.5]); a0 = al.sum()   # k = 4, valores inventados
+f = lambda t1, t2, t3: stats.dirichlet.pdf([t1, t2, t3, 1 - t1 - t2 - t3], al)
+# a. densidad de theta1 en 0.3: integrando theta2 y theta3, y con la beta
+marg = dblquad(lambda t3, t2: f(0.3, t2, t3), 0, 0.7, 0, lambda t2: 0.7 - t2)[0]
+print(round(marg, 4), round(stats.beta.pdf(0.3, al[0], a0 - al[0]), 4))
+# b. densidad de (theta1, theta2) en (0.3, 0.4): integrando theta3, y con la Dirichlet de tres categorías
+marg = quad(lambda t3: f(0.3, 0.4, t3), 0, 0.3)[0]
+print(round(marg, 4), round(stats.dirichlet.pdf([0.3, 0.4, 0.3], [al[0], al[1], a0 - al[0] - al[1]]), 4))
+#> 1.9765 1.9765
+#> 4.3546 4.3546
+```
 
 ### 11. Pregunta 11: haplotipos en vacas Holstein
 
@@ -1900,6 +1982,21 @@ $$\po{f(\alpha,\beta\mid\y)\propto\left[\alpha^{a-1}(1-\alpha)^{b-1}\right]\left
 $$\boxed{\po{\alpha\mid\y\sim\mathcal{BE}(a,\,b),\qquad\beta\mid\y\sim\mathcal{BE}(a+b,\,c)}}\;\;\blacksquare$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+y = np.array([4, 6, 3, 2]); al = np.array([1, 2, 1, 1])   # k = 4, datos inventados
+a, b, c = y[0] + al[0], y[1] + al[1], (y[2:] + al[2:]).sum()
+post = lambda t1, t2: stats.dirichlet.pdf([t1, t2, 1 - t1 - t2], [a, b, c])
+# densidad de (alfa, beta): la de los theta por el jacobiano (beta), y el producto de las dos betas
+for alfa, beta in [(0.3, 0.6), (0.5, 0.8)]:
+    cambio = post(alfa * beta, (1 - alfa) * beta) * beta
+    print(round(cambio, 4), round(stats.beta.pdf(alfa, a, b) * stats.beta.pdf(beta, a + b, c), 4))
+#> 8.3074 8.3074
+#> 2.9995 2.9995
+```
+
 ### 13. Pregunta 13: normal con priori normal–gamma inversa
 
 > **Enunciado**
@@ -1981,6 +2078,28 @@ $$\po{f(\theta\mid\y)\propto\left[1+\frac{1}{2\alpha^*}\,\frac{(\theta-\mu^*)^2}
 + Queda
 $$\boxed{\po{\theta\mid\y\sim\mathcal T_{2\alpha^*}\left(\mu^*,\;\frac{\beta^*\tau^*}{\alpha^*}\right)}}\;\;\blacksquare$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad, dblquad
+y = np.array([4.1, 5.3, 6.0, 4.8]); n, m, s2 = len(y), y.mean(), y.var(ddof=1)   # datos inventados
+mu, tau, a, b = 4, 2, 3, 2
+mu1, tau1 = (mu + n*tau*m) / (1 + n*tau), tau / (1 + n*tau)
+a1, b1 = a + n/2, b + (n - 1)*s2/2 + n*(m - mu)**2 / (2*(1 + n*tau))
+nucleo = lambda t, v: np.prod(stats.norm.pdf(y, t, np.sqrt(v))) * stats.norm.pdf(t, mu, np.sqrt(tau * v)) * stats.invgamma.pdf(v, a, scale=b)
+k = dblquad(nucleo, 0, np.inf, -20, 30)[0]   # la integral doble hace de f(y)
+# a. la conjunta en dos puntos: verosimilitud x priori entre k, y normal x gamma inversa
+for t, v in [(4.5, 1), (5, 0.6)]:
+    print(round(nucleo(t, v) / k, 4), round(stats.norm.pdf(t, mu1, np.sqrt(tau1 * v)) * stats.invgamma.pdf(v, a1, scale=b1), 4))
+# b. la marginal de theta en 4.5: integrando sigma2, y con la t (scale es la raíz de la escala)
+print(round(quad(lambda v: nucleo(4.5, v), 0, np.inf)[0] / k, 4),
+      round(stats.t.pdf(4.5, 2*a1, mu1, np.sqrt(b1 * tau1 / a1)), 4))
+#> 0.3179 0.3179
+#> 1.5529 1.5529
+#> 0.5219 0.5219
+```
 
 ### 14. Pregunta 14: normal con precisión y priori normal–gamma
 
@@ -2064,6 +2183,28 @@ $$\po{f(\theta\mid\y)\propto\left[1+\frac{1}{\alpha^*}\,\frac{(\theta-\mu^*)^2}{
 + Queda, igual que en la hoja
 $$\boxed{\po{\theta\mid\y\sim\mathcal T_{\alpha^*}\left(\mu^*,\;\frac{\beta^*}{\alpha^*\tau^*}\right)}}\;\;\blacksquare$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad, dblquad
+y = np.array([4.1, 5.3, 6.0, 4.8]); n, m, s2 = len(y), y.mean(), y.var(ddof=1)   # datos inventados
+mu, tau, a, b = 4, 2, 6, 4   # v es la precisión phi
+mu1, tau1 = (tau*mu + n*m) / (tau + n), tau + n
+a1, b1 = a + n, b + (n - 1)*s2 + tau*n*(mu - m)**2 / (tau + n)
+nucleo = lambda t, v: np.prod(stats.norm.pdf(y, t, 1/np.sqrt(v))) * stats.norm.pdf(t, mu, 1/np.sqrt(tau * v)) * stats.gamma.pdf(v, a/2, scale=2/b)
+k = dblquad(nucleo, 0, np.inf, -20, 30)[0]   # la integral doble hace de f(y)
+# a. la conjunta en dos puntos: verosimilitud x priori entre k, y normal x gamma
+for t, v in [(4.5, 1), (5, 0.6)]:
+    print(round(nucleo(t, v) / k, 4), round(stats.norm.pdf(t, mu1, 1/np.sqrt(tau1 * v)) * stats.gamma.pdf(v, a1/2, scale=2/b1), 4))
+# b. la marginal de theta en 4.5: integrando phi, y con la t (scale es la raíz de la escala)
+print(round(quad(lambda v: nucleo(4.5, v), 0, np.inf)[0] / k, 4),
+      round(stats.t.pdf(4.5, a1, mu1, np.sqrt(b1 / (a1 * tau1))), 4))
+#> 0.6191 0.6191
+#> 0.2618 0.2618
+#> 0.9296 0.9296
+```
 
 ### 15. Pregunta 15: marginal de varios Poisson
 
@@ -2225,4 +2366,20 @@ $$\det J(\underline\theta)=\prod_{i=1}^pJ_i(\theta_i)$$
 $$\boxed{\ap{f(\underline\theta)\propto\prod_{i=1}^pJ_i(\theta_i)^{1/2}=\prod_{i=1}^pf_i(\theta_i)}}\;\;\blacksquare$$
 + **Cuándo vale:** cuando cada $y_i$ depende solo de su $\theta_i$. En la normal $(\mu,\sigma^2)$ los dos parámetros están en la misma observación: por eso la matriz da $\sigma^{-3}$ y el producto $\sigma^{-2}$
 :::
+
+```python
+# Comprobación con álgebra: la solución es la de arriba
+import sympy as sp
+# un ejemplo con p = 2: y1 es Poisson(t1), y2 es exponencial(t2), independientes
+t1, t2, y2 = sp.symbols("theta1 theta2 y2", positive=True)
+y1 = sp.symbols("y1", integer=True, nonnegative=True)
+f1, f2 = t1**y1 * sp.exp(-t1) / sp.factorial(y1), t2 * sp.exp(-t2 * y2)
+E = lambda g: sp.simplify(sp.summation(sp.integrate(sp.expand(g * f1 * f2), (y2, 0, sp.oo)), (y1, 0, sp.oo)))
+logf = sp.expand_log(sp.log(f1), force=True) + sp.expand_log(sp.log(f2), force=True)
+J = sp.hessian(logf, (t1, t2)).applyfunc(lambda h: -E(h))
+print(J)                                         # diagonal: las cruzadas son 0
+print(sp.sqrt(J.det()), "=", sp.sqrt(J[0, 0]) * sp.sqrt(J[1, 1]))   # la conjunta = el producto de las dos Jeffreys
+#> Matrix([[1/theta1, 0], [0, theta2**(-2)]])
+#> 1/(sqrt(theta1)*theta2) = 1/(sqrt(theta1)*theta2)
+```
 

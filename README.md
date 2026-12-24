@@ -51,7 +51,7 @@
 - **Descargar** guarda un HTML con la teoría, los apuntes, la práctica resuelta y «Resolverla yo». Funciona sin internet, en el celular o la PC.
 - **Ejercicios de libros**: de Gelman y Lee, resueltos y citados con página.
 - **Script**: el código en R del profesor.
-- **Python**: debajo de cada código en R, también el del profesor, hay un 🐍 **Ver en Python** con lo mismo. Es un añadido; el curso usa R.
+- **Python**: debajo de cada código en R, también el del profesor, hay un 🐍 **Ver en Python** con lo mismo. En las demostraciones, que no llevan R, hay un 🐍 **Comprobar en Python**. Es un añadido; el curso usa R.
 - **Del curso**: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](material/00-curso/trabajo-encargado.pdf) · [distribuciones](material/00-curso/distribuciones-gelman.pdf)
 
 <table>

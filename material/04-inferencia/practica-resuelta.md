@@ -1169,6 +1169,23 @@ $$F(\hat\theta)=\tfrac12$$
 $$k_0=3,\,k_1=1\;\Rightarrow\;\hat\theta=\text{cuantil }0.75$$
 :::
 
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+from scipy.optimize import minimize_scalar
+post = stats.gamma(3, scale=1/2)   # una posterior cualquiera, de ejemplo
+for k0, k1 in [(1, 1), (3, 1), (1, 4)]:
+    rho = lambda a: (k1 * quad(lambda t: (a - t) * post.pdf(t), 0, a)[0]
+                     + k0 * quad(lambda t: (t - a) * post.pdf(t), a, np.inf)[0])
+    a = minimize_scalar(rho, bounds=(0.01, 10), method="bounded", options={"xatol": 1e-8}).x
+    print(k0, k1, round(a, 3), round(post.ppf(k0 / (k0 + k1)), 3))   # el mínimo buscado, y el cuantil
+#> 1 1 1.337 1.337
+#> 3 1 1.96 1.96
+#> 1 4 0.768 0.768
+```
+
 
 ### 9. Pregunta 9: pérdida cuadrática ponderada
 
@@ -1213,6 +1230,22 @@ $$\boxed{\hat\theta=\frac{E[\theta\,w(\theta)\mid y]}{E[w(\theta)\mid y]}}$$
 $$\frac{d^2\rho}{da^2}>0$$
 + Con $w(\theta)=1$ vuelve la media posterior. Las esperanzas son **posteriores** (la hoja no lo escribe).
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+from scipy.optimize import minimize_scalar
+post = stats.gamma(3, scale=1/2)   # una posterior cualquiera, de ejemplo
+E = lambda g: quad(lambda t: g(t) * post.pdf(t), 0, np.inf)[0]
+for nombre, w in [("w = 1", lambda t: 1), ("w = theta", lambda t: t), ("w = 1/theta", lambda t: 1 / t)]:
+    a = minimize_scalar(lambda a: E(lambda t: w(t) * (a - t)**2)).x
+    print(nombre, round(a, 3), round(E(lambda t: t * w(t)) / E(w), 3))   # el mínimo buscado, y la fórmula
+#> w = 1 1.5 1.5
+#> w = theta 2.0 2.0
+#> w = 1/theta 1.0 1.0
+```
 
 
 ### 10. Pregunta 10: clientes sospechosos de lavado
@@ -5382,6 +5415,19 @@ $$\Pr(\theta\in C\mid\y)=\int_C\po{f(\theta\mid\y)}\,d\theta$$
 + La constante no depende de θ y sale de la integral. Queda
 $$\boxed{\Pr(\theta\in C\mid\y)=(1+y_{(1)}-y_{(n)})^{-1}\int_C I_A(\theta)\,d\theta}\;\;\blacksquare$$
 :::
+
+```python
+# Comprobación con números: la solución es la de arriba
+import numpy as np
+from scipy import stats
+y = np.array([4.8, 5.1, 5.4, 4.9])                  # datos inventados
+th = np.linspace(4, 6, 200001)                      # rejilla de valores de theta
+L = np.prod([stats.uniform.pdf(v, th - 0.5, 1) for v in y], axis=0)   # uniforme(theta - 1/2, theta + 1/2)
+C = (th > 5) & (th < 5.2)                           # el intervalo C = (5, 5.2)
+formula = (min(5.2, y.min() + 0.5) - max(5, y.max() - 0.5)) / (1 + y.min() - y.max())
+print(round(L[C].sum() / L.sum(), 3), round(formula, 3))   # verosimilitud x 1 normalizada, y la fórmula
+#> 0.5 0.5
+```
 
 
 ### 26. Pregunta 26: Dirichlet: estimador y riesgo de Bayes
