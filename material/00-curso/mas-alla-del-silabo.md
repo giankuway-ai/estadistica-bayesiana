@@ -2,6 +2,17 @@
 
 El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **71 temas en 11 rutas**. Salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en una ruta.
 
+## En qué orden avanzar: tres niveles
+
+Un resumen de 16 temas, para ver primero el camino completo: lo que se abre desde el curso, los modelos que más se usan y las ramas para elegir.
+
+<picture>
+<source media="(max-width: 600px)" srcset="../../assets/mapa-niveles-celular.svg">
+<img src="../../assets/mapa-niveles.svg" width="100%" alt="Mapa por niveles: del curso salen decisión avanzada, revisar modelos, MCMC y JAGS; luego regresión avanzada, logística, datos faltantes y jerárquicos; al final, ocho ramas">
+</picture>
+
+## El mapa completo: 71 temas en 11 rutas
+
 <picture>
 <source media="(max-width: 600px)" srcset="../../assets/mapa-celular.svg">
 <img src="../../assets/mapa.svg" width="100%" alt="Mapa de 11 rutas: prioris, decidir, simular, elegir modelos, regresión, jerárquicos, datos imperfectos, salud, curvas y grupos ocultos, redes y series de tiempo">
