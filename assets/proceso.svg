@@ -4,76 +4,85 @@
 <rect width="1120" height="1242" rx="14" fill="#0d1117"/>
 <text x="58.0" y="38" fill="#e6edf3" font-size="23" font-weight="700">Qué entró, cómo se procesó y qué salió</text>
 <text x="58.0" y="66" fill="#a3acb7" font-size="15">Los números, del 1 al 7, dan el orden. Las etapas 2 a 4 se repitieron capítulo por capítulo.</text>
-<path class="une" d="M250.2,172V172C250.2,197 250.2,193 250.2,218" fill="none" stroke="#fb923c" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:0.00s" pathLength="100" d="M250.2,172V172C250.2,197 250.2,193 250.2,218" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M229.0,172V172C229.0,197 229.0,193 229.0,218" fill="none" stroke="#fb923c" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:0.00s" pathLength="100" d="M229.0,172V172C229.0,197 229.0,193 229.0,218" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M148.0,506V506C148.0,529 148.0,525 148.0,548" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:9.00s" pathLength="100" d="M148.0,506V506C148.0,529 148.0,525 148.0,548" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M105.8,172V338C105.8,364 148.0,360 148.0,386" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:8.40s" pathLength="100" d="M105.8,172V338C105.8,364 148.0,360 148.0,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M99.3,172V338C99.3,364 148.0,360 148.0,386" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:8.40s" pathLength="100" d="M99.3,172V338C99.3,364 148.0,360 148.0,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M359.0,506V506C359.0,529 359.0,525 359.0,548" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.70s" pathLength="100" d="M359.0,506V506C359.0,529 359.0,525 359.0,548" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M131.8,172V338C131.8,364 300.8,360 300.8,386" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M131.8,172V338C131.8,364 300.8,360 300.8,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M250.2,338V338C250.2,364 339.6,360 339.6,386" fill="none" stroke="#fb923c" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M250.2,338V338C250.2,364 339.6,360 339.6,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M368.8,172V338C368.8,364 378.4,360 378.4,386" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M368.8,172V338C368.8,364 378.4,360 378.4,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M500.2,172V338C500.2,364 417.2,360 417.2,386" fill="none" stroke="#60a5fa" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M500.2,172V338C500.2,364 417.2,360 417.2,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M125.3,172V338C125.3,364 300.8,360 300.8,386" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M125.3,172V338C125.3,364 300.8,360 300.8,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M229.0,338V338C229.0,364 339.6,360 339.6,386" fill="none" stroke="#fb923c" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M229.0,338V338C229.0,364 339.6,360 339.6,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M332.7,172V338C332.7,364 378.4,360 378.4,386" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M332.7,172V338C332.7,364 378.4,360 378.4,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M449.3,172V338C449.3,364 417.2,360 417.2,386" fill="none" stroke="#60a5fa" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:2.10s" pathLength="100" d="M449.3,172V338C449.3,364 417.2,360 417.2,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M581.0,506V506C581.0,529 581.0,525 581.0,548" fill="none" stroke="#4ade80" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:4.80s" pathLength="100" d="M581.0,506V506C581.0,529 581.0,525 581.0,548" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M394.8,172V338C394.8,364 532.5,360 532.5,386" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:4.20s" pathLength="100" d="M394.8,172V338C394.8,364 532.5,360 532.5,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M526.2,172V338C526.2,364 581.0,360 581.0,386" fill="none" stroke="#60a5fa" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:4.20s" pathLength="100" d="M526.2,172V338C526.2,364 581.0,360 581.0,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M644.8,172V338C644.8,364 629.5,360 629.5,386" fill="none" stroke="#4ade80" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:4.20s" pathLength="100" d="M644.8,172V338C644.8,364 629.5,360 629.5,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M358.7,172V338C358.7,364 532.5,360 532.5,386" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:4.20s" pathLength="100" d="M358.7,172V338C358.7,364 532.5,360 532.5,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M475.3,172V338C475.3,364 581.0,360 581.0,386" fill="none" stroke="#60a5fa" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:4.20s" pathLength="100" d="M475.3,172V338C475.3,364 581.0,360 581.0,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M579.0,172V338C579.0,364 629.5,360 629.5,386" fill="none" stroke="#4ade80" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:4.20s" pathLength="100" d="M579.0,172V338C579.0,364 629.5,360 629.5,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M795.0,506V506C795.0,529 795.0,525 795.0,548" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:9.00s" pathLength="100" d="M795.0,506V506C795.0,529 795.0,525 795.0,548" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M763.2,172V338C763.2,364 795.0,360 795.0,386" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:8.40s" pathLength="100" d="M763.2,172V338C763.2,364 795.0,360 795.0,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M682.7,172V338C682.7,364 795.0,360 795.0,386" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:8.40s" pathLength="100" d="M682.7,172V338C682.7,364 795.0,360 795.0,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M1007.0,506V506C1007.0,529 1007.0,525 1007.0,548" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:11.10s" pathLength="100" d="M1007.0,506V506C1007.0,529 1007.0,525 1007.0,548" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M789.2,172V338C789.2,364 960.5,360 960.5,386" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:10.50s" pathLength="100" d="M789.2,172V338C789.2,364 960.5,360 960.5,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M907.8,172V338C907.8,364 1007.0,360 1007.0,386" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:10.50s" pathLength="100" d="M907.8,172V338C907.8,364 1007.0,360 1007.0,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M1039.2,172V338C1039.2,364 1053.5,360 1053.5,386" fill="none" stroke="#a3acb7" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:10.50s" pathLength="100" d="M1039.2,172V338C1039.2,364 1053.5,360 1053.5,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M708.7,172V338C708.7,364 951.2,360 951.2,386" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:10.50s" pathLength="100" d="M708.7,172V338C708.7,364 951.2,360 951.2,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M812.3,172V338C812.3,364 988.4,360 988.4,386" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:10.50s" pathLength="100" d="M812.3,172V338C812.3,364 988.4,360 988.4,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M929.0,172V338C929.0,364 1025.6,360 1025.6,386" fill="none" stroke="#a3e635" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:10.50s" pathLength="100" d="M929.0,172V338C929.0,364 1025.6,360 1025.6,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M1045.7,172V338C1045.7,364 1062.8,360 1062.8,386" fill="none" stroke="#a3acb7" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:10.50s" pathLength="100" d="M1045.7,172V338C1045.7,364 1062.8,360 1062.8,386" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M359.0,626V626C359.0,656 505.5,650 505.5,680" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:6.30s" pathLength="100" d="M359.0,626V626C359.0,656 505.5,650 505.5,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M581.0,626V626C581.0,656 581.0,650 581.0,680" fill="none" stroke="#4ade80" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:6.30s" pathLength="100" d="M581.0,626V626C581.0,656 581.0,650 581.0,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M795.0,626V626C795.0,656 656.5,650 656.5,680" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:9.40s" pathLength="100" d="M795.0,626V626C795.0,656 656.5,650 656.5,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M957.0,626V626C957.0,656 904.8,650 904.8,680" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:12.60s" pathLength="100" d="M957.0,626V626C957.0,656 904.8,650 904.8,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M148.0,626V626C148.0,761 151.5,737 151.5,872" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:9.60s" pathLength="100" d="M148.0,626V626C148.0,761 151.5,737 151.5,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M329.0,626V626C329.0,761 302.5,737 302.5,872" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:3.30s" pathLength="100" d="M329.0,626V626C329.0,761 302.5,737 302.5,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M530.7,800V800C530.7,840 493.5,832 493.5,872" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:6.90s" pathLength="100" d="M530.7,800V800C530.7,840 493.5,832 493.5,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M631.3,800V800C631.3,840 664.5,832 664.5,872" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:9.80s" pathLength="100" d="M631.3,800V800C631.3,840 664.5,832 664.5,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M864.0,800V800C864.0,840 835.5,832 835.5,872" fill="none" stroke="#2dd4bf" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:13.30s" pathLength="100" d="M864.0,800V800C864.0,840 835.5,832 835.5,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-<path class="une" d="M1037.0,626V800C1037.0,840 1026.5,832 1026.5,872" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:11.70s" pathLength="100" d="M1037.0,626V800C1037.0,840 1026.5,832 1026.5,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M957.0,626V626C957.0,656 937.4,650 937.4,680" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:12.60s" pathLength="100" d="M957.0,626V626C957.0,656 937.4,650 937.4,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M375.7,172C375.7,292 685,286 685,386V626C685,656 806,650 806,680" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:12.60s" pathLength="100" d="M375.7,172C375.7,292 685,286 685,386V626C685,656 806,650 806,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M725.7,172C725.7,292 892,286 892,386V626C892,656 846,650 846,680" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:12.60s" pathLength="100" d="M725.7,172C725.7,292 892,286 892,386V626C892,656 846,650 846,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M838.3,172C838.3,292 899,286 899,386V626C899,656 876,650 876,680" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:12.60s" pathLength="100" d="M838.3,172C838.3,292 899,286 899,386V626C899,656 876,650 876,680" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M148.0,626V626C148.0,761 139.3,737 139.3,872" fill="none" stroke="#c084fc" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:9.60s" pathLength="100" d="M148.0,626V626C148.0,761 139.3,737 139.3,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M329.0,626V626C329.0,761 265.9,737 265.9,872" fill="none" stroke="#facc15" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:3.30s" pathLength="100" d="M329.0,626V626C329.0,761 265.9,737 265.9,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M530.7,800V800C530.7,840 432.4,832 432.4,872" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:6.90s" pathLength="100" d="M530.7,800V800C530.7,840 432.4,832 432.4,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M631.3,800V800C631.3,840 579.0,832 579.0,872" fill="none" stroke="#22d3ee" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:9.80s" pathLength="100" d="M631.3,800V800C631.3,840 579.0,832 579.0,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M864.0,800V800C864.0,840 725.6,832 725.6,872" fill="none" stroke="#2dd4bf" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:13.30s" pathLength="100" d="M864.0,800V800C864.0,840 725.6,832 725.6,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M987.0,626V800C987.0,840 887.1,832 887.1,872" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:11.70s" pathLength="100" d="M987.0,626V800C987.0,840 887.1,832 887.1,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<path class="une" d="M1037.0,626V800C1037.0,840 1033.7,832 1033.7,872" fill="none" stroke="#f87171" stroke-width="2.4" opacity="0.65"/><path class="sav" style="animation-delay:11.70s" pathLength="100" d="M1037.0,626V800C1037.0,840 1033.7,832 1033.7,872" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 <path class="une" d="M444.0,1076C444.0,1112 171.0,1106 171.0,1142" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
 <path class="une" d="M534.0,1076C534.0,1112 443.0,1106 443.0,1142" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
 <path class="une" d="M624.0,1076C624.0,1112 715.0,1106 715.0,1142" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
 <path class="une" d="M714.0,1076C714.0,1112 987.0,1106 987.0,1142" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>
-<rect class="cj" x="58.0" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#facc15" stroke-width="1.8"/>
-<text x="118.8" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Diapositivas</text>
-<text x="118.8" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">6 capítulos,</text>
-<text x="118.8" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">84 páginas</text>
-<rect class="cj" x="189.5" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="1.8"/>
-<text x="250.2" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Fotos de clase</text>
-<text x="250.2" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">348 de pizarras</text>
-<text x="250.2" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">y exámenes</text>
-<rect class="cj" x="321.0" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="1.8"/>
-<text x="381.8" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Código en R</text>
-<text x="381.8" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">5 scripts y</text>
-<text x="381.8" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">4 bases de datos</text>
-<rect class="cj" x="452.5" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#60a5fa" stroke-width="1.8"/>
-<text x="513.2" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Distribuciones</text>
-<text x="513.2" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">la tabla que se</text>
-<text x="513.2" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">usa en clase</text>
-<rect class="cj" x="584.0" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="1.8"/>
-<text x="644.8" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Prácticas</text>
-<text x="644.8" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">6 hojas de</text>
-<text x="644.8" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">ejercicios</text>
-<rect class="cj" x="715.5" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="1.8"/>
-<text x="776.2" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Gelman y Lee</text>
-<text x="776.2" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">2 libros y 2</text>
-<text x="776.2" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">solucionarios</text>
-<rect class="cj" x="847.0" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#f87171" stroke-width="1.8"/>
-<text x="907.8" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Otros 10 libros</text>
-<text x="907.8" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">Kruschke,</text>
-<text x="907.8" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">Berger, Barber…</text>
-<rect class="cj" x="978.5" y="92" width="121.5" height="80" rx="12" fill="#161b22" stroke="#a3acb7" stroke-width="1.8"/>
-<text x="1039.2" y="118" fill="#e6edf3" font-size="14.5" font-weight="700" text-anchor="middle">Sílabo</text>
-<text x="1039.2" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">6 unidades y</text>
-<text x="1039.2" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">sus temas</text>
-<rect class="cj" x="152.2" y="218" width="196.0" height="120" rx="26" fill="#0d1117" stroke="#fb923c" stroke-width="1.8"/>
-<text x="250.2" y="245" fill="#fb923c" font-size="16" font-weight="700" text-anchor="middle">Leer las fotos</text>
-<text x="250.2" y="266" fill="#e6edf3" font-size="14" text-anchor="middle">Quitar repetidas, pasar a</text>
-<text x="250.2" y="283" fill="#e6edf3" font-size="14" text-anchor="middle">texto y ordenar por capítulo</text>
-<text x="250.2" y="303" fill="#a3acb7" font-size="13.5" text-anchor="middle">con Gemini</text>
-<text x="250.2" y="324" fill="#fb923c" font-size="14" font-weight="700" text-anchor="middle">11 al 13 dic</text>
+<rect class="cj" x="58.0" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#facc15" stroke-width="1.8"/>
+<text x="112.3" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Diapositivas</text>
+<text x="112.3" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">6 capítulos,</text>
+<text x="112.3" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">84 páginas</text>
+<rect class="cj" x="174.7" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="1.8"/>
+<text x="229.0" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Fotos de clase</text>
+<text x="229.0" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">348 de pizarras</text>
+<text x="229.0" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">y exámenes</text>
+<rect class="cj" x="291.3" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="1.8"/>
+<text x="345.7" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Código en R</text>
+<text x="345.7" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">5 scripts y</text>
+<text x="345.7" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">4 bases de datos</text>
+<rect class="cj" x="408.0" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#60a5fa" stroke-width="1.8"/>
+<text x="462.3" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Distribuciones</text>
+<text x="462.3" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">la tabla que se</text>
+<text x="462.3" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">usa en clase</text>
+<rect class="cj" x="524.7" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="1.8"/>
+<text x="579.0" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Prácticas</text>
+<text x="579.0" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">6 hojas de</text>
+<text x="579.0" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">ejercicios</text>
+<rect class="cj" x="641.3" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="1.8"/>
+<text x="695.7" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Gelman y Lee</text>
+<text x="695.7" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">2 libros y 2</text>
+<text x="695.7" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">solucionarios</text>
+<rect class="cj" x="758.0" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#f87171" stroke-width="1.8"/>
+<text x="812.3" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Otros 10 libros</text>
+<text x="812.3" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">Kruschke,</text>
+<text x="812.3" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">Berger, Barber…</text>
+<rect class="cj" x="874.7" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#a3e635" stroke-width="1.8"/>
+<text x="929.0" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Papers</text>
+<text x="929.0" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">15 temas que no</text>
+<text x="929.0" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">están en libros</text>
+<rect class="cj" x="991.3" y="92" width="108.7" height="80" rx="12" fill="#161b22" stroke="#a3acb7" stroke-width="1.8"/>
+<text x="1045.7" y="118" fill="#e6edf3" font-size="13.5" font-weight="700" text-anchor="middle">Sílabo</text>
+<text x="1045.7" y="140" fill="#a3acb7" font-size="12.5" text-anchor="middle">6 unidades y</text>
+<text x="1045.7" y="158" fill="#a3acb7" font-size="12.5" text-anchor="middle">sus temas</text>
+<rect class="cj" x="131.0" y="218" width="196.0" height="120" rx="26" fill="#0d1117" stroke="#fb923c" stroke-width="1.8"/>
+<text x="229.0" y="245" fill="#fb923c" font-size="16" font-weight="700" text-anchor="middle">Leer las fotos</text>
+<text x="229.0" y="266" fill="#e6edf3" font-size="14" text-anchor="middle">Quitar repetidas, pasar a</text>
+<text x="229.0" y="283" fill="#e6edf3" font-size="14" text-anchor="middle">texto y ordenar por capítulo</text>
+<text x="229.0" y="303" fill="#a3acb7" font-size="13.5" text-anchor="middle">con Gemini</text>
+<text x="229.0" y="324" fill="#fb923c" font-size="14" font-weight="700" text-anchor="middle">11 al 13 dic</text>
 <rect class="cj" x="58.0" y="386" width="180.0" height="120" rx="26" fill="#0d1117" stroke="#c084fc" stroke-width="1.8"/>
 <text x="148.0" y="413" fill="#c084fc" font-size="16" font-weight="700" text-anchor="middle">Animar</text>
 <text x="148.0" y="434" fill="#e6edf3" font-size="14" text-anchor="middle">Dibujar ejemplos con</text>
@@ -116,14 +125,14 @@
 <text x="795.0" y="612" fill="#0d1117" font-size="14" text-anchor="middle">y página</text>
 <rect class="cj" x="914.0" y="386" width="186.0" height="120" rx="26" fill="#0d1117" stroke="#f87171" stroke-width="1.8"/>
 <text x="1007.0" y="413" fill="#f87171" font-size="16" font-weight="700" text-anchor="middle">Mapear</text>
-<text x="1007.0" y="434" fill="#e6edf3" font-size="14" text-anchor="middle">Ubicar cada capítulo</text>
-<text x="1007.0" y="451" fill="#e6edf3" font-size="14" text-anchor="middle">de los 12 libros</text>
-<text x="1007.0" y="471" fill="#a3acb7" font-size="13.5" text-anchor="middle">con Claude y Python</text>
+<text x="1007.0" y="434" fill="#e6edf3" font-size="14" text-anchor="middle">Ubicar libros y papers,</text>
+<text x="1007.0" y="451" fill="#e6edf3" font-size="14" text-anchor="middle">y resolver casos en R</text>
+<text x="1007.0" y="471" fill="#a3acb7" font-size="13.5" text-anchor="middle">con Claude, R y Python</text>
 <text x="1007.0" y="492" fill="#f87171" font-size="14" font-weight="700" text-anchor="middle">23 y 24 dic</text>
 <rect class="cj" x="914.0" y="548" width="186.0" height="78" rx="10" fill="#f87171"/>
-<text x="1007.0" y="573" fill="#0d1117" font-size="16" font-weight="700" text-anchor="middle">Mapa de lo que sigue</text>
-<text x="1007.0" y="594" fill="#0d1117" font-size="14" text-anchor="middle">108 temas, por capítulo</text>
-<text x="1007.0" y="612" fill="#0d1117" font-size="14" text-anchor="middle">del curso y por área</text>
+<text x="1007.0" y="573" fill="#0d1117" font-size="16" font-weight="700" text-anchor="middle">Mapa y casos en R</text>
+<text x="1007.0" y="594" fill="#0d1117" font-size="14" text-anchor="middle">108 temas, 4 casos</text>
+<text x="1007.0" y="612" fill="#0d1117" font-size="14" text-anchor="middle">y una página de papers</text>
 <rect class="cj" x="430.0" y="680" width="302.0" height="120" rx="26" fill="#0d1117" stroke="#22d3ee" stroke-width="1.8"/>
 <text x="581.0" y="707" fill="#22d3ee" font-size="16" font-weight="700" text-anchor="middle">Armar y comprobar</text>
 <text x="581.0" y="728" fill="#e6edf3" font-size="14" text-anchor="middle">Unir todo, dibujar diagramas y probar</text>
@@ -137,42 +146,48 @@
 <text x="864.0" y="765" fill="#a3acb7" font-size="13.5" text-anchor="middle">con Claude y R</text>
 <text x="864.0" y="786" fill="#2dd4bf" font-size="14" font-weight="700" text-anchor="middle">24 dic</text>
 <rect class="panel" x="58" y="858" width="1042" height="218" rx="16" fill="#161b22" stroke="#e6edf3" stroke-width="2.4"/>
-<rect class="cj" x="72.0" y="872" width="159.0" height="142" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.8"/>
-<text x="151.5" y="894" fill="#c084fc" font-size="13.5" font-weight="700" text-anchor="middle">Para ver</text>
-<text x="151.5" y="932" fill="#c084fc" font-size="34" font-weight="700" text-anchor="middle">7</text>
-<text x="151.5" y="956" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle">animaciones</text>
-<text x="151.5" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">En la portada y</text>
-<text x="151.5" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">en cada capítulo</text>
-<rect class="cj" x="243.0" y="872" width="159.0" height="142" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.8"/>
-<text x="322.5" y="894" fill="#facc15" font-size="13.5" font-weight="700" text-anchor="middle">Para leer aquí</text>
-<text x="322.5" y="932" fill="#facc15" font-size="34" font-weight="700" text-anchor="middle">6</text>
-<text x="322.5" y="956" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle">apuntes revisados</text>
-<text x="322.5" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">Teoría, ejemplos y</text>
-<text x="322.5" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">exámenes resueltos</text>
-<rect class="cj" x="414.0" y="872" width="159.0" height="142" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.8"/>
-<text x="493.5" y="894" fill="#22d3ee" font-size="13.5" font-weight="700" text-anchor="middle">Para descargar</text>
-<text x="493.5" y="932" fill="#22d3ee" font-size="34" font-weight="700" text-anchor="middle">6</text>
-<text x="493.5" y="956" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle">HTML de capítulo</text>
-<text x="493.5" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">135 preguntas resueltas</text>
-<text x="493.5" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">y 23 diagramas</text>
-<rect class="cj" x="585.0" y="872" width="159.0" height="142" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.8"/>
-<text x="664.5" y="894" fill="#22d3ee" font-size="13.5" font-weight="700" text-anchor="middle">Para descargar</text>
-<text x="664.5" y="932" fill="#22d3ee" font-size="34" font-weight="700" text-anchor="middle">6</text>
-<text x="664.5" y="956" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle">HTML de libros</text>
-<text x="664.5" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">182 ejercicios resueltos,</text>
-<text x="664.5" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">con libro y página</text>
-<rect class="cj" x="756.0" y="872" width="159.0" height="142" rx="10" fill="#0d1117" stroke="#2dd4bf" stroke-width="1.8"/>
-<text x="835.5" y="894" fill="#2dd4bf" font-size="13.5" font-weight="700" text-anchor="middle">Para descargar</text>
-<text x="835.5" y="932" fill="#2dd4bf" font-size="34" font-weight="700" text-anchor="middle">1</text>
-<text x="835.5" y="956" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle">tema extra: MCMC</text>
-<text x="835.5" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">Metropolis, Gibbs y</text>
-<text x="835.5" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">cómo revisarlos</text>
-<rect class="cj" x="927.0" y="872" width="159.0" height="142" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.8"/>
-<text x="1006.5" y="894" fill="#f87171" font-size="13.5" font-weight="700" text-anchor="middle">Para explorar</text>
-<text x="1006.5" y="932" fill="#f87171" font-size="34" font-weight="700" text-anchor="middle">1</text>
-<text x="1006.5" y="956" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="middle">mapa de temas</text>
-<text x="1006.5" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">108 temas por capítulo,</text>
-<text x="1006.5" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">con libro y página</text>
+<rect class="cj" x="72.0" y="872" width="134.6" height="142" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.8"/>
+<text x="139.3" y="894" fill="#c084fc" font-size="13.5" font-weight="700" text-anchor="middle">Para ver</text>
+<text x="139.3" y="932" fill="#c084fc" font-size="34" font-weight="700" text-anchor="middle">7</text>
+<text x="139.3" y="956" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">animaciones</text>
+<text x="139.3" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">En la portada y</text>
+<text x="139.3" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">en cada capítulo</text>
+<rect class="cj" x="218.6" y="872" width="134.6" height="142" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.8"/>
+<text x="285.9" y="894" fill="#facc15" font-size="13.5" font-weight="700" text-anchor="middle">Para leer aquí</text>
+<text x="285.9" y="932" fill="#facc15" font-size="34" font-weight="700" text-anchor="middle">6</text>
+<text x="285.9" y="956" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">apuntes revisados</text>
+<text x="285.9" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">Teoría, ejemplos y</text>
+<text x="285.9" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">exámenes resueltos</text>
+<rect class="cj" x="365.1" y="872" width="134.6" height="142" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.8"/>
+<text x="432.4" y="894" fill="#22d3ee" font-size="13.5" font-weight="700" text-anchor="middle">Para descargar</text>
+<text x="432.4" y="932" fill="#22d3ee" font-size="34" font-weight="700" text-anchor="middle">6</text>
+<text x="432.4" y="956" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">HTML de capítulo</text>
+<text x="432.4" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">135 preguntas</text>
+<text x="432.4" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">y 23 diagramas</text>
+<rect class="cj" x="511.7" y="872" width="134.6" height="142" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.8"/>
+<text x="579.0" y="894" fill="#22d3ee" font-size="13.5" font-weight="700" text-anchor="middle">Para descargar</text>
+<text x="579.0" y="932" fill="#22d3ee" font-size="34" font-weight="700" text-anchor="middle">6</text>
+<text x="579.0" y="956" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">HTML de libros</text>
+<text x="579.0" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">182 resueltos,</text>
+<text x="579.0" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">con libro y página</text>
+<rect class="cj" x="658.3" y="872" width="134.6" height="142" rx="10" fill="#0d1117" stroke="#2dd4bf" stroke-width="1.8"/>
+<text x="725.6" y="894" fill="#2dd4bf" font-size="13.5" font-weight="700" text-anchor="middle">Para descargar</text>
+<text x="725.6" y="932" fill="#2dd4bf" font-size="34" font-weight="700" text-anchor="middle">1</text>
+<text x="725.6" y="956" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">tema: MCMC</text>
+<text x="725.6" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">Metropolis, Gibbs</text>
+<text x="725.6" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">y cómo revisarlos</text>
+<rect class="cj" x="804.9" y="872" width="134.6" height="142" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.8"/>
+<text x="872.1" y="894" fill="#f87171" font-size="13.5" font-weight="700" text-anchor="middle">Para explorar</text>
+<text x="872.1" y="932" fill="#f87171" font-size="34" font-weight="700" text-anchor="middle">5</text>
+<text x="872.1" y="956" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">casos y papers</text>
+<text x="872.1" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">4 casos en R y una</text>
+<text x="872.1" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">página de papers</text>
+<rect class="cj" x="951.4" y="872" width="134.6" height="142" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.8"/>
+<text x="1018.7" y="894" fill="#f87171" font-size="13.5" font-weight="700" text-anchor="middle">Para explorar</text>
+<text x="1018.7" y="932" fill="#f87171" font-size="34" font-weight="700" text-anchor="middle">1</text>
+<text x="1018.7" y="956" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">mapa de temas</text>
+<text x="1018.7" y="978" fill="#a3acb7" font-size="13" text-anchor="middle">108 temas, con</text>
+<text x="1018.7" y="996" fill="#a3acb7" font-size="13" text-anchor="middle">libro y página</text>
 <text x="579.0" y="1039" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="middle">Este repositorio, hoy</text>
 <text x="579.0" y="1062" fill="#a3acb7" font-size="14.5" text-anchor="middle">Introducción · Uniparamétricos · Multiparamétricos · Inferencia · Regresión · Métodos computacionales</text>
 <rect class="cj" x="58.0" y="1142" width="226" height="80" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
@@ -197,7 +212,7 @@
 <rect x="12" y="680" width="32" height="120" rx="8" fill="#e6edf3" fill-opacity=".16" stroke="#e6edf3" stroke-opacity=".6"/><text transform="translate(33,740.0) rotate(-90)" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="700">Proceso</text>
 <rect x="12" y="858" width="32" height="218" rx="8" fill="#4ade80" fill-opacity=".16" stroke="#4ade80" stroke-opacity=".6"/><text transform="translate(33,967.0) rotate(-90)" text-anchor="middle" fill="#4ade80" font-size="15" font-weight="700">Salidas finales</text>
 <rect x="12" y="1142" width="32" height="80" rx="8" fill="#f472b6" fill-opacity=".16" stroke="#f472b6" stroke-opacity=".6"/><text transform="translate(33,1182.0) rotate(-90)" text-anchor="middle" fill="#f472b6" font-size="15" font-weight="700">Falta</text>
-<circle cx="160.2" cy="226" r="17" fill="#fb923c"/><circle class="aro" style="animation-delay:0.00s" cx="160.2" cy="226" r="22" fill="none" stroke="#fb923c" stroke-width="2.5"/><text x="160.2" y="232" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<circle cx="139.0" cy="226" r="17" fill="#fb923c"/><circle class="aro" style="animation-delay:0.00s" cx="139.0" cy="226" r="22" fill="none" stroke="#fb923c" stroke-width="2.5"/><text x="139.0" y="232" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">1</text>
 <circle cx="66" cy="394" r="17" fill="#c084fc"/><circle class="aro" style="animation-delay:8.40s" cx="66" cy="394" r="22" fill="none" stroke="#c084fc" stroke-width="2.5"/><text x="66.0" y="400" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">5</text>
 <circle cx="270" cy="394" r="17" fill="#facc15"/><circle class="aro" style="animation-delay:2.10s" cx="270" cy="394" r="22" fill="none" stroke="#facc15" stroke-width="2.5"/><text x="270.0" y="400" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">2</text>
 <circle cx="492" cy="394" r="17" fill="#4ade80"/><circle class="aro" style="animation-delay:4.20s" cx="492" cy="394" r="22" fill="none" stroke="#4ade80" stroke-width="2.5"/><text x="492.0" y="400" fill="#0d1117" font-size="18" font-weight="700" text-anchor="middle">3</text>

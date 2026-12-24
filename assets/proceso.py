@@ -9,7 +9,7 @@ FUTURO = '#f472b6'
 FUENTES = {     # lo que vino de fuera: (color, texto)
     'fot': ('#fb923c', 'Fotos de clase: 348'), 'dia': ('#facc15', 'Diapositivas: 84 páginas'), 'cod': ('#22d3ee', 'Código en R: 5 scripts'),
     'dis': ('#60a5fa', 'Distribuciones de Gelman'), 'pra': ('#4ade80', 'Prácticas: 6 hojas'), 'gel': ('#c084fc', 'Gelman y Lee: 2 libros'),
-    'lib': ('#f87171', 'Otros 10 libros'), 'sil': ('#a3acb7', 'Sílabo: 6 unidades')}
+    'lib': ('#f87171', 'Otros 10 libros'), 'pap': ('#a3e635', 'Papers: 15 temas'), 'sil': ('#a3acb7', 'Sílabo: 6 unidades')}
 # (etapa, nombre, fecha, color, entradas, proceso, qué se hizo en dos líneas, con qué, salida, detalle en dos líneas, ¿se publica?)
 # una entrada que es número es la salida de esa etapa
 ETAPAS = [
@@ -19,7 +19,7 @@ ETAPAS = [
     (4, 'Armar', '13 y 14 dic', '#22d3ee', [2, 3], 'Armar y comprobar', 'Unir, dibujar diagramas y', 'probar en PC y celular', 'Python', '6 capítulos completos', 'Un HTML por capítulo,', 'con «Resolverla yo»', True),
     (5, 'Ampliar', '23 dic', '#c084fc', ['gel'], 'Adaptar', 'Reescribir en español,', 'recalcular y citar', 'Claude y R', 'Ejercicios de libros', '182 con página, en', '6 HTML aparte', True),
     (5, 'Ampliar', '23 dic', '#c084fc', ['dia'], 'Animar', 'Dibujar ejemplos con', 'las cifras del curso', 'Python', '7 animaciones', 'La portada y una', 'por capítulo', True),
-    (6, 'Mapear', '23 y 24 dic', '#f87171', ['gel', 'lib', 'sil'], 'Mapear', 'Ubicar cada capítulo', 'de los 12 libros', 'Claude y Python', 'Mapa de lo que sigue', '108 temas, por capítulo', 'del curso y por área', True),
+    (6, 'Mapear', '23 y 24 dic', '#f87171', ['gel', 'lib', 'pap', 'sil'], 'Mapear', 'Ubicar libros y papers,', 'y resolver casos en R', 'Claude, R y Python', 'Mapa y casos en R', '108 temas, 4 casos', 'y una página de papers', True),
     (7, 'Profundizar', '24 dic', '#2dd4bf', [6, 'gel', 'lib', 'cod'], 'Escribir un tema', 'Partir del código del', 'profesor y de 4 libros', 'Claude y R', 'Tema MCMC', 'Teoría, código en R', 'y ejercicios resueltos', True),
 ]
 PROXIMOS = [('Videos', 'Cada capítulo,', 'en YouTube'), ('Clips cortos', 'Una idea por video,', 'para TikTok'),
@@ -27,10 +27,11 @@ PROXIMOS = [('Videos', 'Cada capítulo,', 'en YouTube'), ('Clips cortos', 'Una i
 # lo que ya se puede abrir: (color, para qué, cantidad, qué es, detalle en dos líneas)
 HOY = [('#c084fc', 'Para ver', '7', 'animaciones', 'En la portada y', 'en cada capítulo'),
        ('#facc15', 'Para leer aquí', '6', 'apuntes revisados', 'Teoría, ejemplos y', 'exámenes resueltos'),
-       ('#22d3ee', 'Para descargar', '6', 'HTML de capítulo', '135 preguntas resueltas', 'y 23 diagramas'),
-       ('#22d3ee', 'Para descargar', '6', 'HTML de libros', '182 ejercicios resueltos,', 'con libro y página'),
-       ('#2dd4bf', 'Para descargar', '1', 'tema extra: MCMC', 'Metropolis, Gibbs y', 'cómo revisarlos'),
-       ('#f87171', 'Para explorar', '1', 'mapa de temas', '108 temas por capítulo,', 'con libro y página')]
+       ('#22d3ee', 'Para descargar', '6', 'HTML de capítulo', '135 preguntas', 'y 23 diagramas'),
+       ('#22d3ee', 'Para descargar', '6', 'HTML de libros', '182 resueltos,', 'con libro y página'),
+       ('#2dd4bf', 'Para descargar', '1', 'tema: MCMC', 'Metropolis, Gibbs', 'y cómo revisarlos'),
+       ('#f87171', 'Para explorar', '5', 'casos y papers', '4 casos en R y una', 'página de papers'),
+       ('#f87171', 'Para explorar', '1', 'mapa de temas', '108 temas, con', 'libro y página')]
 NOTA = 'Las etapas 2 a 4 se repitieron capítulo por capítulo.'
 CICLO, PASO = 18, 2.1       # segundos: la luz recorre una etapa tras otra
 
@@ -80,14 +81,14 @@ ARRIBA = {
     'dia': ('Diapositivas', '6 capítulos,', '84 páginas'), 'fot': ('Fotos de clase', '348 de pizarras', 'y exámenes'),
     'cod': ('Código en R', '5 scripts y', '4 bases de datos'), 'dis': ('Distribuciones', 'la tabla que se', 'usa en clase'),
     'pra': ('Prácticas', '6 hojas de', 'ejercicios'), 'gel': ('Gelman y Lee', '2 libros y 2', 'solucionarios'),
-    'lib': ('Otros 10 libros', 'Kruschke,', 'Berger, Barber…'), 'sil': ('Sílabo', '6 unidades y', 'sus temas')}
+    'lib': ('Otros 10 libros', 'Kruschke,', 'Berger, Barber…'), 'pap': ('Papers', '15 temas que no', 'están en libros'), 'sil': ('Sílabo', '6 unidades y', 'sus temas')}
 
 
 def escritorio():
     """Árbol de entradas, proceso y salidas; el número y la fecha de cada proceso dan el orden."""
-    w, x0, g, P = 1120, 58, 10, 120
+    w, x0, g, P = 1120, 58, 8, 120
     fin = w - 20
-    fw = (fin - x0 - 7 * g) / 8
+    fw = (fin - x0 - 8 * g) / 9
     caj, lin, num, cx = [], [], [], {}
     Y = dict(ent=92, leer=218, pro=386, sal=548, arm=680, repo=858, prox=1142)
     E = dict(zip(('leer', 'apu', 'res', 'arm', 'eje', 'ani', 'map', 'tem'), ETAPAS))
@@ -117,7 +118,7 @@ def escritorio():
         x, m = x0 + k * (fw + g), x0 + k * (fw + g) + fw / 2
         cx[c] = m
         caj += [f'<rect class="cj" x="{x:.1f}" y="{Y["ent"]}" width="{fw:.1f}" height="80" rx="12" fill="{CAJA}" stroke="{FUENTES[c][0]}" stroke-width="1.8"/>',
-                t(m, Y['ent'] + 26, nom, TXT, 14.5, True), t(m, Y['ent'] + 48, l1, GRIS, 12.5), t(m, Y['ent'] + 66, l2, GRIS, 12.5)]
+                t(m, Y['ent'] + 26, nom, TXT, 13.5, True), t(m, Y['ent'] + 48, l1, GRIS, 12.5), t(m, Y['ent'] + 66, l2, GRIS, 12.5)]
     proceso('leer', cx['fot'] - 98, Y['leer'], 196)
     une(cx['fot'], Y['ent'] + 80, cx['fot'], Y['leer'], FUENTES['fot'][0], seg(1))
     xs = {'ani': (x0, 180), 'apu': (262, 194), 'res': (484, 194), 'eje': (704, 182), 'map': (914, 186)}
@@ -143,9 +144,13 @@ def escritorio():
         une(cx[c], Y['sal'] + 78, ax + aw * (i + 1) / 4, Y['arm'], E[c][3], seg(n, 0 if n == 4 else 1))
     tx, ta = 762, 204
     proceso('tem', tx, Y['arm'], ta)
-    une(cx['map'] - 50, Y['sal'] + 78, tx + ta * .7, Y['arm'], E['map'][3], seg(7))
+    une(cx['map'] - 50, Y['sal'] + 78, tx + ta * .86, Y['arm'], E['map'][3], seg(7))
+    # sus otras fuentes bajan por los huecos entre los procesos
+    for f, dx, hueco, llega in (('cod', 30, 685, 806), ('gel', 30, 892, 846), ('lib', 26, 899, 876)):
+        a, b, c, d = cx[f] + dx, Y['ent'] + 80, Y['pro'], Y['sal'] + 78
+        lin.append(linea(f'M{a:.1f},{b}C{a:.1f},{b+120} {hueco},{c-100} {hueco},{c}V{d}C{hueco},{d+30} {llega},{d+24} {llega},{Y["arm"]}', FUENTES[f][0], seg(7)))
     # el repositorio, por dentro: cada rama baja hasta lo que produjo
-    alto, ancho = 218, (fin - x0 - 28 - 5 * 12) / 6
+    alto, ancho = 218, (fin - x0 - 28 - 6 * 12) / 7
     caj.append(f'<rect class="panel" x="{x0}" y="{Y["repo"]}" width="{fin-x0}" height="{alto}" rx="16" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>')
     meta = []
     for k, (col, para, cant, que, l1, l2) in enumerate(HOY):
@@ -153,7 +158,7 @@ def escritorio():
         m = x + ancho / 2
         meta.append(m)
         caj += [f'<rect class="cj" x="{x:.1f}" y="{y}" width="{ancho:.1f}" height="142" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(m, y + 22, para, col, 13.5, True),
-                t(m, y + 60, cant, col, 34, True), t(m, y + 84, que, TXT, 15, True), t(m, y + 106, l1, GRIS, 13), t(m, y + 124, l2, GRIS, 13)]
+                t(m, y + 60, cant, col, 34, True), t(m, y + 84, que, TXT, 14, True), t(m, y + 106, l1, GRIS, 13), t(m, y + 124, l2, GRIS, 13)]
     caj += [t((x0 + fin) / 2, Y['repo'] + 181, 'Este repositorio, hoy', TXT, 19, True),
             t((x0 + fin) / 2, Y['repo'] + 204, 'Introducción · Uniparamétricos · Multiparamétricos · Inferencia · Regresión · Métodos computacionales', GRIS, 14.5)]
     yh = Y['repo'] + 14
@@ -162,7 +167,8 @@ def escritorio():
     une(ax + aw / 3, Y['arm'] + P, meta[2], yh, cian, seg(4, .6))
     une(ax + aw * 2 / 3, Y['arm'] + P, meta[3], yh, cian, seg(5, 1.4))
     une(tx + ta / 2, Y['arm'] + P, meta[4], yh, E['tem'][3], seg(7, .7))
-    une(cx['map'] + 30, Y['sal'] + 78, meta[5] + 20, yh, E['map'][3], seg(6, 1.2), Y['arm'] + P - Y['sal'] - 78)
+    une(cx['map'] - 20, Y['sal'] + 78, meta[5] + 15, yh, E['map'][3], seg(6, 1.2), Y['arm'] + P - Y['sal'] - 78)
+    une(cx['map'] + 30, Y['sal'] + 78, meta[6] + 15, yh, E['map'][3], seg(6, 1.2), Y['arm'] + P - Y['sal'] - 78)
     pw = 226
     for k, (n, a, b) in enumerate(PROXIMOS):
         x = x0 + k * (fin - x0 - pw) / 3

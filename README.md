@@ -156,13 +156,13 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con siete etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, mapear lo que sigue y escribir el primer tema del mapa. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros, un tema extra de MCMC y un mapa. Al final, próximos pasos">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con siete etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, mapear lo que sigue y escribir el primer tema del mapa. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros, un tema extra de MCMC, 4 casos en R, una página de papers y un mapa. Al final, próximos pasos">
 </picture>
 
 **Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el tema de MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) · [el mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md) · [papers](#bayes-hoy-en-papers) · [casos en R](#más-allá-del-sílabo) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
 
 <details>
-<summary><b>Las entradas: ocho fuentes y qué aportó cada una</b></summary>
+<summary><b>Las entradas: nueve fuentes y qué aportó cada una</b></summary>
 
 | Fuente | Qué aportó |
 |---|---|
@@ -173,6 +173,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 | [Tabla de distribuciones](material/00-curso/distribuciones-gelman.pdf) de Gelman | los recordatorios de cada distribución |
 | [Gelman y otros (2014)](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf), [Lee (2012)](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
 | Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo); Kruschke y Lynch, además, el [tema de MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) |
+| [Papers](material/00-curso/bayes-e-ia.md) | los 15 temas del mapa que no están en los libros |
 | [Sílabo](material/00-curso/silabo.pdf) del curso | qué entra en el curso y qué queda fuera |
 
 Las fotos originales y los libros no están en el repositorio.
@@ -190,7 +191,7 @@ Las fotos originales y los libros no están en el repositorio.
 | 4. Armar<br>13 y 14 dic; los libros, el 23 | apuntes, práctica y ejercicios | **Armar y comprobar:** unir todo, dibujar diagramas, generar el HTML y probarlo en computadora, celular y sin internet | Python; [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py), [`comprobar.py`](scripts/comprobar.py), [`compartir.py`](scripts/compartir.py) | [12 archivos HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material): 6 capítulos completos y 6 de libros |
 | 5. Ampliar<br>23 dic | Gelman y Lee | **Adaptar:** reescribir en español, recalcular en R y citar la página | Claude y R; [`armar_libros.py`](scripts/armar_libros.py) | 182 [ejercicios de libros](#material-extra) |
 | 5. Ampliar<br>23 dic | diapositivas | **Animar:** dibujar ejemplos con las cifras del curso | Python; [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) | 7 animaciones |
-| 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md) |
+| 6. Mapear<br>23 y 24 dic | 12 libros, papers y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema, sumar lo que solo está en papers y resolver casos | Claude, R y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md), [4 casos en R](#más-allá-del-sílabo) y [una página de papers](material/00-curso/bayes-e-ia.md) |
 | 7. Profundizar<br>24 dic | mapa, código en R del profesor, Kruschke, Gelman, Lynch y Lee | **Escribir un tema:** partir de un ejemplo del curso con respuesta exacta, simularlo con el método nuevo y comparar | Claude y R; [`armar_libros.py`](scripts/armar_libros.py), [`diagramas_mcmc.py`](scripts/diagramas_mcmc.py) | [tema de MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html), con 5 ejercicios de libros |
 
 Las etapas 2 a 4 se repitieron capítulo por capítulo. Las fechas salen del historial de cambios.
