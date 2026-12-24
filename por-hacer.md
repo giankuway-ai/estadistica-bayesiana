@@ -4,14 +4,14 @@ Lista corta para retomar. Lo de arriba va primero.
 
 ## 1. Convertir los temas del mapa en material
 
-Hoy [Más allá del sílabo](material/00-curso/mas-alla-del-silabo.md) es solo un mapa. Falta escribir el material: **un HTML aparte por bloque**, con teoría, código en R y ejercicios resueltos con libro y página.
+Hoy [Más allá del sílabo](material/00-curso/mas-alla-del-silabo.md) es sobre todo un mapa. Falta escribir el material de casi todos los temas: **un HTML aparte por bloque**, con teoría, código en R y ejercicios resueltos con libro y página.
 
-**Ya está:** [MCMC (6.2 y 6.3)](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html).
-**Sigue:** JAGS (6.4). Retoma los mismos ejemplos de MCMC.
+**Ya está:** [MCMC (6.2 y 6.3)](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) y [JAGS (6.4)](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-jags.html).
+**Sigue:** modelo jerárquico (3.4). Retoma «Tres grupos» de JAGS.
 
 Orden propuesto:
 
-- [ ] **Lo esencial:** JAGS → modelo jerárquico (6.4 y 3.4)
+- [ ] **Lo esencial:** modelo jerárquico (3.4)
 - [ ] **Lo más útil:** elegir modelos → regresión → decidir y planear (capítulos 5 y 4)
 - [ ] **Según interés:** lo demás (capítulos 1, 2 y 3, machine learning, no paramétrica y «Más lejos del curso»)
 - [ ] **Falta en el mapa:** el flujo de trabajo bayesiano completo. Los papers ya están en [Bayes e IA](material/00-curso/bayes-e-ia.md)

@@ -20,16 +20,16 @@ ETAPAS = [
     (5, 'Ampliar', '23 dic', '#c084fc', ['gel'], 'Adaptar', 'Reescribir en español,', 'recalcular y citar', 'Claude y R', 'Ejercicios de libros', '182 con página, en', '6 HTML aparte', True),
     (5, 'Ampliar', '23 dic', '#c084fc', ['dia'], 'Animar', 'Dibujar ejemplos con', 'las cifras del curso', 'Python', '7 animaciones', 'La portada y una', 'por capítulo', True),
     (6, 'Mapear', '23 y 24 dic', '#f87171', ['gel', 'lib', 'pap', 'sil'], 'Mapear', 'Ubicar libros y papers,', 'y resolver casos en R', 'Claude, R y Python', 'Mapa y casos en R', '108 temas, 4 casos', 'y una página de papers', True),
-    (7, 'Profundizar', '24 dic', '#2dd4bf', [6, 'gel', 'lib', 'cod'], 'Escribir un tema', 'Partir del código del', 'profesor y de 4 libros', 'Claude y R', 'Tema MCMC', 'Teoría, código en R', 'y ejercicios resueltos', True),
+    (7, 'Profundizar', '24 dic', '#2dd4bf', [6, 'gel', 'lib', 'cod'], 'Escribir un tema', 'Partir del código del', 'profesor y de 5 libros', 'Claude, R y JAGS', 'Temas MCMC y JAGS', 'Teoría, código en R', 'y ejercicios resueltos', True),
 ]
 PROXIMOS = [('Videos', 'Cada capítulo,', 'en YouTube'), ('Clips cortos', 'Una idea por video,', 'para TikTok'),
-            ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Más temas', 'JAGS y los demás,', 'del mapa a material')]
+            ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Más temas', 'Modelo jerárquico y', 'los demás del mapa')]
 # lo que ya se puede abrir: (color, para qué, cantidad, qué es, detalle en dos líneas)
 HOY = [('#c084fc', 'Para ver', '7', 'animaciones', 'En la portada y', 'en cada capítulo'),
        ('#facc15', 'Para leer aquí', '6', 'apuntes revisados', 'Teoría, ejemplos y', 'exámenes resueltos'),
        ('#22d3ee', 'Para descargar', '6', 'HTML de capítulo', '135 preguntas', 'y 23 diagramas'),
        ('#22d3ee', 'Para descargar', '6', 'HTML de libros', '182 resueltos,', 'con libro y página'),
-       ('#2dd4bf', 'Para descargar', '1', 'tema: MCMC', 'Metropolis, Gibbs', 'y cómo revisarlos'),
+       ('#2dd4bf', 'Para descargar', '2', 'temas extra', 'MCMC y JAGS, con', 'ejercicios resueltos'),
        ('#f87171', 'Para explorar', '5', 'casos y papers', '4 casos en R y una', 'página de papers'),
        ('#f87171', 'Para explorar', '1', 'mapa de temas', '108 temas, con', 'libro y página')]
 NOTA = 'Las etapas 2 a 4 se repitieron capítulo por capítulo.'

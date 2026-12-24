@@ -63,3 +63,10 @@
 - Partir de un ejemplo del profesor con respuesta exacta: así el método nuevo se comprueba. Decir cuándo no hace falta (Gibbs en el Ejemplo 15).
 - El error estándar de las diapositivas supone valores independientes: con una cadena hay que usar el tamaño efectivo.
 - Antes de escribir ejercicios nuevos, revisar los que ya están en `libros-fuente.md` y enlazarlos.
+
+## Temas extra: JAGS (2026-12-24)
+- `scripts/correr.R` es la función que se muestra en «Una función para no repetir»: si cambia una, cambiar la otra. Los ejercicios la cargan en un bloque `rh`.
+- JAGS usa la precisión. Escribir la varianza da R-hat 1 y un resultado equivocado: comparar siempre la predictiva con los datos.
+- Los mensajes de error se prueban antes de escribirlos: un 3 en una Bernoulli no da error en JAGS.
+- Para confirmar que un tema se puede copiar y pegar, correr de corrido los bloques visibles y comparar con las salidas `#>`.
+- Los datos de Ntzoufras salen con espacios y signos dudosos en el texto del PDF: contrastar con la imagen de la página.

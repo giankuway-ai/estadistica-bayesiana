@@ -31,7 +31,7 @@ Capítulos, en `material/<carpeta>/`: `01-introduccion`, `02-uniparametricos`, `
 | `apuntes-clase.md` | transcripción sin revisar | se genera con `scripts/armar_apuntes.py` |
 | `libros-fuente.md` | ejercicios de Gelman y Lee, con R y citas `{G2.1}` `{L2.3}` | sí |
 | `complemento-libros.md` | lo anterior con salidas de R y páginas | se genera con `scripts/armar_libros.py` |
-| `tema-X-fuente.md` | tema extra más allá del sílabo (el cap. 6 tiene `mcmc`) | sí |
+| `tema-X-fuente.md` | tema extra más allá del sílabo (el cap. 6 tiene `mcmc` y `jags`; este necesita JAGS y `rjags`) | sí |
 | `tema-X.md` | lo anterior con salidas de R y páginas | se genera con `scripts/armar_libros.py X` |
 | `super.md`, `*.html` | material armado | se generan |
 

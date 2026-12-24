@@ -1,12 +1,13 @@
 """Arma material/<cap>/complemento-libros.md desde libros-fuente.md, y tema-X.md desde tema-X-fuente.md.
 
 En la fuente, cada ejercicio empieza con «### Título» y puede usar:
-  {G2.1} {L2.3}   cita con página (Gelman, Lee; también K Kruschke, Y Lynch)
+  {G2.1} {L2.3}   cita con página (Gelman, Lee; también K Kruschke, Y Lynch, N Ntzoufras)
   {l|K} {p|K|159} nombre del libro con enlace, y con la página
   ```r / ```rh    código que se ejecuta; con rh no se muestra
   ```r-fijo       código que se muestra sin ejecutar
   ⟦expr|3⟧        valor de R con 3 decimales, calculado con el código del ejercicio
 Uso: uv run python scripts/armar_libros.py [02 03 mcmc ...]
+El tema jags necesita el programa JAGS y el paquete rjags.
 """
 import glob, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -15,8 +16,8 @@ sys.path.insert(0, 'assets')
 from temas import enlace
 PAG = json.load(open('scripts/paginas-libros.json'))
 usadas = set()
-AUTOR = {'G': 'Gelman', 'L': 'Lee', 'K': 'Kruschke', 'Y': 'Lynch'}
-ANO = {'G': 'Gelman y otros, 2014', 'K': 'Kruschke, 2015', 'Y': 'Lynch, 2007'}
+AUTOR = {'G': 'Gelman', 'L': 'Lee', 'K': 'Kruschke', 'Y': 'Lynch', 'N': 'Ntzoufras'}
+ANO = {'G': 'Gelman y otros, 2014', 'K': 'Kruschke, 2015', 'Y': 'Lynch, 2007', 'N': 'Ntzoufras, 2009'}
 os.environ['RAIZ'] = os.getcwd()
 
 def cita(m):
@@ -56,7 +57,7 @@ def ejercicio(t):
     t = t.replace('```r-fijo', '```r')
     t = re.sub(r'\{l\|(\w)\}', lambda m: f'[{AUTOR[m[1]]}]({enlace(m[1])})', t)
     t = re.sub(r'\{p\|(\w)\|(\d+)\}', lambda m: f'[{AUTOR[m[1]]}, p. {m[2]}]({enlace(m[1], int(m[2]))})', t)
-    return re.sub(r'\{([GLKY])(\d+\.\d+)\}', cita, t).strip()
+    return re.sub(r'\{([GLKYN])(\d+\.\d+)\}', cita, t).strip()
 
 FIN = open('scripts/fuentes-libros.md').read()
 for f in sorted(glob.glob('material/*/libros-fuente.md') + glob.glob('material/*/tema-*-fuente.md')):
