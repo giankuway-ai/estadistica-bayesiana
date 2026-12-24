@@ -133,7 +133,7 @@ Qué cambia al resolver con Bayes lo que ya ves en otros cursos, con papers hast
 </picture>
 </a>
 
-Tres casos resueltos en R: un reparto roto, un lanzamiento sin grupo de control y un *backtest*. **[Ver los casos](material/00-curso/ab-cuando-algo-falla.md)**.
+Cuatro casos resueltos en R **con enfoque bayesiano**: un reparto roto, pocos datos, un lanzamiento sin grupo de control y un *backtest*. **[Ver los casos](material/00-curso/ab-cuando-algo-falla.md)**.
 
 ## Más material
 

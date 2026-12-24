@@ -7,16 +7,18 @@ La [página anterior](bayes-experimentos-no-parametrica.md#2-pruebas-ab) resuelv
 <img src="../../assets/ab.svg" width="100%" alt="Seis situaciones en que una prueba A/B no sale como se esperaba, con qué revisar y qué hacer en cada una">
 </picture>
 
-**Bayes no arregla un experimento mal hecho.** Si el reparto está roto, entrega una posterior muy segura y equivocada. Por eso la primera fila se revisa siempre, antes de mirar el resultado.
+**Todo se resuelve con enfoque bayesiano:** en cada caso se dice la priori, se obtiene la posterior o la predictiva, y con ella se decide. No hay valores p.
 
-| Qué pasó | Para estudiarlo |
-|---|---|
-| El reparto salió mal | capítulos 2 y 4 del curso · Fabijan y otros (2019), [*Diagnosing Sample Ratio Mismatch*](https://doi.org/10.1145/3292500.3330722) |
-| Un grupo afecta al otro, no usan lo asignado o faltan resultados | tema 3.6 del [mapa](mas-alla-del-silabo.md) · Ohnishi y Sabbaghi (2024), [*Bayesian Analysis*](https://doi.org/10.1214/22-ba1347) |
-| Pocos datos o un resultado dudoso | temas 3.4 y 4.1 |
-| El efecto cambia con los días | tema 5.22 |
-| Lanzaste a todos | tema 5.22 · Brodersen y otros (2015), [*Inferring causal impact*](https://doi.org/10.1214/14-aoas788) |
-| Nunca hubo reparto al azar | tema 5.6 · Li, Ding y Mealli (2023), [*Bayesian causal inference: a critical review*](https://doi.org/10.1098/rsta.2022.0153) |
+**Bayes no arregla un experimento mal hecho.** Repartir al azar y registrar bien es diseño, y hace falta con cualquier enfoque. Si el reparto está roto, Bayes entrega una posterior muy segura y equivocada. Por eso la primera fila se revisa siempre, antes de mirar el resultado.
+
+| Qué pasó | Qué pone Bayes | Para estudiarlo |
+|---|---|---|
+| El reparto salió mal | la probabilidad de que esté roto; arreglarlo es diseño | [caso 1](#1-se-rompió-el-reparto) · Fabijan y otros (2019), [*Diagnosing Sample Ratio Mismatch*](https://doi.org/10.1145/3292500.3330722) |
+| Pocos datos o un resultado dudoso | priori con pruebas pasadas y pérdida esperada | [caso 2](#2-pocos-datos-y-un-resultado-dudoso) · temas 3.3, 3.4 y 4.1 del [mapa](mas-alla-del-silabo.md) |
+| Lanzaste a todos | la predictiva de lo que habría pasado sin el cambio | [caso 3](#3-lanzaste-a-todos-sin-grupo-de-control) · tema 5.22 · Brodersen y otros (2015), [*Inferring causal impact*](https://doi.org/10.1214/14-aoas788) |
+| Un grupo afecta al otro, no usan lo asignado o faltan resultados | un modelo con todo eso como incógnitas | tema 3.6 · Ohnishi y Sabbaghi (2024), [*Bayesian Analysis*](https://doi.org/10.1214/22-ba1347) |
+| El efecto cambia con los días | un efecto que se actualiza cada día | tema 5.22 |
+| Nunca hubo reparto al azar | una posterior del efecto, que depende de supuestos sin comprobar | tema 5.6 · Li, Ding y Mealli (2023), [*Bayesian causal inference: a critical review*](https://doi.org/10.1098/rsta.2022.0153) |
 
 Todos los datos de los ejemplos son inventados.
 
@@ -24,23 +26,77 @@ Todos los datos de los ejemplos son inventados.
 
 Planeaste mitad y mitad, y de 10 000 personas llegaron 5300 a A y 4700 a B. Parece poca diferencia. ¿Es azar?
 
+**Priori:** 1 de cada 100 repartos sale mal. Si salió mal, la proporción puede ser cualquiera: $\theta \sim Beta(1,1)$. Si no, $\theta = 0.5$.
+
 ```r
 yA <- 5300; yB <- 4700; n <- yA + yB
-chisq.test(c(yA, yB))$p.value
-#> 1.973175e-09
-# logaritmo del factor de Bayes, con priori Beta(1, 1)
-lbf <- lbeta(1 + yA, 1 + yB) - n * log(0.5)
-exp(lbf)   # factor de Bayes contra el 50/50
+# H0: theta = 0.5;  H1: theta ~ Beta(1, 1)
+lfb <- lbeta(1 + yA, 1 + yB) - n * log(0.5)
+exp(lfb)                                # factor de Bayes a favor de H1
 #> 830313.5
+priori <- 0.01                          # 1 de cada 100 repartos sale mal
+1 / (1 + (1 - priori) / priori * exp(-lfb))  # P(reparto roto | datos)
+#> 0.9998808
 round(qbeta(c(0.025, 0.975), 1 + yA, 1 + yB), 3)
 #> 0.52 0.54
 ```
 
-**No es azar.** Los datos son unas 830 000 veces más probables con un reparto distinto que con el 50/50. No sirve corregir los números: algo decidió quién quedó en cada grupo (un error de registro, un filtro, una página que carga lento) y ese algo también puede cambiar la conversión.
+**Casi seguro está roto:** la probabilidad pasó de 1 % a 99,99 %. No sirve corregir los números. Algo decidió quién quedó en cada grupo (un error de registro, un filtro, una página que carga lento), y ese algo también puede cambiar la conversión.
 
-## 2. Lanzaste a todos, sin grupo de control
+## 2. Pocos datos y un resultado dudoso
 
-El cambio salió en toda una ciudad el día 61. Hay otra ciudad parecida que no lo recibió. La idea es usarla para predecir **qué habría pasado sin el cambio** y restar. Es la predictiva de la regresión del capítulo 5:
+Con A compraron 20 de 200, y con B, 30 de 200. ¡Cinco puntos más! ¿Lanzas B?
+
+**Priori:** la da tu propia historia. En 30 pruebas pasadas, los efectos fueron chicos. De ellas sale $\delta \sim N(m_0,\ t_0^2)$, descontando el ruido de cada prueba. Después es la normal con normal del capítulo 2.
+
+```r
+# 30 pruebas pasadas: diferencia B - A en puntos porcentuales y su error estándar
+set.seed(1)
+ee <- runif(30, 0.3, 0.6)
+pasadas <- rnorm(30, rnorm(30, 0.2, 0.8), ee)
+m0 <- mean(pasadas); t0 <- sqrt(var(pasadas) - mean(ee^2))
+round(c(m0, t0), 2)
+#> 0.33 0.82
+# prueba nueva: 20 de 200 con A y 30 de 200 con B
+pA <- 20 / 200; pB <- 30 / 200
+d <- 100 * (pB - pA); s <- 100 * sqrt(pA * (1 - pA) / 200 + pB * (1 - pB) / 200)
+round(c(d, s), 2)
+#> 5.00 3.30
+resumen <- function(m, v) {
+  set.seed(1); x <- rnorm(100000, m, sqrt(v))
+  round(c(efecto = m, qnorm(c(0.025, 0.975), m, sqrt(v)), P_B_mejor = mean(x > 0),
+          pierdo_si_B = mean(pmax(-x, 0)), pierdo_si_A = mean(pmax(x, 0))), 2)
+}
+# priori plana: como si no supieras nada
+resumen(d, s^2)
+#> efecto 5.00 | intervalo -1.46 a 11.46 | P_B_mejor 0.93 | pierdo_si_B 0.10 | pierdo_si_A 5.09
+# priori N(m0, t0^2), aprendida de las pruebas pasadas
+v1 <- 1 / (1 / t0^2 + 1 / s^2)
+resumen(v1 * (m0 / t0^2 + d / s^2), v1)
+#> efecto 0.60 | intervalo -0.96 a 2.16 | P_B_mejor 0.77 | pierdo_si_B 0.11 | pierdo_si_A 0.71
+```
+
+| | Priori plana | Priori de tus pruebas |
+|---|---|---|
+| Mejora que esperas con B | 5,0 puntos | **0,6 puntos** |
+| P(B mejor que A) | 0,93 | **0,77** |
+
+Los cinco puntos eran casi todo ruido: ninguna prueba pasada hacía creíble una mejora así con solo 200 personas por grupo.
+
+**¿Qué decides?** Lo que cuesta equivocarse, como en el capítulo 4:
+
+- **Si cambiar es gratis, lanza B.** Si te equivocas con B pierdes 0,11 puntos en promedio; quedándote con A, 0,71.
+- **Si cambiar cuesta lo que vale 1 punto, quédate con A:** esperas ganar 0,6 y pagarías 1. Con la priori plana habrías lanzado, esperando ganar 5.
+
+**Aquí la priori cambia la decisión.** Es la mayor ventaja de Bayes con pocos datos, y también su riesgo: si tus pruebas pasadas no se parecen a la nueva, la corrige de más.
+
+Sacar la priori de los datos pasados se llama Bayes empírico (tema 3.3). El modelo jerárquico (3.4) hace lo mismo y suma la duda sobre $m_0$ y $t_0$.
+
+## 3. Lanzaste a todos, sin grupo de control
+
+El cambio salió en toda una ciudad el día 61. Hay otra ciudad parecida que no lo recibió. La idea es usarla para predecir **qué habría pasado sin el cambio** y restar. Es la predictiva de la regresión del capítulo 5.
+
+**Priori:** la no informativa, $p(\beta, \sigma^2) \propto 1/\sigma^2$, porque los 60 días previos ya dicen bastante.
 
 ```r
 set.seed(1)
@@ -48,7 +104,7 @@ dia <- 1:80; antes <- dia <= 60
 # x: ciudad sin el cambio; y: ciudad con el cambio desde el día 61 (efecto real: 10)
 x <- 100 + 0.3 * dia + 8 * sin(2 * pi * dia / 7) + rnorm(80, 0, 3)
 y <- 20 + 0.8 * x + rnorm(80, 0, 4) + ifelse(antes, 0, 10)
-# predictiva de la regresión lineal con priori no informativa
+# simula la posterior de (beta, sigma) y luego la predictiva sin el cambio
 efecto <- function(y, x, fit, pred, S = 10000) {
   X <- cbind(1, x[fit]); V <- solve(t(X) %*% X); b <- drop(V %*% t(X) %*% y[fit])
   gl <- sum(fit) - 2; s2 <- sum((y[fit] - X %*% b)^2) / gl
@@ -70,12 +126,12 @@ round(quantile(efecto(y, x, dia <= 40, dia > 40 & antes, 4000), q), 1)
 ```
 
 - **Comparar antes y después da 17,9**, casi el doble del efecto real. Las ventas ya venían creciendo solas.
-- **Con la otra ciudad sale 9,6**, entre 7,6 y 11,6. El efecto real, 10, queda dentro.
+- **Con la otra ciudad sale 9,6.** Con 95 % de probabilidad, el efecto está entre 7,6 y 11,6. El efecto real, 10, queda dentro.
 - **La prueba falsa da cerca de cero**, como debe ser. Si diera un efecto donde no hubo nada, el método no sería confiable.
 
 Esto funciona **si el cambio no afectó a la otra ciudad** y si la relación entre las dos se habría mantenido. Los datos no pueden probar eso. El paquete `CausalImpact` (Brodersen) hace lo mismo con un modelo mejor, que admite tendencia y estacionalidad.
 
-## 3. Backtesting: probar con el pasado
+## 4. Backtesting: probar con el pasado
 
 Se usa la misma palabra para tres cosas:
 
@@ -87,33 +143,50 @@ Se usa la misma palabra para tres cosas:
 
 ### Ejemplo: ¿qué pronóstico es más confiable?
 
-Son 120 meses de ventas. Desde el mes 36, cada modelo predice el mes siguiente usando solo el pasado, con un intervalo de 80 %. Con priori no informativa, estos intervalos coinciden con los de la predictiva bayesiana.
+Son 120 meses de ventas. Desde el mes 36, cada modelo actualiza su posterior con el pasado y entrega la **predictiva** del mes siguiente. Se comparan dos: una recta con todo el pasado, y el último mes más un cambio promedio.
+
+**Prioris:** normal para los coeficientes y gamma inversa para la varianza, con media 9 (un error típico de 3). En la recta, el nivel se centra en 100 y la pendiente en 0; en el otro modelo, el cambio promedio se centra en 0. Con ellas la predictiva es una t, sin MCMC.
 
 ```r
+# regresión con priori normal-gamma inversa: devuelve la t de la predictiva
+predictiva <- function(X, y, x1, m0, V0, a0 = 2, b0 = 9) {
+  P0 <- solve(V0); Vn <- solve(P0 + t(X) %*% X); mn <- Vn %*% (P0 %*% m0 + t(X) %*% y)
+  an <- a0 + length(y) / 2
+  bn <- b0 + drop(sum(y^2) + t(m0) %*% P0 %*% m0 - t(mn) %*% solve(Vn) %*% mn) / 2
+  c(centro = drop(x1 %*% mn), escala = sqrt(bn / an * drop(1 + x1 %*% Vn %*% x1)), gl = 2 * an)
+}
+puntaje <- function(p, real) {
+  z <- (real - p[["centro"]]) / p[["escala"]]
+  c(error = abs(real - p[["centro"]]), dentro = abs(z) < qt(0.90, p[["gl"]]),
+    logdens = dt(z, p[["gl"]], log = TRUE) - log(p[["escala"]]))
+}
 set.seed(1)
 ventas <- 100 + cumsum(rnorm(120, 0.5, 3))
-prueba <- t(sapply(36:119, function(m) {
-  d <- data.frame(t = 1:m, v = ventas[1:m]); real <- ventas[m + 1]
-  # modelo 1: recta con todo el pasado
-  r <- predict(lm(v ~ t, d), data.frame(t = m + 1), interval = "prediction", level = 0.80)
-  # modelo 2: último mes más el cambio promedio
-  c1 <- diff(d$v); h <- qt(0.90, m - 2) * sd(c1) * sqrt(1 + 1 / (m - 1)); p <- d$v[m] + mean(c1)
-  c(abs(real - r[1]), real > r[2] & real < r[3], abs(real - p), abs(real - p) < h)
-}))
-colnames(prueba) <- c("error_recta", "acierto_recta", "error_ultimo", "acierto_ultimo")
-round(colMeans(prueba), 2)
-#>    error_recta  acierto_recta   error_ultimo acierto_ultimo
-#>           3.79           0.75           2.13           0.81
+recta <- ultimo <- NULL
+for (m in 36:119) {
+  v <- ventas[1:m]
+  p1 <- predictiva(cbind(1, 1:m), v, c(1, m + 1), c(100, 0), diag(c(100, 1)))
+  p2 <- predictiva(matrix(1, m - 1), diff(v), 1, 0, matrix(1))
+  recta  <- rbind(recta,  puntaje(p1, ventas[m + 1]))
+  ultimo <- rbind(ultimo, puntaje(p2, ventas[m + 1] - v[m]))
+}
+round(rbind(recta = colMeans(recta), ultimo = colMeans(ultimo)), 2)
+#>        error dentro logdens
+#> recta   3.79   0.73   -2.99
+#> ultimo  2.13   0.81   -2.39
+sum(ultimo[, "logdens"]) - sum(recta[, "logdens"])
+#> 50.61674
 ```
 
 - **Error:** la recta falla por 3,8 en promedio, y el segundo modelo, por 2,1.
-- **Calibración:** el intervalo de 80 % debería acertar 8 de cada 10 veces. La recta acierta 75 %, y el segundo, 81 %.
+- **Calibración:** el intervalo predictivo de 80 % debería acertar 8 de cada 10 veces. La recta acierta 73 %, y el segundo, 81 %.
+- **Densidad predictiva** (`logdens`): cuánta probabilidad le daba el modelo a lo que de verdad pasó. Es la medida bayesiana, y premia acertar sin exagerar la seguridad. El segundo gana por 50,6 en logaritmo, una ventaja enorme.
 
-Gana el segundo en las dos cosas.
+Esa diferencia es un **factor de Bayes en logaritmo**, calculado desde el mes 37 y usando los primeros 36 para aprender. Así se une el backtesting con el capítulo 4.
 
 **Un buen backtest no demuestra una causa.** Dice que predices bien mientras todo siga igual. Para saber si un cambio *provoca* algo, el experimento sigue siendo lo mejor.
 
 ## Límites de esta página
 
-- Los ejemplos son versiones sencillas. Con datos reales, los días seguidos se parecen entre sí, y los intervalos del segundo ejemplo saldrían demasiado cortos.
+- Los ejemplos son versiones sencillas. Con datos reales, los días seguidos se parecen entre sí, y los intervalos del tercer caso saldrían demasiado cortos.
 - De los papers se leyó el resumen, salvo el de Fabijan, del que solo se comprobó que existe.
