@@ -86,7 +86,7 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 </a>
 </p>
 
-**Cómo leerlo:** hay un bloque por capítulo del curso. La primera fila, con ✓, es lo que ya viste con el profesor; debajo van los temas que lo continúan. Después hay uno por área: machine learning, diseños experimentales, no paramétrica y series de tiempo. La **M** marca los que suelen necesitar MCMC (simular la posterior cuando no tiene fórmula conocida), el círculo naranja relleno, los que ya tienen ejercicios aquí, y el punteado, 6 métodos clásicos que están para comparar. El resto se ve con enfoque bayesiano.
+**Cómo leerlo:** hay un bloque por capítulo del curso. La primera fila son los temas vistos con el profesor, cada uno con su código (2f); debajo van los que siguen, y la flecha **← 2f** dice de cuál sale cada rama. Después hay uno por área: machine learning, diseños experimentales, no paramétrica y series de tiempo. La **M** marca los que suelen necesitar MCMC (simular la posterior cuando no tiene fórmula conocida), el círculo naranja relleno, los que ya tienen ejercicios aquí, y el punteado, 6 métodos clásicos que están para comparar. El resto se ve con enfoque bayesiano.
 
 <details>
 <summary><b>¿Qué libro uso para cada tema?</b> Los mismos bloques, con sus libros</summary>

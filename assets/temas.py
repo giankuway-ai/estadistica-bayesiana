@@ -213,6 +213,27 @@ VISTO = {
     4: ('04-inferencia', ['Pérdida|esperada', 'Riesgo|de Bayes', 'Estimación|puntual', 'Intervalos de|credibilidad', 'Pruebas de|hipótesis']),
     5: ('05-regresion', ['Regresión|lineal', 'Regresión|bayesiana', 'Validar|el modelo']),
     6: ('06-computacionales', ['Prioris no|conjugadas', 'Monte|Carlo', 'Muestreo|de rechazo'])}
+# de qué temas del curso sale cada rama; el código es capítulo y letra: 2f = sexto tema visto del capítulo 2
+SALE = {
+    'Fundamentos': '1b', 'Diagnosticar': '1a', 'Muchas variables conectadas': '1a',
+    'Elegir la priori': '2f 2g', 'Tiempos y censura': '2e',
+    'Varios grupos a la vez': '3c', 'Datos incompletos': '1c',
+    'Decidir mejor': '4a 4b', 'Hipótesis y modelos': '4e',
+    'Otro tipo de respuesta': '5b', 'Revisar y elegir el modelo': '5c', 'Datos difíciles y causas': '5b', 'Datos con grupos': '5b 3c',
+    'Simular cualquier posterior': '6b 6c', 'Aproximar sin simular tanto': '6a',
+    'Supervisado: hay una respuesta conocida': '1a 5b', 'No supervisado: nadie dio la respuesta': '2g 3d', 'Recomendar y aprender actuando': '2a 4a',
+    'Diseñar el experimento': '4a 1c', 'Pruebas A/B, y qué hacer si algo falla': '2a 4e',
+    'Tus pruebas, en versión bayesiana': '4e 3d', 'Sin suponer la forma': '3d 5b',
+    'Modelar y pronosticar': '2b 5b 1c', 'Detectar cambios': '1a 4e',
+    'Especializados': '3c 5b'}
+
+
+def codigo(c):
+    """'2f' -> (2, 'Prioris de Jeffreys')."""
+    k = int(c[0])
+    return k, VISTO[k][1]['abcdefgh'.index(c[1])].replace('|', ' ')
+
+
 TOTAL_VISTO = sum(len(v) for _, v in VISTO.values())
 
 # el libro los presenta sin priori: están para comparar
@@ -241,5 +262,6 @@ def sin_ubicar():
 
 
 TOTAL = sum(len(r[3]) for _, _, r in ramas())
+assert {r[0] for _, _, r in ramas()} == set(SALE) and all(codigo(c) for v in SALE.values() for c in v.split())
 if __name__ == '__main__':
     print(TOTAL, 'temas en', len(ramas()), 'ramas; sin ubicar:', sin_ubicar() or 'ninguno')

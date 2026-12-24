@@ -2,27 +2,21 @@
 
 El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **108 temas**, ordenados por capítulo del curso y por área. De ellos, 93 salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en un tema. Los otros 15 vienen de papers.
 
-Hay tres mapas, y cada uno responde una pregunta:
+Hay dos mapas, y cada uno responde una pregunta:
 
 | Mapa | Pregunta |
 |---|---|
-| [1. Por niveles](#1-por-niveles-en-qué-orden-avanzo) | ¿En qué orden avanzo? |
-| [2. Por temas](#2-por-temas-qué-hay-y-cuáles-necesitan-mcmc) | ¿Qué hay y cuáles necesitan MCMC? |
-| [3. Por libros](#3-por-libros-cuál-uso-y-a-qué-llego) | ¿Cuál uso y a qué llego? |
+| [1. Mapa completo](#1-mapa-completo-del-curso-a-todo-lo-que-sigue) | ¿Dónde va lo que ya vi, qué sigue y qué necesita MCMC? |
+| [2. Por libros](#2-por-libros-cuál-uso-y-a-qué-llego) | ¿Cuál uso y a qué llego? |
 
-## 1. Por niveles: ¿en qué orden avanzo?
+¿Buscas en qué orden avanzar? Ve a [Por dónde ir](#por-dónde-ir).
 
-**Cómo leerlo:** de arriba hacia abajo. Primero lo que se abre desde el curso, después los modelos que más se usan y al final las ramas, de las que eliges según tu interés. Es un resumen de 16 temas, cada uno con el libro para empezar.
+## 1. Mapa completo: del curso a todo lo que sigue
 
-<picture>
-<source media="(max-width: 600px)" srcset="../../assets/mapa-niveles-celular.svg">
-<img src="../../assets/mapa-niveles.svg" width="100%" alt="Mapa por niveles: del curso salen decisión avanzada, revisar modelos, MCMC y JAGS; luego regresión avanzada, logística, datos faltantes y jerárquicos; al final, ocho ramas">
-</picture>
+**Cómo leerlo:** hay un bloque por capítulo del curso. La primera fila son los 25 temas vistos con el profesor, según sus diapositivas; debajo van los que siguen, agrupados en ramas.
 
-## 2. Por temas: ¿qué hay y cuáles necesitan MCMC?
-
-**Cómo leerlo:** hay un bloque por capítulo del curso. La primera fila, con ✓, son los 25 temas vistos con el profesor, según sus diapositivas; debajo van los que lo continúan. Dentro de cada bloque, los temas van agrupados en ramas.
-
+- **Placa con código (2f):** un tema del curso. El número es el capítulo y la letra, su orden.
+- **← 2f junto a una rama:** de qué tema del curso sale. Por ejemplo, «Elegir la priori ← 2f 2g» continúa las prioris de Jeffreys y las mixturas. Sirve también para las áreas: las pruebas A/B salen de Bernoulli (2a) y de las pruebas de hipótesis (4e).
 - **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 34 de los 108; algunos tienen casos sencillos que se resuelven sin MCMC.
 - **Círculo naranja relleno:** ya tiene ejercicios en este repositorio.
 - **⚪ y círculo punteado:** el libro lo presenta sin priori. Son 6 métodos clásicos, para comparar; la pregunta de cada uno dice dónde está la versión con priori, si está en el mapa.
@@ -37,7 +31,7 @@ Hay tres mapas, y cada uno responde una pregunta:
 <img src="../../assets/mapa.svg" width="100%" alt="Mapa con 25 temas vistos en el curso y 108 para seguir: cada uno de los seis capítulos empieza con lo visto con el profesor, y otros bloques son para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
 </picture>
 
-## 3. Por libros: ¿cuál uso y a qué llego?
+## 2. Por libros: ¿cuál uso y a qué llego?
 
 **Cómo leerlo:** son las mismas ramas, en los mismos bloques. A la derecha están los libros de cada una, empezando por el que abre más temas. Bajo el nombre, lo que puedes hacer al terminarla. Al final, en cuántos temas ayuda cada libro.
 
@@ -46,7 +40,7 @@ Hay tres mapas, y cada uno responde una pregunta:
 <img src="../../assets/mapa-libros.svg" width="100%" alt="Las ramas de cada capítulo, con sus libros y lo que puedes hacer al terminarlas">
 </picture>
 
-🟠 ya tiene ejercicios en el [material extra](../../README.md#material-extra) o un caso resuelto en R. Quince temas no están en los libros y empiezan por un paper. El orden y el capítulo de cada tema son una propuesta de este repositorio, no del profesor ni de los libros.
+🟠 ya tiene ejercicios en el [material extra](../../README.md#material-extra) o un caso resuelto en R. Quince temas no están en los libros y empiezan por un paper. El orden, el capítulo de cada tema y de qué tema del curso sale son una propuesta de este repositorio, no del profesor ni de los libros.
 
 ## Por dónde ir
 
@@ -73,16 +67,16 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ### 1. Introducción
 
-**✅ [En el curso](../01-introduccion):** Teorema de Bayes · De la priori a la posterior · Predictiva posterior.
+**✅ [En el curso](../01-introduccion):** **1a** Teorema de Bayes · **1b** De la priori a la posterior · **1c** Predictiva posterior.
 
-**Fundamentos.** Al terminar puedes justificar por qué el método funciona y cuándo dejar de tomar datos.
+**Fundamentos.** Sale de 1b (De la priori a la posterior). Al terminar puedes justificar por qué el método funciona y cuándo dejar de tomar datos.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
 | 1.1 | **Intercambiabilidad** | ¿Por qué puedo tratar los datos como iid dado θ? | [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA58), 3.5, p. 58 | [Migon](https://books.google.com/books?id=PRwbBAAAQBAJ&pg=PA37), 2.4, p. 37 · [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=114), 5.2, p. 104 |
 | 1.2 | 🟠 **Principio de verosimilitud y reglas de parada** | ¿Importa por qué dejé de tomar datos? | [Lee](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), 7.1 | [Berger](https://books.google.com/books?id=oY_x7dE15_AC&pg=PA27), 1.6, p. 27 · [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ&pg=PA297), cap. 11, p. 297 |
 
-**Diagnosticar.** Al terminar puedes decir qué tan buena es una prueba.
+**Diagnosticar.** Sale de 1a (Teorema de Bayes). Al terminar puedes decir qué tan buena es una prueba.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -90,7 +84,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* estimar la sensibilidad de una prueba sin una referencia perfecta y ver cuánto cambia con la prevalencia.
 
-**Muchas variables conectadas.** Al terminar puedes razonar con muchas variables a la vez.
+**Muchas variables conectadas.** Sale de 1a (Teorema de Bayes). Al terminar puedes razonar con muchas variables a la vez.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -103,9 +97,9 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ### 2. Un parámetro
 
-**✅ [En el curso](../02-uniparametricos):** Bernoulli · Normal: varianza conocida · Normal: media conocida · Poisson · Exponencial · Prioris de Jeffreys · Mixturas de prioris.
+**✅ [En el curso](../02-uniparametricos):** **2a** Bernoulli · **2b** Normal: varianza conocida · **2c** Normal: media conocida · **2d** Poisson · **2e** Exponencial · **2f** Prioris de Jeffreys · **2g** Mixturas de prioris.
 
-**Elegir la priori.** Al terminar puedes defender una priori ante alguien que no está de acuerdo.
+**Elegir la priori.** Sale de 2f (Prioris de Jeffreys) y 2g (Mixturas de prioris). Al terminar puedes defender una priori ante alguien que no está de acuerdo.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -115,7 +109,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* preguntar a tres personas lo que creen de una proporción, convertirlo en tres betas y ver cuántos datos hacen falta para que coincidan.
 
-**Tiempos y censura.** Al terminar puedes analizar tiempos aunque algunos casos no hayan terminado.
+**Tiempos y censura.** Sale de 2e (Exponencial). Al terminar puedes analizar tiempos aunque algunos casos no hayan terminado.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -124,9 +118,9 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ### 3. Varios parámetros
 
-**✅ [En el curso](../03-multiparametricos):** Jeffreys, varios parámetros · Normal no informativa · Normal conjugada · Multinomial.
+**✅ [En el curso](../03-multiparametricos):** **3a** Jeffreys, varios parámetros · **3b** Normal no informativa · **3c** Normal conjugada · **3d** Multinomial.
 
-**Varios grupos a la vez.** Al terminar puedes comparar muchos grupos aunque algunos tengan pocos datos.
+**Varios grupos a la vez.** Sale de 3c (Normal conjugada). Al terminar puedes comparar muchos grupos aunque algunos tengan pocos datos.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -138,7 +132,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* estimar la tasa de cada distrito o tienda con un modelo jerárquico y ver cuáles se mueven más hacia el promedio.
 
-**Datos incompletos.** Al terminar puedes completar los datos que faltan sin inventar información.
+**Datos incompletos.** Sale de 1c (Predictiva posterior). Al terminar puedes completar los datos que faltan sin inventar información.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -148,9 +142,9 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ### 4. Inferencia
 
-**✅ [En el curso](../04-inferencia):** Pérdida esperada · Riesgo de Bayes · Estimación puntual · Intervalos de credibilidad · Pruebas de hipótesis.
+**✅ [En el curso](../04-inferencia):** **4a** Pérdida esperada · **4b** Riesgo de Bayes · **4c** Estimación puntual · **4d** Intervalos de credibilidad · **4e** Pruebas de hipótesis.
 
-**Decidir mejor.** Al terminar puedes elegir la mejor acción y saber cuánto vale medir más.
+**Decidir mejor.** Sale de 4a (Pérdida esperada) y 4b (Riesgo de Bayes). Al terminar puedes elegir la mejor acción y saber cuánto vale medir más.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -159,7 +153,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 | 4.3 | **Decidir en grupo** | ¿Cómo junto opiniones de varios expertos? | [Berger](https://books.google.com/books?id=oY_x7dE15_AC&pg=PA271), 4.11, p. 271 | - |
 | 4.4 | **Minimax y admisibilidad** | ¿Qué reglas nunca conviene usar, y por qué las bayesianas suelen salvarse? | [Berger](https://books.google.com/books?id=oY_x7dE15_AC&pg=PA308), cap. 5, p. 308 | [Berger](https://books.google.com/books?id=oY_x7dE15_AC&pg=PA253), 4.8, p. 253 · [Berger](https://books.google.com/books?id=oY_x7dE15_AC&pg=PA388), cap. 6, p. 388 · [Berger](https://books.google.com/books?id=oY_x7dE15_AC&pg=PA521), cap. 8, p. 521 |
 
-**Hipótesis y modelos.** Al terminar puedes comparar explicaciones sin depender de un valor p.
+**Hipótesis y modelos.** Sale de 4e (Pruebas de hipótesis). Al terminar puedes comparar explicaciones sin depender de un valor p.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -169,9 +163,9 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ### 5. Regresión
 
-**✅ [En el curso](../05-regresion):** Regresión lineal · Regresión bayesiana · Validar el modelo.
+**✅ [En el curso](../05-regresion):** **5a** Regresión lineal · **5b** Regresión bayesiana · **5c** Validar el modelo.
 
-**Otro tipo de respuesta.** Al terminar puedes modelar una respuesta sí/no, un conteo, un orden o una categoría.
+**Otro tipo de respuesta.** Sale de 5b (Regresión bayesiana). Al terminar puedes modelar una respuesta sí/no, un conteo, un orden o una categoría.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -184,7 +178,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* predecir una respuesta sí/no con datos públicos y explicar cada coeficiente en probabilidades.
 
-**Revisar y elegir el modelo.** Al terminar puedes decir si un modelo sirve y por qué lo prefieres a otro.
+**Revisar y elegir el modelo.** Sale de 5c (Validar el modelo). Al terminar puedes decir si un modelo sirve y por qué lo prefieres a otro.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -197,7 +191,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* ajustar tres regresiones a los mismos datos, revisar qué falla en cada una y elegir con dos criterios distintos.
 
-**Datos difíciles y causas.** Al terminar puedes usar mediciones imperfectas y decir qué no se puede concluir.
+**Datos difíciles y causas.** Sale de 5b (Regresión bayesiana). Al terminar puedes usar mediciones imperfectas y decir qué no se puede concluir.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -205,7 +199,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 | 5.14 | 🟠 **Error de medición** Ⓜ️ | ¿Y si la variable X también se midió mal? | [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA375), cap. 13, p. 375 | - |
 | 5.15 | **Regresión de supervivencia** Ⓜ️ | ¿Qué acelera o retrasa el evento? | [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ&pg=PA325), cap. 13, p. 325 | - |
 
-**Datos con grupos.** Al terminar puedes darle una recta a cada grupo sin perder lo que comparten.
+**Datos con grupos.** Sale de 5b (Regresión bayesiana) y 3c (Normal conjugada). Al terminar puedes darle una recta a cada grupo sin perder lo que comparten.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -216,9 +210,9 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ### 6. Simulación
 
-**✅ [En el curso](../06-computacionales):** Prioris no conjugadas · Monte Carlo · Muestreo de rechazo.
+**✅ [En el curso](../06-computacionales):** **6a** Prioris no conjugadas · **6b** Monte Carlo · **6c** Muestreo de rechazo.
 
-**Simular cualquier posterior.** Al terminar puedes obtener la posterior de casi cualquier modelo y saber si la simulación es de fiar.
+**Simular cualquier posterior.** Sale de 6b (Monte Carlo) y 6c (Muestreo de rechazo). Al terminar puedes obtener la posterior de casi cualquier modelo y saber si la simulación es de fiar.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -231,7 +225,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* programar Metropolis en R para un problema de la práctica, repetirlo en JAGS y comparar con la respuesta exacta.
 
-**Aproximar sin simular tanto.** Al terminar puedes obtener una respuesta rápida cuando simular tarda demasiado.
+**Aproximar sin simular tanto.** Sale de 6a (Prioris no conjugadas). Al terminar puedes obtener una respuesta rápida cuando simular tarda demasiado.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -243,7 +237,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 Continúa los capítulos 1, 2, 3 y 5.
 
-**Supervisado: hay una respuesta conocida.** Al terminar puedes clasificar y predecir sabiendo cuánta duda queda.
+**Supervisado: hay una respuesta conocida.** Sale de 1a (Teorema de Bayes) y 5b (Regresión bayesiana). Al terminar puedes clasificar y predecir sabiendo cuánta duda queda.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -258,7 +252,7 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 *Proyecto para cerrar:* entrenar un filtro de correo no deseado con Naive Bayes, compararlo con otros dos clasificadores y ver si sus probabilidades son creíbles.
 
-**No supervisado: nadie dio la respuesta.** Al terminar puedes encontrar grupos y resumir variables que nadie etiquetó.
+**No supervisado: nadie dio la respuesta.** Sale de 2g (Mixturas de prioris) y 3d (Multinomial). Al terminar puedes encontrar grupos y resumir variables que nadie etiquetó.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -272,7 +266,7 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 *Proyecto para cerrar:* buscar cuántos grupos hay en una base de clientes simulada.
 
-**Recomendar y aprender actuando.** Al terminar puedes elegir la siguiente acción mientras todavía aprendes.
+**Recomendar y aprender actuando.** Sale de 2a (Bernoulli) y 4a (Pérdida esperada). Al terminar puedes elegir la siguiente acción mientras todavía aprendes.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -285,7 +279,7 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 Continúa el capítulo 4: diseñar es decidir.
 
-**Diseñar el experimento.** Al terminar puedes diseñar un experimento y decir cuántos datos pedir.
+**Diseñar el experimento.** Sale de 4a (Pérdida esperada) y 1c (Predictiva posterior). Al terminar puedes diseñar un experimento y decir cuántos datos pedir.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -299,7 +293,7 @@ Continúa el capítulo 4: diseñar es decidir.
 
 *Proyecto para cerrar:* planear un ensayo con bloques, simularlo y ver cuántas veces elige bien.
 
-**Pruebas A/B, y qué hacer si algo falla.** Al terminar puedes comparar dos versiones, decidir cuándo parar y reconocer una prueba rota.
+**Pruebas A/B, y qué hacer si algo falla.** Sale de 2a (Bernoulli) y 4e (Pruebas de hipótesis). Al terminar puedes comparar dos versiones, decidir cuándo parar y reconocer una prueba rota.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -316,7 +310,7 @@ Continúa el capítulo 4: diseñar es decidir.
 
 Continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica.
 
-**Tus pruebas, en versión bayesiana.** Al terminar puedes responder con una posterior lo que hoy respondes con un valor p.
+**Tus pruebas, en versión bayesiana.** Sale de 4e (Pruebas de hipótesis) y 3d (Multinomial). Al terminar puedes responder con una posterior lo que hoy respondes con un valor p.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -330,7 +324,7 @@ Continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica.
 
 *Proyecto para cerrar:* resolver un problema de cada clase de No Paramétrica de las dos formas y comparar.
 
-**Sin suponer la forma.** Al terminar puedes poner una priori sobre una distribución o una curva entera.
+**Sin suponer la forma.** Sale de 3d (Multinomial) y 5b (Regresión bayesiana). Al terminar puedes poner una priori sobre una distribución o una curva entera.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -343,7 +337,7 @@ Continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica.
 
 Continúa los capítulos 5 y 6.
 
-**Modelar y pronosticar.** Al terminar puedes seguir algo que cambia y pronosticarlo con su incertidumbre.
+**Modelar y pronosticar.** Sale de 2b (Normal: varianza conocida), 5b (Regresión bayesiana) y 1c (Predictiva posterior). Al terminar puedes seguir algo que cambia y pronosticarlo con su incertidumbre.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -356,7 +350,7 @@ Continúa los capítulos 5 y 6.
 
 *Proyecto para cerrar:* pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta.
 
-**Detectar cambios.** Al terminar puedes reconocer cuándo una serie cambió de comportamiento.
+**Detectar cambios.** Sale de 1a (Teorema de Bayes) y 4e (Pruebas de hipótesis). Al terminar puedes reconocer cuándo una serie cambió de comportamiento.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
@@ -367,7 +361,7 @@ Continúa los capítulos 5 y 6.
 
 Piden varios de los temas de arriba.
 
-**Especializados.** Al terminar puedes leer modelos de mapas, imágenes, pacientes y secuencias.
+**Especializados.** Sale de 3c (Normal conjugada) y 5b (Regresión bayesiana). Al terminar puedes leer modelos de mapas, imágenes, pacientes y secuencias.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
