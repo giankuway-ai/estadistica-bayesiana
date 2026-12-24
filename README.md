@@ -81,7 +81,7 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 <a href="material/00-curso/mas-alla-del-silabo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa de 11 rutas: prioris, decidir, simular, elegir modelos, regresión, jerárquicos, datos imperfectos, salud, curvas y grupos ocultos, redes y series de tiempo">
+<img src="assets/mapa.svg" width="100%" alt="Mapa de 11 rutas en tres niveles, con los libros de cada una y lo que logras al terminarla: prioris, decidir, simular, elegir modelos, regresión, jerárquicos, datos imperfectos, salud, curvas y grupos ocultos, redes y series de tiempo">
 </picture>
 </a>
 </p>
