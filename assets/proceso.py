@@ -72,55 +72,95 @@ def guarda(archivo, w, h, cuerpo):
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n' + '\n'.join(cuerpo) + '\n</svg>\n', encoding='utf-8')
 
 
+# el árbol muestra cada fuente con más detalle: (nombre, dos líneas)
+ARRIBA = {
+    'dia': ('Diapositivas', '6 capítulos,', '84 páginas'), 'fot': ('Fotos de clase', '348 de pizarras', 'y exámenes'),
+    'cod': ('Código en R', '5 scripts y', '4 bases de datos'), 'dis': ('Distribuciones', 'la tabla que se', 'usa en clase'),
+    'pra': ('Prácticas', '6 hojas de', 'ejercicios'), 'gel': ('Gelman y Lee', '2 libros y 2', 'solucionarios'),
+    'lib': ('Otros 10 libros', 'Kruschke,', 'Berger, Barber…'), 'sil': ('Sílabo', '6 unidades y', 'sus temas')}
+
+
 def escritorio():
-    w, xe, xi, wi, xp, wp, xs, ws, xt = 1100, 20, 196, 212, 480, 250, 800, 220, 1062
-    H, G = 124, 30
-    s, lin, y = [], [], 126
-    s += [t(xe, 40, 'Seis etapas, de las fotos a este repositorio', TXT, 23, True, False), t(xe, 66, f'Diciembre de 2026. {NOTA}', GRIS, 15, False, False)]
-    s += [t(x, 104, n, GRIS, 15, True) for x, n in ((xe + 72, 'Etapa'), (xi + wi / 2, 'Entra'), (xp + wp / 2, 'Proceso'), (xs + ws / 2, 'Sale'))]
-    donde, tronco = {}, []
-    for k, (n, nom, fecha, col, ent, pr, a, b, con, sal, c, d, pub) in enumerate(ETAPAS):
-        t0, m = (n - 1) * PASO, y + H / 2
-        doble = k and ETAPAS[k - 1][0] == n
-        otra = k + 1 < len(ETAPAS) and ETAPAS[k + 1][0] == n
-        if not doble:
-            alto = H * 2 + 12 if otra else H
-            s.insert(0, f'<rect x="{xe-8}" y="{y-6}" width="{w-2*(xe-8)}" height="{alto+12}" rx="14" fill="{col}" fill-opacity=".05"/>')
-            ym = y + alto / 2
-            s += [numero(xe + 72, ym - 26, n, col, t0), t(xe + 72, ym + 18, nom, TXT, 18, True), t(xe + 72, ym + 40, fecha, GRIS, 14.5)]
-        y1 = m - (len(ent) * 30 - 4) / 2
-        for i, e in enumerate(ent):
-            yy = y1 + 30 * i
-            s.append(ficha(xi, yy, wi, e))
-            llega = m + (i - (len(ent) - 1) / 2) * 16
-            lin.append(linea(f'M{xi+wi},{yy+13}C{xi+wi+40},{yy+13} {xp-40},{llega} {xp},{llega}', entrada(e)[0], t0))
-            if e in donde:          # la salida de una etapa anterior vuelve como entrada
-                x0, y0, ye = donde[e]
-                bus = 180 if e != 2 else 170
-                lin.append(linea(f'M{x0},{y0}V{ye-8}Q{x0},{ye} {x0-8},{ye}H{bus+8}Q{bus},{ye} {bus},{ye+8}V{yy+5}Q{bus},{yy+13} {bus+8},{yy+13}H{xi}', entrada(e)[0], t0 - .5))
-        s += [f'<rect class="cj" x="{xp}" y="{m-50}" width="{wp}" height="100" rx="26" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(xp + wp / 2, m - 25, pr, col, 16.5, True),
-              t(xp + wp / 2, m - 4, a, TXT, 14.5), t(xp + wp / 2, m + 14, b, TXT, 14.5), t(xp + wp / 2, m + 36, f'con {con}', GRIS, 14),
-              f'<rect class="cj" x="{xs}" y="{m-39}" width="{ws}" height="78" rx="10" fill="{col}"/>', t(xs + ws / 2, m - 14, sal, FONDO, 16.5, True),
-              t(xs + ws / 2, m + 7, c, FONDO, 14.5), t(xs + ws / 2, m + 25, d, FONDO, 14.5)]
-        lin.append(linea(f'M{xp+wp},{m}H{xs}', col, t0 + .5))
-        donde.setdefault(n, (xs + ws / 2 - (30 if n == 2 else 0), m + 39, y + H + G / 2))
-        if pub:
-            tronco.append((m, col, t0 + 1))
-        y += H + (12 if otra else G)
-    yr = y + 4
-    for m, col, t0 in tronco:
-        lin.append(linea(f'M{xs+ws},{m}H{xt-10}Q{xt},{m} {xt},{m+10}V{yr}', col, t0, .8))
-    s.append(repo(xe, yr, w - 2 * xe))
-    yp, pw = yr + 122, 236
+    """Árbol de entradas, proceso y salidas; el número y la fecha de cada proceso dan el orden."""
+    w, x0, g, P = 1120, 58, 10, 120
+    fin = w - 20
+    fw = (fin - x0 - 7 * g) / 8
+    caj, lin, num, cx = [], [], [], {}
+    Y = dict(ent=92, leer=218, pro=386, sal=548, arm=680, htm=844, repo=966, prox=1092)
+    E = dict(zip(('leer', 'apu', 'res', 'arm', 'eje', 'ani', 'map'), ETAPAS))
+    seg = lambda n, mas=0: (n - 1) * PASO + mas
+
+    def franja(y1, y2, txt, col):
+        caj.append(f'<rect x="12" y="{y1}" width="32" height="{y2-y1}" rx="8" fill="{col}" fill-opacity=".16" stroke="{col}" stroke-opacity=".6"/>'
+                   f'<text transform="translate(33,{(y1+y2)/2}) rotate(-90)" text-anchor="middle" fill="{col}" font-size="15" font-weight="700">{txt}</text>')
+
+    def une(x1, y1, x2, y2, col, s, recto=0):
+        a = y1 + recto          # baja recto un tramo, para no pasar por detrás de otra caja
+        lin.append(linea(f'M{x1:.1f},{y1}V{a}C{x1:.1f},{a+(y2-a)*.55:.0f} {x2:.1f},{y2-(y2-a)*.55:.0f} {x2:.1f},{y2}', col, s))
+
+    def proceso(c, x, y, a, fecha=None, renglon=None):
+        n, _, f, col, _, nom, l1, l2, con = E[c][:9]
+        m = x + a / 2
+        caj.extend([f'<rect class="cj" x="{x:.1f}" y="{y}" width="{a:.1f}" height="{P}" rx="26" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(m, y + 27, nom, col, 16, True),
+                    *([t(m, y + 48, l1), t(m, y + 65, l2)] if not renglon else [t(m, y + 48, renglon[0]), t(m, y + 65, renglon[1])]),
+                    t(m, y + 85, f'con {con}', GRIS, 13.5), t(m, y + 106, fecha or f, col, 14, True)])
+        num.append(numero(round(x + 8, 1), y + 8, n, col, seg(n)))
+
+    def salida(x, y, a, col, nom, l1, l2):
+        m = x + a / 2
+        caj.extend([f'<rect class="cj" x="{x:.1f}" y="{y}" width="{a:.1f}" height="78" rx="10" fill="{col}"/>', t(m, y + 25, nom, FONDO, 16, True), t(m, y + 46, l1, FONDO), t(m, y + 64, l2, FONDO)])
+
+    for k, (c, (nom, l1, l2)) in enumerate(ARRIBA.items()):
+        x, m = x0 + k * (fw + g), x0 + k * (fw + g) + fw / 2
+        cx[c] = m
+        caj += [f'<rect class="cj" x="{x:.1f}" y="{Y["ent"]}" width="{fw:.1f}" height="80" rx="12" fill="{CAJA}" stroke="{FUENTES[c][0]}" stroke-width="1.8"/>',
+                t(m, Y['ent'] + 26, nom, TXT, 14.5, True), t(m, Y['ent'] + 48, l1, GRIS, 12.5), t(m, Y['ent'] + 66, l2, GRIS, 12.5)]
+    proceso('leer', cx['fot'] - 98, Y['leer'], 196)
+    une(cx['fot'], Y['ent'] + 80, cx['fot'], Y['leer'], FUENTES['fot'][0], seg(1))
+    xs = {'ani': (x0, 180), 'apu': (262, 194), 'res': (484, 194), 'eje': (704, 182), 'map': (914, 186)}
+    de = {c: ['fot' if f == 1 else f for f in E[c][4]] for c in xs}
+    de['apu'] = ['dia', 'fot', 'cod', 'dis']            # de izquierda a derecha, para que no se crucen
+    de['res'] = ['cod', 'dis', 'pra']
+    sale = {f: [c for c in xs if f in de[c]] for f in FUENTES}
+    for c, (x, a) in xs.items():
+        n, col = E[c][0], E[c][3]
+        cx[c] = x + a / 2
+        proceso(c, x, Y['pro'], a)
+        salida(x, Y['sal'], a, col, *(E[c][9:12] if c != 'eje' else (E[c][9], '182, con libro', 'y página')))
+        une(cx[c], Y['pro'] + P, cx[c], Y['sal'], col, seg(n, .6))
+        for i, f in enumerate(de[c]):
+            llega = x + a * (i + 1) / (len(de[c]) + 1)
+            if f == 'fot':
+                une(cx[f], Y['leer'] + P, llega, Y['pro'], E['leer'][3], seg(n))
+            else:
+                une(cx[f] + (sale[f].index(c) - (len(sale[f]) - 1) / 2) * 26, Y['ent'] + 80, llega, Y['pro'], FUENTES[f][0], seg(n), Y['leer'] + P - Y['ent'] - 80)
+    ax, aw, cian = 430, 302, E['arm'][3]
+    proceso('arm', ax, Y['arm'], aw, '13 y 14 dic; los libros, el 23', ('Unir todo, dibujar diagramas y probar', 'en computadora, celular y sin internet'))
+    for i, (c, n) in enumerate((('apu', 4), ('res', 4), ('eje', 5))):
+        une(cx[c], Y['sal'] + 78, ax + aw * (i + 1) / 4, Y['arm'], E[c][3], seg(n, 0 if n == 4 else 1))
+    for k, (n, txt) in enumerate(((4, ('6 capítulos completos', 'Teoría, apuntes, práctica', 'y «Resolverla yo»')), (5, ('6 HTML de libros', 'Los ejercicios extra', 'de cada capítulo')))):
+        x = 358 + k * 236
+        salida(x, Y['htm'], 210, cian, *txt)
+        une(ax + aw * (k + 1) / 3, Y['arm'] + P, x + 105, Y['htm'], cian, seg(n, .6 if n == 4 else 1.4))
+        une(x + 105, Y['htm'] + 78, x + 105, Y['repo'], cian, seg(n, 1 if n == 4 else 1.8))
+    for c in ('ani', 'map'):
+        une(cx[c], Y['sal'] + 78, cx[c], Y['repo'], E[c][3], seg(E[c][0], 1.2))
+    caj.append(repo(x0, Y['repo'], fin - x0))
+    pw = 226
     for k, (n, a, b) in enumerate(PROXIMOS):
-        x = xe + k * (w - 2 * xe - pw) / 3
-        x1 = w / 2 + (k - 1.5) * 90
-        lin.append(f'<path class="une" d="M{x1},{yr+62}C{x1},{yr+100} {x+pw/2},{yp-38} {x+pw/2},{yp}" fill="none" stroke="{FUTURO}" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>')
-        s += [f'<rect class="cj" x="{x:.1f}" y="{yp}" width="{pw}" height="80" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>',
-              t(x + pw / 2, yp + 26, n, TXT, 16.5, True), t(x + pw / 2, yp + 48, a, GRIS, 14.5), t(x + pw / 2, yp + 66, b, GRIS, 14.5)]
-    s.append(t(xe, yp + 106, 'En punteado, lo que viene después: todavía no está hecho.', FUTURO, 15, False, False))
-    fondo = [x for x in s if 'fill-opacity=".05"' in x]
-    guarda('proceso.svg', w, yp + 126, fondo + lin + [x for x in s if x not in fondo])
+        x = x0 + k * (fin - x0 - pw) / 3
+        x1, m, y1, y2 = (x0 + fin) / 2 + (k - 1.5) * 90, x + pw / 2, Y['repo'] + 62, Y['prox']
+        lin.append(f'<path class="une" d="M{x1},{y1}C{x1},{y1+36} {m:.1f},{y2-36} {m:.1f},{y2}" fill="none" stroke="{FUTURO}" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>')
+        caj += [f'<rect class="cj" x="{x:.1f}" y="{y2}" width="{pw}" height="80" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>',
+                t(m, y2 + 26, n, TXT, 16, True), t(m, y2 + 48, a, GRIS), t(m, y2 + 66, b, GRIS)]
+    franja(Y['ent'], Y['ent'] + 80, 'Entradas', '#fb923c')
+    franja(Y['leer'], Y['pro'] + P, 'Proceso', TXT)
+    franja(Y['sal'], Y['sal'] + 78, 'Salidas', '#4ade80')
+    franja(Y['arm'], Y['arm'] + P, 'Proceso', TXT)
+    franja(Y['htm'], Y['repo'] + 62, 'Salidas finales', '#4ade80')
+    franja(Y['prox'], Y['prox'] + 80, 'Falta', FUTURO)
+    guarda('proceso.svg', w, 1192, [t(x0, 38, 'Qué entró, cómo se procesó y qué salió', TXT, 23, True, False),
+           t(x0, 66, f'Los números, del 1 al 6, dan el orden. {NOTA}', GRIS, 15, False, False)] + lin + caj + num)
 
 
 def celular():

@@ -121,7 +121,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Seis etapas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, y mapear lo que sigue. Cada una con lo que entra, el proceso y lo que sale. Al final, próximos pasos">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con seis etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, y mapear lo que sigue. Cada una con lo que entra, el proceso y lo que sale. Al final, próximos pasos">
 </picture>
 
 <details>
@@ -150,7 +150,7 @@ Las fotos originales y los libros no están en el repositorio.
 | 1. Leer<br>11 al 13 dic | 348 fotos de clase | **Leer:** subir el contraste, quitar repetidas, pasar a texto y LaTeX, ordenar por capítulo | Gemini; [`transcribir.py`](scripts/transcribir.py), [`armar_apuntes.py`](scripts/armar_apuntes.py) | 215 fotos transcritas |
 | 2. Revisar<br>11 al 14 dic | fotos transcritas, diapositivas, código en R, distribuciones | **Revisar:** rehacer el álgebra y recalcular las cifras | Claude y R; [`convertir_teoria.py`](scripts/convertir_teoria.py) | [apuntes revisados](#capítulos), con teoría, ejemplos y exámenes |
 | 3. Resolver<br>13 y 14 dic | prácticas, código en R, distribuciones | **Resolver:** seguir las etapas del profesor, con recordatorios y pistas | Claude y R; [`distribuciones.py`](scripts/distribuciones.py) | 135 preguntas resueltas |
-| 4. Armar<br>13 y 14 dic | apuntes, práctica y ejercicios | **Armar y comprobar:** unir todo, dibujar diagramas, generar el HTML y probarlo en computadora, celular y sin internet | Python; [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py), [`comprobar.py`](scripts/comprobar.py), [`compartir.py`](scripts/compartir.py) | [12 archivos HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material): 6 capítulos completos y 6 de libros |
+| 4. Armar<br>13 y 14 dic; los libros, el 23 | apuntes, práctica y ejercicios | **Armar y comprobar:** unir todo, dibujar diagramas, generar el HTML y probarlo en computadora, celular y sin internet | Python; [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py), [`comprobar.py`](scripts/comprobar.py), [`compartir.py`](scripts/compartir.py) | [12 archivos HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material): 6 capítulos completos y 6 de libros |
 | 5. Ampliar<br>23 dic | Gelman y Lee | **Adaptar:** reescribir en español, recalcular en R y citar la página | Claude y R; [`armar_libros.py`](scripts/armar_libros.py) | 182 [ejercicios de libros](#material-extra) |
 | 5. Ampliar<br>23 dic | diapositivas | **Animar:** dibujar ejemplos con las cifras del curso | Python; [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) | 7 animaciones |
 | 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo en el curso o en una ruta | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 71 temas](material/00-curso/mas-alla-del-silabo.md) |
