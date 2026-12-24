@@ -45,7 +45,7 @@ El número es el del tema en la lista de abajo: 6.2 es el segundo del bloque 6.
 </picture>
 <!-- /avance -->
 
-«Con material» quiere decir que hay algo para leer aquí: un tema extra, un caso en R o al menos un ejercicio de libro. No quiere decir que el tema esté completo.
+Cada tema se cuenta una vez, por lo más completo que tiene. **Tema extra:** explicado de principio a fin. **Caso en R:** una situación resuelta. **Solo ejercicios:** al menos uno de libro, sin la teoría.
 
 ## El mapa
 

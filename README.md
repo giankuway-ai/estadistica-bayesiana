@@ -17,9 +17,36 @@
 <a href="material/mas-alla/README.md#cuánto-hay-hecho">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/numeros-celular.svg">
-<img src="assets/numeros.svg" width="100%" alt="135 preguntas de práctica resueltas, 548 pasos para practicar, 182 ejercicios de libros, 18 casos en R, y 40 de 108 temas más allá del sílabo con material">
+<img src="assets/numeros.svg" width="100%" alt="Práctica del profesor: 100 %, 107 de 107 preguntas, resueltas paso a paso; Soluciones sin dudas: 92 %, 125 de 135 soluciones, 10 esperan al profesor; Más allá del sílabo: 37 %, 40 de 108 temas empezados, 3 con tema extra completo. Además, 548 pasos en «Resolverla yo», 182 ejercicios de libros, 18 casos en R">
 </picture>
 </a>
+
+<a href="material/mas-alla/README.md#cuánto-hay-hecho">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/embudo-celular.svg">
+<img src="assets/embudo.svg" width="100%" alt="Cascada de problemas resueltos: práctica del profesor +135, ejercicios de libros +182, en MCMC y JAGS +9, casos en R +18, esperan al profesor -10; quedan 334 sin dudas. Embudo del mapa: en el mapa 108, con algún material 40, con caso en R o más 25, con tema extra completo 3">
+</picture>
+</a>
+
+<details>
+<summary><b>Capítulo por capítulo</b>, y qué mide cada número</summary>
+
+| Capítulo | Preguntas de la hoja | Soluciones con duda | Ejercicios de libros | Más allá del sílabo |
+|---|---|---|---|---|
+| [1. Introducción](material/01-introduccion/README.md) | 17 de 17 | - | 27 | 1 de 7 temas |
+| [2. Un parámetro](material/02-uniparametricos/README.md) | 33 de 33 | - | 44 | 1 de 5 temas |
+| [3. Varios parámetros](material/03-multiparametricos/README.md) | 16 de 16 | - | 30 | 3 de 6 temas |
+| [4. Inferencia](material/04-inferencia/README.md) | 26 de 26 | 5 | 35 | 2 de 7 temas |
+| [5. Regresión](material/05-regresion/README.md) | 4 de 4 | 2 | 21 | 6 de 19 temas |
+| [6. Simulación](material/06-computacionales/README.md) | 11 de 11 | 3 | 25 | 6 de 9 temas |
+
+- **Práctica del profesor:** preguntas de sus seis hojas que ya están resueltas.
+- **Soluciones sin dudas:** las que no dependen de [preguntarle algo al profesor](planes/dudas-para-el-profesor.md). Hay 11 dudas abiertas, contando un examen y una diapositiva. Son más soluciones que preguntas porque en los capítulos 5 y 6 cada parte va por separado.
+- **Más allá del sílabo:** temas del mapa con algo para leer aquí, aunque sea un solo ejercicio.
+- **Cascada:** se lee de arriba abajo; cada barra empieza donde terminó la anterior, y la roja resta. Cuenta las 135 soluciones de la práctica, no las 107 preguntas.
+- **Embudo:** cada nivel incluye a los de abajo. Donde más se angosta es donde más falta.
+
+</details>
 <!-- /numeros -->
 
 ## Capítulos

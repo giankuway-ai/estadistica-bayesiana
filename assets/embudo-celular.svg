@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 640" font-family="system-ui,sans-serif">
+<title>Cascada de problemas resueltos: práctica del profesor +135, ejercicios de libros +182, en MCMC y JAGS +9, casos en R +18, esperan al profesor -10; quedan 334 sin dudas. Embudo del mapa: en el mapa 108, con algún material 40, con caso en R o más 25, con tema extra completo 3</title>
+<rect width="440" height="640" rx="14" fill="#0d1117"/>
+<text x="20" y="40" fill="#e6edf3" font-size="17" text-anchor="start" font-weight="700">Cascada: problemas resueltos</text>
+<text x="20" y="62" fill="#a3acb7" font-size="14" text-anchor="start">de dónde sale cada uno, y cuántos tienen dudas</text>
+<text x="20" y="90" fill="#e6edf3" font-size="14" text-anchor="start">Práctica del profesor</text><rect x="20.0" y="97" width="137.4" height="16" rx="3" fill="#4ade80"/><text x="164.4" y="110" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">+135</text>
+<line x1="157.4" y1="113" x2="157.4" y2="139" stroke="#a3acb7" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="20" y="132" fill="#e6edf3" font-size="14" text-anchor="start">Ejercicios de libros</text><rect x="157.4" y="139" width="185.2" height="16" rx="3" fill="#5b8def"/><text x="349.5" y="152" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">+182</text>
+<line x1="342.5" y1="155" x2="342.5" y2="181" stroke="#a3acb7" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="20" y="174" fill="#e6edf3" font-size="14" text-anchor="start">En MCMC y JAGS</text><rect x="342.5" y="181" width="9.2" height="16" rx="3" fill="#facc15"/><text x="358.7" y="194" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">+9</text>
+<line x1="351.7" y1="197" x2="351.7" y2="223" stroke="#a3acb7" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="20" y="216" fill="#e6edf3" font-size="14" text-anchor="start">Casos en R</text><rect x="351.7" y="223" width="18.3" height="16" rx="3" fill="#c084fc"/><text x="377.0" y="236" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">+18</text>
+<line x1="370.0" y1="239" x2="370.0" y2="265" stroke="#a3acb7" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="20" y="258" fill="#e6edf3" font-size="14" text-anchor="start">Esperan al profesor</text><rect x="359.8" y="265" width="10.2" height="16" rx="3" fill="#f87171"/><text x="377.0" y="278" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">−10</text>
+<line x1="359.8" y1="281" x2="359.8" y2="307" stroke="#a3acb7" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="20" y="300" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">Sin dudas</text><rect x="20.0" y="307" width="339.8" height="16" rx="3" fill="#22d3ee"/><text x="366.8" y="320" fill="#e6edf3" font-size="14" text-anchor="start" font-weight="700">334</text>
+<text x="20" y="356" fill="#e6edf3" font-size="17" text-anchor="start" font-weight="700">Embudo: temas más allá del sílabo</text>
+<text x="20" y="378" fill="#a3acb7" font-size="14" text-anchor="start">cuántos llegan a cada nivel</text>
+<polygon points="173.7,576 266.3,576 225.6,612 214.4,612" fill="#161b22"/>
+<polygon points="145.9,514 294.1,514 266.3,550 173.7,550" fill="#161b22"/>
+<polygon points="20.0,452 420.0,452 294.1,488 145.9,488" fill="#161b22"/>
+<text x="220.0" y="418" fill="#e6edf3" font-size="14" text-anchor="middle"><tspan font-weight="700">108</tspan> · En el mapa</text><rect x="20.0" y="426" width="400.0" height="26" rx="4" fill="#64748b"/>
+<text x="220.0" y="480" fill="#e6edf3" font-size="14" text-anchor="middle"><tspan font-weight="700">40</tspan> · Con algún material (37 %)</text><rect x="145.9" y="488" width="148.1" height="26" rx="4" fill="#5b8def"/>
+<text x="220.0" y="542" fill="#e6edf3" font-size="14" text-anchor="middle"><tspan font-weight="700">25</tspan> · Con caso en R o más (23 %)</text><rect x="173.7" y="550" width="92.6" height="26" rx="4" fill="#c084fc"/>
+<text x="220.0" y="604" fill="#e6edf3" font-size="14" text-anchor="middle"><tspan font-weight="700">3</tspan> · Con tema extra completo (2 %)</text><rect x="214.4" y="612" width="11.1" height="26" rx="4" fill="#facc15"/>
+</svg>
