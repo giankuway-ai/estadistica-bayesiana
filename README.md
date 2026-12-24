@@ -175,7 +175,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 | Código en R del profesor (5 scripts) y 4 bases de datos | los cálculos, adaptados a cada problema |
 | [Tabla de distribuciones](material/00-curso/distribuciones-gelman.pdf) de Gelman | los recordatorios de cada distribución |
 | [Gelman y otros (2014)](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf), [Lee (2012)](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
-| Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo); Kruschke, Lynch y Ntzoufras, además, los temas de [MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) y [JAGS](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-jags.html) |
+| Otros [diez libros](material/00-curso/los-12-libros.md) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo); Kruschke, Lynch y Ntzoufras, además, los temas de [MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) y [JAGS](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-jags.html) |
 | [Papers](material/00-curso/bayes-e-ia.md) | los 15 temas del mapa que no están en los libros |
 | [Sílabo](material/00-curso/silabo.pdf) del curso | qué entra en el curso y qué queda fuera |
 

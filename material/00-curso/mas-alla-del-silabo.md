@@ -1,71 +1,63 @@
 # Más allá del sílabo
 
-El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **108 temas**, ordenados por capítulo del curso y por área. De ellos, 93 salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en un tema. Los otros 15 vienen de papers.
+Qué estudiar después del curso: **108 temas**, por dónde empezar y qué ya puedes leer aquí.
 
-Hay dos mapas, y cada uno responde una pregunta:
+[Lo que ya puedes leer](#lo-que-ya-puedes-leer) · [Por dónde ir](#por-dónde-ir) · [El mapa](#el-mapa) · [Los 108 temas](#los-108-temas) · [Los 12 libros](los-12-libros.md)
 
-| Mapa | Pregunta |
-|---|---|
-| [1. Mapa completo](#1-mapa-completo-del-curso-a-todo-lo-que-sigue) | ¿Dónde va lo que ya vi, qué sigue y qué necesita MCMC? |
-| [2. Por libros](#2-por-libros-cuál-uso-y-a-qué-llego) | ¿Cuál uso y a qué llego? |
+## Lo que ya puedes leer
 
-¿Buscas en qué orden avanzar? Ve a [Por dónde ir](#por-dónde-ir).
+| Tema | Qué responde | Formato |
+|---|---|---|
+| **[MCMC: Metropolis y Gibbs](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html)** (6.2 y 6.3) | ¿Cómo simulo si no conozco la forma de la posterior? | HTML para descargar |
+| **[JAGS](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-jags.html)** (6.4) | ¿Cómo escribo el modelo y dejo que el programa simule? | HTML para descargar |
+| **[Diseño de experimentos](diseno-de-experimentos.md)** | ¿Cuántos datos pido y cómo los reparto? | casos en R |
+| **[Pruebas A/B que fallan](ab-cuando-algo-falla.md)** | ¿Qué hago si la prueba no sale como esperaba? | casos en R |
+| **[Machine learning](machine-learning-bayesiano.md)** | ¿Cómo clasifico, agrupo y sé si creerle al modelo? | casos en R |
+| **[Series de tiempo](series-de-tiempo-bayesianas.md)** | ¿Cómo pronostico y detecto un cambio? | casos en R |
+| **[Bayes e inteligencia artificial](bayes-e-ia.md)** | ¿Qué se investiga hoy, hasta 2026? | papers |
+| **[Experimentos y no paramétrica](bayes-experimentos-no-parametrica.md)** | ¿Cuál es la versión bayesiana de cada prueba? | papers |
 
-## 1. Mapa completo: del curso a todo lo que sigue
-
-**Cómo leerlo:** hay un bloque por capítulo del curso. La primera fila son los 25 temas vistos con el profesor, según sus diapositivas; debajo van los que siguen, agrupados en ramas.
-
-- **Placa con código (2f):** un tema del curso. El número es el capítulo y la letra, su orden.
-- **← 2f junto a una rama:** de qué tema del curso sale. Por ejemplo, «Elegir la priori ← 2f 2g» continúa las prioris de Jeffreys y las mixturas. Sirve también para las áreas: las pruebas A/B salen de Bernoulli (2a) y de las pruebas de hipótesis (4e).
-- **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 34 de los 108; algunos tienen casos sencillos que se resuelven sin MCMC.
-- **Círculo naranja relleno:** ya tiene ejercicios en este repositorio.
-- **⚪ y círculo punteado:** el libro lo presenta sin priori. Son 6 métodos clásicos, para comparar; la pregunta de cada uno dice dónde está la versión con priori, si está en el mapa.
-- **Machine learning:** tiene su propio bloque, porque continúa varios capítulos. Separa lo supervisado (hay una respuesta conocida) de lo no supervisado (nadie la dio). Hay [seis casos resueltos en R](machine-learning-bayesiano.md).
-- **Diseños experimentales:** incluye las pruebas A/B. Hay [cuatro casos de diseño](diseno-de-experimentos.md) y [cuatro de pruebas que fallan](ab-cuando-algo-falla.md).
-- **No paramétrica:** la versión bayesiana de las pruebas de ese curso, y las prioris sobre una distribución o una curva entera. Hay [papers y un ejemplo](bayes-experimentos-no-parametrica.md#3-no-paramétrica-y-bayes).
-- **Series de tiempo:** pronosticar y detectar cambios. Hay [cuatro casos en R](series-de-tiempo-bayesianas.md).
-- **Más lejos del curso:** cuatro temas que piden varios de los anteriores.
-
-<picture>
-<source media="(max-width: 600px)" srcset="../../assets/mapa-celular.svg">
-<img src="../../assets/mapa.svg" width="100%" alt="Mapa con 25 temas vistos en el curso y 108 para seguir: cada uno de los seis capítulos empieza con lo visto con el profesor, y otros bloques son para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
-</picture>
-
-## 2. Por libros: ¿cuál uso y a qué llego?
-
-**Cómo leerlo:** son las mismas ramas, en los mismos bloques. A la derecha están los libros de cada una, empezando por el que abre más temas. Bajo el nombre, lo que puedes hacer al terminarla. Al final, en cuántos temas ayuda cada libro.
-
-<picture>
-<source media="(max-width: 600px)" srcset="../../assets/mapa-libros-celular.svg">
-<img src="../../assets/mapa-libros.svg" width="100%" alt="Las ramas de cada capítulo, con sus libros y lo que puedes hacer al terminarlas">
-</picture>
-
-🟠 ya tiene ejercicios en el [material extra](../../README.md#material-extra) o un caso resuelto en R. **MCMC (6.2 y 6.3)** y **JAGS (6.4)** ya tienen material completo: [MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) y [JAGS](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-jags.html). Quince temas no están en los libros y empiezan por un paper. El orden, el capítulo de cada tema y de qué tema del curso sale son una propuesta de este repositorio, no del profesor ni de los libros.
+Además, varios temas tienen [ejercicios de libros resueltos](../../README.md#material-extra). Son los marcados con 🟠.
 
 ## Por dónde ir
 
-Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen necesitarlo.
+Nadie necesita los 108. Elige una fila; si dudas, la primera. **MCMC (6.2)** es la puerta: otros 33 temas suelen necesitarlo.
 
 | Si quieres… | Recorrido | Libro principal |
 |---|---|---|
 | lo esencial | MCMC (6.2) → JAGS (6.4) → modelo jerárquico (3.4) | [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ), caps. 7 a 9 |
 | analizar datos en el trabajo | lo esencial → revisión predictiva (5.7) → logística (5.3) → tamaño de muestra (8.2) | [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ) y [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) |
 | experimentos y pruebas A/B | prueba A/B (8.8) → tamaño de muestra (8.2) → cuándo parar (8.9) → ¿da igual? (4.5) → factoriales (8.4) | [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ), caps. 11 a 13, 16 y 20 |
-| salud | pruebas diagnósticas (1.3) → MCMC (6.2) → 5.2 → 2.5 → 5.15 → 5.19 | [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ) y [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC) |
-| machine learning | redes (1.4) → Naive Bayes (7.1) → clasificar (7.2) → procesos gaussianos (9.9) → factores (7.9) → mezclas (7.10) → 6.9 | [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf) |
+| salud | pruebas diagnósticas (1.3) → MCMC (6.2) → dosis y respuesta (5.2) → supervivencia (2.5) → regresión de supervivencia (5.15) → medidas repetidas (5.19) | [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ) y [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC) |
+| machine learning | redes (1.4) → Naive Bayes (7.1) → clasificar (7.2) → procesos gaussianos (9.9) → factores (7.9) → mezclas (7.10) → inferencia aproximada (6.9) | [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf) |
 | series de tiempo | autorregresivos (10.1) → dinámicos (10.2) → Kalman (10.3) → estacionalidad (10.4) → cambios de régimen (10.8) | [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf), [Migon](https://books.google.com/books?id=PRwbBAAAQBAJ) y [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) |
 | no paramétrica | Mann-Whitney (9.4) → bootstrap bayesiano (9.7) → procesos de Dirichlet (9.8) → procesos gaussianos (9.9) | papers, [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ) y [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf) |
-| teoría o posgrado | elegir la priori (2.1 a 2.3) → 4.4 → 4.6 → 3.2 → 9.8 | [Berger](https://books.google.com/books?id=oY_x7dE15_AC) y [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) |
+| teoría o posgrado | elegir la priori (2.1 a 2.3) → minimax y admisibilidad (4.4) → factor de Bayes a fondo (4.6) → estimador de Stein (3.2) → procesos de Dirichlet (9.8) | [Berger](https://books.google.com/books?id=oY_x7dE15_AC) y [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) |
 
-«6.2» es el tema 2 del capítulo 6. Del 7 en adelante son áreas: 7, machine learning; 8, diseños experimentales; 9, no paramétrica; 10, series de tiempo; 11, «Más lejos del curso».
+El número es el del tema en la lista de abajo: 6.2 es el segundo del bloque 6.
+
+## El mapa
+
+- **Fila de arriba de cada bloque:** lo que viste con el profesor. **Debajo:** lo que sigue.
+- **← 2f:** esa rama continúa el tema 2f del curso.
+- **M:** suele necesitar MCMC. **Círculo naranja relleno:** ya tiene material o ejercicios aquí.
+- **Círculo punteado:** método clásico, sin priori, para comparar.
+
+<picture>
+<source media="(max-width: 600px)" srcset="../../assets/mapa-celular.svg">
+<img src="../../assets/mapa.svg" width="100%" alt="Mapa con 25 temas vistos en el curso y 108 para seguir: cada uno de los seis capítulos empieza con lo visto con el profesor, y otros bloques son para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
+</picture>
 
 ## Los 108 temas
 
-🟠 ya tiene ejercicios · Ⓜ️ suele necesitar MCMC · ⚪ clásico, para comparar
+Abre solo el bloque que te interese. Cada tema trae la pregunta que responde y por dónde empezar.
+
+🟠 ya tiene material o ejercicios · Ⓜ️ suele necesitar MCMC · ⚪ clásico, para comparar
 
 <!-- temas -->
 
-### 1. Introducción
+<details>
+<summary><b>1. Introducción</b>: 7 temas, 1 con 🟠</summary>
 
 **✅ [En el curso](../01-introduccion):** **1a** Teorema de Bayes · **1b** De la priori a la posterior · **1c** Predictiva posterior.
 
@@ -95,7 +87,10 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* construir una red bayesiana de cinco variables y usarla para responder preguntas.
 
-### 2. Un parámetro
+</details>
+
+<details>
+<summary><b>2. Un parámetro</b>: 5 temas, 1 con 🟠</summary>
 
 **✅ [En el curso](../02-uniparametricos):** **2a** Bernoulli · **2b** Normal: varianza conocida · **2c** Normal: media conocida · **2d** Poisson · **2e** Exponencial · **2f** Prioris de Jeffreys · **2g** Mixturas de prioris.
 
@@ -116,7 +111,10 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 | 2.4 | 🟠 **Censura y truncamiento** | ¿Y si solo sé que el valor es mayor que un límite? | [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=234), 8.7, p. 224 | [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ&pg=PA732), 25.4, p. 732 |
 | 2.5 | **Supervivencia** | ¿Cuánto tarda en ocurrir algo, si algunos casos no terminaron? | [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ&pg=PA301), cap. 12, p. 301 | [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA390), cap. 14, p. 390 |
 
-### 3. Varios parámetros
+</details>
+
+<details>
+<summary><b>3. Varios parámetros</b>: 6 temas, 3 con 🟠</summary>
 
 **✅ [En el curso](../03-multiparametricos):** **3a** Jeffreys, varios parámetros · **3b** Normal no informativa · **3c** Normal conjugada · **3d** Multinomial.
 
@@ -140,7 +138,10 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 *Proyecto para cerrar:* borrar a propósito el 20 % de una base, completarla de dos formas y comparar con la verdadera.
 
-### 4. Inferencia
+</details>
+
+<details>
+<summary><b>4. Inferencia</b>: 7 temas, 2 con 🟠</summary>
 
 **✅ [En el curso](../04-inferencia):** **4a** Pérdida esperada · **4b** Riesgo de Bayes · **4c** Estimación puntual · **4d** Intervalos de credibilidad · **4e** Pruebas de hipótesis.
 
@@ -161,7 +162,10 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 | 4.6 | 🟠 **Factor de Bayes a fondo** | ¿Por qué depende tanto de la priori, y cómo se calcula? | [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ&pg=PA265), cap. 10, p. 265 | [Ntzoufras](https://books.google.com/books?id=1yZnwnOxXsEC), cap. 11, p. 389 · [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ&pg=PA74), 4.8, p. 74 · [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf#page=303), cap. 12, p. 279 |
 | 4.7 | **Promediar modelos** | ¿Y si no elijo uno, sino que los combino? | [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ&pg=PA289), 10.4, p. 289 | [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA357), 11.11, p. 357 |
 
-### 5. Regresión
+</details>
+
+<details>
+<summary><b>5. Regresión</b>: 19 temas, 6 con 🟠</summary>
 
 **✅ [En el curso](../05-regresion):** **5a** Regresión lineal · **5b** Regresión bayesiana · **5c** Validar el modelo.
 
@@ -208,7 +212,10 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 | 5.18 | **Logística y Poisson con grupos** Ⓜ️ | ¿Y si además la respuesta es sí/no o un conteo? | [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=430), 16.4, p. 420 | [Ntzoufras](https://books.google.com/books?id=1yZnwnOxXsEC), 9.3, p. 320 · [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ&pg=PA213), 8.5, p. 213 |
 | 5.19 | **Medidas repetidas** Ⓜ️ | ¿Cómo analizo a las mismas personas en varias fechas? | [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA407), cap. 15, p. 407 | [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ&pg=PA263), cap. 10, p. 263 |
 
-### 6. Simulación
+</details>
+
+<details>
+<summary><b>6. Simulación</b>: 9 temas, 6 con 🟠</summary>
 
 **✅ [En el curso](../06-computacionales):** **6a** Prioris no conjugadas · **6b** Monte Carlo · **6c** Muestreo de rechazo.
 
@@ -233,7 +240,10 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 | 6.8 | 🟠 **EM y aumento de datos** | ¿Ayuda inventar una variable que no se ve? | [Lee](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), 9.2 | [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=330), 13.4, p. 320 · [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf#page=277), cap. 11, p. 253 · [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA195), 7.5, p. 195 · [Casella](https://books.google.com/books?id=LhgFEQAAQBAJ), 7.2.4, p. 326 |
 | 6.9 | **Inferencia aproximada: variacional y ABC** | ¿Qué hago si simular tarda demasiado o no puedo escribir la verosimilitud? | [Lee](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 10 | [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=321), cap. 13, p. 311 · [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf#page=609), cap. 28, p. 585 · [Migon](https://books.google.com/books?id=PRwbBAAAQBAJ&pg=PA163), cap. 5, p. 163 |
 
-### Machine learning
+</details>
+
+<details>
+<summary><b>7. Machine learning</b>: 19 temas, 4 con 🟠</summary>
 
 Continúa los capítulos 1, 2, 3 y 5.
 
@@ -275,7 +285,10 @@ Continúa los capítulos 1, 2, 3 y 5.
 | 7.18 | **Aprender en línea** | ¿Puede la posterior de hoy ser la priori de mañana? | [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf#page=329), 13.1, p. 305 | - |
 | 7.19 | **Aprendizaje activo** | ¿Qué dato reduce más la duda de mi posterior? | [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf#page=329), 13.1, p. 305 | - |
 
-### Diseños experimentales
+</details>
+
+<details>
+<summary><b>8. Diseños experimentales</b>: 13 temas, 9 con 🟠</summary>
 
 Continúa el capítulo 4: diseñar es decidir.
 
@@ -306,7 +319,10 @@ Continúa el capítulo 4: diseñar es decidir.
 
 *Proyecto para cerrar:* simular una prueba A/B que se detiene por precisión y medir cuántas veces se equivoca.
 
-### No paramétrica
+</details>
+
+<details>
+<summary><b>9. No paramétrica</b>: 11 temas, 2 con 🟠</summary>
 
 Continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica.
 
@@ -333,7 +349,10 @@ Continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica.
 | 9.10 | **Splines** | ¿Qué priori hace que una curva sea suave? | [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=497), cap. 20, p. 487 | [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ&pg=PA402), 15.2, p. 402 |
 | 9.11 | **Sumar árboles (BART)** Ⓜ️ | ¿Y si la relación tiene saltos y combinaciones raras? | [Chipman (2010)](https://arxiv.org/abs/0806.3286) | - |
 
-### Series de tiempo
+</details>
+
+<details>
+<summary><b>10. Series de tiempo</b>: 8 temas, 5 con 🟠</summary>
 
 Continúa los capítulos 5 y 6.
 
@@ -357,7 +376,10 @@ Continúa los capítulos 5 y 6.
 | 10.7 | **Estados ocultos** | ¿Qué probabilidad tiene cada estado, si no lo veo? | [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf#page=493), cap. 23, p. 469 | - |
 | 10.8 | 🟠 **Cambios de régimen** | ¿Qué probabilidad hay de que el comportamiento haya cambiado? | [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf#page=545), cap. 25, p. 521 | [caso en R](series-de-tiempo-bayesianas.md#3-cuándo-cambió-la-serie) |
 
-### Más lejos del curso
+</details>
+
+<details>
+<summary><b>11. Más lejos del curso</b>: 4 temas, 1 con 🟠</summary>
 
 Piden varios de los temas de arriba.
 
@@ -370,75 +392,11 @@ Piden varios de los temas de arriba.
 | 11.3 | **Análisis de imágenes** Ⓜ️ | ¿Qué priori ayuda a limpiar una imagen con ruido? | [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA444), 16.3, p. 444 | - |
 | 11.4 | **Supervivencia con medidas repetidas** Ⓜ️ | ¿La evolución del paciente anuncia el evento? | [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC&pg=PA424), 15.4, p. 424 | - |
 
+</details>
+
 
 <!-- /temas -->
 
-## Los 12 libros
+## De dónde sale todo esto
 
-**Haz clic en el nombre de un libro, aquí o en las tablas de temas, para leerlo:**
-
-| | Libros | Al hacer clic |
-|---|---|---|
-| **Completos y gratis** | Gelman, Barber | se abre el PDF que el autor ofrece gratis, en la página citada |
-| **Vista previa** | Kruschke, Christensen, Lesaffre, Lynch, Berger, Migon | se abre Google Books en la página citada; algunas páginas no se muestran |
-| **Vista previa, sin página** | Ntzoufras, Casella, Correa | se abre el libro: la página se busca con el número citado. Casella y Correa son de una edición más nueva, y sus páginas pueden cambiar |
-| **Sin lectura en línea** | Lee | se abre la página del autor, con el índice y datos del libro |
-
-El PDF de Barber se abre desde una copia de Internet Archive, porque la página del autor no siempre responde. Es el mismo archivo que se usó para citar. Algunos navegadores de celular abren los PDF en la primera página.
-
-| Libro | Para qué sirve mejor | Programa | Ten en cuenta |
-|---|---|---|---|
-| **[Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ)**, 2015, *Doing Bayesian Data Analysis*, 2.ª ed. | empezar: paso a paso y con pocos requisitos | R, JAGS y Stan | poca demostración |
-| **[Gelman y otros](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf)**, 2014, *Bayesian Data Analysis*, 3.ª ed. | teoría y referencia para casi todo el mapa | R y Stan | exigente; mejor como segundo libro |
-| **[Lee](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm)**, 2012, *Bayesian Statistics: An Introduction*, 4.ª ed. | el más parecido al curso; respuestas a los ejercicios | R y BUGS | edición electrónica sin páginas |
-| **[Christensen y otros](https://books.google.com/books?id=PBnSBQAAQBAJ)**, 2011, *Bayesian Ideas and Data Analysis* | supervivencia, diagnóstico y regresión logística | R y WinBUGS | |
-| **[Lesaffre y Lawson](https://books.google.com/books?id=WV7KVjEQnJMC)**, 2012, *Bayesian Biostatistics* | salud: selección de variables, medidas repetidas, mapas | WinBUGS y SAS | |
-| **[Ntzoufras](https://books.google.com/books?id=1yZnwnOxXsEC)**, 2009, *Bayesian Modeling Using WinBUGS* | comparar modelos y elegir variables, con código | WinBUGS | |
-| **[Lynch](https://books.google.com/books?id=JN0rPpEpw3IC)**, 2007, *Introduction to Applied Bayesian Statistics and Estimation for Social Scientists* | programar Gibbs y Metropolis a mano | R | |
-| **[Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf)**, *Bayesian Reasoning and Machine Learning* (borrador del 20 de junio de 2020) | redes, series de tiempo y aprendizaje automático | MATLAB (BRMLtoolbox) | otra notación |
-| **[Berger](https://books.google.com/books?id=oY_x7dE15_AC)**, 1985, *Statistical Decision Theory and Bayesian Analysis*, 2.ª ed. | teoría de la decisión y prioris robustas | ninguno | muy teórico; anterior al uso general de MCMC |
-| **[Correa](https://books.google.com/books?id=A8tMDwAAQBAJ)**, 2013, *Introducción a la Estadística Bayesiana con R* | repasar en español | R | breve |
-| **[Migon, Gamerman y Louzada](https://books.google.com/books?id=PRwbBAAAQBAJ)**, 2015, *Statistical Inference: An Integrated Approach*, 2.ª ed. | ver lo clásico y lo bayesiano lado a lado | | cubre poco del mapa |
-| **[Casella y Berger](https://books.google.com/books?id=LhgFEQAAQBAJ)**, 2002, *Statistical Inference*, 2.ª ed. | base de inferencia; lo bayesiano ocupa pocas secciones (p. 324, 379 y 435) | | no es un libro bayesiano |
-
-**WinBUGS ya no se desarrolla.** El código de esos libros se puede pasar a JAGS casi sin cambios: es el mismo lenguaje, con pequeñas diferencias.
-
-### Para qué usar cada capítulo de cada libro
-
-Sirve al revés: si abres un libro, aquí ves en qué bloque del mapa entra cada capítulo. Del 7 en adelante son las áreas: machine learning (7), diseños experimentales (8), no paramétrica (9), series de tiempo (10) y «Más lejos del curso» (11). En Casella solo se usan las secciones bayesianas.
-
-<!-- libros -->
-
-| Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |
-|---|---|---|
-| [Kruschke](https://books.google.com/books?id=FzvLAwAAQBAJ) | 1, 2, 3, 4, 5, 6, 15 | 7 → 6 · 8 → 6 · 9 → 3 · 10 → 4 · 11 → 1, 4 · 12 → 4 · 13 → 8 · 14 → 6 · 16 → 5, 8 · 17 → 5 · 18 → 5 · 19 → 3 · 20 → 3, 8 · 21 → 5 · 22 → 5 · 23 → 5 · 24 → 5 · 25 → 2 |
-| [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) | 1, 2, 3, 10, 14 | 2 → 2 · 3 → 5 · 4 → 6 · 5 → 1, 3 · 6 → 5 · 7 → 5 · 8 → 1, 2, 5, 8 · 9 → 4 · 10 → 6 · 11 → 6 · 12 → 6 · 13 → 6 · 14 → 5 · 15 → 5, 8 · 16 → 5 · 17 → 5 · 18 → 3 · 19 → 5 · 20 → 9 · 21 → 9, 10 · 22 → 7 · 23 → 9 |
-| [Lee](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm) | 1, 2, 3, 4, 5, 6 | 3 → 2 · 6 → 3 · 7 → 1, 3 · 8 → 3 · 9 → 6 · 10 → 6 |
-| [Christensen](https://books.google.com/books?id=PBnSBQAAQBAJ) | 1, 2, 3, 4, 5, 6, 7, 9 | 4 → 4 · 5 → 8 · 8 → 5 · 9 → 3, 5 · 10 → 3, 5 · 11 → 5 · 12 → 2 · 13 → 5 · 14 → 1 · 15 → 9 |
-| [Lesaffre](https://books.google.com/books?id=WV7KVjEQnJMC) | 1, 2, 3, 4, 5, 17 | 3 → 1, 6 · 5 → 2 · 6 → 6 · 7 → 6 · 8 → 6 · 9 → 3, 5 · 10 → 5 · 11 → 4, 5 · 12 → 5 · 13 → 1, 5 · 14 → 2 · 15 → 3, 5, 11 · 16 → 11 |
-| [Ntzoufras](https://books.google.com/books?id=1yZnwnOxXsEC) | 1, 5 | 2 → 6 · 3 → 6 · 4 → 6 · 5 → 3 · 6 → 3, 5 · 7 → 5 · 8 → 5 · 9 → 3, 5, 8 · 10 → 5 · 11 → 4, 5, 6 |
-| [Lynch](https://books.google.com/books?id=JN0rPpEpw3IC) | 1, 2, 3, 7, 11 | 4 → 6 · 5 → 6 · 6 → 6 · 7 → 3 · 8 → 5 · 9 → 5 · 10 → 5 |
-| [Barber](https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf) | 1, 8 | 2 → 1 · 3 → 1, 5 · 4 → 1 · 5 → 1 · 6 → 1 · 7 → 4, 7 · 9 → 1 · 10 → 7 · 11 → 6 · 12 → 4 · 13 → 7 · 14 → 7 · 15 → 7 · 16 → 7 · 17 → 7 · 18 → 7 · 19 → 7, 9 · 20 → 7 · 21 → 7 · 22 → 5 · 23 → 10 · 24 → 10 · 25 → 10 · 26 → 11 · 27 → 6 · 28 → 6 |
-| [Berger](https://books.google.com/books?id=oY_x7dE15_AC) | 1, 4 | 1 → 1 · 2 → 4 · 3 → 2 · 4 → 2, 3, 4 · 5 → 4 · 6 → 4 · 7 → 8 · 8 → 4 |
-| [Correa](https://books.google.com/books?id=A8tMDwAAQBAJ) | 1, 2, 3, 4, 6, 7, 8, 12 | 5 → 2 · 9 → 6 · 10 → 6 · 11 → 5 · 13 → 5 |
-| [Migon](https://books.google.com/books?id=PRwbBAAAQBAJ) | 1, 2, 4, 6, 7 | 2 → 1 · 3 → 2 · 4 → 3 · 5 → 6 · 8 → 5, 10 |
-| [Casella](https://books.google.com/books?id=LhgFEQAAQBAJ) | - | 7 → 6 |
-
-<!-- /libros -->
-
-## Lo que estos libros no cubren
-
-El más reciente es de 2020 y la mayoría tiene más de diez años. Para estos temas hay que buscar en otro lado:
-
-- **PSIS-LOO**, la forma actual de comparar modelos por su predicción. Gelman llega hasta WAIC y validación cruzada (cap. 7). Papers en [Bayes e inteligencia artificial](bayes-e-ia.md#5-avances-de-la-propia-estadística-bayesiana).
-- **Calibración basada en simulación**, para comprobar que el programa simula bien. Papers en [Bayes e inteligencia artificial](bayes-e-ia.md#5-avances-de-la-propia-estadística-bayesiana).
-- **`brms` y `rstanarm`**, que ajustan estos modelos en R con una fórmula parecida a la de `lm`.
-- **Experimentos que se adaptan mientras corren** (*bandits*). Kruschke solo trata cuándo parar (cap. 13). Es lo que más falta hace para pruebas A/B; hay papers en [Experimentos, pruebas A/B y no paramétrica](bayes-experimentos-no-parametrica.md).
-- **Redes neuronales y *deep learning*.** Solo hay menciones sueltas, sobre todo en Barber. Los papers están en [Bayes e inteligencia artificial](bayes-e-ia.md).
-- **Árboles y bosques aleatorios.** Ningún libro les dedica un capítulo. La versión bayesiana se llama BART. Papers en [Bayes e inteligencia artificial](bayes-e-ia.md#5-avances-de-la-propia-estadística-bayesiana).
-
-Se comprobó buscando esos términos en el texto de diez libros; Berger y Casella están escaneados y se revisaron por su índice y su fecha.
-
-## De dónde salen las páginas
-
-Son las impresas en cada libro. En los nueve libros en PDF con texto se comprobó que el capítulo o apartado empieza donde dice su índice; en Berger y Casella, que están escaneados, se miraron las páginas. La edición electrónica de Lee no las trae, así que se cita el capítulo o apartado. Los libros no están en este repositorio.
+93 temas salen de recorrer todos los capítulos de [12 libros](los-12-libros.md); los otros 15 no están en ellos y empiezan por un paper. El orden, el bloque de cada tema y de qué tema del curso sale son una propuesta de este repositorio, no del profesor ni de los libros.

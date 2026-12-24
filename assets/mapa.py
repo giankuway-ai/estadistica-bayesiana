@@ -10,6 +10,7 @@ from temas import SALE, codigo, VISTO, TOTAL_VISTO, CLASICOS, CAPITULOS, TOTAL, 
 N, TXT, GRIS, FONDO, CAJA = '#fb923c', '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
 AQUI = Path(__file__).parent
 DOC = AQUI.parent / 'material/00-curso/mas-alla-del-silabo.md'
+DOC_LIBROS = DOC.with_name('los-12-libros.md')
 assert not sin_ubicar(), sin_ubicar()
 PASO = 118      # ancho de un tema en el mapa de computadora
 
@@ -207,7 +208,9 @@ def libros_celular():
 def tablas():
     s = ''
     for k, (_, nom, vio, rs) in enumerate(CAPITULOS, 1):
-        s += f'### {nom}\n\n' + (f'**✅ [En el curso](../{VISTO[k][0]}):** ' + ' · '.join(f'**{k}{"abcdefgh"[i]}** {r.replace("|", " ")}' for i, r in enumerate(VISTO[k][1])) if k in VISTO else visto(k, vio)) + '.\n\n'
+        todos = [x for r in rs for x in r[3]]
+        con = sum(bool(x[4]) for x in todos)
+        s += (f'<details>\n<summary><b>{nom if nom[0].isdigit() else f"{k}. {nom}"}</b>: {len(todos)} temas' + (f', {con} con 🟠' if con else '') + f'</summary>\n\n') + (f'**✅ [En el curso](../{VISTO[k][0]}):** ' + ' · '.join(f'**{k}{"abcdefgh"[i]}** {r.replace("|", " ")}' for i, r in enumerate(VISTO[k][1])) if k in VISTO else visto(k, vio)) + '.\n\n'
         n = 0
         for g, meta, proyecto, temas in rs:
             s += f'**{g}.** Sale de ' + ' y '.join(', '.join(f'{c} ({codigo(c)[1]})' for c in SALE[g].split()).rsplit(', ', 1)) + f'. Al terminar puedes {meta}.\n\n| | Tema | Qué responde | Empieza por | Además |\n|---|---|---|---|---|\n'
@@ -215,6 +218,7 @@ def tablas():
                 n += 1
                 s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""}{" ⚪" if tema in CLASICOS else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"**[material completo]({hecho})**" if hecho.startswith("http") else f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
             s += '\n' + (f'*Proyecto para cerrar:* {proyecto}.\n\n' if proyecto else '')
+        s += '</details>\n\n'
     lib = '| Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |\n|---|---|---|\n'
     for l, (n, _) in LIBROS.items():
         d = {}
@@ -224,11 +228,10 @@ def tablas():
                     if b == l != 'P' and capitulo(donde):
                         d.setdefault(capitulo(donde), set()).add(k)
         lib += f'| [{n}]({enlace(l)}) | {", ".join(map(str, CURSO.get(l, []))) or "-"} | ' + ' · '.join(f'{c} → {", ".join(map(str, sorted(v)))}' for c, v in sorted(d.items())) + ' |\n'
-    doc = DOC.read_text(encoding='utf-8')
-    for marca, txt in (('temas', s), ('libros', lib)):
-        doc, n = re.subn(rf'(<!-- {marca} -->\n).*?(<!-- /{marca} -->)', lambda m: m[1] + '\n' + txt + '\n' + m[2], doc, flags=re.S)
+    for arch, marca, txt in ((DOC, 'temas', s), (DOC_LIBROS, 'libros', lib)):
+        doc, n = re.subn(rf'(<!-- {marca} -->\n).*?(<!-- /{marca} -->)', lambda m: m[1] + '\n' + txt + '\n' + m[2], arch.read_text(encoding='utf-8'), flags=re.S)
         assert n == 1, marca
-    DOC.write_text(doc, encoding='utf-8')
+        arch.write_text(doc, encoding='utf-8')
 
 
 temas_escritorio()
