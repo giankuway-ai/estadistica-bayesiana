@@ -19,16 +19,16 @@ ETAPAS = [
     (4, 'Armar', '13 y 14 dic', '#22d3ee', [2, 3], 'Armar y comprobar', 'Unir, dibujar diagramas y', 'probar en PC y celular', 'Python', '6 capítulos completos', 'Un HTML por capítulo,', 'con «Resolverla yo»', True),
     (5, 'Ampliar', '23 dic', '#c084fc', ['gel'], 'Adaptar', 'Reescribir en español,', 'recalcular y citar', 'Claude y R', 'Ejercicios de libros', '182 con página, en', '6 HTML aparte', True),
     (5, 'Ampliar', '23 dic', '#c084fc', ['dia'], 'Animar', 'Dibujar ejemplos con', 'las cifras del curso', 'Python', '7 animaciones', 'La portada y una', 'por capítulo', True),
-    (6, 'Mapear', '23 y 24 dic', '#f87171', ['gel', 'lib', 'sil'], 'Mapear', 'Ubicar cada capítulo', 'de los 12 libros', 'Claude y Python', 'Mapa de lo que sigue', '71 temas en 11 rutas,', 'con página', True),
+    (6, 'Mapear', '23 y 24 dic', '#f87171', ['gel', 'lib', 'sil'], 'Mapear', 'Ubicar cada capítulo', 'de los 12 libros', 'Claude y Python', 'Mapa de lo que sigue', '71 temas, ordenados por', 'capítulo del curso', True),
 ]
 PROXIMOS = [('Videos', 'Cada capítulo,', 'en YouTube'), ('Clips cortos', 'Una idea por video,', 'para TikTok'),
-            ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Nuevas rutas', 'Del mapa a material', 'con ejercicios')]
+            ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Temas nuevos', 'Del mapa a material', 'con ejercicios')]
 # lo que ya se puede abrir: (color, para qué, cantidad, qué es, detalle en dos líneas)
 HOY = [('#c084fc', 'Para ver', '7', 'animaciones', 'En la portada y', 'en cada capítulo'),
        ('#facc15', 'Para leer aquí', '6', 'apuntes revisados', 'Teoría, ejemplos y', 'exámenes resueltos'),
        ('#22d3ee', 'Para descargar', '6', 'HTML de capítulo', '135 preguntas resueltas', 'y 23 diagramas'),
        ('#22d3ee', 'Para descargar', '6', 'HTML de libros', '182 ejercicios resueltos,', 'con libro y página'),
-       ('#f87171', 'Para explorar', '1', 'mapa de lo que sigue', '71 temas en 11 rutas,', 'con libro y página')]
+       ('#f87171', 'Para explorar', '1', 'mapa de lo que sigue', '71 temas por capítulo,', 'con libro y página')]
 NOTA = 'Las etapas 2 a 4 se repitieron capítulo por capítulo.'
 CICLO, PASO = 16, 2.1       # segundos: la luz recorre una etapa tras otra
 

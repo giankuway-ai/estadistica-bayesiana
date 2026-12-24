@@ -81,26 +81,26 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 <a href="material/00-curso/mas-alla-del-silabo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa de 11 rutas, con el punto desde el que cada una necesita MCMC: prioris, decidir, simular, elegir modelos, regresión, jerárquicos, datos imperfectos, salud, curvas y grupos ocultos, redes y series de tiempo">
+<img src="assets/mapa.svg" width="100%" alt="Mapa de 71 temas ordenados por los seis capítulos del curso, con una M en los que suelen necesitar MCMC. Un último bloque reúne los más lejanos">
 </picture>
 </a>
 </p>
 
-**Cómo leerlo:** cada línea es una ruta que sale de un capítulo del curso. La barrita blanca marca desde qué tema necesitas MCMC (simular la posterior cuando no tiene fórmula conocida), y el círculo naranja relleno, los temas que ya tienen ejercicios aquí.
+**Cómo leerlo:** hay un bloque por capítulo del curso, con los temas que lo continúan. La **M** marca los que suelen necesitar MCMC (simular la posterior cuando no tiene fórmula conocida), y el círculo naranja relleno, los que ya tienen ejercicios aquí.
 
 <details>
-<summary><b>¿Qué libro uso en cada ruta?</b> Las mismas rutas, por niveles y con sus libros</summary>
+<summary><b>¿Qué libro uso para cada tema?</b> Los mismos bloques, con sus libros</summary>
 
-**Cómo leerlo:** a la derecha de cada ruta están sus libros, empezando por el que abre más temas; bajo el nombre, lo que puedes hacer al terminarla.
+**Cómo leerlo:** a la derecha de cada rama están sus libros, empezando por el que abre más temas; bajo el nombre, lo que puedes hacer al terminarla.
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-libros-celular.svg">
-<img src="assets/mapa-libros.svg" width="100%" alt="Las 11 rutas en tres niveles, con los libros de cada una y lo que logras al terminarla">
+<img src="assets/mapa-libros.svg" width="100%" alt="Las ramas de cada capítulo, con sus libros y lo que puedes hacer al terminarlas">
 </picture>
 
 </details>
 
-Se recorrieron todos los capítulos de 12 libros y salieron **71 temas en 11 rutas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver las rutas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
+Se recorrieron todos los capítulos de 12 libros y salieron **71 temas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver los temas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
 
 ## Más material
 
@@ -169,11 +169,11 @@ Las fotos originales y los libros no están en el repositorio.
 | 4. Armar<br>13 y 14 dic; los libros, el 23 | apuntes, práctica y ejercicios | **Armar y comprobar:** unir todo, dibujar diagramas, generar el HTML y probarlo en computadora, celular y sin internet | Python; [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py), [`comprobar.py`](scripts/comprobar.py), [`compartir.py`](scripts/compartir.py) | [12 archivos HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material): 6 capítulos completos y 6 de libros |
 | 5. Ampliar<br>23 dic | Gelman y Lee | **Adaptar:** reescribir en español, recalcular en R y citar la página | Claude y R; [`armar_libros.py`](scripts/armar_libros.py) | 182 [ejercicios de libros](#material-extra) |
 | 5. Ampliar<br>23 dic | diapositivas | **Animar:** dibujar ejemplos con las cifras del curso | Python; [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) | 7 animaciones |
-| 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo en el curso o en una ruta | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 71 temas](material/00-curso/mas-alla-del-silabo.md) |
+| 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 71 temas](material/00-curso/mas-alla-del-silabo.md) |
 
 Las etapas 2 a 4 se repitieron capítulo por capítulo. Las fechas salen del historial de cambios.
 
-**Próximos pasos, todavía sin hacer:** videos para YouTube, clips cortos para TikTok, llevar todo el material a un sistema de estudio y convertir las rutas del mapa en material con ejercicios.
+**Próximos pasos, todavía sin hacer:** videos para YouTube, clips cortos para TikTok, llevar todo el material a un sistema de estudio y convertir los temas del mapa en material con ejercicios.
 
 Este diagrama sale de [`proceso.py`](assets/proceso.py).
 
