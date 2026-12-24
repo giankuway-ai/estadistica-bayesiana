@@ -24,6 +24,8 @@ La idea es del capítulo 4: **diseñar es decidir**. Antes de tener datos, se el
 | 2026 | Kerrigan y otros, [arXiv 2611.06633](https://arxiv.org/abs/2611.06633) (preprint) | TestBED: programa libre para diseñar y comparar métodos |
 | 2026 | Branchini y Pérez-Vieites, [arXiv 2612.14449](https://arxiv.org/abs/2612.14449) (taller de NeurIPS) | detecta si el proceso cambió en medio de una serie de experimentos |
 
+**Para verlo en práctica:** [Diseño de experimentos con enfoque bayesiano](diseno-de-experimentos.md), con cuatro casos en R.
+
 ## 2. Pruebas A/B
 
 Una prueba A/B es un experimento al azar con dos grupos. Si se mide quién compra y quién no, es la **beta con binomial del capítulo 2**, una vez por versión.

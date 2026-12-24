@@ -1,4 +1,4 @@
-"""Qué hacer cuando una prueba A/B no sale como se esperaba: genera ab.svg y ab-celular.svg. Uso: python3 assets/ab.py"""
+"""Árboles de situaciones: pruebas A/B que fallan (ab*.svg) y diseño de experimentos (diseno*.svg). Uso: python3 assets/ab.py"""
 from pathlib import Path
 
 TXT, GRIS, FONDO, CAJA = '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
@@ -10,6 +10,14 @@ CASOS = [
     ('#22d3ee', ['Lanzaste a todos,', 'sin grupo de control'], ['¿Hay una serie parecida', 'que no recibió el cambio?'], ['Estimar qué habría', 'pasado sin el cambio']),
     ('#c084fc', ['Solo tienes datos viejos'], ['¿Hubo azar en lo que', 'se mostró a cada uno?'], ['Sí: probar la regla nueva', 'No: solo da pistas']),
 ]
+DISENO = [
+    ('#facc15', ['No sabes cuántos', 'datos pedir'], ['¿Cuánto cuesta medir?', '¿Y equivocarse?'], ['El tamaño que más', 'gana en promedio']),
+    ('#4ade80', ['Las parcelas no', 'son iguales'], ['¿Qué las hace distintas?', 'Suelo, riego, sombra'], ['Bloques, y azar dentro', 'de cada bloque']),
+    ('#22d3ee', ['Quieres probar', 'varios factores'], ['¿El efecto de uno', 'depende del otro?'], ['Factorial: probar todas', 'las combinaciones']),
+    ('#c084fc', ['Puedes medir', 'de a pocos'], ['¿Dónde queda', 'más duda?'], ['Medir donde esperas', 'aprender más']),
+    ('#fb923c', ['Un factor solo cabe', 'en parcelas grandes'], ['¿Cuál es la unidad que', 'recibió cada factor?'], ['Parcelas divididas: un', 'error para cada tamaño']),
+    ('#f87171', ['No pudiste repartir', 'al azar'], ['¿Qué decidió quién', 'recibió qué?'], ['Ponerlo en el modelo, y', 'decir qué se supone']),
+]
 COLS = ['Qué pasó', 'Qué revisar', 'Qué hacer']
 
 
@@ -17,18 +25,18 @@ def t(x, y, s, c=TXT, f=15, b=False, a='start'):
     return f'<text x="{x}" y="{y}" fill="{c}" font-size="{f}" text-anchor="{a}"{" font-weight=\"700\"" if b else ""}>{s}</text>'
 
 
-def guarda(archivo, w, h, s):
+def guarda(archivo, titulo, w, h, s):
     Path(__file__).with_name(archivo).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n<title>Cuando la prueba A/B no sale como esperabas</title>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n<title>{titulo}</title>\n'
         '<style>.f{stroke-dasharray:5 6}@media (prefers-reduced-motion:no-preference){.f{animation:c 1.2s linear infinite}}@keyframes c{to{stroke-dashoffset:-11}}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n' + '\n'.join(s) + '\n</svg>\n', encoding='utf-8')
 
 
-def escritorio():
+def escritorio(base, l1, l2, cols, casos):
     w, x0, cw, g, y = 1000, 28, 280, 52, 118
-    s = [t(x0, 44, 'Cuando la prueba A/B no sale como esperabas', TXT, 24, True)]
-    s += [t(x0 + k * (cw + g) + cw / 2, 92, c, GRIS, 16, True, 'middle') for k, c in enumerate(COLS)]
-    for col, *celdas in CASOS:
+    s = [t(x0, 44, f'{l1} {l2}', TXT, 24, True)]
+    s += [t(x0 + k * (cw + g) + cw / 2, 92, c, GRIS, 16, True, 'middle') for k, c in enumerate(cols)]
+    for col, *celdas in casos:
         for k, ls in enumerate(celdas):
             x = x0 + k * (cw + g)
             s.append(f'<rect x="{x}" y="{y}" width="{cw}" height="66" rx="12" fill="{CAJA}" stroke="{col}" stroke-width="{2.4 if k == 2 else 1.4}"/>')
@@ -37,19 +45,21 @@ def escritorio():
                 a = x + cw
                 s.append(f'<path class="f" d="M{a+4},{y+33}H{a+g-12}" stroke="{col}" stroke-width="2.2" fill="none"/><path d="M{a+g-13},{y+27}l9,6l-9,6z" fill="{col}"/>')
         y += 80
-    guarda('ab.svg', w, y + 10, s)
+    guarda(f'{base}.svg', f'{l1} {l2}', w, y + 10, s)
 
 
-def celular():
+def celular(base, l1, l2, cols, casos):
     w, x0, y = 440, 24, 92
-    s = [t(x0, 40, 'Cuando la prueba A/B', TXT, 22, True), t(x0, 68, 'no sale como esperabas', TXT, 22, True)]
-    for col, *celdas in CASOS:
+    s = [t(x0, 40, l1, TXT, 22, True), t(x0, 68, l2, TXT, 22, True)]
+    for col, *celdas in casos:
         s += [f'<rect x="12" y="{y}" width="{w-24}" height="178" rx="14" fill="{CAJA}" stroke="{col}" stroke-width="1.6"/>', t(x0 + 4, y + 30, ' '.join(celdas[0]), col, 16.5, True)]
         for k, yy in ((1, y + 56), (2, y + 116)):
-            s += [t(x0 + 4, yy, COLS[k], GRIS, 13.5, True)] + [t(x0 + 110, yy + 21 * i, l, TXT, 16) for i, l in enumerate(celdas[k])]
+            s += [t(x0 + 4, yy, cols[k], GRIS, 13.5, True)] + [t(x0 + 110, yy + 21 * i, l, TXT, 16) for i, l in enumerate(celdas[k])]
         y += 192
-    guarda('ab-celular.svg', w, y, s)
+    guarda(f'{base}-celular.svg', f'{l1} {l2}', w, y, s)
 
 
-escritorio()
-celular()
+for a in (('ab', 'Cuando la prueba A/B', 'no sale como esperabas', COLS, CASOS),
+          ('diseno', 'Diseñar un experimento', 'antes de tener los datos', ['Tu situación', 'Pregunta', 'Qué hacer'], DISENO)):
+    escritorio(*a)
+    celular(*a)

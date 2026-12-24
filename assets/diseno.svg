@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 608" font-family="system-ui,sans-serif">
+<title>Diseñar un experimento antes de tener los datos</title>
+<style>.f{stroke-dasharray:5 6}@media (prefers-reduced-motion:no-preference){.f{animation:c 1.2s linear infinite}}@keyframes c{to{stroke-dashoffset:-11}}</style>
+<rect width="1000" height="608" rx="14" fill="#0d1117"/>
+<text x="28" y="44" fill="#e6edf3" font-size="24" text-anchor="start" font-weight="700">Diseñar un experimento antes de tener los datos</text>
+<text x="168.0" y="92" fill="#a3acb7" font-size="16" text-anchor="middle" font-weight="700">Tu situación</text>
+<text x="500.0" y="92" fill="#a3acb7" font-size="16" text-anchor="middle" font-weight="700">Pregunta</text>
+<text x="832.0" y="92" fill="#a3acb7" font-size="16" text-anchor="middle" font-weight="700">Qué hacer</text>
+<rect x="28" y="118" width="280" height="66" rx="12" fill="#161b22" stroke="#facc15" stroke-width="1.4"/>
+<text x="168.0" y="147" fill="#facc15" font-size="16" text-anchor="middle" font-weight="700">No sabes cuántos</text>
+<text x="168.0" y="168" fill="#facc15" font-size="16" text-anchor="middle" font-weight="700">datos pedir</text>
+<path class="f" d="M312,151H348" stroke="#facc15" stroke-width="2.2" fill="none"/><path d="M347,145l9,6l-9,6z" fill="#facc15"/>
+<rect x="360" y="118" width="280" height="66" rx="12" fill="#161b22" stroke="#facc15" stroke-width="1.4"/>
+<text x="500.0" y="147" fill="#e6edf3" font-size="16" text-anchor="middle">¿Cuánto cuesta medir?</text>
+<text x="500.0" y="168" fill="#e6edf3" font-size="16" text-anchor="middle">¿Y equivocarse?</text>
+<path class="f" d="M644,151H680" stroke="#facc15" stroke-width="2.2" fill="none"/><path d="M679,145l9,6l-9,6z" fill="#facc15"/>
+<rect x="692" y="118" width="280" height="66" rx="12" fill="#161b22" stroke="#facc15" stroke-width="2.4"/>
+<text x="832.0" y="147" fill="#e6edf3" font-size="16" text-anchor="middle">El tamaño que más</text>
+<text x="832.0" y="168" fill="#e6edf3" font-size="16" text-anchor="middle">gana en promedio</text>
+<rect x="28" y="198" width="280" height="66" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="1.4"/>
+<text x="168.0" y="227" fill="#4ade80" font-size="16" text-anchor="middle" font-weight="700">Las parcelas no</text>
+<text x="168.0" y="248" fill="#4ade80" font-size="16" text-anchor="middle" font-weight="700">son iguales</text>
+<path class="f" d="M312,231H348" stroke="#4ade80" stroke-width="2.2" fill="none"/><path d="M347,225l9,6l-9,6z" fill="#4ade80"/>
+<rect x="360" y="198" width="280" height="66" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="1.4"/>
+<text x="500.0" y="227" fill="#e6edf3" font-size="16" text-anchor="middle">¿Qué las hace distintas?</text>
+<text x="500.0" y="248" fill="#e6edf3" font-size="16" text-anchor="middle">Suelo, riego, sombra</text>
+<path class="f" d="M644,231H680" stroke="#4ade80" stroke-width="2.2" fill="none"/><path d="M679,225l9,6l-9,6z" fill="#4ade80"/>
+<rect x="692" y="198" width="280" height="66" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="2.4"/>
+<text x="832.0" y="227" fill="#e6edf3" font-size="16" text-anchor="middle">Bloques, y azar dentro</text>
+<text x="832.0" y="248" fill="#e6edf3" font-size="16" text-anchor="middle">de cada bloque</text>
+<rect x="28" y="278" width="280" height="66" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="168.0" y="307" fill="#22d3ee" font-size="16" text-anchor="middle" font-weight="700">Quieres probar</text>
+<text x="168.0" y="328" fill="#22d3ee" font-size="16" text-anchor="middle" font-weight="700">varios factores</text>
+<path class="f" d="M312,311H348" stroke="#22d3ee" stroke-width="2.2" fill="none"/><path d="M347,305l9,6l-9,6z" fill="#22d3ee"/>
+<rect x="360" y="278" width="280" height="66" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="500.0" y="307" fill="#e6edf3" font-size="16" text-anchor="middle">¿El efecto de uno</text>
+<text x="500.0" y="328" fill="#e6edf3" font-size="16" text-anchor="middle">depende del otro?</text>
+<path class="f" d="M644,311H680" stroke="#22d3ee" stroke-width="2.2" fill="none"/><path d="M679,305l9,6l-9,6z" fill="#22d3ee"/>
+<rect x="692" y="278" width="280" height="66" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="2.4"/>
+<text x="832.0" y="307" fill="#e6edf3" font-size="16" text-anchor="middle">Factorial: probar todas</text>
+<text x="832.0" y="328" fill="#e6edf3" font-size="16" text-anchor="middle">las combinaciones</text>
+<rect x="28" y="358" width="280" height="66" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="1.4"/>
+<text x="168.0" y="387" fill="#c084fc" font-size="16" text-anchor="middle" font-weight="700">Puedes medir</text>
+<text x="168.0" y="408" fill="#c084fc" font-size="16" text-anchor="middle" font-weight="700">de a pocos</text>
+<path class="f" d="M312,391H348" stroke="#c084fc" stroke-width="2.2" fill="none"/><path d="M347,385l9,6l-9,6z" fill="#c084fc"/>
+<rect x="360" y="358" width="280" height="66" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="1.4"/>
+<text x="500.0" y="387" fill="#e6edf3" font-size="16" text-anchor="middle">¿Dónde queda</text>
+<text x="500.0" y="408" fill="#e6edf3" font-size="16" text-anchor="middle">más duda?</text>
+<path class="f" d="M644,391H680" stroke="#c084fc" stroke-width="2.2" fill="none"/><path d="M679,385l9,6l-9,6z" fill="#c084fc"/>
+<rect x="692" y="358" width="280" height="66" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="2.4"/>
+<text x="832.0" y="387" fill="#e6edf3" font-size="16" text-anchor="middle">Medir donde esperas</text>
+<text x="832.0" y="408" fill="#e6edf3" font-size="16" text-anchor="middle">aprender más</text>
+<rect x="28" y="438" width="280" height="66" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="1.4"/>
+<text x="168.0" y="467" fill="#fb923c" font-size="16" text-anchor="middle" font-weight="700">Un factor solo cabe</text>
+<text x="168.0" y="488" fill="#fb923c" font-size="16" text-anchor="middle" font-weight="700">en parcelas grandes</text>
+<path class="f" d="M312,471H348" stroke="#fb923c" stroke-width="2.2" fill="none"/><path d="M347,465l9,6l-9,6z" fill="#fb923c"/>
+<rect x="360" y="438" width="280" height="66" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="1.4"/>
+<text x="500.0" y="467" fill="#e6edf3" font-size="16" text-anchor="middle">¿Cuál es la unidad que</text>
+<text x="500.0" y="488" fill="#e6edf3" font-size="16" text-anchor="middle">recibió cada factor?</text>
+<path class="f" d="M644,471H680" stroke="#fb923c" stroke-width="2.2" fill="none"/><path d="M679,465l9,6l-9,6z" fill="#fb923c"/>
+<rect x="692" y="438" width="280" height="66" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="2.4"/>
+<text x="832.0" y="467" fill="#e6edf3" font-size="16" text-anchor="middle">Parcelas divididas: un</text>
+<text x="832.0" y="488" fill="#e6edf3" font-size="16" text-anchor="middle">error para cada tamaño</text>
+<rect x="28" y="518" width="280" height="66" rx="12" fill="#161b22" stroke="#f87171" stroke-width="1.4"/>
+<text x="168.0" y="547" fill="#f87171" font-size="16" text-anchor="middle" font-weight="700">No pudiste repartir</text>
+<text x="168.0" y="568" fill="#f87171" font-size="16" text-anchor="middle" font-weight="700">al azar</text>
+<path class="f" d="M312,551H348" stroke="#f87171" stroke-width="2.2" fill="none"/><path d="M347,545l9,6l-9,6z" fill="#f87171"/>
+<rect x="360" y="518" width="280" height="66" rx="12" fill="#161b22" stroke="#f87171" stroke-width="1.4"/>
+<text x="500.0" y="547" fill="#e6edf3" font-size="16" text-anchor="middle">¿Qué decidió quién</text>
+<text x="500.0" y="568" fill="#e6edf3" font-size="16" text-anchor="middle">recibió qué?</text>
+<path class="f" d="M644,551H680" stroke="#f87171" stroke-width="2.2" fill="none"/><path d="M679,545l9,6l-9,6z" fill="#f87171"/>
+<rect x="692" y="518" width="280" height="66" rx="12" fill="#161b22" stroke="#f87171" stroke-width="2.4"/>
+<text x="832.0" y="547" fill="#e6edf3" font-size="16" text-anchor="middle">Ponerlo en el modelo, y</text>
+<text x="832.0" y="568" fill="#e6edf3" font-size="16" text-anchor="middle">decir qué se supone</text>
+</svg>
