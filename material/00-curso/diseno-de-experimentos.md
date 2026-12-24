@@ -9,12 +9,12 @@ Diseñar es decidir **antes** de tener datos: cuántos pedir, dónde y a quién.
 
 | Tu situación | Qué pone Bayes | Para estudiarlo |
 |---|---|---|
-| No sabes cuántos datos pedir | la ganancia que esperas con cada tamaño | [caso 1](#1-cuántos-datos-pido) · temas 4.1 y 4.10 del [mapa](mas-alla-del-silabo.md) · Lindley (1997), [*The choice of sample size*](https://doi.org/10.1111/1467-9884.00068) |
-| Las parcelas no son iguales | un efecto para cada bloque, y la probabilidad de que cada variedad sea la mejor | [caso 2](#2-las-parcelas-no-son-iguales) · tema 4.12 · Besag y Higdon (1999), [*Bayesian Analysis of Agricultural Field Experiments*](https://doi.org/10.1111/1467-9868.00201) |
-| Quieres probar varios factores | la posterior de la interacción, y la ganancia de cada combinación | [caso 3](#3-dos-factores-a-la-vez) · tema 4.13 · Theobald y Talbot (2002), [*The Bayesian Choice of Crop Variety and Fertilizer Dose*](https://doi.org/10.1111/1467-9876.04863) |
-| Puedes medir de a pocos | la siguiente medición, elegida con la posterior de hoy | [caso 4](#4-medir-de-a-pocos-y-elegir-la-siguiente) · tema 5.2 · Lindley (1956), [*On a Measure of the Information Provided by an Experiment*](https://doi.org/10.1214/aoms/1177728069) |
-| Un factor solo cabe en parcelas grandes | un modelo jerárquico, con un error para cada tamaño de parcela | temas 4.14 y 3.4 |
-| No pudiste repartir al azar | un modelo de quién recibió qué | tema 5.6 · Rubin (1978), [*The Role of Randomization*](https://doi.org/10.1214/aos/1176344064) |
+| No sabes cuántos datos pedir | la ganancia que esperas con cada tamaño | [caso 1](#1-cuántos-datos-pido) · temas 4.1 y 8.2 del [mapa](mas-alla-del-silabo.md) · Lindley (1997), [*The choice of sample size*](https://doi.org/10.1111/1467-9884.00068) |
+| Las parcelas no son iguales | un efecto para cada bloque, y la probabilidad de que cada variedad sea la mejor | [caso 2](#2-las-parcelas-no-son-iguales) · tema 8.3 · Besag y Higdon (1999), [*Bayesian Analysis of Agricultural Field Experiments*](https://doi.org/10.1111/1467-9868.00201) |
+| Quieres probar varios factores | la posterior de la interacción, y la ganancia de cada combinación | [caso 3](#3-dos-factores-a-la-vez) · tema 8.4 · Theobald y Talbot (2002), [*The Bayesian Choice of Crop Variety and Fertilizer Dose*](https://doi.org/10.1111/1467-9876.04863) |
+| Puedes medir de a pocos | la siguiente medición, elegida con la posterior de hoy | [caso 4](#4-medir-de-a-pocos-y-elegir-la-siguiente) · temas 8.7 y 5.2 · Lindley (1956), [*On a Measure of the Information Provided by an Experiment*](https://doi.org/10.1214/aoms/1177728069) |
+| Un factor solo cabe en parcelas grandes | un modelo jerárquico, con un error para cada tamaño de parcela | temas 8.5 y 3.4 |
+| No pudiste repartir al azar | un modelo de quién recibió qué | tema 5.13 · Rubin (1978), [*The Role of Randomization*](https://doi.org/10.1214/aos/1176344064) |
 
 **¿Hace falta el azar si uso Bayes?** Sí, en la práctica. Rubin muestra que, si no se reparte con un mecanismo conocido, hay que modelar cómo se repartió. El azar te ahorra ese problema.
 

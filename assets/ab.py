@@ -1,4 +1,4 @@
-"""Árboles de situaciones: pruebas A/B que fallan (ab*.svg) y diseño de experimentos (diseno*.svg). Uso: python3 assets/ab.py"""
+"""Árboles de situaciones: pruebas A/B que fallan (ab*.svg), diseño de experimentos (diseno*.svg) y machine learning (aprender*.svg). Uso: python3 assets/ab.py"""
 from pathlib import Path
 
 TXT, GRIS, FONDO, CAJA = '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
@@ -17,6 +17,14 @@ DISENO = [
     ('#c084fc', ['Puedes medir', 'de a pocos'], ['¿Dónde queda', 'más duda?'], ['Medir donde esperas', 'aprender más']),
     ('#fb923c', ['Un factor solo cabe', 'en parcelas grandes'], ['¿Cuál es la unidad que', 'recibió cada factor?'], ['Parcelas divididas: un', 'error para cada tamaño']),
     ('#f87171', ['No pudiste repartir', 'al azar'], ['¿Qué decidió quién', 'recibió qué?'], ['Ponerlo en el modelo, y', 'decir qué se supone']),
+]
+APRENDER = [
+    ('#38bdf8', ['Casos que alguien', 'ya clasificó'], ['Clasificar el', 'siguiente'], ['Naive Bayes: el teorema', 'del capítulo 1']),
+    ('#22d3ee', ['Un modelo que da', 'probabilidades'], ['Saber si puedes', 'creerle'], ['Promediar en la posterior', 'y revisar la calibración']),
+    ('#4ade80', ['Datos que nadie', 'clasificó'], ['Encontrar grupos'], ['Mezclas: cada caso, con su', 'probabilidad de grupo']),
+    ('#facc15', ['Opciones que puedes', 'ir probando'], ['Ganar mientras', 'aprendes'], ['Muestreo de Thompson:', 'elegir según la posterior']),
+    ('#fb923c', ['Un modelo caro', 'de ajustar'], ['Hallar su mejor', 'configuración'], ['Optimización bayesiana:', 'probar donde promete más']),
+    ('#c084fc', ['Una relación', 'muy curva'], ['Predecir, y saber', 'cuánto dudar'], ['Red neuronal con priori', 'sobre sus pesos']),
 ]
 COLS = ['Qué pasó', 'Qué revisar', 'Qué hacer']
 
@@ -60,6 +68,7 @@ def celular(base, l1, l2, cols, casos):
 
 
 for a in (('ab', 'Cuando la prueba A/B', 'no sale como esperabas', COLS, CASOS),
-          ('diseno', 'Diseñar un experimento', 'antes de tener los datos', ['Tu situación', 'Pregunta', 'Qué hacer'], DISENO)):
+          ('diseno', 'Diseñar un experimento', 'antes de tener los datos', ['Tu situación', 'Pregunta', 'Qué hacer'], DISENO),
+          ('aprender', 'Machine learning', 'con enfoque bayesiano', ['Qué tienes', 'Objetivo', 'Qué usar'], APRENDER)):
     escritorio(*a)
     celular(*a)

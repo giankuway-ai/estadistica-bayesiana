@@ -9,7 +9,7 @@ Tres temas donde la estadística bayesiana responde preguntas que ya conoces de 
 
 **Cómo leerlo:** cada fila es un tema y avanza de izquierda a derecha. **Preprint** significa que no encontramos una versión revisada por pares.
 
-**Para estudiar con libros:** diseño y pruebas A/B son los temas 4.8 a 4.15 del [mapa](mas-alla-del-silabo.md); no paramétrica bayesiana, el 5.15 y el 7.7.
+**Para estudiar con libros:** diseño y pruebas A/B son los temas 8.1 a 8.13 del [mapa](mas-alla-del-silabo.md); no paramétrica, del 9.1 al 9.11.
 
 ## 1. Diseñar experimentos
 

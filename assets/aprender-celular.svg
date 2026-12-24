@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1244" font-family="system-ui,sans-serif">
+<title>Machine learning con enfoque bayesiano</title>
+<style>.f{stroke-dasharray:5 6}@media (prefers-reduced-motion:no-preference){.f{animation:c 1.2s linear infinite}}@keyframes c{to{stroke-dashoffset:-11}}</style>
+<rect width="440" height="1244" rx="14" fill="#0d1117"/>
+<text x="24" y="40" fill="#e6edf3" font-size="22" text-anchor="start" font-weight="700">Machine learning</text>
+<text x="24" y="68" fill="#e6edf3" font-size="22" text-anchor="start" font-weight="700">con enfoque bayesiano</text>
+<rect x="12" y="92" width="416" height="178" rx="14" fill="#161b22" stroke="#38bdf8" stroke-width="1.6"/>
+<text x="28" y="122" fill="#38bdf8" font-size="16.5" text-anchor="start" font-weight="700">Casos que alguien ya clasificó</text>
+<text x="28" y="148" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Objetivo</text>
+<text x="134" y="148" fill="#e6edf3" font-size="16" text-anchor="start">Clasificar el</text>
+<text x="134" y="169" fill="#e6edf3" font-size="16" text-anchor="start">siguiente</text>
+<text x="28" y="208" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Qué usar</text>
+<text x="134" y="208" fill="#e6edf3" font-size="16" text-anchor="start">Naive Bayes: el teorema</text>
+<text x="134" y="229" fill="#e6edf3" font-size="16" text-anchor="start">del capítulo 1</text>
+<rect x="12" y="284" width="416" height="178" rx="14" fill="#161b22" stroke="#22d3ee" stroke-width="1.6"/>
+<text x="28" y="314" fill="#22d3ee" font-size="16.5" text-anchor="start" font-weight="700">Un modelo que da probabilidades</text>
+<text x="28" y="340" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Objetivo</text>
+<text x="134" y="340" fill="#e6edf3" font-size="16" text-anchor="start">Saber si puedes</text>
+<text x="134" y="361" fill="#e6edf3" font-size="16" text-anchor="start">creerle</text>
+<text x="28" y="400" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Qué usar</text>
+<text x="134" y="400" fill="#e6edf3" font-size="16" text-anchor="start">Promediar en la posterior</text>
+<text x="134" y="421" fill="#e6edf3" font-size="16" text-anchor="start">y revisar la calibración</text>
+<rect x="12" y="476" width="416" height="178" rx="14" fill="#161b22" stroke="#4ade80" stroke-width="1.6"/>
+<text x="28" y="506" fill="#4ade80" font-size="16.5" text-anchor="start" font-weight="700">Datos que nadie clasificó</text>
+<text x="28" y="532" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Objetivo</text>
+<text x="134" y="532" fill="#e6edf3" font-size="16" text-anchor="start">Encontrar grupos</text>
+<text x="28" y="592" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Qué usar</text>
+<text x="134" y="592" fill="#e6edf3" font-size="16" text-anchor="start">Mezclas: cada caso, con su</text>
+<text x="134" y="613" fill="#e6edf3" font-size="16" text-anchor="start">probabilidad de grupo</text>
+<rect x="12" y="668" width="416" height="178" rx="14" fill="#161b22" stroke="#facc15" stroke-width="1.6"/>
+<text x="28" y="698" fill="#facc15" font-size="16.5" text-anchor="start" font-weight="700">Opciones que puedes ir probando</text>
+<text x="28" y="724" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Objetivo</text>
+<text x="134" y="724" fill="#e6edf3" font-size="16" text-anchor="start">Ganar mientras</text>
+<text x="134" y="745" fill="#e6edf3" font-size="16" text-anchor="start">aprendes</text>
+<text x="28" y="784" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Qué usar</text>
+<text x="134" y="784" fill="#e6edf3" font-size="16" text-anchor="start">Muestreo de Thompson:</text>
+<text x="134" y="805" fill="#e6edf3" font-size="16" text-anchor="start">elegir según la posterior</text>
+<rect x="12" y="860" width="416" height="178" rx="14" fill="#161b22" stroke="#fb923c" stroke-width="1.6"/>
+<text x="28" y="890" fill="#fb923c" font-size="16.5" text-anchor="start" font-weight="700">Un modelo caro de ajustar</text>
+<text x="28" y="916" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Objetivo</text>
+<text x="134" y="916" fill="#e6edf3" font-size="16" text-anchor="start">Hallar su mejor</text>
+<text x="134" y="937" fill="#e6edf3" font-size="16" text-anchor="start">configuración</text>
+<text x="28" y="976" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Qué usar</text>
+<text x="134" y="976" fill="#e6edf3" font-size="16" text-anchor="start">Optimización bayesiana:</text>
+<text x="134" y="997" fill="#e6edf3" font-size="16" text-anchor="start">probar donde promete más</text>
+<rect x="12" y="1052" width="416" height="178" rx="14" fill="#161b22" stroke="#c084fc" stroke-width="1.6"/>
+<text x="28" y="1082" fill="#c084fc" font-size="16.5" text-anchor="start" font-weight="700">Una relación muy curva</text>
+<text x="28" y="1108" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Objetivo</text>
+<text x="134" y="1108" fill="#e6edf3" font-size="16" text-anchor="start">Predecir, y saber</text>
+<text x="134" y="1129" fill="#e6edf3" font-size="16" text-anchor="start">cuánto dudar</text>
+<text x="28" y="1168" fill="#a3acb7" font-size="13.5" text-anchor="start" font-weight="700">Qué usar</text>
+<text x="134" y="1168" fill="#e6edf3" font-size="16" text-anchor="start">Red neuronal con priori</text>
+<text x="134" y="1189" fill="#e6edf3" font-size="16" text-anchor="start">sobre sus pesos</text>
+</svg>

@@ -1,6 +1,6 @@
 # Más allá del sílabo
 
-El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **83 temas**, ordenados según el capítulo que continúan. Salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en un tema.
+El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **108 temas**, ordenados por capítulo del curso y por área. De ellos, 93 salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en un tema. Los otros 15 vienen de papers.
 
 Hay tres mapas, y cada uno responde una pregunta:
 
@@ -23,14 +23,17 @@ Hay tres mapas, y cada uno responde una pregunta:
 
 **Cómo leerlo:** hay un bloque por capítulo del curso, con los temas que lo continúan. Dentro de cada bloque, los temas van agrupados en ramas.
 
-- **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 30 de los 83; algunos tienen casos sencillos que se resuelven sin MCMC.
+- **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 34 de los 108; algunos tienen casos sencillos que se resuelven sin MCMC.
 - **Círculo naranja relleno:** ya tiene ejercicios en este repositorio.
-- **Machine learning:** tiene su propio bloque, porque continúa varios capítulos. Separa lo supervisado (hay una respuesta conocida) de lo no supervisado (nadie la dio).
+- **Machine learning:** tiene su propio bloque, porque continúa varios capítulos. Separa lo supervisado (hay una respuesta conocida) de lo no supervisado (nadie la dio). Hay [seis casos resueltos en R](machine-learning-bayesiano.md).
+- **Diseños experimentales:** incluye las pruebas A/B. Hay [cuatro casos de diseño](diseno-de-experimentos.md) y [cuatro de pruebas que fallan](ab-cuando-algo-falla.md).
+- **No paramétrica:** la versión bayesiana de las pruebas de ese curso, y las prioris sobre una distribución o una curva entera. Hay [papers y un ejemplo](bayes-experimentos-no-parametrica.md#3-no-paramétrica-y-bayes).
+- **Series de tiempo:** pronosticar y detectar cambios. Todavía no tiene página propia.
 - **Más lejos del curso:** cuatro temas que piden varios de los anteriores.
 
 <picture>
 <source media="(max-width: 600px)" srcset="../../assets/mapa-celular.svg">
-<img src="../../assets/mapa.svg" width="100%" alt="Mapa de 83 temas ordenados por los seis capítulos del curso, más un bloque de machine learning y otro con los temas más lejanos. Una M marca los que suelen necesitar MCMC">
+<img src="../../assets/mapa.svg" width="100%" alt="Mapa de 108 temas: un bloque por cada uno de los seis capítulos del curso, y otros para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
 </picture>
 
 ## 3. Por libros: ¿cuál uso y a qué llego?
@@ -42,25 +45,26 @@ Hay tres mapas, y cada uno responde una pregunta:
 <img src="../../assets/mapa-libros.svg" width="100%" alt="Las ramas de cada capítulo, con sus libros y lo que puedes hacer al terminarlas">
 </picture>
 
-🟠 ya tiene ejercicios en el [material extra](../../README.md#material-extra). El orden y el capítulo de cada tema son una propuesta de este repositorio, no del profesor ni de los libros.
+🟠 ya tiene ejercicios en el [material extra](../../README.md#material-extra) o un caso resuelto en R. Quince temas no están en los libros y empiezan por un paper. El orden y el capítulo de cada tema son una propuesta de este repositorio, no del profesor ni de los libros.
 
 ## Por dónde ir
 
-Nadie necesita los 83. **MCMC (6.2)** es la puerta: otros 29 temas suelen necesitarlo.
+Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen necesitarlo.
 
 | Si quieres… | Recorrido | Libro principal |
 |---|---|---|
 | lo esencial | MCMC (6.2) → JAGS (6.4) → modelo jerárquico (3.4) | Kruschke, caps. 7 a 9 |
-| analizar datos en el trabajo | lo esencial → revisión predictiva (5.9) → logística (5.3) → tamaño de muestra (4.10) | Kruschke y Gelman |
-| experimentos y pruebas A/B | prueba A/B (4.9) → tamaño de muestra (4.10) → cuándo parar (4.11) → ¿da igual? (4.5) → factoriales (4.13) | Kruschke, caps. 11 a 13, 16 y 20 |
-| salud | pruebas diagnósticas (1.3) → MCMC (6.2) → 5.2 → 2.5 → 5.8 → 5.20 | Christensen y Lesaffre |
-| machine learning | redes (1.4) → Naive Bayes (7.1) → clasificar (7.2) → procesos gaussianos (5.15) → factores (7.5) → mezclas (7.6) → 6.9 | Barber |
-| series de tiempo | autorregresivos (5.21) → dinámicos (5.22) → Kalman (5.23) → estacionalidad (5.24) → cambios de régimen (5.27) | Barber, Migon y Gelman |
-| teoría o posgrado | elegir la priori (2.1 a 2.3) → 4.4 → 4.6 → 3.2 → 7.7 | Berger y Gelman |
+| analizar datos en el trabajo | lo esencial → revisión predictiva (5.7) → logística (5.3) → tamaño de muestra (8.2) | Kruschke y Gelman |
+| experimentos y pruebas A/B | prueba A/B (8.8) → tamaño de muestra (8.2) → cuándo parar (8.9) → ¿da igual? (4.5) → factoriales (8.4) | Kruschke, caps. 11 a 13, 16 y 20 |
+| salud | pruebas diagnósticas (1.3) → MCMC (6.2) → 5.2 → 2.5 → 5.15 → 5.19 | Christensen y Lesaffre |
+| machine learning | redes (1.4) → Naive Bayes (7.1) → clasificar (7.2) → procesos gaussianos (9.9) → factores (7.9) → mezclas (7.10) → 6.9 | Barber |
+| series de tiempo | autorregresivos (10.1) → dinámicos (10.2) → Kalman (10.3) → estacionalidad (10.4) → cambios de régimen (10.8) | Barber, Migon y Gelman |
+| no paramétrica | Mann-Whitney (9.4) → bootstrap bayesiano (9.7) → procesos de Dirichlet (9.8) → procesos gaussianos (9.9) | papers, Christensen y Barber |
+| teoría o posgrado | elegir la priori (2.1 a 2.3) → 4.4 → 4.6 → 3.2 → 9.8 | Berger y Gelman |
 
-«6.2» es el tema 2 del capítulo 6. Los que empiezan con 7 son de machine learning, y con 8, de «Más lejos del curso».
+«6.2» es el tema 2 del capítulo 6. Del 7 en adelante son áreas: 7, machine learning; 8, diseños experimentales; 9, no paramétrica; 10, series de tiempo; 11, «Más lejos del curso».
 
-## Los 83 temas
+## Los 108 temas
 
 🟠 ya tiene ejercicios · Ⓜ️ suele necesitar MCMC
 
@@ -162,21 +166,6 @@ En el curso: decisión, estimación, intervalos e hipótesis.
 | 4.6 | 🟠 **Factor de Bayes a fondo** | ¿Por qué depende tanto de la priori, y cómo se calcula? | Kruschke, cap. 10, p. 265 | Ntzoufras, cap. 11, p. 389 · Christensen, 4.8, p. 74 · Barber, cap. 12, p. 279 |
 | 4.7 | **Promediar modelos** | ¿Y si no elijo uno, sino que los combino? | Kruschke, 10.4, p. 289 | Lesaffre, 11.11, p. 357 |
 
-**Diseño de experimentos y pruebas A/B.** Al terminar puedes diseñar un experimento, decir cuántos datos pedir y cuándo parar.
-
-| | Tema | Qué responde | Empieza por | Además |
-|---|---|---|---|---|
-| 4.8 | **Cómo se recogieron los datos** | ¿Qué cambia si es una encuesta o un experimento? | Gelman, cap. 8, p. 197 | - |
-| 4.9 | **Experimento al azar y prueba A/B** | ¿La versión B es mejor que la A, y por cuánto? | Kruschke, 16.3, p. 468 | Gelman, 8.4, p. 214 |
-| 4.10 | **Tamaño de muestra** | ¿Cuántos datos necesito para la precisión que quiero? | Kruschke, cap. 13, p. 359 | Christensen, 5.4, p. 136 · Berger, 7.2, p. 435 |
-| 4.11 | **Pruebas secuenciales** | ¿Puedo ir mirando los datos y parar antes? | Kruschke, 13.3, p. 383 | Berger, cap. 7, p. 432 |
-| 4.12 | **Bloques y cuadrado latino** | ¿Cómo quito la variación que no me interesa? | Gelman, 8.4, p. 216 | - |
-| 4.13 | **Diseños factoriales** Ⓜ️ | ¿El efecto de un factor depende del otro? | Kruschke, cap. 20, p. 583 | - |
-| 4.14 | **Parcelas divididas** Ⓜ️ | ¿Y si un factor solo se puede cambiar en grupos grandes? | Kruschke, 20.5.2, p. 610 | Gelman, 15.7, p. 398 |
-| 4.15 | **Diseño cruzado** Ⓜ️ | ¿Y si cada persona prueba los dos tratamientos? | Ntzoufras, 9.3.1, p. 321 | - |
-
-*Proyecto para cerrar:* simular una prueba A/B que se detiene por precisión y medir cuántas veces se equivoca.
-
 ### 5. Regresión
 
 En el curso: regresión lineal y validación del modelo.
@@ -190,61 +179,39 @@ En el curso: regresión lineal y validación del modelo.
 | 5.3 | 🟠 **Logística y probit** Ⓜ️ | ¿Y si la respuesta es sí o no? | Kruschke, cap. 21, p. 621 | Christensen, cap. 8, p. 181 · Gelman, cap. 16, p. 405 · Lynch, cap. 8, p. 193 · Correa, cap. 13, p. 183 |
 | 5.4 | 🟠 **Poisson y conteos con demasiada variación** Ⓜ️ | ¿Y si cuento eventos y varían más de lo esperado? | Christensen, cap. 11, p. 287 | Kruschke, cap. 24, p. 703 · Ntzoufras, cap. 7, p. 229 · Ntzoufras, cap. 8, p. 275 |
 | 5.5 | **Categorías y órdenes** Ⓜ️ | ¿Y si la respuesta es una categoría o una escala de satisfacción? | Kruschke, cap. 23, p. 671 | Kruschke, cap. 22, p. 649 · Lynch, 8.2, p. 217 · Gelman, 16.6, p. 423 |
+| 5.6 | **Modelos no lineales** Ⓜ️ | ¿Y si la ciencia me da la fórmula de la curva? | Christensen, 9.8, p. 259 | Gelman, cap. 19, p. 471 |
 
 *Proyecto para cerrar:* predecir una respuesta sí/no con datos públicos y explicar cada coeficiente en probabilidades.
-
-**Datos difíciles y causas.** Al terminar puedes usar mediciones imperfectas y decir qué no se puede concluir.
-
-| | Tema | Qué responde | Empieza por | Además |
-|---|---|---|---|---|
-| 5.6 | **Estudios observacionales y causas** | ¿Cuándo puedo decir que algo causa otra cosa? | Gelman, 8.6, p. 220 | Gelman, 14.3, p. 358 · Barber, 3.4, p. 53 |
-| 5.7 | 🟠 **Error de medición** Ⓜ️ | ¿Y si la variable X también se midió mal? | Lesaffre, cap. 13, p. 375 | - |
-| 5.8 | **Regresión de supervivencia** Ⓜ️ | ¿Qué acelera o retrasa el evento? | Christensen, cap. 13, p. 325 | - |
 
 **Revisar y elegir el modelo.** Al terminar puedes decir si un modelo sirve y por qué lo prefieres a otro.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 5.9 | **Revisión predictiva** | ¿El modelo produce datos como los reales? | Gelman, cap. 6, p. 141 | Ntzoufras, cap. 10, p. 341 · Lesaffre, 10.3, p. 288 · Correa, cap. 11, p. 151 |
-| 5.10 | **DIC, WAIC y validación cruzada** | ¿Cuál modelo predice mejor? | Gelman, cap. 7, p. 165 | Lesaffre, cap. 10, p. 267 · Ntzoufras, 11.11, p. 424 |
-| 5.11 | **Regresión robusta** Ⓜ️ | ¿Cómo evito que un dato raro mueva la recta? | Kruschke, cap. 17, p. 477 | Kruschke, cap. 16, p. 449 · Gelman, cap. 17, p. 435 |
-| 5.12 | 🟠 **Regularizar** Ⓜ️ | ¿Cómo evito que muchos coeficientes se disparen? | Gelman, 14.6, p. 367 | Lesaffre, 11.8, p. 345 · Kruschke, 18.3, p. 530 |
-| 5.13 | **Selección de variables** Ⓜ️ | ¿Qué variables dejo en el modelo? | Kruschke, 18.4, p. 536 | Lesaffre, cap. 11, p. 319 · Ntzoufras, 11.5, p. 405 |
+| 5.7 | **Revisión predictiva** | ¿El modelo produce datos como los reales? | Gelman, cap. 6, p. 141 | Ntzoufras, cap. 10, p. 341 · Lesaffre, 10.3, p. 288 · Correa, cap. 11, p. 151 |
+| 5.8 | **DIC, WAIC y validación cruzada** | ¿Cuál modelo predice mejor? | Gelman, cap. 7, p. 165 | Lesaffre, cap. 10, p. 267 · Ntzoufras, 11.11, p. 424 |
+| 5.9 | **Regresión robusta** Ⓜ️ | ¿Cómo evito que un dato raro mueva la recta? | Kruschke, cap. 17, p. 477 | Kruschke, cap. 16, p. 449 · Gelman, cap. 17, p. 435 |
+| 5.10 | 🟠 **Regularizar** Ⓜ️ | ¿Cómo evito que muchos coeficientes se disparen? | Gelman, 14.6, p. 367 | Lesaffre, 11.8, p. 345 · Kruschke, 18.3, p. 530 |
+| 5.11 | **Selección de variables** Ⓜ️ | ¿Qué variables dejo en el modelo? | Kruschke, 18.4, p. 536 | Lesaffre, cap. 11, p. 319 · Ntzoufras, 11.5, p. 405 |
+| 5.12 | 🟠 **Calibración** | Si digo 80 %, ¿acierto 8 de cada 10 veces? | [Dawid (1982)](https://doi.org/10.1080/01621459.1982.10477856) | [Guo (2017)](https://arxiv.org/abs/1706.04599) · [caso en R](machine-learning-bayesiano.md#2-le-creo-al-modelo) |
 
 *Proyecto para cerrar:* ajustar tres regresiones a los mismos datos, revisar qué falla en cada una y elegir con dos criterios distintos.
 
-**Curvas.** Al terminar puedes ajustar formas que no son una recta.
+**Datos difíciles y causas.** Al terminar puedes usar mediciones imperfectas y decir qué no se puede concluir.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 5.14 | **Splines** | ¿Y si la relación no es una recta? | Gelman, cap. 20, p. 487 | Christensen, 15.2, p. 402 |
-| 5.15 | **Procesos gaussianos** | ¿Puedo poner una priori sobre una función entera? | Barber, cap. 19, p. 399 | Gelman, cap. 21, p. 501 |
-| 5.16 | **Modelos no lineales** Ⓜ️ | ¿Y si la ciencia me da la fórmula de la curva? | Christensen, 9.8, p. 259 | Gelman, cap. 19, p. 471 |
-
-*Proyecto para cerrar:* ajustar una curva a una serie de temperatura.
+| 5.13 | **Estudios observacionales y causas** | ¿Cuándo puedo decir que algo causa otra cosa? | Gelman, 8.6, p. 220 | Gelman, 14.3, p. 358 · Barber, 3.4, p. 53 |
+| 5.14 | 🟠 **Error de medición** Ⓜ️ | ¿Y si la variable X también se midió mal? | Lesaffre, cap. 13, p. 375 | - |
+| 5.15 | **Regresión de supervivencia** Ⓜ️ | ¿Qué acelera o retrasa el evento? | Christensen, cap. 13, p. 325 | - |
 
 **Datos con grupos.** Al terminar puedes darle una recta a cada grupo sin perder lo que comparten.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 5.17 | **Rankings y habilidad** | ¿Quién juega mejor? ¿Qué pregunta es más difícil? | Barber, cap. 22, p. 459 | - |
-| 5.18 | **Regresión jerárquica** Ⓜ️ | ¿Y si cada grupo tiene su propia recta? | Kruschke, 17.3, p. 490 | Gelman, cap. 15, p. 381 · Lynch, cap. 9, p. 231 · Migon, cap. 8, p. 281 · Lesaffre, 9.5, p. 244 |
-| 5.19 | **Logística y Poisson con grupos** Ⓜ️ | ¿Y si además la respuesta es sí/no o un conteo? | Gelman, 16.4, p. 420 | Ntzoufras, 9.3, p. 320 · Christensen, 8.5, p. 213 |
-| 5.20 | **Medidas repetidas** Ⓜ️ | ¿Cómo analizo a las mismas personas en varias fechas? | Lesaffre, cap. 15, p. 407 | Christensen, cap. 10, p. 263 |
-
-**Series de tiempo.** Al terminar puedes seguir algo que cambia y pronosticarlo con su incertidumbre.
-
-| | Tema | Qué responde | Empieza por | Además |
-|---|---|---|---|---|
-| 5.21 | **Modelos autorregresivos** | ¿El valor de hoy depende del de ayer? | Barber, 24.2, p. 499 | - |
-| 5.22 | **Modelos lineales dinámicos** | ¿Y si los coeficientes cambian con el tiempo? | Migon, 8.5, p. 302 | Barber, cap. 24, p. 497 |
-| 5.23 | **Filtro de Kalman** | ¿Cómo actualizo una posición con cada medida nueva? | Barber, 24.4, p. 504 | - |
-| 5.24 | **Estacionalidad** | ¿Qué se repite cada semana o cada año? | Gelman, 21.2, p. 505 | - |
-| 5.25 | **Volatilidad (ARCH y GARCH)** Ⓜ️ | ¿Y si lo que cambia es la variación? | Barber, 24.2, p. 502 | - |
-| 5.26 | **Estados ocultos** | ¿En qué estado está el sistema, si no lo veo? | Barber, cap. 23, p. 469 | - |
-| 5.27 | **Cambios de régimen** | ¿Cuándo cambió el comportamiento? | Barber, cap. 25, p. 521 | - |
-
-*Proyecto para cerrar:* pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta.
+| 5.16 | **Rankings y habilidad** | ¿Quién juega mejor? ¿Qué pregunta es más difícil? | Barber, cap. 22, p. 459 | - |
+| 5.17 | **Regresión jerárquica** Ⓜ️ | ¿Y si cada grupo tiene su propia recta? | Kruschke, 17.3, p. 490 | Gelman, cap. 15, p. 381 · Lynch, cap. 9, p. 231 · Migon, cap. 8, p. 281 · Lesaffre, 9.5, p. 244 |
+| 5.18 | **Logística y Poisson con grupos** Ⓜ️ | ¿Y si además la respuesta es sí/no o un conteo? | Gelman, 16.4, p. 420 | Ntzoufras, 9.3, p. 320 · Christensen, 8.5, p. 213 |
+| 5.19 | **Medidas repetidas** Ⓜ️ | ¿Cómo analizo a las mismas personas en varias fechas? | Lesaffre, cap. 15, p. 407 | Christensen, cap. 10, p. 263 |
 
 ### 6. Simulación
 
@@ -279,10 +246,14 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 7.1 | **Naive Bayes** | ¿Cómo clasifico con el teorema del capítulo 1? | Barber, cap. 10, p. 241 | - |
-| 7.2 | **Clasificación bayesiana** | ¿Qué gana un clasificador si conoce su incertidumbre? | Barber, cap. 18, p. 381 | Barber, cap. 13, p. 303 · Barber, cap. 14, p. 317 · Barber, cap. 16, p. 351 · Barber, cap. 17, p. 359 |
+| 7.1 | 🟠 **Naive Bayes** | ¿Cómo clasifico con el teorema del capítulo 1? | Barber, cap. 10, p. 241 | [caso en R](machine-learning-bayesiano.md#1-clasificar-correo-no-deseado) |
+| 7.2 | 🟠 **Clasificación bayesiana** | ¿Qué gana un clasificador si conoce su incertidumbre? | Barber, cap. 18, p. 381 | Barber, cap. 13, p. 303 · Barber, cap. 14, p. 317 · Barber, cap. 16, p. 351 · Barber, cap. 17, p. 359 · [caso en R](machine-learning-bayesiano.md#2-le-creo-al-modelo) |
 | 7.3 | **Vecinos más cercanos** | ¿A qué se parece este caso nuevo? | Barber, cap. 14, p. 317 | - |
 | 7.4 | **Vectores de soporte y de relevancia** | ¿Cómo separo dos grupos con una frontera curva? | Barber, 17.5, p. 373 | Barber, 18.1, p. 388 |
+| 7.5 | **Clasificar con procesos gaussianos** | ¿Y si no sé qué forma tiene la frontera? | Barber, 19.5, p. 410 | - |
+| 7.6 | **Mezcla de expertos** | ¿Y si cada zona de los datos pide su propio modelo? | Barber, 20.4, p. 430 | - |
+| 7.7 | **Discriminante de Fisher** | ¿Qué combinación de variables separa mejor los grupos? | Barber, 16.2, p. 351 | - |
+| 7.8 | **Aprender con pocas etiquetas** | ¿Y si casi nadie etiquetó los datos? | Barber, 13.1, p. 306 | Barber, 20.3, p. 430 |
 
 *Proyecto para cerrar:* entrenar un filtro de correo no deseado con Naive Bayes, compararlo con otros dos clasificadores y ver si sus probabilidades son creíbles.
 
@@ -290,10 +261,13 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 7.5 | **Factores y componentes** | ¿Puedo resumir muchas variables en pocas? | Barber, cap. 21, p. 443 | Barber, cap. 15, p. 323 |
-| 7.6 | **Mezclas** Ⓜ️ | ¿Hay subgrupos que nadie registró? | Gelman, cap. 22, p. 519 | Barber, cap. 20, p. 417 |
-| 7.7 | **Procesos de Dirichlet** Ⓜ️ | ¿Y si no sé cuántos grupos hay? | Christensen, cap. 15, p. 385 | Gelman, cap. 23, p. 545 |
-| 7.8 | **Temas en textos** Ⓜ️ | ¿De qué hablan miles de documentos? | Barber, 20.6, p. 433 | - |
+| 7.9 | **Factores y componentes** | ¿Puedo resumir muchas variables en pocas? | Barber, cap. 21, p. 443 | Barber, cap. 15, p. 323 |
+| 7.10 | 🟠 **Mezclas** Ⓜ️ | ¿Hay subgrupos que nadie registró? | Gelman, cap. 22, p. 519 | Barber, cap. 20, p. 417 · [caso en R](machine-learning-bayesiano.md#3-grupos-que-nadie-registró) |
+| 7.11 | **Temas en textos** Ⓜ️ | ¿De qué hablan miles de documentos? | Barber, 20.6, p. 433 | - |
+| 7.12 | **Detectar casos raros** | ¿Este caso se parece a los que ya vi? | Barber, 13.1, p. 305 | - |
+| 7.13 | **Separar señales mezcladas** | ¿Cómo separo dos voces grabadas juntas? | Barber, 21.6, p. 454 | - |
+| 7.14 | **Descomponer tablas** | ¿Qué patrones forman una tabla de conteos? | Barber, 15.6, p. 336 | - |
+| 7.15 | **Comunidades en una red** | ¿Qué grupos de personas se conectan más entre sí? | Barber, 20.6, p. 434 | - |
 
 *Proyecto para cerrar:* buscar cuántos grupos hay en una base de clientes simulada.
 
@@ -301,8 +275,92 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 7.9 | **Sistemas de recomendación** | ¿Qué le gustaría a esta persona, si vio pocas cosas? | Barber, 15.5, p. 335 | - |
-| 7.10 | **Aprendizaje por refuerzo** | ¿Cómo aprende un programa por prueba y error? | Barber, 7.9, p. 154 | Barber, 7.5, p. 143 |
+| 7.16 | **Sistemas de recomendación** | ¿Qué le gustaría a esta persona, si vio pocas cosas? | Barber, 15.5, p. 335 | - |
+| 7.17 | 🟠 **Aprendizaje por refuerzo** | ¿Cómo aprende un programa por prueba y error? | Barber, 7.9, p. 154 | Barber, 7.5, p. 143 · [caso en R](machine-learning-bayesiano.md#4-aprender-mientras-vendes) |
+| 7.18 | **Aprender en línea** | ¿Cómo actualizo el modelo con cada dato que llega? | Barber, 13.1, p. 305 | - |
+| 7.19 | **Aprendizaje activo** | ¿Qué dato me conviene pedir ahora? | Barber, 13.1, p. 305 | - |
+
+### Diseños experimentales
+
+Continúa el capítulo 4: diseñar es decidir.
+
+**Diseñar el experimento.** Al terminar puedes diseñar un experimento y decir cuántos datos pedir.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 8.1 | **Cómo se recogieron los datos** | ¿Qué cambia si es una encuesta o un experimento? | Gelman, cap. 8, p. 197 | - |
+| 8.2 | 🟠 **Tamaño de muestra** | ¿Cuántos datos necesito para la precisión que quiero? | Kruschke, cap. 13, p. 359 | Christensen, 5.4, p. 136 · Berger, 7.2, p. 435 · [caso en R](diseno-de-experimentos.md#1-cuántos-datos-pido) |
+| 8.3 | 🟠 **Bloques y cuadrado latino** | ¿Cómo quito la variación que no me interesa? | Gelman, 8.4, p. 216 | [caso en R](diseno-de-experimentos.md#2-las-parcelas-no-son-iguales) |
+| 8.4 | 🟠 **Diseños factoriales** Ⓜ️ | ¿El efecto de un factor depende del otro? | Kruschke, cap. 20, p. 583 | [caso en R](diseno-de-experimentos.md#3-dos-factores-a-la-vez) |
+| 8.5 | **Parcelas divididas** Ⓜ️ | ¿Y si un factor solo se puede cambiar en grupos grandes? | Kruschke, 20.5.2, p. 610 | Gelman, 15.7, p. 398 |
+| 8.6 | **Diseño cruzado** Ⓜ️ | ¿Y si cada persona prueba los dos tratamientos? | Ntzoufras, 9.3.1, p. 321 | - |
+| 8.7 | 🟠 **Elegir la siguiente medición** | ¿Dónde mido ahora para aprender más? | [Lindley (1956)](https://doi.org/10.1214/aoms/1177728069) | [Rainforth (2024)](https://doi.org/10.1214/23-sts915) · [caso en R](diseno-de-experimentos.md#4-medir-de-a-pocos-y-elegir-la-siguiente) |
+
+*Proyecto para cerrar:* planear un ensayo con bloques, simularlo y ver cuántas veces elige bien.
+
+**Pruebas A/B, y qué hacer si algo falla.** Al terminar puedes comparar dos versiones, decidir cuándo parar y reconocer una prueba rota.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 8.8 | 🟠 **Experimento al azar y prueba A/B** | ¿La versión B es mejor que la A, y por cuánto? | Kruschke, 16.3, p. 468 | Gelman, 8.4, p. 214 · [caso en R](bayes-experimentos-no-parametrica.md#ejemplo-b-es-mejor-que-a) |
+| 8.9 | 🟠 **Pruebas secuenciales** | ¿Puedo ir mirando los datos y parar antes? | Kruschke, 13.3, p. 383 | Berger, cap. 7, p. 432 · [caso en R](bayes-experimentos-no-parametrica.md#puedo-mirar-antes-de-terminar) |
+| 8.10 | 🟠 **Pocos datos: usar pruebas pasadas** | ¿Le creo a una mejora enorme con poca gente? | [Mudd (2026)](https://arxiv.org/abs/2603.12867) | [caso en R](ab-cuando-algo-falla.md#2-pocos-datos-y-un-resultado-dudoso) |
+| 8.11 | 🟠 **Reparto roto** | ¿Los grupos quedaron como los planeé? | [Fabijan (2019)](https://doi.org/10.1145/3292500.3330722) | [caso en R](ab-cuando-algo-falla.md#1-se-rompió-el-reparto) |
+| 8.12 | **Grupos que se afectan** Ⓜ️ | ¿Y si un grupo influye en el otro, o no usan lo asignado? | [Ohnishi (2024)](https://doi.org/10.1214/22-ba1347) | - |
+| 8.13 | 🟠 **Lanzar sin grupo de control** Ⓜ️ | ¿Qué habría pasado sin el cambio? | [Brodersen (2015)](https://doi.org/10.1214/14-aoas788) | [caso en R](ab-cuando-algo-falla.md#3-lanzaste-a-todos-sin-grupo-de-control) |
+
+*Proyecto para cerrar:* simular una prueba A/B que se detiene por precisión y medir cuántas veces se equivoca.
+
+### No paramétrica
+
+Continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica.
+
+**Tus pruebas, en versión bayesiana.** Al terminar puedes responder con una posterior lo que hoy respondes con un valor p.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 9.1 | **Tablas de conteos (χ²)** | ¿Dos variables categóricas están relacionadas? | [Gunel (1974)](https://doi.org/10.2307/2334738) | - |
+| 9.2 | **Bondad de ajuste** | ¿Los datos siguen la distribución que supongo? | [Berger y Guglielmi (2001)](https://doi.org/10.1198/016214501750333045) | - |
+| 9.3 | **Wilcoxon bayesiano** | ¿Cambió la mediana entre el antes y el después? | [Benavoli (2014)](https://proceedings.mlr.press/v32/benavoli14.html) | - |
+| 9.4 | 🟠 **Mann-Whitney bayesiano** Ⓜ️ | ¿Un grupo tiende a tener valores mayores? | [Van Doorn (2020)](https://doi.org/10.1080/02664763.2019.1709053) | [caso en R](bayes-experimentos-no-parametrica.md#ejemplo-la-misma-pregunta-de-las-dos-formas) |
+| 9.5 | **Comparar dos distribuciones** | ¿Los dos grupos son iguales en todo, no solo en el centro? | [Holmes (2015)](https://doi.org/10.1214/14-ba914) | - |
+| 9.6 | **Comparar varias muestras** | ¿Y si son tres grupos o más, como en Kruskal-Wallis? | [Chen y Hanson (2014)](https://doi.org/10.1016/j.csda.2012.11.003) | - |
+| 9.7 | 🟠 **Bootstrap bayesiano** | ¿Cómo obtengo una posterior sin suponer una distribución? | [Rubin (1981)](https://doi.org/10.1214/aos/1176345338) | [caso en R](bayes-experimentos-no-parametrica.md#ejemplo-la-misma-pregunta-de-las-dos-formas) |
+
+*Proyecto para cerrar:* resolver un problema de cada clase de No Paramétrica de las dos formas y comparar.
+
+**Sin suponer la forma.** Al terminar puedes poner una priori sobre una distribución o una curva entera.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 9.8 | **Procesos de Dirichlet** Ⓜ️ | ¿Y si no sé cuántos grupos hay? | Christensen, cap. 15, p. 385 | Gelman, cap. 23, p. 545 |
+| 9.9 | **Procesos gaussianos** | ¿Puedo poner una priori sobre una función entera? | Barber, cap. 19, p. 399 | Gelman, cap. 21, p. 501 |
+| 9.10 | **Splines** | ¿Y si la relación no es una recta? | Gelman, cap. 20, p. 487 | Christensen, 15.2, p. 402 |
+| 9.11 | **Sumar árboles (BART)** Ⓜ️ | ¿Y si la relación tiene saltos y combinaciones raras? | [Chipman (2010)](https://arxiv.org/abs/0806.3286) | - |
+
+### Series de tiempo
+
+Continúa los capítulos 5 y 6.
+
+**Modelar y pronosticar.** Al terminar puedes seguir algo que cambia y pronosticarlo con su incertidumbre.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 10.1 | **Modelos autorregresivos** | ¿El valor de hoy depende del de ayer? | Barber, 24.2, p. 499 | - |
+| 10.2 | **Modelos lineales dinámicos** | ¿Y si los coeficientes cambian con el tiempo? | Migon, 8.5, p. 302 | Barber, cap. 24, p. 497 |
+| 10.3 | **Filtro de Kalman** | ¿Cómo actualizo una posición con cada medida nueva? | Barber, 24.4, p. 504 | - |
+| 10.4 | **Estacionalidad** | ¿Qué se repite cada semana o cada año? | Gelman, 21.2, p. 505 | - |
+| 10.5 | **Volatilidad (ARCH y GARCH)** Ⓜ️ | ¿Y si lo que cambia es la variación? | Barber, 24.2, p. 502 | - |
+| 10.6 | 🟠 **Backtesting** | ¿Mi pronóstico habría funcionado antes? | [Bürkner (2020)](https://doi.org/10.1080/00949655.2020.1783262) | [Li (2011)](https://doi.org/10.1145/1935826.1935878) · [caso en R](ab-cuando-algo-falla.md#4-backtesting-probar-con-el-pasado) |
+
+*Proyecto para cerrar:* pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta.
+
+**Detectar cambios.** Al terminar puedes reconocer cuándo una serie cambió de comportamiento.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 10.7 | **Estados ocultos** | ¿En qué estado está el sistema, si no lo veo? | Barber, cap. 23, p. 469 | - |
+| 10.8 | **Cambios de régimen** | ¿Cuándo cambió el comportamiento? | Barber, cap. 25, p. 521 | - |
 
 ### Más lejos del curso
 
@@ -312,10 +370,10 @@ Piden varios de los temas de arriba.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 8.1 | **Redes de neuronas** | ¿Cómo aprende secuencias una red? | Barber, cap. 26, p. 539 | - |
-| 8.2 | **Mapas de enfermedades** Ⓜ️ | ¿Los distritos vecinos se parecen? | Lesaffre, cap. 16, p. 430 | - |
-| 8.3 | **Análisis de imágenes** Ⓜ️ | ¿Cómo limpio una imagen con ruido? | Lesaffre, 16.3, p. 444 | - |
-| 8.4 | **Supervivencia con medidas repetidas** Ⓜ️ | ¿La evolución del paciente anuncia el evento? | Lesaffre, 15.4, p. 424 | - |
+| 11.1 | 🟠 **Redes de neuronas** | ¿Cómo aprende secuencias una red? | Barber, cap. 26, p. 539 | [caso en R](machine-learning-bayesiano.md#6-una-red-neuronal-que-duda) |
+| 11.2 | **Mapas de enfermedades** Ⓜ️ | ¿Los distritos vecinos se parecen? | Lesaffre, cap. 16, p. 430 | - |
+| 11.3 | **Análisis de imágenes** Ⓜ️ | ¿Cómo limpio una imagen con ruido? | Lesaffre, 16.3, p. 444 | - |
+| 11.4 | **Supervivencia con medidas repetidas** Ⓜ️ | ¿La evolución del paciente anuncia el evento? | Lesaffre, 15.4, p. 424 | - |
 
 
 <!-- /temas -->
@@ -341,23 +399,23 @@ Piden varios de los temas de arriba.
 
 ### Para qué usar cada capítulo de cada libro
 
-Sirve al revés: si abres un libro, aquí ves en qué bloque del mapa entra cada capítulo. El 7 es machine learning y el 8, «Más lejos del curso». En Casella solo se usan las secciones bayesianas.
+Sirve al revés: si abres un libro, aquí ves en qué bloque del mapa entra cada capítulo. Del 7 en adelante son las áreas: machine learning (7), diseños experimentales (8), no paramétrica (9), series de tiempo (10) y «Más lejos del curso» (11). En Casella solo se usan las secciones bayesianas.
 
 <!-- libros -->
 
 | Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |
 |---|---|---|
-| Kruschke | 1, 2, 3, 4, 5, 6, 15 | 7 → 6 · 8 → 6 · 9 → 3 · 10 → 4 · 11 → 1, 4 · 12 → 4 · 13 → 4 · 14 → 6 · 16 → 4, 5 · 17 → 5 · 18 → 5 · 19 → 3 · 20 → 3, 4 · 21 → 5 · 22 → 5 · 23 → 5 · 24 → 5 · 25 → 2 |
-| Gelman | 1, 2, 3, 10, 14 | 2 → 2 · 3 → 5 · 4 → 6 · 5 → 1, 3 · 6 → 5 · 7 → 5 · 8 → 1, 2, 4, 5 · 9 → 4 · 10 → 6 · 11 → 6 · 12 → 6 · 13 → 6 · 14 → 5 · 15 → 4, 5 · 16 → 5 · 17 → 5 · 18 → 3 · 19 → 5 · 20 → 5 · 21 → 5 · 22 → 7 · 23 → 7 |
+| Kruschke | 1, 2, 3, 4, 5, 6, 15 | 7 → 6 · 8 → 6 · 9 → 3 · 10 → 4 · 11 → 1, 4 · 12 → 4 · 13 → 8 · 14 → 6 · 16 → 5, 8 · 17 → 5 · 18 → 5 · 19 → 3 · 20 → 3, 8 · 21 → 5 · 22 → 5 · 23 → 5 · 24 → 5 · 25 → 2 |
+| Gelman | 1, 2, 3, 10, 14 | 2 → 2 · 3 → 5 · 4 → 6 · 5 → 1, 3 · 6 → 5 · 7 → 5 · 8 → 1, 2, 5, 8 · 9 → 4 · 10 → 6 · 11 → 6 · 12 → 6 · 13 → 6 · 14 → 5 · 15 → 5, 8 · 16 → 5 · 17 → 5 · 18 → 3 · 19 → 5 · 20 → 9 · 21 → 9, 10 · 22 → 7 · 23 → 9 |
 | Lee | 1, 2, 3, 4, 5, 6 | 3 → 2 · 6 → 3 · 7 → 1, 3 · 8 → 3 · 9 → 6 · 10 → 6 |
-| Christensen | 1, 2, 3, 4, 5, 6, 7, 9 | 4 → 4 · 5 → 4 · 8 → 5 · 9 → 3, 5 · 10 → 3, 5 · 11 → 5 · 12 → 2 · 13 → 5 · 14 → 1 · 15 → 5, 7 |
-| Lesaffre | 1, 2, 3, 4, 5, 17 | 3 → 1, 6 · 5 → 2 · 6 → 6 · 7 → 6 · 8 → 6 · 9 → 3, 5 · 10 → 5 · 11 → 4, 5 · 12 → 5 · 13 → 1, 5 · 14 → 2 · 15 → 3, 5, 8 · 16 → 8 |
-| Ntzoufras | 1, 5 | 2 → 6 · 3 → 6 · 4 → 6 · 5 → 3 · 6 → 3, 5 · 7 → 5 · 8 → 5 · 9 → 3, 4, 5 · 10 → 5 · 11 → 4, 5, 6 |
+| Christensen | 1, 2, 3, 4, 5, 6, 7, 9 | 4 → 4 · 5 → 8 · 8 → 5 · 9 → 3, 5 · 10 → 3, 5 · 11 → 5 · 12 → 2 · 13 → 5 · 14 → 1 · 15 → 9 |
+| Lesaffre | 1, 2, 3, 4, 5, 17 | 3 → 1, 6 · 5 → 2 · 6 → 6 · 7 → 6 · 8 → 6 · 9 → 3, 5 · 10 → 5 · 11 → 4, 5 · 12 → 5 · 13 → 1, 5 · 14 → 2 · 15 → 3, 5, 11 · 16 → 11 |
+| Ntzoufras | 1, 5 | 2 → 6 · 3 → 6 · 4 → 6 · 5 → 3 · 6 → 3, 5 · 7 → 5 · 8 → 5 · 9 → 3, 5, 8 · 10 → 5 · 11 → 4, 5, 6 |
 | Lynch | 1, 2, 3, 7, 11 | 4 → 6 · 5 → 6 · 6 → 6 · 7 → 3 · 8 → 5 · 9 → 5 · 10 → 5 |
-| Barber | 1, 8 | 2 → 1 · 3 → 1, 5 · 4 → 1 · 5 → 1 · 6 → 1 · 7 → 4, 7 · 9 → 1 · 10 → 7 · 11 → 6 · 12 → 4 · 13 → 7 · 14 → 7 · 15 → 7 · 16 → 7 · 17 → 7 · 18 → 7 · 19 → 5 · 20 → 7 · 21 → 7 · 22 → 5 · 23 → 5 · 24 → 5 · 25 → 5 · 26 → 8 · 27 → 6 · 28 → 6 |
-| Berger | 1, 4 | 1 → 1 · 2 → 4 · 3 → 2 · 4 → 2, 3, 4 · 5 → 4 · 6 → 4 · 7 → 4 · 8 → 4 |
+| Barber | 1, 8 | 2 → 1 · 3 → 1, 5 · 4 → 1 · 5 → 1 · 6 → 1 · 7 → 4, 7 · 9 → 1 · 10 → 7 · 11 → 6 · 12 → 4 · 13 → 7 · 14 → 7 · 15 → 7 · 16 → 7 · 17 → 7 · 18 → 7 · 19 → 7, 9 · 20 → 7 · 21 → 7 · 22 → 5 · 23 → 10 · 24 → 10 · 25 → 10 · 26 → 11 · 27 → 6 · 28 → 6 |
+| Berger | 1, 4 | 1 → 1 · 2 → 4 · 3 → 2 · 4 → 2, 3, 4 · 5 → 4 · 6 → 4 · 7 → 8 · 8 → 4 |
 | Correa | 1, 2, 3, 4, 6, 7, 8, 12 | 5 → 2 · 9 → 6 · 10 → 6 · 11 → 5 · 13 → 5 |
-| Migon | 1, 2, 4, 6, 7 | 2 → 1 · 3 → 2 · 4 → 3 · 5 → 6 · 8 → 5 |
+| Migon | 1, 2, 4, 6, 7 | 2 → 1 · 3 → 2 · 4 → 3 · 5 → 6 · 8 → 5, 10 |
 | Casella | - | 7 → 6 |
 
 <!-- /libros -->

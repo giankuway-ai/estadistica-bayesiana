@@ -25,7 +25,7 @@ def eme(x, y):
 
 def estacion(x, y, n, col, hecho, mcmc):
     return (f'<circle cx="{x}" cy="{y}" r="12" fill="{N if hecho else FONDO}" stroke="{N if hecho else col}" stroke-width="2.5"/>'
-            + t(x, y + 4.5, n, FONDO if hecho else TXT, 12.5, True, 'middle') + (eme(x + 14, y - 11) if mcmc else ''))
+            + t(x, y + 4.5, n, FONDO if hecho else TXT, 12.5, True, 'middle') + (eme(x + 17, y - 12) if mcmc else ''))
 
 
 def leyenda(x, y, dx, dy):
@@ -34,18 +34,19 @@ def leyenda(x, y, dx, dy):
 
 
 def visto(k, vio):
-    return f'En el curso: {vio}' if k <= 6 else vio.capitalize()
+    return f'En el curso: {vio}' if k <= 6 else vio[0].upper() + vio[1:]
 
 
 def libros_de(temas, tope=4):
     """Libros de una rama: primero los que abren más temas."""
-    abre, todos = Counter(x[3][0][0] for x in temas), Counter(l for x in temas for l in {c[0] for c in x[3]})
+    abre, todos = Counter(x[3][0][0] for x in temas), Counter(l for x in temas for l in {c[0] for c in x[3]} - {'P'})
     ls = [LIBROS[l][0] for l in sorted(todos, key=lambda l: (-abre[l], -todos[l], LIBROS[l][0]))]
-    return ', '.join(ls[:tope]) + (f' y {len(ls)-tope} más' if len(ls) > tope else '')
+    ls = ls[:tope] + ([f'{len(ls)-tope} más'] if len(ls) > tope else []) + (['papers'] if any(c[0] == 'P' for x in temas for c in x[3]) else [])
+    return ', '.join(ls[:-1]) + ' y ' + ls[-1] if len(ls) > tope or ls[-1] == 'papers' and len(ls) > 1 else ', '.join(ls)
 
 
 def libros_total():
-    n = Counter(l for _, _, r in ramas() for x in r[3] for l in {c[0] for c in x[3]})
+    n = Counter(l for _, _, r in ramas() for x in r[3] for l in {c[0] for c in x[3]} - {'P'})
     return ' · '.join(f'{LIBROS[l][0]} {k}' for l, k in sorted(n.items(), key=lambda p: (-p[1], LIBROS[p[0]][0])))
 
 
@@ -69,12 +70,12 @@ def filas(rs):
     return f
 
 
-TITULO = f'{TOTAL} temas más allá del sílabo, ordenados por el capítulo del curso que continúan'
+TITULO = f'{TOTAL} temas más allá del sílabo, por capítulo del curso y por área'
 
 
 def temas_escritorio():
     w, x0, y, d = 1000, 28, 116, 0
-    s = [t(x0, 42, '¿Hasta dónde se puede llegar?', TXT, 24, True), t(x0, 70, f'{TOTAL} temas, cada uno en el capítulo del curso que continúa.', GRIS, 15), leyenda(500, 70, 250, 0)]
+    s = [t(x0, 42, '¿Hasta dónde se puede llegar?', TXT, 24, True), t(x0, 70, f'{TOTAL} temas, por capítulo del curso y por área.', GRIS, 15), leyenda(500, 70, 250, 0)]
     css, mov = '.tren{opacity:0}', ''
     for k, (col, nom, vio, rs) in enumerate(CAPITULOS, 1):
         fs, n = filas(rs), 0
@@ -100,7 +101,7 @@ def temas_escritorio():
 
 def temas_celular():
     w, x0, y = 440, 20, 134
-    s = [t(x0, 38, '¿Hasta dónde se puede llegar?', TXT, 23, True), t(x0, 62, f'{TOTAL} temas, por capítulo del curso', GRIS, 15), leyenda(x0, 88, 0, 24)]
+    s = [t(x0, 38, '¿Hasta dónde se puede llegar?', TXT, 23, True), t(x0, 62, f'{TOTAL} temas, por capítulo y por área', GRIS, 15), leyenda(x0, 88, 0, 24)]
     for k, (col, nom, vio, rs) in enumerate(CAPITULOS, 1):
         i0, y0, n, c = len(s), y, 0, []
         c.append(t(x0 + 2, y + 26, nom, col, 18, True))
@@ -175,7 +176,7 @@ def tablas():
             s += f'**{g}.** Al terminar puedes {meta}.\n\n| | Tema | Qué responde | Empieza por | Además |\n|---|---|---|---|---|\n'
             for tema, _, pregunta, refs, hecho, mcmc in temas:
                 n += 1
-                s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""} | {pregunta} | {cita(refs[0])} | {" · ".join(map(cita, refs[1:])) or "-"} |\n'
+                s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
             s += '\n' + (f'*Proyecto para cerrar:* {proyecto}.\n\n' if proyecto else '')
     lib = '| Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |\n|---|---|---|\n'
     for l, (n, _) in LIBROS.items():
@@ -183,7 +184,7 @@ def tablas():
         for k, _, r in ramas():
             for tema in r[3]:
                 for b, donde, _ in tema[3]:
-                    if b == l and capitulo(donde):
+                    if b == l != 'P' and capitulo(donde):
                         d.setdefault(capitulo(donde), set()).add(k)
         lib += f'| {n} | {", ".join(map(str, CURSO.get(l, []))) or "-"} | ' + ' · '.join(f'{c} → {", ".join(map(str, sorted(v)))}' for c, v in sorted(d.items())) + ' |\n'
     doc = DOC.read_text(encoding='utf-8')

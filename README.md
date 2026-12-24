@@ -81,12 +81,12 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 <a href="material/00-curso/mas-alla-del-silabo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa de 83 temas ordenados por los seis capítulos del curso, más un bloque de machine learning y otro con los temas más lejanos. Una M marca los que suelen necesitar MCMC">
+<img src="assets/mapa.svg" width="100%" alt="Mapa de 108 temas: un bloque por cada uno de los seis capítulos del curso, y otros para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
 </picture>
 </a>
 </p>
 
-**Cómo leerlo:** hay un bloque por capítulo del curso, con los temas que lo continúan. La **M** marca los que suelen necesitar MCMC (simular la posterior cuando no tiene fórmula conocida), y el círculo naranja relleno, los que ya tienen ejercicios aquí.
+**Cómo leerlo:** hay un bloque por capítulo del curso, con los temas que lo continúan, y después uno por área: machine learning, diseños experimentales, no paramétrica y series de tiempo. La **M** marca los que suelen necesitar MCMC (simular la posterior cuando no tiene fórmula conocida), y el círculo naranja relleno, los que ya tienen ejercicios aquí.
 
 <details>
 <summary><b>¿Qué libro uso para cada tema?</b> Los mismos bloques, con sus libros</summary>
@@ -100,51 +100,25 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 
 </details>
 
-Se recorrieron todos los capítulos de 12 libros y salieron **83 temas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver los temas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
+**Casos resueltos en R**, con enfoque bayesiano:
 
-## Bayes e inteligencia artificial
+- **[Diseño de experimentos](material/00-curso/diseno-de-experimentos.md):** cuántos datos pedir, bloques, dos factores y elegir la siguiente medición.
+- **[Cuando la prueba A/B no sale como esperabas](material/00-curso/ab-cuando-algo-falla.md):** reparto roto, pocos datos, lanzar sin grupo de control y *backtesting*.
+- **[Machine learning](material/00-curso/machine-learning-bayesiano.md):** clasificar, saber si creerle al modelo, encontrar grupos, aprender mientras vendes, ajustar un modelo caro y una red neuronal que duda.
 
-<a href="material/00-curso/bayes-e-ia.md">
+Son **108 temas**: 93 salen de recorrer todos los capítulos de 12 libros, y 15, de papers. Cada uno trae la pregunta que responde y por dónde empezar. **[Ver los temas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
+
+## Bayes hoy, en papers
+
 <picture>
-<source media="(max-width: 600px)" srcset="assets/bayes-ia-celular.svg">
-<img src="assets/bayes-ia.svg" width="100%" alt="Línea de tiempo de 1982 a 2026 con cinco líneas: redes neuronales bayesianas, generar datos y calcular posteriores, modelos de lenguaje, decidir y actuar, y avances de la propia estadística bayesiana. Un rombo marca los papers que mejoran la estadística bayesiana. En punteado, lo que los autores creen o proponen">
+<source media="(max-width: 600px)" srcset="assets/papers-celular.svg">
+<img src="assets/papers.svg" width="100%" alt="Línea de tiempo de papers de 1956 a 2026 en tres grupos: Bayes le sirve a la IA, la estadística bayesiana mejora, y Bayes para experimentar y comparar. En punteado, lo que los autores creen o proponen">
 </picture>
-</a>
 
-Lo que los libros no alcanzan a cubrir, **solo con papers** y hasta 2026: cómo Bayes ayuda a la IA y, con ◆, qué mejora la propia estadística bayesiana. Incluye usos en medicina, robótica, agricultura y minería, y el ensayo de la vacuna de Pfizer resuelto con la beta del capítulo 2. **[Ver los papers y las aplicaciones](material/00-curso/bayes-e-ia.md)**.
+**Cómo leerlo:** cada fila es un tema y avanza de izquierda a derecha; en el celular, de arriba abajo. Lo que tus libros no alcanzan a cubrir está aquí, hasta 2026:
 
-## Experimentos, pruebas A/B y no paramétrica
-
-<a href="material/00-curso/bayes-experimentos-no-parametrica.md">
-<picture>
-<source media="(max-width: 600px)" srcset="assets/bayes-metodos-celular.svg">
-<img src="assets/bayes-metodos.svg" width="100%" alt="Línea de tiempo de 1956 a 2026 con tres líneas: diseñar experimentos, pruebas A/B, y cruces entre no paramétrica y estadística bayesiana">
-</picture>
-</a>
-
-Qué cambia al resolver con Bayes lo que ya ves en otros cursos, con papers hasta 2026 y ejemplos en R. Incluye la versión bayesiana de cada clase de [No Paramétrica](https://github.com/giankuway-ai/estadistica-no-parametrica). **[Ver los papers y los ejemplos](material/00-curso/bayes-experimentos-no-parametrica.md)**.
-
-**¿Cómo se diseña un experimento con Bayes?**
-
-<a href="material/00-curso/diseno-de-experimentos.md">
-<picture>
-<source media="(max-width: 600px)" srcset="assets/diseno-celular.svg">
-<img src="assets/diseno.svg" width="100%" alt="Seis situaciones al diseñar un experimento, con la pregunta que hay que hacerse y qué hacer en cada una">
-</picture>
-</a>
-
-Cuatro casos resueltos en R: cuántos datos pedir, bloques, dos factores y elegir la siguiente medición. **[Ver los casos](material/00-curso/diseno-de-experimentos.md)**.
-
-**¿Y si la prueba A/B no sale como esperabas?**
-
-<a href="material/00-curso/ab-cuando-algo-falla.md">
-<picture>
-<source media="(max-width: 600px)" srcset="assets/ab-celular.svg">
-<img src="assets/ab.svg" width="100%" alt="Seis situaciones en que una prueba A/B no sale como se esperaba, con qué revisar y qué hacer en cada una">
-</picture>
-</a>
-
-Cuatro casos resueltos en R **con enfoque bayesiano**: un reparto roto, pocos datos, un lanzamiento sin grupo de control y un *backtest*. **[Ver los casos](material/00-curso/ab-cuando-algo-falla.md)**.
+- **[Bayes e inteligencia artificial](material/00-curso/bayes-e-ia.md):** los dos primeros grupos, con usos en medicina, robótica, agricultura y minería, y el ensayo de la vacuna de Pfizer.
+- **[Experimentos, pruebas A/B y no paramétrica](material/00-curso/bayes-experimentos-no-parametrica.md):** el tercer grupo, con la versión bayesiana de cada clase de [No Paramétrica](https://github.com/giankuway-ai/estadistica-no-parametrica).
 
 ## Más material
 
@@ -182,7 +156,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 <img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con seis etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, y mapear lo que sigue. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros y un mapa. Al final, próximos pasos">
 </picture>
 
-**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el mapa de 83 temas](material/00-curso/mas-alla-del-silabo.md) · [Bayes e IA, en papers](material/00-curso/bayes-e-ia.md) · [experimentos, A/B y no paramétrica](material/00-curso/bayes-experimentos-no-parametrica.md) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
+**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md) · [papers](#bayes-hoy-en-papers) · [casos en R](#más-allá-del-sílabo) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
 
 <details>
 <summary><b>Las entradas: ocho fuentes y qué aportó cada una</b></summary>
@@ -213,7 +187,7 @@ Las fotos originales y los libros no están en el repositorio.
 | 4. Armar<br>13 y 14 dic; los libros, el 23 | apuntes, práctica y ejercicios | **Armar y comprobar:** unir todo, dibujar diagramas, generar el HTML y probarlo en computadora, celular y sin internet | Python; [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py), [`comprobar.py`](scripts/comprobar.py), [`compartir.py`](scripts/compartir.py) | [12 archivos HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material): 6 capítulos completos y 6 de libros |
 | 5. Ampliar<br>23 dic | Gelman y Lee | **Adaptar:** reescribir en español, recalcular en R y citar la página | Claude y R; [`armar_libros.py`](scripts/armar_libros.py) | 182 [ejercicios de libros](#material-extra) |
 | 5. Ampliar<br>23 dic | diapositivas | **Animar:** dibujar ejemplos con las cifras del curso | Python; [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) | 7 animaciones |
-| 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 83 temas](material/00-curso/mas-alla-del-silabo.md) |
+| 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md) |
 
 Las etapas 2 a 4 se repitieron capítulo por capítulo. Las fechas salen del historial de cambios.
 

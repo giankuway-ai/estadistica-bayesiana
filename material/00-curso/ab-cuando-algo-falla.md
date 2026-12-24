@@ -13,12 +13,12 @@ La [página anterior](bayes-experimentos-no-parametrica.md#2-pruebas-ab) resuelv
 
 | Qué pasó | Qué pone Bayes | Para estudiarlo |
 |---|---|---|
-| El reparto salió mal | la probabilidad de que esté roto; arreglarlo es diseño | [caso 1](#1-se-rompió-el-reparto) · Fabijan y otros (2019), [*Diagnosing Sample Ratio Mismatch*](https://doi.org/10.1145/3292500.3330722) |
-| Pocos datos o un resultado dudoso | priori con pruebas pasadas y pérdida esperada | [caso 2](#2-pocos-datos-y-un-resultado-dudoso) · temas 3.3, 3.4 y 4.1 del [mapa](mas-alla-del-silabo.md) |
-| Lanzaste a todos | la predictiva de lo que habría pasado sin el cambio | [caso 3](#3-lanzaste-a-todos-sin-grupo-de-control) · tema 5.22 · Brodersen y otros (2015), [*Inferring causal impact*](https://doi.org/10.1214/14-aoas788) |
-| Un grupo afecta al otro, no usan lo asignado o faltan resultados | un modelo con todo eso como incógnitas | tema 3.6 · Ohnishi y Sabbaghi (2024), [*Bayesian Analysis*](https://doi.org/10.1214/22-ba1347) |
-| El efecto cambia con los días | un efecto que se actualiza cada día | tema 5.22 |
-| Nunca hubo reparto al azar | una posterior del efecto, que depende de supuestos sin comprobar | tema 5.6 · Li, Ding y Mealli (2023), [*Bayesian causal inference: a critical review*](https://doi.org/10.1098/rsta.2022.0153) |
+| El reparto salió mal | la probabilidad de que esté roto; arreglarlo es diseño | [caso 1](#1-se-rompió-el-reparto) · tema 8.11 · Fabijan y otros (2019), [*Diagnosing Sample Ratio Mismatch*](https://doi.org/10.1145/3292500.3330722) |
+| Pocos datos o un resultado dudoso | priori con pruebas pasadas y pérdida esperada | [caso 2](#2-pocos-datos-y-un-resultado-dudoso) · temas 8.10, 3.3 y 4.1 del [mapa](mas-alla-del-silabo.md) |
+| Lanzaste a todos | la predictiva de lo que habría pasado sin el cambio | [caso 3](#3-lanzaste-a-todos-sin-grupo-de-control) · temas 8.13 y 10.2 · Brodersen y otros (2015), [*Inferring causal impact*](https://doi.org/10.1214/14-aoas788) |
+| Un grupo afecta al otro, no usan lo asignado o faltan resultados | un modelo con todo eso como incógnitas | temas 8.12 y 3.6 · Ohnishi y Sabbaghi (2024), [*Bayesian Analysis*](https://doi.org/10.1214/22-ba1347) |
+| El efecto cambia con los días | un efecto que se actualiza cada día | tema 10.2 |
+| Nunca hubo reparto al azar | una posterior del efecto, que depende de supuestos sin comprobar | tema 5.13 · Li, Ding y Mealli (2023), [*Bayesian causal inference: a critical review*](https://doi.org/10.1098/rsta.2022.0153) |
 
 Todos los datos de los ejemplos son inventados.
 

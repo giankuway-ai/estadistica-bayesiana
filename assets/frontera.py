@@ -1,4 +1,4 @@
-"""Bayes e inteligencia artificial, solo con papers: genera bayes-ia*.svg y bayes-metodos*.svg. Uso: python3 assets/frontera.py
+"""Bayes e inteligencia artificial, solo con papers: genera papers*.svg (todo junto), bayes-ia*.svg y bayes-metodos*.svg (el detalle de cada página). Uso: python3 assets/frontera.py
 
 Cada paper se verificó en arXiv o Crossref. Ficha: (año, quién, dos líneas).
 """
@@ -110,3 +110,56 @@ for base, titulo, nota, epocas, lineas in (
     ('bayes-metodos', 'Experimentos, A/B y no paramétrica', ['Los mismos problemas que ya conoces,', 'resueltos con una posterior.'], ['Hasta 2015'] + EPOCAS[1:4], METODOS)):
     escritorio(base, titulo, nota, epocas, lineas)
     celular(base, titulo, nota, lineas)
+
+
+# Un solo gráfico con las ocho líneas, en tres grupos. Fong está en dos líneas: aquí va solo una vez.
+TODAS = {n: (c, n, q, e) for c, n, q, e in LINEAS + METODOS}
+GRUPOS = [
+    ('Bayes le sirve a la IA', 'medir la duda, y decidir con ella', ['Redes neuronales bayesianas', 'Modelos de lenguaje', 'Decidir y actuar']),
+    ('La estadística bayesiana mejora', 'cálculo más rápido y mejores revisiones', ['Generar datos y calcular posteriores', 'Avances de la propia estadística bayesiana']),
+    ('Bayes para experimentar y comparar', 'diseñar, probar y no suponer de más', ['Diseñar experimentos', 'Pruebas A/B', 'No paramétrica y Bayes'])]
+TITULO, NOTA = 'Bayes hoy, en papers', 'En punteado, lo que sus autores creen o proponen.'
+
+
+def fichas(n):
+    return [[p for p in e if (p[0], p[1]) != (2023, 'Fong')] if n == 'No paramétrica y Bayes' else e for e in TODAS[n][3]]
+
+
+def junto_escritorio():
+    w, x0, cw, g, y = 1120, 28, 206, 8.5, 104
+    s = [t(x0, 42, TITULO, TXT, 26, True), t(x0, 70, f'Tres grupos, de lo más antiguo a lo más nuevo. {NOTA}', GRIS, 15)]
+    for nom, que, lineas in GRUPOS:
+        s += [t(x0 - 12, y + 14, nom, TXT, 20, True), t(w - x0 + 12, y + 14, que, GRIS, 15, a='end')]
+        s += [t(x0 + k * (cw + g) + cw / 2, y + 42, e, GRIS, 14.5, True, 'middle') for k, e in enumerate(['Hasta 2015'] + EPOCAS[1:]) if k < 4 or any(len(fichas(n)) > 4 for n in lineas)]
+        y += 54
+        for n in lineas:
+            col, ep = TODAS[n][0], fichas(n)
+            h = 40 + 79 * max(map(len, ep))
+            s += [f'<rect x="{x0-12}" y="{y}" width="{w-2*x0+24}" height="{h}" rx="14" fill="{CAJA}" stroke="{col}" stroke-opacity=".45"/>', t(x0, y + 24, n, col, 17, True), t(w - x0, y + 24, TODAS[n][2], GRIS, 14.5, a='end')]
+            s += [ficha(x0 + k * (cw + g), y + 38 + 79 * j, cw, col, (p[0], p[1].removesuffix(' ◆'), *p[2:]), k == 4) for k, e in enumerate(ep) for j, p in enumerate(e)]
+            y += h + 12
+        y += 22
+    guarda('papers.svg', TITULO, w, y - 16, s)
+
+
+def junto_celular():
+    w, x0, y = 440, 20, 108
+    s = [t(x0, 40, TITULO, TXT, 23, True), t(x0, 66, 'Tres grupos. En punteado, lo que sus', GRIS, 15), t(x0, 87, 'autores creen o proponen.', GRIS, 15)]
+    for nom, que, lineas in GRUPOS:
+        s += [t(12, y + 20, nom, TXT, 19, True), t(12, y + 42, que, GRIS, 14.5)]
+        y += 56
+        for n in lineas:
+            col, ps = TODAS[n][0], [(p, k == 4) for k, e in enumerate(fichas(n)) for p in e]
+            h = 40 + 55 * len(ps)
+            s += [f'<rect x="8" y="{y}" width="{w-16}" height="{h}" rx="14" fill="{CAJA}" stroke="{col}" stroke-opacity=".45"/>', t(x0, y + 25, n, col, 16.5, True)]
+            for j, (p, f) in enumerate(ps):
+                yy = y + 36 + 55 * j
+                s += [f'<rect x="{x0-4}" y="{yy}" width="{w-2*x0+8}" height="49" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.4"' + (' stroke-dasharray="6 5"' if f else '') + '/>',
+                      t(x0 + 6, yy + 21, p[1].removesuffix(' ◆').replace('; ', ' y '), col, 14, True), t(x0 + 6, yy + 39, p[0], GRIS, 14), t(x0 + 158, yy + 21, p[2], TXT, 14.5), t(x0 + 158, yy + 39, p[3], TXT, 14.5)]
+            y += h + 12
+        y += 18
+    guarda('papers-celular.svg', TITULO, w, y - 12, s)
+
+
+junto_escritorio()
+junto_celular()
