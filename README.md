@@ -121,46 +121,45 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Ocho fuentes y doce pasos en cuatro fases: leer, explicar, mostrar y compartir. Cada paso indica qué fuentes usó. Próximos pasos: videos, clips cortos y un sistema de estudio">
+<img src="assets/proceso.svg" width="100%" alt="Árbol: ocho fuentes se juntan en apuntes, práctica resuelta, ejercicios de libros, animaciones y mapa; todo llega a este repositorio y de ahí salen los próximos pasos">
 </picture>
 
 <details>
 <summary><b>Las fuentes y qué aportó cada una</b></summary>
 
-| | Fuente | Qué aportó |
-|---|---|---|
-| A | 348 fotos de clase: pizarras, cuadernos y exámenes | los apuntes, la forma de resolver del profesor y las preguntas de examen |
-| B | Diapositivas del profesor (6 capítulos, 84 páginas) | la teoría y los ejemplos |
-| C | Prácticas dirigidas (6 hojas) | las preguntas resueltas paso a paso |
-| D | Código en R del profesor (5 scripts) y 4 bases de datos | los cálculos, adaptados a cada problema |
-| E | [Tabla de distribuciones](material/00-curso/distribuciones-gelman.pdf) de Gelman | los recordatorios de cada distribución |
-| F | Gelman y otros (2014), Lee (2012) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
-| G | Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo) |
-| H | [Sílabo](material/00-curso/silabo.pdf) del curso | qué entra en el curso y qué queda fuera |
+| Fuente | Qué aportó |
+|---|---|
+| 348 fotos de clase: pizarras, cuadernos y exámenes | los apuntes, la forma de resolver del profesor y las preguntas de examen |
+| Diapositivas del profesor (6 capítulos, 84 páginas) | la teoría y los ejemplos |
+| Prácticas dirigidas (6 hojas) | las preguntas resueltas paso a paso |
+| Código en R del profesor (5 scripts) y 4 bases de datos | los cálculos, adaptados a cada problema |
+| [Tabla de distribuciones](material/00-curso/distribuciones-gelman.pdf) de Gelman | los recordatorios de cada distribución |
+| Gelman y otros (2014), Lee (2012) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
+| Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo) |
+| [Sílabo](material/00-curso/silabo.pdf) del curso | qué entra en el curso y qué queda fuera |
 
 Las fotos originales y los libros no están en el repositorio.
 
 </details>
 
 <details>
-<summary><b>Cada paso y su script</b></summary>
+<summary><b>Cada rama y su script</b></summary>
 
-| Paso | Qué se hizo | Con qué |
+| Rama | Qué se hizo | Con qué |
 |---|---|---|
-| 1. Reunir | las ocho fuentes de la tabla de arriba; los libros se sumaron al final | fotos recibidas, material del curso y libros |
-| 2. Filtrar | subir el contraste y quitar repetidas: quedan 215 | en la PC, sin script publicado |
-| 3. Transcribir | cada foto a Markdown y LaTeX | [`transcribir.py`](scripts/transcribir.py), con Gemini |
-| 4. Ordenar | un archivo de apuntes por capítulo; diapositivas a texto | [`armar_apuntes.py`](scripts/armar_apuntes.py), [`convertir_teoria.py`](scripts/convertir_teoria.py) |
-| 5. Revisar apuntes | rehacer el álgebra y recalcular las cifras | Claude y R |
-| 6. Resolver | práctica paso a paso, con recordatorios y pistas | Claude y R; [`distribuciones.py`](scripts/distribuciones.py) |
-| 7. Sumar libros | 182 ejercicios de Gelman y Lee, reescritos en español, recalculados en R y citados con página | [`armar_libros.py`](scripts/armar_libros.py) |
-| 8. Armar la página | unir todo, dibujar diagramas y generar el HTML | [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py) |
-| 9. Animar | la portada y un ejemplo por capítulo, con las cifras del curso | [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) |
-| 10. Comprobar | abrir cada capítulo y completar todos los «Resolverla yo» | [`comprobar.py`](scripts/comprobar.py) |
-| 11. Publicar | dos archivos por capítulo (material y libros), que funcionan sin internet | [`compartir.py`](scripts/compartir.py) |
-| 12. Trazar el mapa | ubicar todos los capítulos de 12 libros en el curso o en una ruta | [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) |
+| Leer las fotos | subir el contraste y quitar repetidas: de 348 quedan 215 | en la PC, sin script publicado |
+| | pasar cada foto a Markdown y LaTeX | [`transcribir.py`](scripts/transcribir.py), con Gemini |
+| | ordenarlas por capítulo; diapositivas a texto | [`armar_apuntes.py`](scripts/armar_apuntes.py), [`convertir_teoria.py`](scripts/convertir_teoria.py) |
+| Apuntes revisados | rehacer el álgebra y recalcular las cifras de la teoría, los ejemplos y los exámenes | Claude y R |
+| Práctica resuelta | 135 preguntas paso a paso, con recordatorios y pistas | Claude y R; [`distribuciones.py`](scripts/distribuciones.py) |
+| Ejercicios de libros | 182 de Gelman y Lee, reescritos en español, recalculados en R y citados con página | [`armar_libros.py`](scripts/armar_libros.py) |
+| Animaciones | la portada y un ejemplo por capítulo, con las cifras del curso | [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) |
+| Mapa de lo que sigue | ubicar todos los capítulos de 12 libros en el curso o en una ruta | [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) |
+| Páginas por capítulo | unir todo, dibujar diagramas y generar el HTML | [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py) |
+| | abrir cada capítulo y completar todos los «Resolverla yo» | [`comprobar.py`](scripts/comprobar.py) |
+| | dos archivos por capítulo (material y libros), que funcionan sin internet | [`compartir.py`](scripts/compartir.py) |
 
-**Próximos pasos, todavía sin hacer:** videos para YouTube, clips cortos para TikTok y llevar todo el material a un sistema de estudio.
+**Próximos pasos, todavía sin hacer:** videos para YouTube, clips cortos para TikTok, llevar todo el material a un sistema de estudio y convertir las rutas del mapa en material con ejercicios.
 
 Este diagrama sale de [`proceso.py`](assets/proceso.py).
 
