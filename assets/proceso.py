@@ -20,17 +20,19 @@ ETAPAS = [
     (5, 'Ampliar', '23 dic', '#c084fc', ['gel'], 'Adaptar', 'Reescribir en español,', 'recalcular y citar', 'Claude y R', 'Ejercicios de libros', '182 con página, en', '6 HTML aparte', True),
     (5, 'Ampliar', '23 dic', '#c084fc', ['dia'], 'Animar', 'Dibujar ejemplos con', 'las cifras del curso', 'Python', '7 animaciones', 'La portada y una', 'por capítulo', True),
     (6, 'Mapear', '23 y 24 dic', '#f87171', ['gel', 'lib', 'sil'], 'Mapear', 'Ubicar cada capítulo', 'de los 12 libros', 'Claude y Python', 'Mapa de lo que sigue', '108 temas, por capítulo', 'del curso y por área', True),
+    (7, 'Profundizar', '24 dic', '#2dd4bf', [6, 'gel', 'lib', 'cod'], 'Escribir un tema', 'Partir del código del', 'profesor y de 4 libros', 'Claude y R', 'Tema MCMC', 'Teoría, código en R', 'y ejercicios resueltos', True),
 ]
 PROXIMOS = [('Videos', 'Cada capítulo,', 'en YouTube'), ('Clips cortos', 'Una idea por video,', 'para TikTok'),
-            ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Temas nuevos', 'Del mapa a material', 'con ejercicios')]
+            ('Sistema de estudio', 'Todo el material', 'para practicar'), ('Más temas', 'JAGS y los demás,', 'del mapa a material')]
 # lo que ya se puede abrir: (color, para qué, cantidad, qué es, detalle en dos líneas)
 HOY = [('#c084fc', 'Para ver', '7', 'animaciones', 'En la portada y', 'en cada capítulo'),
        ('#facc15', 'Para leer aquí', '6', 'apuntes revisados', 'Teoría, ejemplos y', 'exámenes resueltos'),
        ('#22d3ee', 'Para descargar', '6', 'HTML de capítulo', '135 preguntas resueltas', 'y 23 diagramas'),
        ('#22d3ee', 'Para descargar', '6', 'HTML de libros', '182 ejercicios resueltos,', 'con libro y página'),
-       ('#f87171', 'Para explorar', '1', 'mapa de lo que sigue', '108 temas por capítulo,', 'con libro y página')]
+       ('#2dd4bf', 'Para descargar', '1', 'tema extra: MCMC', 'Metropolis, Gibbs y', 'cómo revisarlos'),
+       ('#f87171', 'Para explorar', '1', 'mapa de temas', '108 temas por capítulo,', 'con libro y página')]
 NOTA = 'Las etapas 2 a 4 se repitieron capítulo por capítulo.'
-CICLO, PASO = 16, 2.1       # segundos: la luz recorre una etapa tras otra
+CICLO, PASO = 18, 2.1       # segundos: la luz recorre una etapa tras otra
 
 
 def t(x, y, s, c=TXT, f=14, b=False, medio=True):
@@ -69,7 +71,7 @@ def guarda(archivo, w, h, cuerpo):
            f'@media (prefers-reduced-motion:no-preference){{.sav{{animation:sav {CICLO}s linear infinite}}.aro{{animation:aro {CICLO}s linear infinite}}}}')
     Path(__file__).with_name(archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
-        f'<title>Seis etapas, del 11 al 24 de diciembre de 2026: qué entró, cómo se procesó y qué salió en cada una, y los próximos pasos</title>\n<style>{css}</style>\n'
+        f'<title>Siete etapas, del 11 al 24 de diciembre de 2026: qué entró, cómo se procesó y qué salió en cada una, y los próximos pasos</title>\n<style>{css}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n' + '\n'.join(cuerpo) + '\n</svg>\n', encoding='utf-8')
 
 
@@ -88,7 +90,7 @@ def escritorio():
     fw = (fin - x0 - 7 * g) / 8
     caj, lin, num, cx = [], [], [], {}
     Y = dict(ent=92, leer=218, pro=386, sal=548, arm=680, repo=858, prox=1142)
-    E = dict(zip(('leer', 'apu', 'res', 'arm', 'eje', 'ani', 'map'), ETAPAS))
+    E = dict(zip(('leer', 'apu', 'res', 'arm', 'eje', 'ani', 'map', 'tem'), ETAPAS))
     seg = lambda n, mas=0: (n - 1) * PASO + mas
 
     def franja(y1, y2, txt, col):
@@ -139,8 +141,11 @@ def escritorio():
     proceso('arm', ax, Y['arm'], aw, '13 y 14 dic; los libros, el 23', ('Unir todo, dibujar diagramas y probar', 'en computadora, celular y sin internet'))
     for i, (c, n) in enumerate((('apu', 4), ('res', 4), ('eje', 5))):
         une(cx[c], Y['sal'] + 78, ax + aw * (i + 1) / 4, Y['arm'], E[c][3], seg(n, 0 if n == 4 else 1))
+    tx, ta = 762, 204
+    proceso('tem', tx, Y['arm'], ta)
+    une(cx['map'] - 50, Y['sal'] + 78, tx + ta * .7, Y['arm'], E['map'][3], seg(7))
     # el repositorio, por dentro: cada rama baja hasta lo que produjo
-    alto, ancho = 218, (fin - x0 - 28 - 4 * 12) / 5
+    alto, ancho = 218, (fin - x0 - 28 - 5 * 12) / 6
     caj.append(f'<rect class="panel" x="{x0}" y="{Y["repo"]}" width="{fin-x0}" height="{alto}" rx="16" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>')
     meta = []
     for k, (col, para, cant, que, l1, l2) in enumerate(HOY):
@@ -148,7 +153,7 @@ def escritorio():
         m = x + ancho / 2
         meta.append(m)
         caj += [f'<rect class="cj" x="{x:.1f}" y="{y}" width="{ancho:.1f}" height="142" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(m, y + 22, para, col, 13.5, True),
-                t(m, y + 60, cant, col, 34, True), t(m, y + 84, que, TXT, 15.5, True), t(m, y + 106, l1, GRIS, 13), t(m, y + 124, l2, GRIS, 13)]
+                t(m, y + 60, cant, col, 34, True), t(m, y + 84, que, TXT, 15, True), t(m, y + 106, l1, GRIS, 13), t(m, y + 124, l2, GRIS, 13)]
     caj += [t((x0 + fin) / 2, Y['repo'] + 181, 'Este repositorio, hoy', TXT, 19, True),
             t((x0 + fin) / 2, Y['repo'] + 204, 'Introducción · Uniparamétricos · Multiparamétricos · Inferencia · Regresión · Métodos computacionales', GRIS, 14.5)]
     yh = Y['repo'] + 14
@@ -156,7 +161,8 @@ def escritorio():
     une(cx['apu'] - 30, Y['sal'] + 78, meta[1] - 20, yh, E['apu'][3], seg(2, 1.2))
     une(ax + aw / 3, Y['arm'] + P, meta[2], yh, cian, seg(4, .6))
     une(ax + aw * 2 / 3, Y['arm'] + P, meta[3], yh, cian, seg(5, 1.4))
-    une(cx['map'], Y['sal'] + 78, meta[4], yh, E['map'][3], seg(6, 1.2))
+    une(tx + ta / 2, Y['arm'] + P, meta[4], yh, E['tem'][3], seg(7, .7))
+    une(cx['map'] + 30, Y['sal'] + 78, meta[5] + 20, yh, E['map'][3], seg(6, 1.2), Y['arm'] + P - Y['sal'] - 78)
     pw = 226
     for k, (n, a, b) in enumerate(PROXIMOS):
         x = x0 + k * (fin - x0 - pw) / 3
@@ -171,12 +177,12 @@ def escritorio():
     franja(Y['repo'], Y['repo'] + alto, 'Salidas finales', '#4ade80')
     franja(Y['prox'], Y['prox'] + 80, 'Falta', FUTURO)
     guarda('proceso.svg', w, 1242, [t(x0, 38, 'Qué entró, cómo se procesó y qué salió', TXT, 23, True, False),
-           t(x0, 66, f'Los números, del 1 al 6, dan el orden. {NOTA}', GRIS, 15, False, False)] + lin + caj + num)
+           t(x0, 66, f'Los números, del 1 al 7, dan el orden. {NOTA}', GRIS, 15, False, False)] + lin + caj + num)
 
 
 def celular():
     w, tx, x0, cw = 440, 26, 56, 370
-    s, lin, y = [t(16, 40, 'Seis etapas, de las fotos', TXT, 23, True, False), t(16, 68, 'a este repositorio', TXT, 23, True, False),
+    s, lin, y = [t(16, 40, 'Siete etapas, de las fotos', TXT, 23, True, False), t(16, 68, 'a este repositorio', TXT, 23, True, False),
                  t(16, 94, 'Diciembre de 2026. Las etapas 2 a 4 se', GRIS, 15, False, False), t(16, 114, 'repitieron capítulo por capítulo.', GRIS, 15, False, False)], [], 146
     ini = y
     for k, (n, nom, fecha, col, ent, pr, a, b, con, sal, c, d, pub) in enumerate(ETAPAS):

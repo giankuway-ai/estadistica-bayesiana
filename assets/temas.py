@@ -1,9 +1,10 @@
 """Temas más allá del sílabo, por capítulo del curso que continúan. De aquí salen el mapa (mapa.py) y las tablas de mas-alla-del-silabo.md.
 
-Tema: (nombre, rótulo en dos líneas, qué responde, referencias, 0 si no tiene ejercicios (si tiene, el capítulo del material extra o el enlace al caso resuelto), 1 si suele necesitar MCMC)
+Tema: (nombre, rótulo en dos líneas, qué responde, referencias, 0 si no tiene ejercicios (si tiene, el capítulo del material extra o el enlace al caso resuelto o al material completo), 1 si suele necesitar MCMC)
 Referencia: (libro, 'cap. 5' o apartado '5.6', página impresa o None). La primera es por donde empezar.
 Los temas que ningún libro trata usan ('P', 'Autor (año)', enlace).
 """
+TEMA_MCMC = 'https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html'   # material completo del tema, para descargar
 LIBROS = {  # clave: (autor corto, capítulos del libro)
     'K': ('Kruschke', 25), 'G': ('Gelman', 23), 'L': ('Lee', 10), 'C': ('Christensen', 15), 'S': ('Lesaffre', 17), 'N': ('Ntzoufras', 11),
     'Y': ('Lynch', 11), 'B': ('Barber', 28), 'J': ('Berger', 8), 'R': ('Correa', 13), 'M': ('Migon', 8), 'A': ('Casella', None)}
@@ -113,8 +114,8 @@ CAPITULOS = [
   ('Simular cualquier posterior', 'obtener la posterior de casi cualquier modelo y saber si la simulación es de fiar',
    'programar Metropolis en R para un problema de la práctica, repetirlo en JAGS y comparar con la respuesta exacta', [
    ('Muestreo por importancia', 'Muestreo por|importancia', '¿Puedo simular de otra distribución y corregir con pesos?', [('G', '10.4', 265), ('L', '10.1', None), ('M', '5.6', 193), ('B', 'cap. 27', 557)], 6, 0),
-   ('MCMC: Gibbs y Metropolis', 'MCMC: Gibbs|y Metropolis', '¿Cómo simulo si no conozco la forma de la posterior?', [('K', 'cap. 7', 143), ('G', 'cap. 11', 275), ('Y', 'cap. 4', 77), ('Y', 'cap. 5', 107), ('S', 'cap. 6', 139), ('N', 'cap. 2', 31), ('L', 'cap. 9', None), ('R', 'cap. 9', 103)], 6, 1),
-   ('Diagnosticar la convergencia', 'Diagnóstico de|convergencia', '¿La cadena ya llegó a la posterior?', [('S', 'cap. 7', 175), ('G', '11.4', 281), ('Y', 'cap. 6', 131), ('R', 'cap. 10', 129)], 0, 1),
+   ('MCMC: Gibbs y Metropolis', 'MCMC: Gibbs|y Metropolis', '¿Cómo simulo si no conozco la forma de la posterior?', [('K', 'cap. 7', 143), ('G', 'cap. 11', 275), ('Y', 'cap. 4', 77), ('Y', 'cap. 5', 107), ('S', 'cap. 6', 139), ('N', 'cap. 2', 31), ('L', 'cap. 9', None), ('R', 'cap. 9', 103)], TEMA_MCMC, 1),
+   ('Diagnosticar la convergencia', 'Diagnóstico de|convergencia', '¿La cadena ya llegó a la posterior?', [('S', 'cap. 7', 175), ('G', '11.4', 281), ('Y', 'cap. 6', 131), ('R', 'cap. 10', 129)], TEMA_MCMC, 1),
    ('JAGS y BUGS', 'JAGS|y BUGS', '¿Cómo escribo el modelo y dejo que el programa simule?', [('K', 'cap. 8', 193), ('N', 'cap. 3', 83), ('N', 'cap. 4', 125), ('S', 'cap. 8', 202)], 0, 1),
    ('Stan y Monte Carlo hamiltoniano', 'Stan y|HMC', '¿Y si Gibbs avanza muy lento?', [('K', 'cap. 14', 399), ('G', 'cap. 12', 293), ('G', 'apéndice C', 589)], 0, 1),
    ('Saltar entre modelos (RJMCMC)', 'Saltar entre|modelos', '¿Puede la cadena cambiar de número de parámetros?', [('S', '6.6', 168), ('N', '11.9', 420), ('L', '10.5', None)], 0, 1)]),

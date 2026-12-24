@@ -57,3 +57,9 @@
 - Enunciados reescritos en español y citados (libro y número). Comparar con el solucionario; si no coincide, avisar con ⚠️ y explicar por qué.
 - Se escribe en `libros-fuente.md`: los números salen de R con `⟦expr|decimales⟧` y las citas `{G2.1}` / `{L2.3}` se completan con la página de `scripts/paginas-libros.json`. La edición electrónica de Lee no trae páginas: se cita capítulo, ejercicio y página del solucionario.
 - Los solucionarios tienen errores: recalcular siempre en R. No se repiten los ejercicios que ya están en la práctica del profesor.
+
+## Temas extra: MCMC (2026-12-24)
+- Cada tema más allá del sílabo es un `tema-X-fuente.md` en el capítulo del que sale; da un HTML aparte en `compartir/libros/`. Los diagramas de MCMC salen de `scripts/diagramas_mcmc.py`, con cadenas de R.
+- Partir de un ejemplo del profesor con respuesta exacta: así el método nuevo se comprueba. Decir cuándo no hace falta (Gibbs en el Ejemplo 15).
+- El error estándar de las diapositivas supone valores independientes: con una cadena hay que usar el tamaño efectivo.
+- Antes de escribir ejercicios nuevos, revisar los que ya están en `libros-fuente.md` y enlazarlos.

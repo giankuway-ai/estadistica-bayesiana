@@ -75,6 +75,8 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 
 [1. Introducción](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html) (27) · [2. Uniparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html) (44) · [3. Multiparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html) (30) · [4. Inferencia](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html) (35) · [5. Regresión](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html) (21) · [6. Computacionales](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html) (25)
 
+**Temas nuevos, más allá del sílabo:** [MCMC: Metropolis y Gibbs](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html). Qué hacer cuando el muestreo de rechazo ya no alcanza y cómo saber si la simulación es confiable. Con código en R y 5 ejercicios de libros resueltos.
+
 ## Más allá del sílabo
 
 <p align="center">
@@ -154,10 +156,10 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con seis etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, y mapear lo que sigue. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros y un mapa. Al final, próximos pasos">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con siete etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, mapear lo que sigue y escribir el primer tema del mapa. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros, un tema extra de MCMC y un mapa. Al final, próximos pasos">
 </picture>
 
-**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md) · [papers](#bayes-hoy-en-papers) · [casos en R](#más-allá-del-sílabo) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
+**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el tema de MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) · [el mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md) · [papers](#bayes-hoy-en-papers) · [casos en R](#más-allá-del-sílabo) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
 
 <details>
 <summary><b>Las entradas: ocho fuentes y qué aportó cada una</b></summary>
@@ -170,7 +172,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 | Código en R del profesor (5 scripts) y 4 bases de datos | los cálculos, adaptados a cada problema |
 | [Tabla de distribuciones](material/00-curso/distribuciones-gelman.pdf) de Gelman | los recordatorios de cada distribución |
 | [Gelman y otros (2014)](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf), [Lee (2012)](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
-| Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo) |
+| Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo); Kruschke y Lynch, además, el [tema de MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html) |
 | [Sílabo](material/00-curso/silabo.pdf) del curso | qué entra en el curso y qué queda fuera |
 
 Las fotos originales y los libros no están en el repositorio.
@@ -189,10 +191,11 @@ Las fotos originales y los libros no están en el repositorio.
 | 5. Ampliar<br>23 dic | Gelman y Lee | **Adaptar:** reescribir en español, recalcular en R y citar la página | Claude y R; [`armar_libros.py`](scripts/armar_libros.py) | 182 [ejercicios de libros](#material-extra) |
 | 5. Ampliar<br>23 dic | diapositivas | **Animar:** dibujar ejemplos con las cifras del curso | Python; [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) | 7 animaciones |
 | 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 108 temas](material/00-curso/mas-alla-del-silabo.md) |
+| 7. Profundizar<br>24 dic | mapa, código en R del profesor, Kruschke, Gelman, Lynch y Lee | **Escribir un tema:** partir de un ejemplo del curso con respuesta exacta, simularlo con el método nuevo y comparar | Claude y R; [`armar_libros.py`](scripts/armar_libros.py), [`diagramas_mcmc.py`](scripts/diagramas_mcmc.py) | [tema de MCMC](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html), con 5 ejercicios de libros |
 
 Las etapas 2 a 4 se repitieron capítulo por capítulo. Las fechas salen del historial de cambios.
 
-**Próximos pasos, todavía sin hacer:** videos para YouTube, clips cortos para TikTok, llevar todo el material a un sistema de estudio y convertir los temas del mapa en material con ejercicios.
+**Próximos pasos, todavía sin hacer:** videos para YouTube, clips cortos para TikTok, llevar todo el material a un sistema de estudio y convertir los demás temas del mapa en material, empezando por JAGS.
 
 Este diagrama sale de [`proceso.py`](assets/proceso.py).
 

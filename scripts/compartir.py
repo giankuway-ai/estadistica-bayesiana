@@ -34,9 +34,9 @@ def cambia(t, a, b):
     assert t.count(a) == 1, a
     return t.replace(a, b)
 
-# los libros van en su carpeta: el Release se publica con compartir/*.html y no debe incluirlos
+# los libros y los temas extra van en su carpeta: el Release se publica con compartir/*.html y no debe incluirlos
 os.makedirs('compartir/libros', exist_ok=True)
-for ruta in sorted(glob.glob('material/*/super.html') + glob.glob('material/*/complemento-libros.html')):
+for ruta in sorted(glob.glob('material/*/super.html') + glob.glob('material/*/complemento-libros.html') + glob.glob('material/*/tema-*.html')):
     d = os.path.dirname(ruta)
     t = open(ruta).read()
     t = re.sub(r'"foto": ("[^"]+")', lambda m: '"foto": ' + json.dumps(foto(f'{d}/{json.loads(m[1])}')), t)
@@ -46,5 +46,6 @@ for ruta in sorted(glob.glob('material/*/super.html') + glob.glob('material/*/co
     t = cambia(t, '<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>', '<script>' + lib('marked.js') + '</script>')
     libros = 'complemento-libros' in ruta
     salida = f'compartir/{"libros/bayesiana-libros" if libros else "bayesiana-capitulo"}-{os.path.basename(d)}.html'
+    if os.path.basename(ruta).startswith('tema-'): salida = f'compartir/libros/bayesiana-{os.path.basename(ruta)}'
     open(salida, 'w').write(t)
     print(salida, round(os.path.getsize(salida) / 1e6, 1), 'MB')

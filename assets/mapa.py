@@ -213,7 +213,7 @@ def tablas():
             s += f'**{g}.** Sale de ' + ' y '.join(', '.join(f'{c} ({codigo(c)[1]})' for c in SALE[g].split()).rsplit(', ', 1)) + f'. Al terminar puedes {meta}.\n\n| | Tema | Qué responde | Empieza por | Además |\n|---|---|---|---|---|\n'
             for tema, _, pregunta, refs, hecho, mcmc in temas:
                 n += 1
-                s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""}{" ⚪" if tema in CLASICOS else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
+                s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""}{" ⚪" if tema in CLASICOS else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"**[material completo]({hecho})**" if hecho.startswith("http") else f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
             s += '\n' + (f'*Proyecto para cerrar:* {proyecto}.\n\n' if proyecto else '')
     lib = '| Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |\n|---|---|---|\n'
     for l, (n, _) in LIBROS.items():

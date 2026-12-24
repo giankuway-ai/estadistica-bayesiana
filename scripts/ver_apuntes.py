@@ -268,8 +268,9 @@ document.addEventListener('click',e=>{ if(e.target.closest('figure img, .txt img
 window.MathJax={tex:{inlineMath:[['$','$']],macros:{fu:['\\textcolor[RGB]{29,78,216}{#1}',1],ve:['\\textcolor[RGB]{8,145,178}{#1}',1],ap:['\\textcolor[RGB]{194,65,12}{#1}',1],po:['\\textcolor[RGB]{21,128,61}{#1}',1],pr:['\\textcolor[RGB]{126,34,206}{#1}',1],y:'\\underline{y}'}}};
 const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'; document.body.appendChild(s);
 </script></html>'''
-for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md') + glob.glob('material/*/super.md') + glob.glob('material/*/complemento-libros.md')):
-    libros = 'complemento-libros' in md
+for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md') + glob.glob('material/*/super.md') + glob.glob('material/*/complemento-libros.md') + [f for f in glob.glob('material/*/tema-*.md') if not f.endswith('-fuente.md')]):
+    tema = os.path.basename(md).startswith('tema-')
+    libros = 'complemento-libros' in md or tema
     t = expandir(open(md).read())
     titulo = t.split('\n',1)[0].lstrip('# ').split(':')[0]
     secciones = []
@@ -289,6 +290,6 @@ for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/
     rev = 'revisados' in md or 'super' in md or libros
     html = html.replace('__FLUJO__', 'true' if rev else 'false')
     if rev:
-        html = html.replace('Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.', 'Ejercicios de libros, aparte del material del profesor. Enunciados reescritos y citados.' if libros else 'Versión revisada y corregida. Lo marcado con 📝 se añadió en la revisión.')
-    open(os.path.join(os.path.dirname(md), 'complemento-libros.html' if libros else 'super.html' if 'super' in md else 'apuntes-revisados.html' if rev else 'apuntes.html'), 'w').write(html)
+        html = html.replace('Transcripción automática, todavía sin revisar. Si algo no cuadra, manda la foto.', 'Tema extra, más allá del sílabo. No es material del profesor.' if tema else 'Ejercicios de libros, aparte del material del profesor. Enunciados reescritos y citados.' if libros else 'Versión revisada y corregida. Lo marcado con 📝 se añadió en la revisión.')
+    open(os.path.join(os.path.dirname(md), os.path.basename(md)[:-3] + '.html' if tema else 'complemento-libros.html' if libros else 'super.html' if 'super' in md else 'apuntes-revisados.html' if rev else 'apuntes.html'), 'w').write(html)
     print(os.path.dirname(md))

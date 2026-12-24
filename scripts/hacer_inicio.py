@@ -1,5 +1,5 @@
 """Genera inicio.html (página de inicio local) con enlaces a todo el material de la PC."""
-import os, re, html
+import glob, os, re, html
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 cap = [("1. Introducción","01-introduccion"),("2. Modelos uniparamétricos","02-uniparametricos"),
        ("3. Modelos multiparamétricos","03-multiparametricos"),("4. Inferencia bayesiana","04-inferencia"),
@@ -13,6 +13,7 @@ for nombre, d in cap:
     filas += f'''<section><h2>{html.escape(nombre)}</h2><div class="g">
 {'<div class="b rev"><b>Material completo</b>'+a("Abrir", m+"super.html")+'</div>' if os.path.exists(m+"super.html") else ""}
 {'<div class="b"><b>Ejercicios de libros</b>'+a("Abrir", m+"complemento-libros.html")+'</div>' if os.path.exists(m+"complemento-libros.html") else ""}
+{"".join(f'<div class="b"><b>Tema extra: {os.path.basename(t)[5:-5].upper()}</b>'+a("Abrir", t)+"</div>" for t in sorted(glob.glob(m+"tema-*.html")))}
 <div class="b rev"><b>Apuntes revisados</b>{a("Con fotos", m+"apuntes-revisados.html")}{a("Texto", m+"apuntes-revisados.md")}</div>
 <div class="b"><b>Apuntes de clase</b>{a("Con fotos", m+"apuntes.html")}{a("Texto", m+"apuntes-clase.md")}</div>
 <div class="b"><b>Teoría</b>{a("PDF", m+"teoria.pdf")}{a("Texto", m+"teoria.md")}</div>

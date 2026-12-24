@@ -1,10 +1,12 @@
-"""Arma material/<cap>/complemento-libros.md desde libros-fuente.md.
+"""Arma material/<cap>/complemento-libros.md desde libros-fuente.md, y tema-X.md desde tema-X-fuente.md.
 
 En la fuente, cada ejercicio empieza con «### Título» y puede usar:
-  {G2.1} {L2.3}   cita con página (Gelman, Lee)
+  {G2.1} {L2.3}   cita con página (Gelman, Lee; también K Kruschke, Y Lynch)
+  {l|K} {p|K|159} nombre del libro con enlace, y con la página
   ```r / ```rh    código que se ejecuta; con rh no se muestra
+  ```r-fijo       código que se muestra sin ejecutar
   ⟦expr|3⟧        valor de R con 3 decimales, calculado con el código del ejercicio
-Uso: uv run python scripts/armar_libros.py [02 03 ...]
+Uso: uv run python scripts/armar_libros.py [02 03 mcmc ...]
 """
 import glob, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -13,13 +15,16 @@ sys.path.insert(0, 'assets')
 from temas import enlace
 PAG = json.load(open('scripts/paginas-libros.json'))
 usadas = set()
+AUTOR = {'G': 'Gelman', 'L': 'Lee', 'K': 'Kruschke', 'Y': 'Lynch'}
+ANO = {'G': 'Gelman y otros, 2014', 'K': 'Kruschke, 2015', 'Y': 'Lynch, 2007'}
+os.environ['RAIZ'] = os.getcwd()
 
 def cita(m):
     k = m[1] + m[2]
     usadas.add(k)
     cap, num = m[2].split('.')
-    if m[1] == 'G':
-        t = f'[Gelman y otros, 2014]({enlace("G", int(PAG[k]))}), ejercicio {m[2]}, p. {PAG[k]}'
+    if m[1] in ANO:
+        t = f'[{ANO[m[1]]}]({enlace(m[1], int(PAG[k]))}), ejercicio {m[2]}, p. {PAG[k]}'
     else:
         t = f'[Lee, 2012]({enlace("L")}), cap. {cap}, ejercicio {num}'
         if k in PAG: t += f'; respuesta en su solucionario, p. {PAG[k]}'
@@ -48,17 +53,21 @@ def ejercicio(t):
             return '```r\n' + m[2].rstrip() + ('\n' + '\n'.join(('#> ' + l).rstrip() for l in o.split('\n')) if o else '') + '\n```'
         t = re.sub(r'```(rh?)\n(.*?)```\n?', lambda m: b(m) + ('\n' if m[1] == 'r' else ''), t, flags=re.S)
         t = re.sub(r'⟦(.+?)\|(\d+)⟧', lambda m: next(val), t)
-    return re.sub(r'\{([GL])(\d+\.\d+)\}', cita, t).strip()
+    t = t.replace('```r-fijo', '```r')
+    t = re.sub(r'\{l\|(\w)\}', lambda m: f'[{AUTOR[m[1]]}]({enlace(m[1])})', t)
+    t = re.sub(r'\{p\|(\w)\|(\d+)\}', lambda m: f'[{AUTOR[m[1]]}, p. {m[2]}]({enlace(m[1], int(m[2]))})', t)
+    return re.sub(r'\{([GLKY])(\d+\.\d+)\}', cita, t).strip()
 
 FIN = open('scripts/fuentes-libros.md').read()
-for f in sorted(glob.glob('material/*/libros-fuente.md')):
-    if sys.argv[1:] and not any(os.path.basename(os.path.dirname(f)).startswith(a) for a in sys.argv[1:]): continue
-    partes = re.split(r'(?m)^(?=### |## )', open(f).read() + '\n\n' + FIN)
+for f in sorted(glob.glob('material/*/libros-fuente.md') + glob.glob('material/*/tema-*-fuente.md')):
+    tema = 'tema-' in f
+    if sys.argv[1:] and not any(a == os.path.basename(f)[5:-10] if tema else os.path.basename(os.path.dirname(f)).startswith(a) for a in sys.argv[1:]): continue
+    partes = re.split(r'(?m)^(?=### |## )', open(f).read() + ('' if tema else '\n\n' + FIN))
     with ThreadPoolExecutor(4) as ex: partes = list(ex.map(ejercicio, partes))
     n = 0; out = []
     for p in partes:
         if p.startswith('### '): n += 1; p = f'### {n}. ' + p[4:]
         out.append(p)
-    open(f.replace('libros-fuente', 'complemento-libros'), 'w').write('\n\n'.join(out) + '\n')
+    open(f.replace('-fuente', '') if tema else f.replace('libros-fuente', 'complemento-libros'), 'w').write('\n\n'.join(out) + '\n')
     print(f, n, 'apartados')
 print(len(usadas), 'ejercicios citados')
