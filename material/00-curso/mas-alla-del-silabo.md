@@ -2,20 +2,43 @@
 
 El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **71 temas en 11 rutas**. Salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en una ruta.
 
-## En qué orden avanzar: tres niveles
+Hay tres mapas, y cada uno responde una pregunta:
 
-Un resumen de 16 temas, para ver primero el camino completo: lo que se abre desde el curso, los modelos que más se usan y las ramas para elegir.
+| Mapa | Pregunta |
+|---|---|
+| [1. Por niveles](#1-por-niveles-en-qué-orden-avanzo) | ¿En qué orden avanzo? |
+| [2. Por temas](#2-por-temas-qué-hay-y-desde-dónde-necesito-mcmc) | ¿Qué hay y desde dónde necesito MCMC? |
+| [3. Por libros](#3-por-libros-cuál-uso-y-a-qué-llego) | ¿Cuál uso y a qué llego? |
+
+## 1. Por niveles: ¿en qué orden avanzo?
+
+**Cómo leerlo:** de arriba hacia abajo. Primero lo que se abre desde el curso, después los modelos que más se usan y al final las ramas, de las que eliges según tu interés. Es un resumen de 16 temas, cada uno con el libro para empezar.
 
 <picture>
 <source media="(max-width: 600px)" srcset="../../assets/mapa-niveles-celular.svg">
 <img src="../../assets/mapa-niveles.svg" width="100%" alt="Mapa por niveles: del curso salen decisión avanzada, revisar modelos, MCMC y JAGS; luego regresión avanzada, logística, datos faltantes y jerárquicos; al final, ocho ramas">
 </picture>
 
-## El mapa completo: 71 temas en 11 rutas
+## 2. Por temas: ¿qué hay y desde dónde necesito MCMC?
+
+**Cómo leerlo:** cada línea es una ruta y se recorre de izquierda a derecha.
+
+- **Recuadro naranja:** el capítulo del curso del que sale la ruta.
+- **Barrita blanca:** desde ese tema en adelante necesitas MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Lo anterior a la barrita, y las rutas que no la tienen, se pueden hacer sin MCMC.
+- **Círculo naranja relleno:** ya tiene ejercicios en este repositorio.
 
 <picture>
 <source media="(max-width: 600px)" srcset="../../assets/mapa-celular.svg">
 <img src="../../assets/mapa.svg" width="100%" alt="Mapa de 11 rutas: prioris, decidir, simular, elegir modelos, regresión, jerárquicos, datos imperfectos, salud, curvas y grupos ocultos, redes y series de tiempo">
+</picture>
+
+## 3. Por libros: ¿cuál uso y a qué llego?
+
+**Cómo leerlo:** son las mismas 11 rutas, agrupadas en los tres niveles. A la derecha están los libros de cada una, empezando por el que abre más temas. Bajo el nombre, lo que puedes hacer al terminarla. Al final, en cuántos temas ayuda cada libro.
+
+<picture>
+<source media="(max-width: 600px)" srcset="../../assets/mapa-libros-celular.svg">
+<img src="../../assets/mapa-libros.svg" width="100%" alt="Las 11 rutas en tres niveles, con los libros de cada una y lo que logras al terminarla">
 </picture>
 
 🟠 ya tiene ejercicios en el [material extra](../../README.md#material-extra). El orden es una propuesta de este repositorio, no del profesor ni de los libros.

@@ -86,6 +86,20 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 </a>
 </p>
 
+**Cómo leerlo:** cada línea es una ruta que sale de un capítulo del curso. La barrita blanca marca desde qué tema necesitas MCMC (simular la posterior cuando no tiene fórmula conocida), y el círculo naranja relleno, los temas que ya tienen ejercicios aquí.
+
+<details>
+<summary><b>¿Qué libro uso en cada ruta?</b> Las mismas rutas, por niveles y con sus libros</summary>
+
+**Cómo leerlo:** a la derecha de cada ruta están sus libros, empezando por el que abre más temas; bajo el nombre, lo que puedes hacer al terminarla.
+
+<picture>
+<source media="(max-width: 600px)" srcset="assets/mapa-libros-celular.svg">
+<img src="assets/mapa-libros.svg" width="100%" alt="Las 11 rutas en tres niveles, con los libros de cada una y lo que logras al terminarla">
+</picture>
+
+</details>
+
 Se recorrieron todos los capítulos de 12 libros y salieron **71 temas en 11 rutas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver las rutas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
 
 ## Más material
