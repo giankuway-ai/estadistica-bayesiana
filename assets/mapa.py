@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from textwrap import wrap
 from pathlib import Path
-from temas import CLASICOS, CAPITULOS, TOTAL, LIBROS, CURSO, cita, enlace, capitulo, ramas, sin_ubicar
+from temas import VISTO, TOTAL_VISTO, CLASICOS, CAPITULOS, TOTAL, LIBROS, CURSO, cita, enlace, capitulo, ramas, sin_ubicar
 
 N, TXT, GRIS, FONDO, CAJA = '#fb923c', '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
 AQUI = Path(__file__).parent
@@ -26,6 +26,12 @@ def eme(x, y):
 def estacion(x, y, n, col, hecho, mcmc, clasico=False):
     return (f'<circle cx="{x}" cy="{y}" r="12" fill="{N if hecho else FONDO}" stroke="{N if hecho else col}" stroke-width="2.5"{" stroke-dasharray=\"4 3.5\"" if clasico else ""}/>'
             + t(x, y + 4.5, n, FONDO if hecho else TXT, 12.5, True, 'middle') + (eme(x + 17, y - 12) if mcmc else ''))
+
+
+def curso(x, y, col):
+    """Un tema visto con el profesor: cuadrado relleno con un visto bueno."""
+    return (f'<rect x="{x-11}" y="{y-11}" width="22" height="22" rx="5" fill="{col}"/>'
+            f'<path d="M{x-5},{y}l3.5,4 6.5,-8" fill="none" stroke="{FONDO}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
 def leyenda(x, y, dx, dy, ex, ey):
@@ -71,17 +77,27 @@ def filas(rs):
     return f
 
 
-TITULO = f'{TOTAL} temas más allá del sílabo, por capítulo del curso y por área'
+TITULO = f'{TOTAL_VISTO} temas vistos en el curso y {TOTAL} más allá del sílabo'
 
 
 def temas_escritorio():
-    w, x0, y, d = 1000, 28, 116, 0
-    s = [t(x0, 42, '¿Hasta dónde se puede llegar?', TXT, 24, True), t(x0, 70, f'{TOTAL} temas, por capítulo del curso y por área.', GRIS, 15), leyenda(352, 70, 230, 0, 418, 0)]
+    w, x0, y, d = 1000, 28, 142, 0
+    s = [t(x0, 42, '¿Hasta dónde se puede llegar?', TXT, 24, True), t(x0, 70, f'{TOTAL_VISTO} temas que ya viste en el curso, y {TOTAL} para seguir.', GRIS, 15),
+         curso(x0 + 11, 97, TXT), t(x0 + 30, 102, 'visto con el profesor', GRIS, 14), leyenda(230, 102, 240, 0, 430, 0)]
     css, mov = '.tren{opacity:0}', ''
     for k, (col, nom, vio, rs) in enumerate(CAPITULOS, 1):
         fs, n = filas(rs), 0
-        s += [bloque(x0 - 12, y - 14, w - 2 * x0 + 24, 42 + 98 * len(fs), col), t(x0 + 4, y + 12, nom, col, 18, True), t(w - x0 - 4, y + 12, visto(k, vio), GRIS, 14.5, a='end')]
+        s += [bloque(x0 - 12, y - 14, w - 2 * x0 + 24, 42 + 98 * (len(fs) + (k in VISTO)), col), t(x0 + 4, y + 12, nom, col, 18, True)]
+        if k > 6:
+            s.append(t(w - x0 - 4, y + 12, visto(k, vio), GRIS, 14.5, a='end'))
         y += 26
+        if k in VISTO:
+            a, yl, v = x0 + 59, y + 36, VISTO[k][1]
+            s += [f'<rect x="{x0-4}" y="{y-3}" width="{w-2*x0+8}" height="87" rx="10" fill="{col}" fill-opacity=".1"/>', t(a - 52, y + 13, 'En el curso', col, 13.5, True),
+                  f'<path d="M{a},{yl}H{a+PASO*(len(v)-1)}" stroke="{col}" stroke-width="4"/>']
+            for i, r in enumerate(v):
+                s += [curso(a + PASO * i, yl, col)] + [t(a + PASO * i, yl + 29 + 16 * q, l, TXT, 13, a='middle') for q, l in enumerate(r.split('|'))]
+            y += 98
         for f in fs:
             c = 0
             for g, _, _, temas in f:
@@ -101,13 +117,29 @@ def temas_escritorio():
 
 
 def temas_celular():
-    w, x0, y = 440, 20, 158
-    s = [t(x0, 38, '¿Hasta dónde se puede llegar?', TXT, 23, True), t(x0, 62, f'{TOTAL} temas, por capítulo y por área', GRIS, 15), leyenda(x0, 88, 0, 24, 0, 48)]
+    w, x0, y = 440, 20, 184
+    s = [t(x0, 38, '¿Hasta dónde se puede llegar?', TXT, 23, True), t(x0, 62, f'{TOTAL_VISTO} temas que ya viste, y {TOTAL} para seguir', GRIS, 15),
+         curso(x0 + 9, 83, TXT), t(x0 + 28, 88, 'visto con el profesor', GRIS, 14), leyenda(x0, 114, 0, 24, 0, 48)]
     for k, (col, nom, vio, rs) in enumerate(CAPITULOS, 1):
         i0, y0, n, c = len(s), y, 0, []
         c.append(t(x0 + 2, y + 26, nom, col, 18, True))
         y += 47
-        for l in wrap(visto(k, vio), 52):
+        if k in VISTO:
+            v, y1 = VISTO[k][1], y - 11
+            medio = -(-len(v) // 2)
+            c += ['', t(x0 + 2, y + 8, 'En el curso', col, 14, True)]
+            hueco, y = len(c) - 2, y + 38
+            for xs, m in ((x0 + 14, medio), (x0 + 214, len(v) - medio)):
+                if m > 1:
+                    c.append(f'<path d="M{xs},{y}V{y+(m-1)*46}" stroke="{col}" stroke-width="4"/>')
+            for i, r in enumerate(v):
+                xs, ys, ls = x0 + 14 + 200 * (i // medio), y + 46 * (i % medio), r.split('|')
+                c.append(curso(xs, ys, col))
+                c += [t(xs + 27, ys + (5 if len(ls) == 1 else -3 + 17 * q), l, TXT, 14.5) for q, l in enumerate(ls)]
+            y += (medio - 1) * 46 + 26
+            c[hueco] = f'<rect x="14" y="{y1}" width="{w-28}" height="{y-y1}" rx="10" fill="{col}" fill-opacity=".1"/>'
+            y += 12
+        for l in wrap(visto(k, vio), 52) if k > 6 else []:
             c.append(t(x0 + 2, y, l, GRIS, 14))
             y += 19
         for g, _, _, temas in rs:
@@ -171,7 +203,7 @@ def libros_celular():
 def tablas():
     s = ''
     for k, (_, nom, vio, rs) in enumerate(CAPITULOS, 1):
-        s += f'### {nom}\n\n{visto(k, vio)}.\n\n'
+        s += f'### {nom}\n\n' + (f'**✅ [En el curso](../{VISTO[k][0]}):** ' + ' · '.join(r.replace('|', ' ') for r in VISTO[k][1]) if k in VISTO else visto(k, vio)) + '.\n\n'
         n = 0
         for g, meta, proyecto, temas in rs:
             s += f'**{g}.** Al terminar puedes {meta}.\n\n| | Tema | Qué responde | Empieza por | Además |\n|---|---|---|---|---|\n'

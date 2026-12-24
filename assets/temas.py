@@ -205,6 +205,16 @@ CAPITULOS = [
    ('Supervivencia con medidas repetidas', 'Modelos|conjuntos', '¿La evolución del paciente anuncia el evento?', [('S', '15.4', 424)], 0, 1)])])]
 
 
+# lo que se vio con el profesor, según sus diapositivas: capítulo -> (carpeta, temas)
+VISTO = {
+    1: ('01-introduccion', ['Teorema|de Bayes', 'De la priori a|la posterior', 'Predictiva|posterior']),
+    2: ('02-uniparametricos', ['Bernoulli', 'Normal: varianza|conocida', 'Normal: media|conocida', 'Poisson', 'Exponencial', 'Prioris de|Jeffreys', 'Mixturas|de prioris']),
+    3: ('03-multiparametricos', ['Jeffreys, varios|parámetros', 'Normal no|informativa', 'Normal|conjugada', 'Multinomial']),
+    4: ('04-inferencia', ['Pérdida|esperada', 'Riesgo|de Bayes', 'Estimación|puntual', 'Intervalos de|credibilidad', 'Pruebas de|hipótesis']),
+    5: ('05-regresion', ['Regresión|lineal', 'Regresión|bayesiana', 'Validar|el modelo']),
+    6: ('06-computacionales', ['Prioris no|conjugadas', 'Monte|Carlo', 'Muestreo|de rechazo'])}
+TOTAL_VISTO = sum(len(v) for _, v in VISTO.values())
+
 # el libro los presenta sin priori: están para comparar
 CLASICOS = {'Vecinos más cercanos', 'Discriminante de Fisher', 'Descomponer tablas', 'Sistemas de recomendación', 'Modelos autorregresivos', 'Redes de neuronas'}
 

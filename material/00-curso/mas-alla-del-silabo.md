@@ -21,7 +21,7 @@ Hay tres mapas, y cada uno responde una pregunta:
 
 ## 2. Por temas: ¿qué hay y cuáles necesitan MCMC?
 
-**Cómo leerlo:** hay un bloque por capítulo del curso, con los temas que lo continúan. Dentro de cada bloque, los temas van agrupados en ramas.
+**Cómo leerlo:** hay un bloque por capítulo del curso. La primera fila, con ✓, son los 25 temas vistos con el profesor, según sus diapositivas; debajo van los que lo continúan. Dentro de cada bloque, los temas van agrupados en ramas.
 
 - **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 34 de los 108; algunos tienen casos sencillos que se resuelven sin MCMC.
 - **Círculo naranja relleno:** ya tiene ejercicios en este repositorio.
@@ -34,7 +34,7 @@ Hay tres mapas, y cada uno responde una pregunta:
 
 <picture>
 <source media="(max-width: 600px)" srcset="../../assets/mapa-celular.svg">
-<img src="../../assets/mapa.svg" width="100%" alt="Mapa de 108 temas: un bloque por cada uno de los seis capítulos del curso, y otros para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
+<img src="../../assets/mapa.svg" width="100%" alt="Mapa con 25 temas vistos en el curso y 108 para seguir: cada uno de los seis capítulos empieza con lo visto con el profesor, y otros bloques son para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
 </picture>
 
 ## 3. Por libros: ¿cuál uso y a qué llego?
@@ -73,7 +73,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ### 1. Introducción
 
-En el curso: teorema de Bayes y predictiva.
+**✅ [En el curso](../01-introduccion):** Teorema de Bayes · De la priori a la posterior · Predictiva posterior.
 
 **Fundamentos.** Al terminar puedes justificar por qué el método funciona y cuándo dejar de tomar datos.
 
@@ -103,7 +103,7 @@ En el curso: teorema de Bayes y predictiva.
 
 ### 2. Un parámetro
 
-En el curso: conjugadas, Jeffreys y mixturas de prioris.
+**✅ [En el curso](../02-uniparametricos):** Bernoulli · Normal: varianza conocida · Normal: media conocida · Poisson · Exponencial · Prioris de Jeffreys · Mixturas de prioris.
 
 **Elegir la priori.** Al terminar puedes defender una priori ante alguien que no está de acuerdo.
 
@@ -124,7 +124,7 @@ En el curso: conjugadas, Jeffreys y mixturas de prioris.
 
 ### 3. Varios parámetros
 
-En el curso: normal con media y varianza, multinomial.
+**✅ [En el curso](../03-multiparametricos):** Jeffreys, varios parámetros · Normal no informativa · Normal conjugada · Multinomial.
 
 **Varios grupos a la vez.** Al terminar puedes comparar muchos grupos aunque algunos tengan pocos datos.
 
@@ -148,7 +148,7 @@ En el curso: normal con media y varianza, multinomial.
 
 ### 4. Inferencia
 
-En el curso: decisión, estimación, intervalos e hipótesis.
+**✅ [En el curso](../04-inferencia):** Pérdida esperada · Riesgo de Bayes · Estimación puntual · Intervalos de credibilidad · Pruebas de hipótesis.
 
 **Decidir mejor.** Al terminar puedes elegir la mejor acción y saber cuánto vale medir más.
 
@@ -169,7 +169,7 @@ En el curso: decisión, estimación, intervalos e hipótesis.
 
 ### 5. Regresión
 
-En el curso: regresión lineal y validación del modelo.
+**✅ [En el curso](../05-regresion):** Regresión lineal · Regresión bayesiana · Validar el modelo.
 
 **Otro tipo de respuesta.** Al terminar puedes modelar una respuesta sí/no, un conteo, un orden o una categoría.
 
@@ -216,7 +216,7 @@ En el curso: regresión lineal y validación del modelo.
 
 ### 6. Simulación
 
-En el curso: Monte Carlo y muestreo de rechazo.
+**✅ [En el curso](../06-computacionales):** Prioris no conjugadas · Monte Carlo · Muestreo de rechazo.
 
 **Simular cualquier posterior.** Al terminar puedes obtener la posterior de casi cualquier modelo y saber si la simulación es de fiar.
 

@@ -81,12 +81,12 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 <a href="material/00-curso/mas-alla-del-silabo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa de 108 temas: un bloque por cada uno de los seis capítulos del curso, y otros para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
+<img src="assets/mapa.svg" width="100%" alt="Mapa con 25 temas vistos en el curso y 108 para seguir: cada uno de los seis capítulos empieza con lo visto con el profesor, y otros bloques son para machine learning, diseños experimentales, no paramétrica, series de tiempo y temas más lejanos. Una M marca los que suelen necesitar MCMC">
 </picture>
 </a>
 </p>
 
-**Cómo leerlo:** hay un bloque por capítulo del curso, con los temas que lo continúan, y después uno por área: machine learning, diseños experimentales, no paramétrica y series de tiempo. La **M** marca los que suelen necesitar MCMC (simular la posterior cuando no tiene fórmula conocida), el círculo naranja relleno, los que ya tienen ejercicios aquí, y el punteado, 6 métodos clásicos que están para comparar. El resto se ve con enfoque bayesiano.
+**Cómo leerlo:** hay un bloque por capítulo del curso. La primera fila, con ✓, es lo que ya viste con el profesor; debajo van los temas que lo continúan. Después hay uno por área: machine learning, diseños experimentales, no paramétrica y series de tiempo. La **M** marca los que suelen necesitar MCMC (simular la posterior cuando no tiene fórmula conocida), el círculo naranja relleno, los que ya tienen ejercicios aquí, y el punteado, 6 métodos clásicos que están para comparar. El resto se ve con enfoque bayesiano.
 
 <details>
 <summary><b>¿Qué libro uso para cada tema?</b> Los mismos bloques, con sus libros</summary>
