@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 3448" font-family="system-ui,sans-serif">
-<title>Estadística bayesiana e inteligencia artificial, de 1982 a 2026 y hacia adelante, en papers</title>
+<title>Bayes e inteligencia artificial, en papers</title>
 <style></style>
 <rect width="440" height="3448" rx="14" fill="#0d1117"/>
 <text x="20" y="38" fill="#e6edf3" font-size="22" text-anchor="start" font-weight="700">Bayes e inteligencia artificial</text>
 <text x="20" y="64" fill="#a3acb7" font-size="15" text-anchor="start">◆ mejora la propia estadística bayesiana.</text>
-<text x="20" y="86" fill="#a3acb7" font-size="15" text-anchor="start">En punteado, lo que sus autores creen</text>
+<text x="20" y="85" fill="#a3acb7" font-size="15" text-anchor="start">En punteado, lo que sus autores creen</text>
 <text x="20" y="106" fill="#a3acb7" font-size="15" text-anchor="start">o proponen, no un resultado.</text>
 <rect x="8" y="128" width="424" height="698" rx="14" fill="#161b22" stroke="#c084fc" stroke-opacity=".45"/>
 <text x="20" y="153" fill="#c084fc" font-size="17" text-anchor="start" font-weight="700">Redes neuronales bayesianas</text>

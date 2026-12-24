@@ -369,7 +369,7 @@ El más reciente es de 2020 y la mayoría tiene más de diez años. Para estos t
 - **PSIS-LOO**, la forma actual de comparar modelos por su predicción. Gelman llega hasta WAIC y validación cruzada (cap. 7). Papers en [Bayes e inteligencia artificial](bayes-e-ia.md#5-avances-de-la-propia-estadística-bayesiana).
 - **Calibración basada en simulación**, para comprobar que el programa simula bien. Papers en [Bayes e inteligencia artificial](bayes-e-ia.md#5-avances-de-la-propia-estadística-bayesiana).
 - **`brms` y `rstanarm`**, que ajustan estos modelos en R con una fórmula parecida a la de `lm`.
-- **Experimentos que se adaptan mientras corren** (*bandits*). Kruschke solo trata cuándo parar (cap. 13). Es lo que más falta hace para pruebas A/B; hay papers en [Bayes e inteligencia artificial](bayes-e-ia.md).
+- **Experimentos que se adaptan mientras corren** (*bandits*). Kruschke solo trata cuándo parar (cap. 13). Es lo que más falta hace para pruebas A/B; hay papers en [Experimentos, pruebas A/B y no paramétrica](bayes-experimentos-no-parametrica.md).
 - **Redes neuronales y *deep learning*.** Solo hay menciones sueltas, sobre todo en Barber. Los papers están en [Bayes e inteligencia artificial](bayes-e-ia.md).
 - **Árboles y bosques aleatorios.** Ningún libro les dedica un capítulo. La versión bayesiana se llama BART. Papers en [Bayes e inteligencia artificial](bayes-e-ia.md#5-avances-de-la-propia-estadística-bayesiana).
 

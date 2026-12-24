@@ -1,4 +1,4 @@
-"""Bayes e inteligencia artificial, solo con papers: genera bayes-ia.svg y bayes-ia-celular.svg. Uso: python3 assets/frontera.py
+"""Bayes e inteligencia artificial, solo con papers: genera bayes-ia*.svg y bayes-metodos*.svg. Uso: python3 assets/frontera.py
 
 Cada paper se verificó en arXiv o Crossref. Ficha: (año, quién, dos líneas).
 """
@@ -39,6 +39,25 @@ LINEAS = [
         [(2026, 'Riha ◆', 'Prioris bien pensadas, en', 'vez de elegir modelo')]]),
 ]
 
+METODOS = [
+    ('#38bdf8', 'Diseñar experimentos', 'elegir qué medir antes de tener datos', [
+        [(1956, 'Lindley', 'Elegir el experimento que', 'más información da'), (1995, 'Chaloner', 'Repaso: diseñar un', 'experimento es decidir')],
+        [],
+        [(2021, 'Foster', 'Una red elige la siguiente', 'medición al instante'), (2024, 'Rainforth', 'Repaso del diseño', 'bayesiano moderno')],
+        [(2026, 'Kerrigan', 'TestBED: programa libre', 'para diseñar y comparar'), (2026, 'Branchini', 'Avisar si el proceso', 'cambió a mitad de camino')]]),
+    ('#fb923c', 'Pruebas A/B', '¿B es mejor que A, y cuándo paro?', [
+        [(2010, 'Scott', 'Bandits: enviar más gente', 'a la versión que gana')],
+        [(2016, 'Deng', 'Se puede mirar antes, con', 'una buena regla'), (2017, 'De Heide', 'Cuidado: con prioris por', 'defecto puede fallar'), (2020, 'Azevedo', '¿Pocas pruebas grandes', 'o muchas chicas?')],
+        [],
+        [(2025, 'Zaidi', 'Instagram: ¿vale la pena', 'seguir esta prueba?'), (2026, 'Mudd', 'Meta: las ganadoras', 'parecen mejores'), (2026, 'Schultzberg', 'Tres niveles de garantía', 'contra el error')]]),
+    ('#4ade80', 'No paramétrica y Bayes', 'sin suponer la forma de la distribución', [
+        [(1973, 'Ferguson', 'Priori sobre toda una', 'distribución (Dirichlet)'), (1981, 'Rubin', 'El bootstrap,', 'versión bayesiana'), (2015, 'Holmes', '¿Dos muestras vienen de', 'la misma distribución?')],
+        [(2020, 'Van Doorn', 'Mann-Whitney, Wilcoxon', 'y Spearman con Bayes')],
+        [(2023, 'Fong', 'Una posterior sin priori,', 'desde la predictiva')],
+        [(2026, 'Decker', 'Radiación y cáncer, sin', 'fijar la forma de la curva')]]),
+]
+
+
 
 def t(x, y, s, c=TXT, f=13.5, b=False, a='start'):
     return f'<text x="{x}" y="{y}" fill="{c}" font-size="{f}" text-anchor="{a}"{" font-weight=\"700\"" if b else ""}>{s}</text>'
@@ -49,18 +68,19 @@ def ficha(x, y, w, col, p, futuro):
     return f'<rect x="{x}" y="{y}" width="{w}" height="72" rx="10" {r}/>' + t(x + 12, y + 22, f"{p[1].removesuffix(' ◆')}, {p[0]}", col, 14, True) + (t(x + w - 12, y + 22, '◆', TXT, 14, a='end') if '◆' in p[1] else '') + t(x + 12, y + 43, p[2]) + t(x + 12, y + 60, p[3])
 
 
-def guarda(archivo, w, h, s, css=''):
+def guarda(archivo, titulo, w, h, s, css=''):
     Path(__file__).with_name(archivo).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n<title>Estadística bayesiana e inteligencia artificial, de 1982 a 2026 y hacia adelante, en papers</title>\n<style>{css}</style>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n<title>{titulo}</title>\n<style>{css}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n' + '\n'.join(s) + '\n</svg>\n', encoding='utf-8')
 
 
-def escritorio():
-    w, x0, cw, g, y = 1120, 28, 206, 8.5, 128
-    s = [t(x0, 42, 'Bayes e inteligencia artificial, en papers', TXT, 24, True), t(x0, 70, '◆ mejora la propia estadística bayesiana. En punteado, lo que sus autores creen o proponen, no un resultado.', GRIS, 15)]
-    s += [t(x0 + k * (cw + g) + cw / 2, 106, e, GRIS, 15, True, 'middle') for k, e in enumerate(EPOCAS)]
+def escritorio(base, titulo, nota, epocas, lineas):
+    w, x0, g, y = 1120, 28, 8.5, 128
+    cw = (w - 2 * x0 - g * (len(epocas) - 1)) / len(epocas)
+    s = [t(x0, 42, titulo + ', en papers', TXT, 24, True), t(x0, 70, ' '.join(nota), GRIS, 15)]
+    s += [t(x0 + k * (cw + g) + cw / 2, 106, e, GRIS, 15, True, 'middle') for k, e in enumerate(epocas)]
     css, mov = '.luz{opacity:0}', ''
-    for i, (col, nom, que, ep) in enumerate(LINEAS):
+    for i, (col, nom, que, ep) in enumerate(lineas):
         n = max(map(len, ep))
         h = 44 + 80 * n
         s += [f'<rect x="{x0-12}" y="{y}" width="{w-2*x0+24}" height="{h}" rx="14" fill="{CAJA}" stroke="{col}" stroke-opacity=".45"/>', t(x0, y + 24, nom, col, 17, True), t(w - x0, y + 24, que, GRIS, 14.5, a='end'),
@@ -70,20 +90,23 @@ def escritorio():
         for k, ps in enumerate(ep):
             s += [ficha(x0 + k * (cw + g), y + 44 + 80 * j, cw, col, p, k == 4) for j, p in enumerate(ps)]
         y += h + 14
-    guarda('bayes-ia.svg', w, y + 4, s, css + f'@media (prefers-reduced-motion:no-preference){{{mov}}}')
+    guarda(f'{base}.svg', titulo + ', en papers', w, y + 4, s, css + f'@media (prefers-reduced-motion:no-preference){{{mov}}}')
 
 
-def celular():
+def celular(base, titulo, nota, lineas):
     w, x0, y = 440, 20, 128
-    s = [t(x0, 38, 'Bayes e inteligencia artificial', TXT, 22, True), t(x0, 64, '◆ mejora la propia estadística bayesiana.', GRIS, 15), t(x0, 86, 'En punteado, lo que sus autores creen', GRIS, 15), t(x0, 106, 'o proponen, no un resultado.', GRIS, 15)]
-    for col, nom, que, ep in LINEAS:
+    s = [t(x0, 38, titulo, TXT, 22, True)] + [t(x0, 64 + 21 * i, n, GRIS, 15) for i, n in enumerate(nota)]
+    for col, nom, que, ep in lineas:
         ps = [(p, k == 4) for k, e in enumerate(ep) for p in e]
         h = 58 + 80 * len(ps)
         s += [f'<rect x="8" y="{y}" width="{w-16}" height="{h}" rx="14" fill="{CAJA}" stroke="{col}" stroke-opacity=".45"/>', t(x0, y + 25, nom, col, 17, True), t(x0, y + 45, que, GRIS, 14)]
         s += [ficha(x0, y + 56 + 80 * j, w - 2 * x0, col, p, f) for j, (p, f) in enumerate(ps)]
         y += h + 14
-    guarda('bayes-ia-celular.svg', w, y, s)
+    guarda(f'{base}-celular.svg', titulo + ', en papers', w, y, s)
 
 
-escritorio()
-celular()
+for base, titulo, nota, epocas, lineas in (
+    ('bayes-ia', 'Bayes e inteligencia artificial', ['◆ mejora la propia estadística bayesiana.', 'En punteado, lo que sus autores creen', 'o proponen, no un resultado.'], EPOCAS, LINEAS),
+    ('bayes-metodos', 'Experimentos, A/B y no paramétrica', ['Los mismos problemas que ya conoces,', 'resueltos con una posterior.'], ['Hasta 2015'] + EPOCAS[1:4], METODOS)):
+    escritorio(base, titulo, nota, epocas, lineas)
+    celular(base, titulo, nota, lineas)

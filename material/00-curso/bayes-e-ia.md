@@ -1,6 +1,6 @@
 # Bayes e inteligencia artificial, en papers
 
-Tus libros llegan hasta 2020 y casi no tratan redes neuronales. Esta página cubre lo que siguió, **solo con papers**, y siempre ligado a la estadística bayesiana. Revisada en diciembre de 2026.
+Tus libros llegan hasta 2020 y casi no tratan redes neuronales. Esta página cubre lo que siguió, **solo con papers**, y siempre ligado a la estadística bayesiana. Revisada en diciembre de 2026. Las pruebas A/B y los cruces con no paramétrica están en [otra página](bayes-experimentos-no-parametrica.md).
 
 La pregunta de fondo es la del curso: **¿cuánta duda queda después de ver los datos?** Una red neuronal común da una respuesta; una bayesiana da una posterior.
 

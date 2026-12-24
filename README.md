@@ -113,6 +113,17 @@ Se recorrieron todos los capítulos de 12 libros y salieron **83 temas**, cada u
 
 Lo que los libros no alcanzan a cubrir, **solo con papers** y hasta 2026: cómo Bayes ayuda a la IA y, con ◆, qué mejora la propia estadística bayesiana. Incluye usos en medicina, robótica, agricultura y minería, y el ensayo de la vacuna de Pfizer resuelto con la beta del capítulo 2. **[Ver los papers y las aplicaciones](material/00-curso/bayes-e-ia.md)**.
 
+## Experimentos, pruebas A/B y no paramétrica
+
+<a href="material/00-curso/bayes-experimentos-no-parametrica.md">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/bayes-metodos-celular.svg">
+<img src="assets/bayes-metodos.svg" width="100%" alt="Línea de tiempo de 1956 a 2026 con tres líneas: diseñar experimentos, pruebas A/B, y cruces entre no paramétrica y estadística bayesiana">
+</picture>
+</a>
+
+Qué cambia al resolver con Bayes lo que ya ves en otros cursos, con papers hasta 2026 y ejemplos en R. Incluye la versión bayesiana de cada clase de [No Paramétrica](https://github.com/giankuway-ai/estadistica-no-parametrica). **[Ver los papers y los ejemplos](material/00-curso/bayes-experimentos-no-parametrica.md)**.
+
 ## Más material
 
 <details>
@@ -149,7 +160,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 <img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con seis etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, y mapear lo que sigue. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros y un mapa. Al final, próximos pasos">
 </picture>
 
-**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el mapa de 83 temas](material/00-curso/mas-alla-del-silabo.md) · [Bayes e IA, en papers](material/00-curso/bayes-e-ia.md) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
+**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el mapa de 83 temas](material/00-curso/mas-alla-del-silabo.md) · [Bayes e IA, en papers](material/00-curso/bayes-e-ia.md) · [experimentos, A/B y no paramétrica](material/00-curso/bayes-experimentos-no-parametrica.md) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
 
 <details>
 <summary><b>Las entradas: ocho fuentes y qué aportó cada una</b></summary>
