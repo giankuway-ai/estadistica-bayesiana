@@ -22,6 +22,7 @@ De apoyo: `distribuciones.py` (recordatorios), `correr.R` (JAGS), `paginas-libro
 |---|---|
 | `banner.py`, `animaciones.py` | la portada y una animación por capítulo |
 | `temas.py` → `mapa.py` | el mapa y las tablas de [Más allá del sílabo](../material/mas-alla/README.md) |
+| `numeros.py` | los indicadores de la portada y el avance del mapa; cuenta los archivos, así que hay que correrlo al sumar material |
 | `ab.py` | diseño, pruebas A/B, machine learning y series |
 | `frontera.py` | los papers |
 | `proceso.py` | cómo se construyó |

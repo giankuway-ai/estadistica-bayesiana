@@ -11,6 +11,17 @@
 <a href="#más-allá-del-sílabo"><b>🗺️ Mapa</b></a>
 </p>
 
+## En números
+
+<!-- numeros -->
+<a href="material/mas-alla/README.md#cuánto-hay-hecho">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/numeros-celular.svg">
+<img src="assets/numeros.svg" width="100%" alt="135 preguntas de práctica resueltas, 548 pasos para practicar, 182 ejercicios de libros, 18 casos en R, y 40 de 108 temas más allá del sílabo con material">
+</picture>
+</a>
+<!-- /numeros -->
+
 ## Capítulos
 
 - **Descargar** guarda un HTML con la teoría, los apuntes, la práctica resuelta y «Resolverla yo». Funciona sin internet, en el celular o la PC.
@@ -99,15 +110,19 @@ Situaciones resueltas con enfoque bayesiano:
 
 ### Papers
 
+<a href="material/mas-alla/bayes-e-ia.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/papers-celular.svg">
 <img src="assets/papers.svg" width="100%" alt="Línea de tiempo de papers de 1956 a 2026 en tres grupos: Bayes le sirve a la IA, la estadística bayesiana mejora, y Bayes para experimentar y comparar. En punteado, lo que los autores creen o proponen">
 </picture>
+</a>
 
-**Cómo leerlo:** cada fila es un tema y avanza de izquierda a derecha; en el celular, de arriba abajo. Lo que tus libros no alcanzan a cubrir está aquí, hasta 2026:
+**Cada paper, con su enlace, está en estas dos páginas:**
 
 - **[Bayes e inteligencia artificial](material/mas-alla/bayes-e-ia.md):** los dos primeros grupos, con usos en medicina, robótica, agricultura y minería, y el ensayo de la vacuna de Pfizer.
 - **[Experimentos, pruebas A/B y no paramétrica](material/mas-alla/bayes-experimentos-no-parametrica.md):** el tercer grupo, con la versión bayesiana de cada clase de [No Paramétrica](https://github.com/giankuway-ai/estadistica-no-parametrica).
+
+<sub>En el gráfico, cada fila es un tema y avanza de izquierda a derecha; en el celular, de arriba abajo. Llega hasta 2026.</sub>
 
 ## Más allá del sílabo
 
@@ -132,10 +147,12 @@ Situaciones resueltas con enfoque bayesiano:
 
 **Cómo leerlo:** a la derecha de cada rama están sus libros, empezando por el que abre más temas; bajo el nombre, lo que puedes hacer al terminarla.
 
+<a href="material/mas-alla/los-12-libros.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-libros-celular.svg">
 <img src="assets/mapa-libros.svg" width="100%" alt="Las ramas de cada capítulo, con sus libros y lo que puedes hacer al terminarlas">
 </picture>
+</a>
 
 </details>
 
@@ -143,10 +160,12 @@ Son **108 temas**: 93 salen de recorrer todos los capítulos de 12 libros, y 15,
 
 ## Cómo se construyó
 
+<a href="material/00-curso/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
 <img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con siete etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, mapear lo que sigue y escribir los primeros temas del mapa. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros, 2 temas extra (MCMC y JAGS), 4 casos en R, una página de papers y un mapa. Al final, próximos pasos">
 </picture>
+</a>
 
 [Las fuentes y cada etapa, en detalle](material/00-curso/como-se-construyo.md)
 

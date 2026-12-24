@@ -13,10 +13,10 @@ Qué significa cada nombre, código, símbolo y color. Cada uno quiere decir **u
 | **Práctica resuelta** | todas las preguntas, paso a paso | resuelve sus hojas |
 | **Teoría complementaria** | cómo se conecta el capítulo, tablas y demostraciones | no |
 | **Material extra** | todo lo que va más allá del curso; son los cuatro de abajo | no |
-| · Ejercicios de libros | 182 ejercicios de Gelman y Lee, un HTML por capítulo | no |
-| · Temas extra | un tema nuevo completo: MCMC, JAGS | no |
-| · Casos en R | situaciones resueltas en R: diseño, A/B, machine learning, series | no |
-| · Papers | lo que se investiga hoy, resumido | no |
+| · [Ejercicios de libros](../../README.md#ejercicios-de-libros) | 182 ejercicios de Gelman y Lee, un HTML por capítulo | no |
+| · [Temas extra](../mas-alla/README.md#lo-que-ya-puedes-leer) | un tema nuevo completo: MCMC, JAGS | no |
+| · [Casos en R](../mas-alla/README.md#lo-que-ya-puedes-leer) | situaciones resueltas en R: diseño, A/B, machine learning, series | no |
+| · Papers: [IA](../mas-alla/bayes-e-ia.md) y [experimentos](../mas-alla/bayes-experimentos-no-parametrica.md) | lo que se investiga hoy, resumido | no |
 
 ## Códigos
 

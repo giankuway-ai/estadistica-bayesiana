@@ -2,7 +2,7 @@
 
 Qué estudiar después del curso: **108 temas**, por dónde empezar y qué ya puedes leer aquí.
 
-[Lo que ya puedes leer](#lo-que-ya-puedes-leer) · [Por dónde ir](#por-dónde-ir) · [El mapa](#el-mapa) · [Los 108 temas](#los-108-temas) · [Los 12 libros](los-12-libros.md) · [Símbolos](../00-curso/como-leer.md)
+[Lo que ya puedes leer](#lo-que-ya-puedes-leer) · [Por dónde ir](#por-dónde-ir) · [Cuánto hay hecho](#cuánto-hay-hecho) · [El mapa](#el-mapa) · [Los 108 temas](#los-108-temas) · [Los 12 libros](los-12-libros.md) · [Símbolos](../00-curso/como-leer.md)
 
 ## Lo que ya puedes leer
 
@@ -35,6 +35,17 @@ Nadie necesita los 108. Elige una fila; si dudas, la primera. **MCMC (6.2)** es 
 | teoría o posgrado | elegir la priori (2.1 a 2.3) → minimax y admisibilidad (4.4) → factor de Bayes a fondo (4.6) → estimador de Stein (3.2) → procesos de Dirichlet (9.8) | [Berger](https://books.google.com/books?id=oY_x7dE15_AC) y [Gelman](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) |
 
 El número es el del tema en la lista de abajo: 6.2 es el segundo del bloque 6.
+
+## Cuánto hay hecho
+
+<!-- avance -->
+<picture>
+<source media="(max-width: 600px)" srcset="../../assets/avance-celular.svg">
+<img src="../../assets/avance.svg" width="100%" alt="40 de 108 temas del mapa ya tienen material, por bloque">
+</picture>
+<!-- /avance -->
+
+«Con material» quiere decir que hay algo para leer aquí: un tema extra, un caso en R o al menos un ejercicio de libro. No quiere decir que el tema esté completo.
 
 ## El mapa
 
