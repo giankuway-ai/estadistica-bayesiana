@@ -124,6 +124,17 @@ Lo que los libros no alcanzan a cubrir, **solo con papers** y hasta 2026: cómo 
 
 Qué cambia al resolver con Bayes lo que ya ves en otros cursos, con papers hasta 2026 y ejemplos en R. Incluye la versión bayesiana de cada clase de [No Paramétrica](https://github.com/giankuway-ai/estadistica-no-parametrica). **[Ver los papers y los ejemplos](material/00-curso/bayes-experimentos-no-parametrica.md)**.
 
+**¿Y si la prueba A/B no sale como esperabas?**
+
+<a href="material/00-curso/ab-cuando-algo-falla.md">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/ab-celular.svg">
+<img src="assets/ab.svg" width="100%" alt="Seis situaciones en que una prueba A/B no sale como se esperaba, con qué revisar y qué hacer en cada una">
+</picture>
+</a>
+
+Tres casos resueltos en R: un reparto roto, un lanzamiento sin grupo de control y un *backtest*. **[Ver los casos](material/00-curso/ab-cuando-algo-falla.md)**.
+
 ## Más material
 
 <details>

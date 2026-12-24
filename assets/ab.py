@@ -1,0 +1,55 @@
+"""Qué hacer cuando una prueba A/B no sale como se esperaba: genera ab.svg y ab-celular.svg. Uso: python3 assets/ab.py"""
+from pathlib import Path
+
+TXT, GRIS, FONDO, CAJA = '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
+CASOS = [
+    ('#f87171', ['El reparto no salió', 'como lo planeaste'], ['¿Es azar o un error?', 'Compara con el plan'], ['No analices: busca el', 'error y repite la prueba']),
+    ('#fb923c', ['Un grupo afecta al otro', 'o no usan lo asignado'], ['¿Quién recibió qué?', '¿Quiénes se conocen?'], ['Repartir por grupos y', 'modelar lo que pasó']),
+    ('#facc15', ['Pocos datos o un', 'resultado dudoso'], ['¿Cuánto cuesta', 'equivocarse?'], ['Priori con pruebas pasadas', 'y decidir por pérdida']),
+    ('#4ade80', ['El efecto cambia', 'con los días'], ['¿Es novedad?', 'Mira el efecto por día'], ['Modelo donde el efecto', 'cambia en el tiempo']),
+    ('#22d3ee', ['Lanzaste a todos,', 'sin grupo de control'], ['¿Hay una serie parecida', 'que no recibió el cambio?'], ['Estimar qué habría', 'pasado sin el cambio']),
+    ('#c084fc', ['Solo tienes datos viejos'], ['¿Hubo azar en lo que', 'se mostró a cada uno?'], ['Sí: probar la regla nueva', 'No: solo da pistas']),
+]
+COLS = ['Qué pasó', 'Qué revisar', 'Qué hacer']
+
+
+def t(x, y, s, c=TXT, f=15, b=False, a='start'):
+    return f'<text x="{x}" y="{y}" fill="{c}" font-size="{f}" text-anchor="{a}"{" font-weight=\"700\"" if b else ""}>{s}</text>'
+
+
+def guarda(archivo, w, h, s):
+    Path(__file__).with_name(archivo).write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n<title>Cuando la prueba A/B no sale como esperabas</title>\n'
+        '<style>.f{stroke-dasharray:5 6}@media (prefers-reduced-motion:no-preference){.f{animation:c 1.2s linear infinite}}@keyframes c{to{stroke-dashoffset:-11}}</style>\n'
+        f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n' + '\n'.join(s) + '\n</svg>\n', encoding='utf-8')
+
+
+def escritorio():
+    w, x0, cw, g, y = 1000, 28, 280, 52, 118
+    s = [t(x0, 44, 'Cuando la prueba A/B no sale como esperabas', TXT, 24, True)]
+    s += [t(x0 + k * (cw + g) + cw / 2, 92, c, GRIS, 16, True, 'middle') for k, c in enumerate(COLS)]
+    for col, *celdas in CASOS:
+        for k, ls in enumerate(celdas):
+            x = x0 + k * (cw + g)
+            s.append(f'<rect x="{x}" y="{y}" width="{cw}" height="66" rx="12" fill="{CAJA}" stroke="{col}" stroke-width="{2.4 if k == 2 else 1.4}"/>')
+            s += [t(x + cw / 2, y + (38 if len(ls) == 1 else 29 + 21 * i), l, col if k == 0 else TXT, 16, k == 0, 'middle') for i, l in enumerate(ls)]
+            if k < 2:
+                a = x + cw
+                s.append(f'<path class="f" d="M{a+4},{y+33}H{a+g-12}" stroke="{col}" stroke-width="2.2" fill="none"/><path d="M{a+g-13},{y+27}l9,6l-9,6z" fill="{col}"/>')
+        y += 80
+    guarda('ab.svg', w, y + 10, s)
+
+
+def celular():
+    w, x0, y = 440, 24, 92
+    s = [t(x0, 40, 'Cuando la prueba A/B', TXT, 22, True), t(x0, 68, 'no sale como esperabas', TXT, 22, True)]
+    for col, *celdas in CASOS:
+        s += [f'<rect x="12" y="{y}" width="{w-24}" height="178" rx="14" fill="{CAJA}" stroke="{col}" stroke-width="1.6"/>', t(x0 + 4, y + 30, ' '.join(celdas[0]), col, 16.5, True)]
+        for k, yy in ((1, y + 56), (2, y + 116)):
+            s += [t(x0 + 4, yy, COLS[k], GRIS, 13.5, True)] + [t(x0 + 110, yy + 21 * i, l, TXT, 16) for i, l in enumerate(celdas[k])]
+        y += 192
+    guarda('ab-celular.svg', w, y, s)
+
+
+escritorio()
+celular()

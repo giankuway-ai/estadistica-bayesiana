@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 608" font-family="system-ui,sans-serif">
+<title>Cuando la prueba A/B no sale como esperabas</title>
+<style>.f{stroke-dasharray:5 6}@media (prefers-reduced-motion:no-preference){.f{animation:c 1.2s linear infinite}}@keyframes c{to{stroke-dashoffset:-11}}</style>
+<rect width="1000" height="608" rx="14" fill="#0d1117"/>
+<text x="28" y="44" fill="#e6edf3" font-size="24" text-anchor="start" font-weight="700">Cuando la prueba A/B no sale como esperabas</text>
+<text x="168.0" y="92" fill="#a3acb7" font-size="16" text-anchor="middle" font-weight="700">Qué pasó</text>
+<text x="500.0" y="92" fill="#a3acb7" font-size="16" text-anchor="middle" font-weight="700">Qué revisar</text>
+<text x="832.0" y="92" fill="#a3acb7" font-size="16" text-anchor="middle" font-weight="700">Qué hacer</text>
+<rect x="28" y="118" width="280" height="66" rx="12" fill="#161b22" stroke="#f87171" stroke-width="1.4"/>
+<text x="168.0" y="147" fill="#f87171" font-size="16" text-anchor="middle" font-weight="700">El reparto no salió</text>
+<text x="168.0" y="168" fill="#f87171" font-size="16" text-anchor="middle" font-weight="700">como lo planeaste</text>
+<path class="f" d="M312,151H348" stroke="#f87171" stroke-width="2.2" fill="none"/><path d="M347,145l9,6l-9,6z" fill="#f87171"/>
+<rect x="360" y="118" width="280" height="66" rx="12" fill="#161b22" stroke="#f87171" stroke-width="1.4"/>
+<text x="500.0" y="147" fill="#e6edf3" font-size="16" text-anchor="middle">¿Es azar o un error?</text>
+<text x="500.0" y="168" fill="#e6edf3" font-size="16" text-anchor="middle">Compara con el plan</text>
+<path class="f" d="M644,151H680" stroke="#f87171" stroke-width="2.2" fill="none"/><path d="M679,145l9,6l-9,6z" fill="#f87171"/>
+<rect x="692" y="118" width="280" height="66" rx="12" fill="#161b22" stroke="#f87171" stroke-width="2.4"/>
+<text x="832.0" y="147" fill="#e6edf3" font-size="16" text-anchor="middle">No analices: busca el</text>
+<text x="832.0" y="168" fill="#e6edf3" font-size="16" text-anchor="middle">error y repite la prueba</text>
+<rect x="28" y="198" width="280" height="66" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="1.4"/>
+<text x="168.0" y="227" fill="#fb923c" font-size="16" text-anchor="middle" font-weight="700">Un grupo afecta al otro</text>
+<text x="168.0" y="248" fill="#fb923c" font-size="16" text-anchor="middle" font-weight="700">o no usan lo asignado</text>
+<path class="f" d="M312,231H348" stroke="#fb923c" stroke-width="2.2" fill="none"/><path d="M347,225l9,6l-9,6z" fill="#fb923c"/>
+<rect x="360" y="198" width="280" height="66" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="1.4"/>
+<text x="500.0" y="227" fill="#e6edf3" font-size="16" text-anchor="middle">¿Quién recibió qué?</text>
+<text x="500.0" y="248" fill="#e6edf3" font-size="16" text-anchor="middle">¿Quiénes se conocen?</text>
+<path class="f" d="M644,231H680" stroke="#fb923c" stroke-width="2.2" fill="none"/><path d="M679,225l9,6l-9,6z" fill="#fb923c"/>
+<rect x="692" y="198" width="280" height="66" rx="12" fill="#161b22" stroke="#fb923c" stroke-width="2.4"/>
+<text x="832.0" y="227" fill="#e6edf3" font-size="16" text-anchor="middle">Repartir por grupos y</text>
+<text x="832.0" y="248" fill="#e6edf3" font-size="16" text-anchor="middle">modelar lo que pasó</text>
+<rect x="28" y="278" width="280" height="66" rx="12" fill="#161b22" stroke="#facc15" stroke-width="1.4"/>
+<text x="168.0" y="307" fill="#facc15" font-size="16" text-anchor="middle" font-weight="700">Pocos datos o un</text>
+<text x="168.0" y="328" fill="#facc15" font-size="16" text-anchor="middle" font-weight="700">resultado dudoso</text>
+<path class="f" d="M312,311H348" stroke="#facc15" stroke-width="2.2" fill="none"/><path d="M347,305l9,6l-9,6z" fill="#facc15"/>
+<rect x="360" y="278" width="280" height="66" rx="12" fill="#161b22" stroke="#facc15" stroke-width="1.4"/>
+<text x="500.0" y="307" fill="#e6edf3" font-size="16" text-anchor="middle">¿Cuánto cuesta</text>
+<text x="500.0" y="328" fill="#e6edf3" font-size="16" text-anchor="middle">equivocarse?</text>
+<path class="f" d="M644,311H680" stroke="#facc15" stroke-width="2.2" fill="none"/><path d="M679,305l9,6l-9,6z" fill="#facc15"/>
+<rect x="692" y="278" width="280" height="66" rx="12" fill="#161b22" stroke="#facc15" stroke-width="2.4"/>
+<text x="832.0" y="307" fill="#e6edf3" font-size="16" text-anchor="middle">Priori con pruebas pasadas</text>
+<text x="832.0" y="328" fill="#e6edf3" font-size="16" text-anchor="middle">y decidir por pérdida</text>
+<rect x="28" y="358" width="280" height="66" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="1.4"/>
+<text x="168.0" y="387" fill="#4ade80" font-size="16" text-anchor="middle" font-weight="700">El efecto cambia</text>
+<text x="168.0" y="408" fill="#4ade80" font-size="16" text-anchor="middle" font-weight="700">con los días</text>
+<path class="f" d="M312,391H348" stroke="#4ade80" stroke-width="2.2" fill="none"/><path d="M347,385l9,6l-9,6z" fill="#4ade80"/>
+<rect x="360" y="358" width="280" height="66" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="1.4"/>
+<text x="500.0" y="387" fill="#e6edf3" font-size="16" text-anchor="middle">¿Es novedad?</text>
+<text x="500.0" y="408" fill="#e6edf3" font-size="16" text-anchor="middle">Mira el efecto por día</text>
+<path class="f" d="M644,391H680" stroke="#4ade80" stroke-width="2.2" fill="none"/><path d="M679,385l9,6l-9,6z" fill="#4ade80"/>
+<rect x="692" y="358" width="280" height="66" rx="12" fill="#161b22" stroke="#4ade80" stroke-width="2.4"/>
+<text x="832.0" y="387" fill="#e6edf3" font-size="16" text-anchor="middle">Modelo donde el efecto</text>
+<text x="832.0" y="408" fill="#e6edf3" font-size="16" text-anchor="middle">cambia en el tiempo</text>
+<rect x="28" y="438" width="280" height="66" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="168.0" y="467" fill="#22d3ee" font-size="16" text-anchor="middle" font-weight="700">Lanzaste a todos,</text>
+<text x="168.0" y="488" fill="#22d3ee" font-size="16" text-anchor="middle" font-weight="700">sin grupo de control</text>
+<path class="f" d="M312,471H348" stroke="#22d3ee" stroke-width="2.2" fill="none"/><path d="M347,465l9,6l-9,6z" fill="#22d3ee"/>
+<rect x="360" y="438" width="280" height="66" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="500.0" y="467" fill="#e6edf3" font-size="16" text-anchor="middle">¿Hay una serie parecida</text>
+<text x="500.0" y="488" fill="#e6edf3" font-size="16" text-anchor="middle">que no recibió el cambio?</text>
+<path class="f" d="M644,471H680" stroke="#22d3ee" stroke-width="2.2" fill="none"/><path d="M679,465l9,6l-9,6z" fill="#22d3ee"/>
+<rect x="692" y="438" width="280" height="66" rx="12" fill="#161b22" stroke="#22d3ee" stroke-width="2.4"/>
+<text x="832.0" y="467" fill="#e6edf3" font-size="16" text-anchor="middle">Estimar qué habría</text>
+<text x="832.0" y="488" fill="#e6edf3" font-size="16" text-anchor="middle">pasado sin el cambio</text>
+<rect x="28" y="518" width="280" height="66" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="1.4"/>
+<text x="168.0" y="556" fill="#c084fc" font-size="16" text-anchor="middle" font-weight="700">Solo tienes datos viejos</text>
+<path class="f" d="M312,551H348" stroke="#c084fc" stroke-width="2.2" fill="none"/><path d="M347,545l9,6l-9,6z" fill="#c084fc"/>
+<rect x="360" y="518" width="280" height="66" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="1.4"/>
+<text x="500.0" y="547" fill="#e6edf3" font-size="16" text-anchor="middle">¿Hubo azar en lo que</text>
+<text x="500.0" y="568" fill="#e6edf3" font-size="16" text-anchor="middle">se mostró a cada uno?</text>
+<path class="f" d="M644,551H680" stroke="#c084fc" stroke-width="2.2" fill="none"/><path d="M679,545l9,6l-9,6z" fill="#c084fc"/>
+<rect x="692" y="518" width="280" height="66" rx="12" fill="#161b22" stroke="#c084fc" stroke-width="2.4"/>
+<text x="832.0" y="547" fill="#e6edf3" font-size="16" text-anchor="middle">Sí: probar la regla nueva</text>
+<text x="832.0" y="568" fill="#e6edf3" font-size="16" text-anchor="middle">No: solo da pistas</text>
+</svg>

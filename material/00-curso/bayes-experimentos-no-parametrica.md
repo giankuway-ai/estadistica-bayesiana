@@ -77,6 +77,8 @@ round(mean(replicate(20000, mira(20))), 2)   # se mira 20 veces
 
 Mirar 20 veces sube el falso ganador de 5 % a 22 %. La posterior sigue bien calculada; lo que falla es usar esa regla para parar como si controlara el error. De eso discuten Deng y De Heide.
 
+**¿Y si la prueba no sale como esperabas, o no hubo experimento?** Está en [otra página](ab-cuando-algo-falla.md), con tres casos en R.
+
 ## 3. No paramétrica y Bayes
 
 **Ojo con el nombre: no significa lo mismo en los dos cursos.**
