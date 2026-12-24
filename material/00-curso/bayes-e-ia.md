@@ -12,12 +12,12 @@ La pregunta de fondo es la del curso: **¿cuánta duda queda después de ver los
 **Cómo leerlo:** cada fila es una línea de trabajo y avanza de izquierda a derecha. Los papers se marcan así:
 
 - **Con ◆: mejoran la propia estadística bayesiana**, es decir, cómo se calcula, se revisa o se entiende una posterior.
-- **Con ◇: de apoyo.** No son métodos bayesianos, pero miden la duda y sirven para comparar.
+- **Con ◇: de apoyo.** No proponen un método bayesiano, pero miden la duda y sirven para comparar.
 - **Sin marca: usan estadística bayesiana que ya existía** para mejorar la IA o la robótica.
 
 Casi todos los ◆ cambian el **cálculo** (capítulo 6). La regla de Bayes, las prioris y la interpretación de la posterior que ves en el curso siguen igual; solo unos pocos discuten los fundamentos (sección 5).
 
- Lo punteado son opiniones o propuestas de sus autores. **Preprint** significa que no encontramos una versión revisada por pares.
+Lo punteado es lo que sus autores creen o proponen. **Preprint** significa que no encontramos una versión revisada por pares. Todos los símbolos: [Cómo leer](como-leer.md).
 
 ## 1. Redes neuronales bayesianas
 

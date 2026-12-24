@@ -16,6 +16,6 @@ Decisión, estimación, intervalos e hipótesis.
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
 | Script del profesor (R) | [codigo.R](codigo.R) |
-| Material extra | [ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html), resueltos y citados con página (HTML) |
+| Ejercicios de libros | [descargar](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html), resueltos y citados con página (HTML) |
 
-[← 3. Modelos multiparamétricos](../03-multiparametricos/README.md) · [Inicio](../../README.md) · [5. Regresión bayesiana →](../05-regresion/README.md)
+[← 3. Modelos multiparamétricos](../03-multiparametricos/README.md) · [Inicio](../../README.md) · [Cómo leer](../00-curso/como-leer.md) · [5. Regresión bayesiana →](../05-regresion/README.md)

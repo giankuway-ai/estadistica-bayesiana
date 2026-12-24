@@ -16,7 +16,7 @@ Un modelo de machine learning común entrega una respuesta. Uno bayesiano entreg
 | [5. Ajustar un modelo caro](#5-ajustar-un-modelo-caro) | optimización | cap. 4 | tema 9.9 · Snoek y otros (2012), [arXiv 1206.2944](https://arxiv.org/abs/1206.2944) |
 | [6. Red neuronal](#6-una-red-neuronal-que-duda) | supervisado | caps. 5 y 6 | tema 11.1 · Izmailov y otros (2021), [arXiv 2104.14421](https://arxiv.org/abs/2104.14421) |
 
-El mapa tiene **19 temas** de machine learning, del 7.1 al 7.19. Los papers sobre IA están en [Bayes e inteligencia artificial](bayes-e-ia.md). Con **◇** va un paper de apoyo, que no propone un método bayesiano. Todos los datos de los ejemplos son inventados.
+El mapa tiene **19 temas** de machine learning, del 7.1 al 7.19. Los papers sobre IA están en [Bayes e inteligencia artificial](bayes-e-ia.md). **◇** marca un paper de apoyo, que no propone un método bayesiano ([Cómo leer](como-leer.md)). Todos los datos de los ejemplos son inventados.
 
 ## 1. Clasificar correo no deseado
 

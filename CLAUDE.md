@@ -10,6 +10,7 @@ Material del curso (UNALM) en seis capítulos. Responder en español. Antes de t
 | Pendientes, en orden | `por-hacer.md` |
 | Plan de estudio (pendiente de rediseñar) | `plan-de-estudio.md` |
 | Mapa de temas fuera del sílabo y libros (las tablas y el SVG salen de `assets/temas.py` con `assets/mapa.py`) | `material/00-curso/mas-alla-del-silabo.md` y `los-12-libros.md` |
+| Qué significa cada símbolo, código, color y nombre (usar siempre estos) | `material/00-curso/como-leer.md` |
 | Dudas para el profesor | `material/00-curso/pendientes-profesor.md` |
 | Sílabo, trabajo encargado, distribuciones de Gelman | `material/00-curso/` |
 | Índice público y descargas | `README.md` (los HTML van en el Release `material`) |

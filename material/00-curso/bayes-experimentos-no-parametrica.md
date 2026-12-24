@@ -7,7 +7,7 @@ Tres temas donde la estadística bayesiana responde preguntas que ya conoces de 
 <img src="../../assets/bayes-metodos.svg" width="100%" alt="Línea de tiempo de 1956 a 2026 con tres líneas: diseñar experimentos, pruebas A/B, y cruces entre no paramétrica y estadística bayesiana">
 </picture>
 
-**Cómo leerlo:** cada fila es un tema y avanza de izquierda a derecha. **◇** marca un paper de apoyo, que no propone un método bayesiano. **Preprint** significa que no encontramos una versión revisada por pares.
+**Cómo leerlo:** cada fila es un tema y avanza de izquierda a derecha. **◇** marca un paper de apoyo, que no propone un método bayesiano. **Preprint** significa que no encontramos una versión revisada por pares. Todos los símbolos: [Cómo leer](como-leer.md).
 
 **Para estudiar con libros:** diseño y pruebas A/B son los temas 8.1 a 8.13 del [mapa](mas-alla-del-silabo.md); no paramétrica, del 9.1 al 9.11.
 

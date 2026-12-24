@@ -20,7 +20,7 @@ La [página anterior](bayes-experimentos-no-parametrica.md#2-pruebas-ab) resuelv
 | El efecto cambia con los días | un efecto que se actualiza cada día | tema 10.2 |
 | Nunca hubo reparto al azar | una posterior del efecto, que depende de supuestos sin comprobar | tema 5.13 · Li, Ding y Mealli (2023), [*Bayesian causal inference: a critical review*](https://doi.org/10.1098/rsta.2022.0153) |
 
-Con **◇** van los papers de apoyo, que no proponen un método bayesiano. Todos los datos de los ejemplos son inventados.
+**◇** marca un paper de apoyo, que no propone un método bayesiano ([Cómo leer](como-leer.md)). Todos los datos de los ejemplos son inventados.
 
 ## 1. ¿Se rompió el reparto?
 

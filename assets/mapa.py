@@ -7,7 +7,7 @@ from textwrap import wrap
 from pathlib import Path
 from temas import SALE, codigo, VISTO, TOTAL_VISTO, CLASICOS, CAPITULOS, TOTAL, LIBROS, CURSO, cita, enlace, capitulo, ramas, sin_ubicar
 
-N, TXT, GRIS, FONDO, CAJA = '#fb923c', '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
+TXT, GRIS, FONDO, CAJA = '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
 AQUI = Path(__file__).parent
 DOC = AQUI.parent / 'material/00-curso/mas-alla-del-silabo.md'
 DOC_LIBROS = DOC.with_name('los-12-libros.md')
@@ -24,7 +24,7 @@ def eme(x, y):
 
 
 def estacion(x, y, n, col, hecho, mcmc, clasico=False):
-    return (f'<circle cx="{x}" cy="{y}" r="12" fill="{N if hecho else FONDO}" stroke="{N if hecho else col}" stroke-width="2.5"{" stroke-dasharray=\"4 3.5\"" if clasico else ""}/>'
+    return (f'<circle cx="{x}" cy="{y}" r="12" fill="{col if hecho else FONDO}" stroke="{col}" stroke-width="2.5"{" stroke-dasharray=\"4 3.5\"" if clasico else ""}/>'
             + t(x, y + 4.5, n, FONDO if hecho else TXT, 12.5, True, 'middle') + (eme(x + 17, y - 12) if mcmc else ''))
 
 
@@ -40,9 +40,9 @@ def rama(x, y, g, f):
 
 
 def leyenda(x, y, dx, dy, ex, ey):
-    return (f'<circle cx="{x+8}" cy="{y-5}" r="8" fill="{N}"/>' + t(x + 24, y, 'ya tiene ejercicios en la repo', GRIS, 14)
+    return (f'<circle cx="{x+8}" cy="{y-5}" r="8" fill="{GRIS}"/>' + t(x + 24, y, 'relleno: ya tiene material', GRIS, 14)
             + eme(x + dx + 8, y + dy - 5) + t(x + dx + 24, y + dy, 'suele necesitar MCMC', GRIS, 14)
-            + f'<circle cx="{x+ex+8}" cy="{y+ey-5}" r="8" fill="{FONDO}" stroke="{GRIS}" stroke-width="2" stroke-dasharray="3.5 2.8"/>' + t(x + ex + 24, y + ey, 'clásico, para comparar', GRIS, 14))
+            + f'<circle cx="{x+ex+8}" cy="{y+ey-5}" r="8" fill="{FONDO}" stroke="{GRIS}" stroke-width="2" stroke-dasharray="3.5 2.8"/>' + t(x + ex + 24, y + ey, 'clásico, sin priori', GRIS, 14))
 
 
 def visto(k, vio):
@@ -210,14 +210,14 @@ def tablas():
     for k, (_, nom, vio, rs) in enumerate(CAPITULOS, 1):
         todos = [x for r in rs for x in r[3]]
         con = sum(bool(x[4]) for x in todos)
-        s += (f'<details>\n<summary><b>{nom if nom[0].isdigit() else f"{k}. {nom}"}</b>: {len(todos)} temas' + (f', {con} con 🟠' if con else '') + f'</summary>\n\n') + (f'**✅ [En el curso](../{VISTO[k][0]}):** ' + ' · '.join(f'**{k}{"abcdefgh"[i]}** {r.replace("|", " ")}' for i, r in enumerate(VISTO[k][1])) if k in VISTO else visto(k, vio)) + '.\n\n'
+        s += (f'<details>\n<summary><b>{nom if nom[0].isdigit() else f"{k}. {nom}"}</b>: {len(todos)} temas' + (f', {con} con 📗' if con else '') + f'</summary>\n\n') + (f'**[Ya visto en el curso](../{VISTO[k][0]}):** ' + ' · '.join(f'**{k}{"abcdefgh"[i]}** {r.replace("|", " ")}' for i, r in enumerate(VISTO[k][1])) if k in VISTO else visto(k, vio)) + '.\n\n'
         n = 0
         for g, meta, proyecto, temas in rs:
             s += f'**{g}.** Sale de ' + ' y '.join(', '.join(f'{c} ({codigo(c)[1]})' for c in SALE[g].split()).rsplit(', ', 1)) + f'. Al terminar puedes {meta}.\n\n| | Tema | Qué responde | Empieza por | Además |\n|---|---|---|---|---|\n'
             for tema, _, pregunta, refs, hecho, mcmc in temas:
                 n += 1
-                s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""}{" ⚪" if tema in CLASICOS else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"**[material completo]({hecho})**" if hecho.startswith("http") else f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
-            s += '\n' + (f'*Proyecto para cerrar:* {proyecto}.\n\n' if proyecto else '')
+                s += f'| {k}.{n} | {"📗 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""}{" ⚪" if tema in CLASICOS else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"**[tema extra]({hecho})**" if hecho.startswith("http") else f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
+            s += '\n' + (f'*Para practicar al terminar:* {proyecto}.\n\n' if proyecto else '')
         s += '</details>\n\n'
     lib = '| Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |\n|---|---|---|\n'
     for l, (n, _) in LIBROS.items():
