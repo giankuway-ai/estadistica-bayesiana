@@ -24,7 +24,7 @@ Lo que no está en el libro lleva la marca **(añadido)**.
 
 ### 2. Estimador de β y su matriz
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.3, p. 379)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=389), ejercicio 14.3, p. 379)
 >
 > En la regresión normal con priori no informativa, deducir $\hat{\boldsymbol\beta}$ y $V_\beta$ de la posterior de $\boldsymbol\beta$ dado $\sigma^2$.
 
@@ -50,11 +50,11 @@ $$\boxed{\begin{gathered}V_\beta=(X^TX)^{-1},\quad\hat{\boldsymbol\beta}=(X^TX)^
 
 ### 3. Varianza residual
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.4, p. 379)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=389), ejercicio 14.4, p. 379)
 >
 > Deducir la fórmula de $s^2$ en la posterior de $\sigma^2$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 11; respuesta en su solucionario, p. 23): con una sola variable, demostrar que la suma de cuadrados residual $S_{yy}-\frac{S_{xy}^2}{S_{xx}}$ es $\sum(y_i-a-b(x_i-\bar x))^2$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 11; respuesta en su solucionario, p. 23): con una sola variable, demostrar que la suma de cuadrados residual $S_{yy}-\frac{S_{xy}^2}{S_{xx}}$ es $\sum(y_i-a-b(x_i-\bar x))^2$.
 
 :::dist
 = Posterior de la varianza @ \po{f(\sigma^2\mid\y)}=\frac{\po{f(\boldsymbol\beta,\sigma^2\mid\y)}}{\po{f(\boldsymbol\beta\mid\sigma^2,\y)}}
@@ -79,7 +79,7 @@ $$\boxed{=S_{yy}-\frac{S_{xy}^2}{S_{xx}}}$$
 
 ### 4. ¿Cuándo es propia la posterior?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.6, p. 379)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=389), ejercicio 14.6, p. 379)
 >
 > Deducir las condiciones para que la posterior de la regresión, con priori $f(\boldsymbol\beta,\sigma^2)\propto\frac1{\sigma^2}$, sea propia.
 
@@ -98,7 +98,7 @@ $$\boxed{\text{2. }n>k+1\qquad\text{3. los datos no caen exactos en el plano}}$$
 
 ### 5. La predictiva es normal si σ es conocida
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.7, p. 379)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=389), ejercicio 14.7, p. 379)
 >
 > Demostrar que $\tilde{\underline y}\mid\sigma^2,\y$ es normal, y hallar su media y su varianza.
 
@@ -121,7 +121,7 @@ $$\boxed{\pr{\tilde{\underline y}\mid\sigma^2,\y\sim\mathcal N\left(\tilde X\hat
 
 ### 6. Una variable, con las fórmulas de matrices
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 18; respuesta en su solucionario, p. 25)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 18; respuesta en su solucionario, p. 25)
 >
 > Escribir la regresión simple $y_i=\beta_0+\beta_1x_i+\varepsilon_i$ con la matriz $X$ y hallar la posterior de $(\beta_0,\beta_1)$.
 
@@ -146,7 +146,7 @@ $$\boxed{\po{\beta_1\mid\sigma^2,\y\sim\mathcal N\left(\frac{S_{xy}}{S_{xx}},\,\
 
 ### 7. La matriz que «invierte» a X
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 17; respuesta en su solucionario, p. 25)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 17; respuesta en su solucionario, p. 25)
 >
 > Sea $X^+=(X^TX)^{-1}X^T$. Demostrar que: **a.** $XX^+X=X$; **b.** $X^+XX^+=X^+$; **c.** $XX^+$ es simétrica; **d.** $X^+X$ es simétrica.
 
@@ -164,7 +164,7 @@ $$\boxed{\hat{\boldsymbol\beta}=X^+\y,\qquad\hat{\underline y}=XX^+\y}$$
 
 ### 8. Regresión cuadrática con puntos igualmente espaciados
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 12; respuesta en su solucionario, p. 24)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 12; respuesta en su solucionario, p. 24)
 >
 > $y_i\sim\mathcal N(\alpha+\beta u_i+\gamma v_i,\,\sigma^2)$ para $i=-m,\dots,m$, con $u_i=i$ y $v_i=i^2-c$, donde $c$ se elige para que $\sum v_i=0$. Con priori $\propto\frac1{\sigma^2}$, hallar la posterior de $\alpha$.
 
@@ -192,7 +192,7 @@ $$\boxed{\po{\frac{\alpha-\bar y}{s/\sqrt n}\,\Big|\,\y\sim\mathcal T_{n-3}}}$$
 
 ### 9. Radón en casas de Minnesota
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.1, p. 378)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=388), ejercicio 14.1, p. 378)
 >
 > La tabla de Gelman (p. 195) da el radón en 41 casas de tres condados, medido en el sótano o en el primer piso.
 >
@@ -263,7 +263,7 @@ q
 
 ### 10. Edad y peso de recién nacidas
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 10; respuesta en su solucionario, p. 23)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 10; respuesta en su solucionario, p. 23)
 >
 > Edad gestacional (semanas) y peso (g) de 12 niñas: (40, 3317), (36, 2729), (40, 2935), (38, 2754), (42, 3210), (39, 2817), (40, 3126), (37, 2539), (36, 2412), (38, 2991), (39, 2875), (40, 3231). Para un peso de 3000 g, dar un intervalo del 90 % para la edad de **una** niña y otro para la edad **media**.
 
@@ -317,7 +317,7 @@ quantile(blinregpred(x0, theta), c(0.05, 0.95))
 
 ### 11. Metabolismo de perros: error en las dos variables
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.12, p. 380)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=390), ejercicio 14.12, p. 380)
 >
 > Masa (kg) y metabolismo (kcal/día) de siete perros: (31.2, 1113), (24.0, 982), (19.8, 908), (18.2, 842), (9.6, 626), (6.5, 430), (3.2, 281). En logaritmos, la relación $v=a+bu$ es casi lineal, pero **las dos** variables tienen error.
 >
@@ -387,7 +387,7 @@ rbind(q1, q2)
 
 ### 12. Dos variables casi iguales
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.13, p. 380)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=390), ejercicio 14.13, p. 380)
 >
 > Agregar la superficie corporal (cm²) de los perros: 10750, 8805, 7500, 7662, 5286, 3724 y 2423. Estimar la relación del metabolismo con la masa y la superficie, en logaritmos. ¿Cómo afecta que las dos variables sean casi colineales?
 
@@ -426,7 +426,7 @@ round(t, 2)
 
 ### 13. Regresión a la media: madres e hijas
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.8, p. 99)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=109), ejercicio 4.8, p. 99)
 >
 > Las estaturas de madres e hijas son normales, ambas con media 160 cm y la misma varianza, con correlación 0.5. Dada la estatura $y$ de la madre, comparar la media posterior de la estatura $\theta$ de la hija con el estimador insesgado.
 
@@ -461,7 +461,7 @@ $$\boxed{\text{el insesgado tiene 4 veces más error}}$$
 
 ### 14. La priori como datos adicionales
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.8, p. 379)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=389), ejercicio 14.8, p. 379)
 >
 > $\y\mid\boldsymbol\beta\sim\mathcal N(X\boldsymbol\beta,\Sigma_y)$ y $\boldsymbol\beta\sim\mathcal N(\boldsymbol\beta_0,\Sigma_\beta)$. Demostrar que la posterior es la de una regresión sin priori con
 > $$\y_*=\binom{\y}{\boldsymbol\beta_0},\quad X_*=\binom X I,\quad\Sigma_*=\begin{pmatrix}\Sigma_y&0\\0&\Sigma_\beta\end{pmatrix}$$
@@ -482,7 +482,7 @@ $$\boxed{\begin{gathered}\po{\boldsymbol\beta\mid\y\sim\mathcal N(\boldsymbol\be
 
 ### 15. Lasso: una priori que lleva a cero
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 14.9, p. 379)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=389), ejercicio 14.9, p. 379)
 >
 > **a.** Escribir la posterior de $\boldsymbol\beta$ con priori lasso, $f(\boldsymbol\beta)\propto e^{-\lambda\sum|\beta_j|}$ y $\sigma^2$ conocida.
 >
@@ -520,7 +520,7 @@ $$\boxed{\hat\beta_{lasso}=\text{signo}(\hat\beta)\cdot\max\{|\hat\beta|-\lambda
 
 ### 16. Bacterias en cuatro muestras de suelo
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 13; respuesta en su solucionario, p. 24)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 13; respuesta en su solucionario, p. 24)
 >
 > Una muestra de suelo se dividió en cuatro, con siete placas cada una. Colonias por placa: A: 72, 69, 63, 59, 59, 53, 51. B: 74, 72, 70, 69, 66, 58, 52. C: 78, 74, 70, 58, 58, 56, 56. D: 69, 67, 66, 64, 64, 58, 54. ¿Coinciden las cuatro, salvo por el azar?
 
@@ -563,11 +563,11 @@ tab
 
 ### 17. Abono en seis bloques
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 15; respuesta en su solucionario, p. 24)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 15; respuesta en su solucionario, p. 24)
 >
 > Pasto cosechado con tres tratamientos: control (O), rastra (H) y rejuvenecedor (R), en seis bloques. O: 813, 795, 705, 774, 687, 581. H: 647, 759, 598, 559, 580, 480. R: 713, 814, 652, 617, 539, 537. Hacer el análisis de varianza de dos factores.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 16; respuesta en su solucionario, p. 25): escribirlo como modelo lineal general.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 16; respuesta en su solucionario, p. 25): escribirlo como modelo lineal general.
 
 :::dist
 Fundamental @ N @ y_{ij}\mid\boldsymbol\beta,\sigma^2 @ \mu+\alpha_i+\gamma_j @ \sigma^2
@@ -628,11 +628,11 @@ round(t, 1)
 
 ### 18. Largo y peso de ranas en cinco lugares
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 1; respuesta en su solucionario, p. 19)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 1; respuesta en su solucionario, p. 19)
 >
 > La correlación muestral entre largo y peso de una especie de rana, en cinco lugares: 0.631 ($n=12$), 0.712 (45), 0.445 (23), 0.696 (19) y 0.535 (30). Dar un intervalo del 95 % para la correlación $\rho$, supuesta común.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 3; respuesta en su solucionario, p. 20): dar la fórmula general para $r_1,\dots,r_k$ con tamaños $n_1,\dots,n_k$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 3; respuesta en su solucionario, p. 20): dar la fórmula general para $r_1,\dots,r_k$ con tamaños $n_1,\dots,n_k$.
 
 :::dist
 = Aproximación que usa Lee @ \zeta=\tanh^{-1}\rho\;\Big|\;r\;\approx\;\mathcal N\left(\tanh^{-1}r,\,\tfrac1n\right)
@@ -664,7 +664,7 @@ tanh(i)
 
 ### 19. ¿Es igual la correlación en tres grupos?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 6, ejercicio 2; respuesta en su solucionario, p. 20)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 6, ejercicio 2; respuesta en su solucionario, p. 20)
 >
 > Tres grupos de niños (45, 34 y 49) hicieron dos pruebas, con correlaciones 0.489, 0.545 y 0.601. ¿Hay evidencia de que la asociación cambie entre grupos?
 
@@ -695,8 +695,8 @@ c(d, i)
 
 Los enunciados son adaptaciones en español; las soluciones se escribieron con las etapas del curso.
 
-- **Gelman y otros, 2014.** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa.
-- **Lee, 2012.** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
+- **[Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf).** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa. Los autores ofrecen el PDF gratis para uso no comercial: al hacer clic en la cita se abre en esa página.
+- **[Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm).** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. No está gratis en línea: el enlace lleva a la página del autor. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
 - **Solucionario de Gelman.** Gelman, A., Carlin, J., Stern, H. y Charnigo, R. *Solutions to some exercises from Bayesian Data Analysis, first edition* (3 de enero de 2003). Sigue la numeración de la 1.ª edición.
 - **Solucionario de Lee.** Lee, P. M. *Appendix D: Answers to Exercises*, de *Bayesian Statistics: An Introduction*, 3.ª ed. Las páginas citadas son las de ese documento.
 

@@ -9,6 +9,8 @@ Uso: uv run python scripts/armar_libros.py [02 03 ...]
 import glob, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, 'assets')
+from temas import enlace
 PAG = json.load(open('scripts/paginas-libros.json'))
 usadas = set()
 
@@ -17,9 +19,9 @@ def cita(m):
     usadas.add(k)
     cap, num = m[2].split('.')
     if m[1] == 'G':
-        t = f'Gelman y otros, 2014, ejercicio {m[2]}, p. {PAG[k]}'
+        t = f'[Gelman y otros, 2014]({enlace("G", int(PAG[k]))}), ejercicio {m[2]}, p. {PAG[k]}'
     else:
-        t = f'Lee, 2012, cap. {cap}, ejercicio {num}'
+        t = f'[Lee, 2012]({enlace("L")}), cap. {cap}, ejercicio {num}'
         if k in PAG: t += f'; respuesta en su solucionario, p. {PAG[k]}'
     return f'(📖 adaptado de {t})'
 

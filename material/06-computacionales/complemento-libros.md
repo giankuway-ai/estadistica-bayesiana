@@ -24,7 +24,7 @@ Lo que no está en el libro lleva la marca **(añadido)**.
 
 ### 2. Cinco datos de una Cauchy
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.11, p. 59)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=69), ejercicio 2.11, p. 59)
 >
 > 43, 44, 45, 46.5 y 47.5 vienen de una Cauchy con centro $\theta$ y escala 1. La priori de $\theta$ es uniforme en $(0,100)$.
 >
@@ -80,7 +80,7 @@ rbind(q, qp)
 
 ### 3. Aproximación normal en la moda
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.1, p. 98)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=108), ejercicio 4.1, p. 98)
 >
 > −2, −1, 0, 1.5 y 2.5 vienen de una Cauchy$(\theta,1)$ y la priori es uniforme en $[0,1]$.
 >
@@ -138,7 +138,7 @@ c(exacta = me, aproximada = ma)
 
 ### 4. Dos datos de una Cauchy con escala desconocida
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 17; respuesta en su solucionario, p. 11)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 17; respuesta en su solucionario, p. 11)
 >
 > 2 y 6 vienen de una Cauchy con centro $\mu$ y escala $\sigma$, con priori uniforme en los dos. Evaluar la posterior en $\mu=0,2,4,6,8$ y $\sigma=1,\dots,5$, y aproximar con la regla de Simpson $\Pr(3<\mu<5)$.
 
@@ -188,7 +188,7 @@ p
 
 ### 5. Densidad logística: un solo máximo
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 18; respuesta en su solucionario, p. 11)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 18; respuesta en su solucionario, p. 11)
 >
 > **a.** Demostrar que si el logaritmo de la verosimilitud es cóncavo para cada dato, la verosimilitud de una muestra tiene a lo más un máximo.
 >
@@ -229,7 +229,7 @@ integrate(function(u) 2*plogis(u)*(1 - plogis(u))*dlogis(u), -Inf, Inf)$value
 
 ### 6. Integral de la exponencial
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 1; respuesta en su solucionario, p. 34)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 1; respuesta en su solucionario, p. 34)
 >
 > Hallar $\int_0^1e^x\,dx$ por Monte Carlo con $n=10$. Repetir diez veces, y comparar la media y la desviación con las teóricas.
 
@@ -263,11 +263,11 @@ c(mean(h), sd(h))
 
 ### 7. ¿Cuántas simulaciones hacen falta?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 10.1, p. 272)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=282), ejercicio 10.1, p. 272)
 >
 > La posterior de $\theta$ es casi normal. ¿Cuántas simulaciones se necesitan para que los cuantiles 2.5 % y 97.5 % tengan un error de 0.1 desviaciones estándar?
 
-> **Continuación** (📖 adaptado de Gelman y otros, 2014, ejercicio 10.2, p. 272): con 100 simulaciones, la media es 8 y la desviación, 4. **a.** Hallar el error de simulación de la media. **b.** ¿Cuántas para bajarlo a 0.1? **c.** y **d.** Lo mismo para los cuantiles.
+> **Continuación** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=282), ejercicio 10.2, p. 272): con 100 simulaciones, la media es 8 y la desviación, 4. **a.** Hallar el error de simulación de la media. **b.** ¿Cuántas para bajarlo a 0.1? **c.** y **d.** Lo mismo para los cuantiles.
 
 :::dist
 = Error de un cuantil simulado, para $n$ grande @ DE(\hat q_p)\approx\frac{\sqrt{p(1-p)/n}}{f(q_p)}
@@ -305,7 +305,7 @@ sd(replicate(4000, quantile(rnorm(713), 0.975)))   # comprobación: cerca de 0.1
 
 ### 8. Dos tratamientos: simular o integrar
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 10.3, p. 272)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=282), ejercicio 10.3, p. 272)
 >
 > Con un fármaco nuevo mejoran 6 de 10; con el estándar, 10 de 20. Con prioris beta independientes, hallar un intervalo del 95 % para $p_1-p_2$ y $\Pr(p_1>p_2)$, **a.** simulando y **b.** con integración numérica. Repetir con varias prioris.
 
@@ -351,7 +351,7 @@ round(r, 3)
 
 ### 9. ¿Por qué funciona?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 10.4, p. 273)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=283), ejercicio 10.4, p. 273)
 >
 > **a.** Demostrar que el muestreo de rechazo produce valores de $f(\theta\mid\y)$.
 >
@@ -382,7 +382,7 @@ $$\boxed{\Pr(\theta\le t\mid\text{aceptado})=\int_{-\infty}^t\po{f(\theta\mid\y)
 
 ### 10. Muestreo por importancia, con pesos buenos y malos
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 10.6, p. 273)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=283), ejercicio 10.6, p. 273)
 >
 > La posterior es normal estándar y se aproxima con una $t_3$ de la misma moda y curvatura.
 >
@@ -390,7 +390,7 @@ $$\boxed{\Pr(\theta\le t\mid\text{aceptado})=\int_{-\infty}^t\po{f(\theta\mid\y)
 >
 > **c.** y **d.** Repetir con 10 000 y calcular el tamaño efectivo.
 
-> **Continuación** (📖 adaptado de Gelman y otros, 2014, ejercicio 10.7, p. 273): hacerlo al revés, con posterior $t_3$ y aproximación normal. ¿Por qué la varianza sale siempre muy baja?
+> **Continuación** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=283), ejercicio 10.7, p. 273): hacerlo al revés, con posterior $t_3$ y aproximación normal. ¿Por qué la varianza sale siempre muy baja?
 
 :::dist
 = Importancia: pesos y estimador @ w_j=\frac{\po{f(\theta_j)}}{g(\theta_j)},\qquad E[h(\theta)]\approx\frac{\sum w_jh(\theta_j)}{\sum w_j}
@@ -450,7 +450,7 @@ mm <- replicate(200, malo(10000)[2])
 
 ### 11. La cola de una Cauchy
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 10, ejercicio 2)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 10, ejercicio 2)
 >
 > $x$ es Cauchy estándar y se quiere $\eta=\Pr(x>2)=\frac1\pi\arctan\frac12=0.1476$.
 >
@@ -501,11 +501,11 @@ c(simple = mean(rcauchy(10000) > 2), importancia = mean(4/(4 + u^2)/(2*pi)))
 
 ### 12. Remuestreo por importancia
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 10, ejercicio 3)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 10, ejercicio 3)
 >
 > Partiendo de uniformes en $(0,1)$, usar remuestreo por importancia para estimar la media y la varianza de una beta(2, 3).
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 10, ejercicio 4): con esa muestra, hallar el HPD del 90 % y compararlo con el exacto. ¿Por qué difieren?
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 10, ejercicio 4): con esa muestra, hallar el HPD del 90 % y compararlo con el exacto. ¿Por qué difieren?
 
 :::dist
 A priori @ BE @ \theta @ 2 @ 3
@@ -541,7 +541,7 @@ rbind(simulado = h, exacto = e)
 
 ### 13. Una cadena de Markov con dos estados
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 2; respuesta en su solucionario, p. 35)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 2; respuesta en su solucionario, p. 35)
 >
 > Una cadena pasa del estado 1 al 1 o al 2 con probabilidades 1/4 y 3/4, y del 2 al 1 o al 2 con 1/2 y 1/2. Demostrar que $A^t$ da las probabilidades en $t$ pasos y hallar a qué tienden.
 
@@ -574,7 +574,7 @@ P
 
 ### 14. Por qué Metropolis-Hastings llega a la posterior
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 11.1, p. 291)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=301), ejercicio 11.1, p. 291)
 >
 > Demostrar que la posterior es la distribución estacionaria del algoritmo de Metropolis-Hastings.
 
@@ -599,7 +599,7 @@ $$\boxed{\Pr(a\to b)=\Pr(b\to a)}$$
 
 ### 15. Bioensayo con Metropolis
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 11.2, p. 291)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=301), ejercicio 11.2, p. 291)
 >
 > En cuatro grupos de 5 animales, las dosis (log g/ml) −0.86, −0.30, −0.05 y 0.73 causaron 0, 1, 3 y 5 muertes. Con $\text{logit}(\theta_i)=\alpha+\beta x_i$ y priori uniforme en $(\alpha,\beta)$, simular la posterior con Metropolis.
 
@@ -673,7 +673,7 @@ R
 
 ### 16. Escarabajos: regresión logística
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 14; respuesta en su solucionario, p. 37)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 14; respuesta en su solucionario, p. 37)
 >
 > Escarabajos expuestos cinco horas a disulfuro de carbono. Dosis (log₁₀): 1.6907, 1.7242, 1.7552, 1.7842, 1.8113, 1.8369, 1.8610 y 1.8839. Expuestos: 59, 60, 62, 56, 63, 59, 62 y 60. Muertos: 6, 13, 18, 28, 52, 53, 61 y 60. Ajustar una regresión logística y comparar la proporción observada con la ajustada.
 
@@ -728,11 +728,11 @@ round(rbind(dosis = x, observado = y/n, ajustado = ajuste), 2)
 
 ### 17. Ligamiento genético, de tres formas
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 3; respuesta en su solucionario, p. 35)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 3; respuesta en su solucionario, p. 35)
 >
 > Se observan 461, 130, 161 y 515 casos en cuatro clases con probabilidades $\frac14+\frac\eta4$, $\frac\eta4$, $\frac{1-\eta}4$ y $\frac{1-\eta}4+\frac14$. Estimar $\eta$ con el algoritmo EM, partiendo en dos la primera y la última clase.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 8; respuesta en su solucionario, p. 36) y (📖 adaptado de Lee, 2012, cap. 9, ejercicio 12; respuesta en su solucionario, p. 37): estimar la posterior con datos aumentados, y con Metropolis-Hastings proponiendo uniformes.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 8; respuesta en su solucionario, p. 36) y (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 12; respuesta en su solucionario, p. 37): estimar la posterior con datos aumentados, y con Metropolis-Hastings proponiendo uniformes.
 
 :::dist
 Fundamental @ M @ \y\mid\eta @ 1267
@@ -806,11 +806,11 @@ c(aumentados = mean(g), metropolis = mean(m), exacta = ex)
 
 ### 18. Media y varianza independientes a priori
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 5; respuesta en su solucionario, p. 35)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 5; respuesta en su solucionario, p. 35)
 >
 > En el ejercicio 2.16 (complemento del capítulo 3), la priori normal chi-cuadrado inversa ataba la media a la varianza. Buscar una priori parecida en la que sean independientes, y hallar la media posterior con EM. Datos: $n=100$, $\bar y=89$, $s^2=30$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 10; respuesta en su solucionario, p. 36): hallar la media y la varianza posterior de $\mu$ con Gibbs.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 10; respuesta en su solucionario, p. 36): hallar la media y la varianza posterior de $\mu$ con Gibbs.
 
 :::dist
 Fundamental @ N @ y_i\mid\mu,\sigma^2 @ \mu @ \sigma^2
@@ -864,7 +864,7 @@ c(media = mean(M), varianza = var(M), sigma2 = mean(V[-(1:500)]))
 
 ### 19. Gibbs con el número de ensayos desconocido
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 9, ejercicio 9; respuesta en su solucionario, p. 36)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 9, ejercicio 9; respuesta en su solucionario, p. 36)
 >
 > $y\mid\theta,n\sim$ binomial$(n,\theta)$ con $\theta\sim$ beta$(\alpha,\beta)$ y $n\sim\mathcal P(\lambda)$. Con $\lambda=16$, $\alpha=2$ y $\beta=4$, hallar la distribución de $n$ con Gibbs.
 
@@ -911,7 +911,7 @@ round(rbind(gibbs = sapply(c(8, 12, 16, 20, 24), function(k) mean(N == k)),
 
 ### 20. Seis máquinas: separar, juntar o un punto medio
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 11.3, p. 291)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=301), ejercicio 11.3, p. 291)
 >
 > Cinco medidas de calidad en cada una de seis máquinas: 1: 83, 92, 92, 46, 67. 2: 117, 109, 114, 104, 87. 3: 101, 93, 92, 86, 67. 4: 105, 119, 116, 102, 116. 5: 79, 97, 103, 79, 92. 6: 57, 92, 104, 77, 100. Con varianza común, ajustar un modelo **separado**, uno **agrupado** y uno **jerárquico**. En cada uno, dar: (i) la media de la máquina 6; (ii) la predictiva de otra medida de la 6; (iii) la media de una máquina 7, nueva.
 
@@ -988,8 +988,8 @@ round(r, 1)
 
 Los enunciados son adaptaciones en español; las soluciones se escribieron con las etapas del curso.
 
-- **Gelman y otros, 2014.** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa.
-- **Lee, 2012.** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
+- **[Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf).** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa. Los autores ofrecen el PDF gratis para uso no comercial: al hacer clic en la cita se abre en esa página.
+- **[Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm).** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. No está gratis en línea: el enlace lleva a la página del autor. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
 - **Solucionario de Gelman.** Gelman, A., Carlin, J., Stern, H. y Charnigo, R. *Solutions to some exercises from Bayesian Data Analysis, first edition* (3 de enero de 2003). Sigue la numeración de la 1.ª edición.
 - **Solucionario de Lee.** Lee, P. M. *Appendix D: Answers to Exercises*, de *Bayesian Statistics: An Introduction*, 3.ª ed. Las páginas citadas son las de ese documento.
 

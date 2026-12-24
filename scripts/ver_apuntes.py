@@ -115,6 +115,7 @@ for(const sec of datos){
   }
 }
 document.getElementById('n').innerHTML=nav; document.getElementById('m').innerHTML=main;
+document.querySelectorAll('#m a[href^=http]').forEach(a=>{a.target='_blank';a.rel='noopener';});
 // resolver uno mismo: se elige cada pieza; un error obliga a empezar de nuevo
 function ponReto(art,txt){
   const titulo=art.querySelector('h3 span').nextSibling.textContent;

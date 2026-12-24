@@ -24,7 +24,7 @@ Lo que no está en el libro lleva la marca **(añadido)**.
 
 ### 2. ¿Cuántos productos fabricar?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 9.1, p. 257)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=267), ejercicio 9.1, p. 257)
 >
 > Fabricar un producto cuesta 2 dólares y se vende a 3. La demanda $\theta$ es aproximadamente normal con media 10 000 y desviación 5000. ¿Cuántos fabricar para maximizar la ganancia esperada?
 
@@ -64,7 +64,7 @@ qnorm(1/3, 10000, 5000)
 
 ### 3. El perro perdido
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 9.2, p. 257)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=267), ejercicio 9.2, p. 257)
 >
 > El perro de Óscar está en el bosque A con probabilidad 0.7 o en el B con 0.3. En un día de búsqueda en el bosque correcto, lo encuentra con probabilidad 0.5 si es A y 0.8 si es B.
 >
@@ -121,7 +121,7 @@ c(sin.saber = s, en.A = a, en.B = b, valor = 0.7*a + 0.3*b - s)
 
 ### 4. ¿En qué grupo de lectura poner a un niño?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 17; respuesta en su solucionario, p. 29)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 17; respuesta en su solucionario, p. 29)
 >
 > El puntaje de un niño es $y\mid\theta\sim\mathcal N(\theta,100)$ y en la población $\theta\sim\mathcal N(100,225)$. Los grupos son $\Theta_1$: $\theta<90$ (lento), $\Theta_2$: $90\le\theta\le110$ (promedio) y $\Theta_3$: $\theta>110$ (rápido). Con $y=115$ y estas pérdidas, ¿qué grupo conviene?
 
@@ -167,7 +167,7 @@ r
 
 ### 5. Tres acciones: aceptar, rechazar o esperar
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 16; respuesta en su solucionario, p. 29)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 16; respuesta en su solucionario, p. 29)
 >
 > Elegir $H_0$ ($a_0$) o $H_1$ ($a_1$) cuesta 0 si se acierta y 10 si no. No decidir ($a_2$) cuesta siempre 3. ¿Para qué probabilidades posteriores $\alpha_0$ y $\alpha_1$ conviene cada acción?
 
@@ -188,7 +188,7 @@ $$\boxed{\begin{gathered}a_0:\;\alpha_0>0.7\qquad a_1:\;\alpha_0<0.3\\a_2:\;0.3\
 
 ### 6. Paradoja de San Petersburgo
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 10; respuesta en su solucionario, p. 27)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 10; respuesta en su solucionario, p. 27)
 >
 > Se lanza una moneda hasta la primera cara. Si sale en el lanzamiento $n$, ganas $2^n$. Hay que pagar una entrada $e$. Con utilidad $u(x)$, hallar la utilidad esperada. ¿Es creíble que $u(x)$ sea proporcional a $x$?
 
@@ -208,7 +208,7 @@ $$\boxed{E(u)=\sum_{n=1}^\infty1-e=\infty}$$
 
 ### 7. Pérdida cuadrática ponderada en una binomial
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 11; respuesta en su solucionario, p. 27)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 11; respuesta en su solucionario, p. 27)
 >
 > $y\sim$ binomial$(n,\theta)$, con priori uniforme y pérdida $L(\theta,a)=\frac{(\theta-a)^2}{\theta(1-\theta)}$. Demostrar que el estimador de Bayes es $y/n$ para $0<y<n$. ¿Y si $y=0$ o $y=n$?
 
@@ -251,7 +251,7 @@ sapply(c(1e-3, 1e-6), function(e)      # con a = 0.1 crece sin límite
 
 ### 8. Diferencia de dos proporciones
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 12; respuesta en su solucionario, p. 28)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 12; respuesta en su solucionario, p. 28)
 >
 > $x\sim$ binomial$(n,\pi)$ e $y\sim$ binomial$(n,\rho)$ independientes, con prioris uniformes. Hallar la regla de Bayes para la pérdida $(\pi-\rho-a)^2$.
 
@@ -272,7 +272,7 @@ $$\boxed{d(x,y)=\frac{x-y}{n+2}}$$
 
 ### 9. Estimar con una posterior de dos picos
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 13; respuesta en su solucionario, p. 28)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 13; respuesta en su solucionario, p. 28)
 >
 > En un ejemplo de Lee, la posterior de una proporción es $\frac{115}{129}\,\mathcal{BE}(10,20)+\frac{14}{129}\,\mathcal{BE}(20,10)$. Estudiar los posibles estimadores puntuales.
 
@@ -305,7 +305,7 @@ c(m, md, mo)
 
 ### 10. La media posterior siempre tiene sesgo
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.7, p. 99)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=109), ejercicio 4.7, p. 99)
 >
 > Demostrar que la media posterior, con priori propia, no puede ser un estimador insesgado, salvo en casos degenerados.
 
@@ -325,7 +325,7 @@ $$\boxed{m(y)=\theta\text{ con probabilidad 1}}$$
 
 ### 11. Estimar un parámetro que está entre 0 y 1
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.9, p. 99)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=109), ejercicio 4.9, p. 99)
 >
 > $y\mid\theta\sim\mathcal N(\theta,\sigma^2)$, con $\sigma$ conocida y $\theta\in[0,1]$. Comparar el error cuadrático medio (ECM) de la máxima verosimilitud restringida a $[0,1]$ con el de la media posterior con priori uniforme, cuando $\sigma$ es grande.
 
@@ -370,7 +370,7 @@ round(t(sapply(c(0, 0.25, 0.5), ecm)), 3)
 
 ### 12. La masa de la partícula Z
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 2; respuesta en su solucionario, p. 12)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 2; respuesta en su solucionario, p. 12)
 >
 > La teoría predecía una masa de $93.3\pm0.9$ GeV y los primeros experimentos dieron $93.0\pm1.8$. Hallar los odds a priori y posteriores, y el factor de Bayes, para la hipótesis de que la masa es menor que 93.0.
 
@@ -413,7 +413,7 @@ c(previo = p1/(1 - p1), posterior = a1/(1 - a1), B = (a1/(1 - a1))/(p1/(1 - p1))
 
 ### 13. Una hormona para el trigo
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 3; respuesta en su solucionario, p. 13)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 3; respuesta en su solucionario, p. 13)
 >
 > El rendimiento promedio es 100. Con una hormona, doce parcelas dan 140, 103, 73, 171, 137, 91, 81, 157, 146, 69, 121 y 134. Contrastar si la hormona aumenta el rendimiento.
 
@@ -450,7 +450,7 @@ pnorm(t0)   # aproximación del solucionario
 
 ### 14. Proporción de artículos defectuosos
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 15; respuesta en su solucionario, p. 29)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 15; respuesta en su solucionario, p. 29)
 >
 > La priori de la proporción de defectuosos es beta(2, 12). En una muestra de 6 no hay ninguno. Contrastar $H_0:\theta<0.1$ con **a.** la pérdida 0-1 y **b.** una pérdida de 1 por aceptar $H_0$ siendo falsa y de 2 por rechazarla siendo cierta.
 
@@ -492,7 +492,7 @@ c(p0, a0)
 
 ### 15. Cuando la priori ya favorece mucho a una hipótesis
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 1; respuesta en su solucionario, p. 12)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 1; respuesta en su solucionario, p. 12)
 >
 > Demostrar que si $\pi_0$ es cercana a 1, entonces $1-\alpha_0\approx(1-\pi_0)\,B$, y dar el término siguiente.
 
@@ -516,11 +516,11 @@ $$\boxed{1-\alpha_0\approx Bh+(B-B^2)\,h^2}$$
 
 ### 16. Dos contrastes con un intervalo
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 4; respuesta en su solucionario, p. 13)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 4; respuesta en su solucionario, p. 13)
 >
 > Si dos genes están en cromosomas distintos, un evento tiene probabilidad 3/16. Ocurre 56 veces en 300. ¿Hay evidencia contra ese valor? Usar el método de Lindley: rechazar si el valor queda fuera del intervalo.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 5; respuesta en su solucionario, p. 13): en las primeras seis páginas de un borrador hay 15 erratas en total. Con priori de referencia para la Poisson, ¿se rechaza que la media sea 3? Usar un intervalo del 90 %.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 5; respuesta en su solucionario, p. 13): en las primeras seis páginas de un borrador hay 15 erratas en total. Con priori de referencia para la Poisson, ¿se rechaza que la media sea 3? Usar un intervalo del 90 %.
 
 :::dist
 Fundamental @ BI @ y\mid\theta @ 300 @ \theta
@@ -556,7 +556,7 @@ i2
 
 ### 17. Las arvejas de Mendel
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 11; respuesta en su solucionario, p. 14)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 11; respuesta en su solucionario, p. 14)
 >
 > Mendel obtuvo 5474 semillas lisas y 1850 rugosas. Su teoría predice 3 a 1. ¿Los datos la confirman?
 
@@ -595,7 +595,7 @@ c(f0 = f0, B01 = f0*7325, z = (5474 - 5493)/sqrt(7324*0.75*0.25))
 
 ### 18. El mínimo apoyo que puede tener la hipótesis nula
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 15; respuesta en su solucionario, p. 15)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 15; respuesta en su solucionario, p. 15)
 >
 > $y\sim$ binomial$(n,\theta)$, con $H_0:\theta=\theta_0$ y $H_1:\theta\ne\theta_0$.
 >
@@ -632,11 +632,11 @@ c(b, b/(1 + b), p)
 
 ### 19. La cota en el caso normal
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 9; respuesta en su solucionario, p. 13)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 9; respuesta en su solucionario, p. 13)
 >
 > $\bar y\sim\mathcal N(\theta,\frac{\sigma^2}n)$, $H_0:\theta=\theta_0$ y, bajo $H_1$, $\theta\sim\mathcal N(\theta_0,\psi)$. Sea $z=\frac{\bar y-\theta_0}{\sigma/\sqrt n}$. Demostrar que si $|z|\ge1$, entonces $B_{01}\ge\sqrt e\,|z|\,e^{-z^2/2}$ para cualquier $\psi$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 10; respuesta en su solucionario, p. 13): con $\psi=\sigma^2$ y $z$ fijo, ¿para qué $n$ es mínima la probabilidad de $H_0$?
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 10; respuesta en su solucionario, p. 13): con $\psi=\sigma^2$ y $z$ fijo, ¿para qué $n$ es mínima la probabilidad de $H_0$?
 
 :::dist
 Fundamental @ N @ \bar y\mid\theta @ \theta @ \tfrac{\sigma^2}{n}
@@ -676,7 +676,7 @@ c(b, b/(1 + b))
 
 ### 20. Paradoja de Lindley con priori uniforme
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 13; respuesta en su solucionario, p. 14)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 13; respuesta en su solucionario, p. 14)
 >
 > Repetir el contraste puntual normal cuando, bajo $H_1$, $\theta$ es uniforme en $(\theta_0-\frac\tau2,\,\theta_0+\frac\tau2)$ con $\tau^2$ mucho mayor que $\frac{\sigma^2}n$. Comparar con la priori normal.
 
@@ -702,11 +702,11 @@ $$\boxed{B_{01}\approx\sqrt{\frac{n\,\tau^2}{2\pi\sigma^2}}\;e^{-z^2/2}}$$
 
 ### 21. Normal: varianza conocida o desconocida
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 16; respuesta en su solucionario, p. 15)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 16; respuesta en su solucionario, p. 15)
 >
 > En 12 observaciones, la media es 1.2 y la varianza muestral, 1.1. Comparar los factores de Bayes para $H_0:\theta=0$ si **a.** la varianza es desconocida y **b.** se sabe que es 1.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 2; respuesta en su solucionario, p. 16): con los datos de los dos analistas (complemento del capítulo 3: $n=9$, $\bar w=0.0533$, $s=0.0789$), contrastar que no hay diferencia.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 2; respuesta en su solucionario, p. 16): con los datos de los dos analistas (complemento del capítulo 3: $n=9$, $\bar w=0.0533$, $s=0.0789$), contrastar que no hay diferencia.
 
 :::dist
 Fundamental @ N @ y_i\mid\theta,\sigma^2 @ \theta @ \sigma^2
@@ -749,7 +749,7 @@ c(b = bb, a = B(1.2/sqrt(1.1/12), 12), analistas = B(tw, 9))
 
 ### 22. ¿El valor p y el factor de Bayes se contradicen?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 17; respuesta en su solucionario, p. 15)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 17; respuesta en su solucionario, p. 15)
 >
 > En un contraste puntual, $t=2.4$ con 8 grados de libertad. Según la regla de Good que cita Lee, con valor p igual a $P$ el factor a favor de $H_1$ debería estar entre $\frac1{30P}$ y $\frac3{10P}$; si no, hay que «volver a pensar». ¿Es el caso?
 
@@ -771,11 +771,11 @@ c(p, b)
 
 ### 23. Parar cuando uno quiera
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 6; respuesta en su solucionario, p. 27)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 6; respuesta en su solucionario, p. 27)
 >
 > Se muestrea de una $\mathcal N(\theta,1)$ y se quiere contrastar $H_0:\theta=0$. El investigador dice que usó una regla de parada y obtuvo 3, −1, 2 y 1. ¿Qué concluyen un frecuentista y un bayesiano?
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 7; respuesta en su solucionario, p. 27): en una muestra de Poisson, se para en la observación $n$ con una probabilidad que depende solo de los datos vistos. Salen 3, 1, 2, 5 y 7 y se para. Hallar la verosimilitud de $\lambda$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 7; respuesta en su solucionario, p. 27): en una muestra de Poisson, se para en la observación $n$ con una probabilidad que depende solo de los datos vistos. Salen 3, 1, 2, 5 y 7 y se para. Hallar la verosimilitud de $\lambda$.
 
 :::dist
 Fundamental @ N @ y_i\mid\theta @ \theta @ 1
@@ -807,7 +807,7 @@ c(B01 = b, alfa0 = b/(1 + b))
 
 ### 24. El vidrio roto
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 12; respuesta en su solucionario, p. 14)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 12; respuesta en su solucionario, p. 14)
 >
 > Un vidrio de la escena tiene índice de refracción $x\sim\mathcal N(\theta_1,\sigma^2)$ y uno hallado en un sospechoso, $y\sim\mathcal N(\theta_2,\sigma^2)$. Las prioris de $\theta_1$ y $\theta_2$ son $\mathcal N(\mu,\psi)$ con $\psi$ mucho mayor que $\sigma^2$. Hallar el factor de Bayes para $H_0:\theta_1=\theta_2$, y evaluarlo si $\sqrt\psi/\sigma=100$, $x$ e $y$ difieren en dos desviaciones y su promedio es $\mu$.
 
@@ -843,11 +843,11 @@ $$B_{01}=\frac{100}{\sqrt2}\,e^{-2}=9.57$$
 
 ### 25. ¿Qué tan cerca es «puntual»?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 6; respuesta en su solucionario, p. 13)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 6; respuesta en su solucionario, p. 13)
 >
 > $z=\frac{\bar y-\theta_0}{\sigma/\sqrt n}=2.5$ y $n=100$. ¿Qué tan cerca de $\theta_0$ debe estar $\theta$ para que la verosimilitud cambie menos de 10 %?
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 4, ejercicio 8; respuesta en su solucionario, p. 13): para $y_i\sim\mathcal N(0,\sigma^2)$, hallar cuánto cambia la verosimilitud de $\sigma^2$ en el intervalo $(\sigma_0^2-\varepsilon,\,\sigma_0^2+\varepsilon)$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 4, ejercicio 8; respuesta en su solucionario, p. 13): para $y_i\sim\mathcal N(0,\sigma^2)$, hallar cuánto cambia la verosimilitud de $\sigma^2$ en el intervalo $(\sigma_0^2-\varepsilon,\,\sigma_0^2+\varepsilon)$.
 
 :::dist
 Fundamental @ N @ \bar y\mid\theta @ \theta @ \tfrac{\sigma^2}{n}
@@ -876,7 +876,7 @@ $$\boxed{\text{factor}\approx\exp\left\{\frac{n\varepsilon}{\sigma_0^2}\left(\fr
 
 ### 26. Cobertura de los intervalos posteriores
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.15, p. 100)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=110), ejercicio 4.15, p. 100)
 >
 > **a.** Demostrar que si $\theta$ se saca de la priori e $y$ del modelo, el intervalo posterior del 50 % contiene a $\theta$ con probabilidad 50 %.
 >
@@ -926,7 +926,7 @@ integrate(function(t) cob(t)*dnorm(t, 0, 2), -Inf, Inf)$value   # promedio
 
 ### 27. Reportar cero si no es significativo
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.11, p. 100)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=110), ejercicio 4.11, p. 100)
 >
 > Una costumbre: estimar $\theta$ con $\bar y$ si $\bar y\ge1.96\frac\sigma{\sqrt n}$, y con 0 si no. ¿Puede verse como resumen de una posterior con alguna priori?
 
@@ -950,7 +950,7 @@ $$c=\frac{\pi_0}{1-\pi_0}\sqrt{\frac n{2\pi\sigma^2}}\,e^{-1.96^2/2}$$
 
 ### 28. Media y desviación de un cociente
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.5, p. 99)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=109), ejercicio 4.5, p. 99)
 >
 > $x$ tiene media 4 y desviación 1; $y$, media 3 y desviación 2; son independientes.
 >
@@ -991,7 +991,7 @@ for (s in c(500, 600, 700)) {
 
 ### 29. ¿Cómo puede ser normal θ y también su transformación?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.4, p. 99)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=109), ejercicio 4.4, p. 99)
 >
 > Cuando $n\to\infty$, la posterior de $\theta$ tiende a la normal, y también la de $\phi=g(\theta)$. Pero transformar una normal con una función no lineal no da una normal. ¿Cómo pueden valer las dos cosas?
 
@@ -1007,11 +1007,11 @@ $$\boxed{\text{una función lineal de una normal sí es normal}}$$
 
 ### 30. Dos críticas a la inferencia bayesiana
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.13, p. 100)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=110), ejercicio 4.13, p. 100)
 >
 > «Si la priori es débil, ¿para qué usarla? Si es fuerte, ¿para qué juntar datos? Y si está en medio, el bayesianismo esquiva el problema.» Comentar.
 
-> **Continuación** (📖 adaptado de Gelman y otros, 2014, ejercicio 4.14, p. 100): «La gente cree los resultados que apoyan lo que ya pensaba, y los métodos bayesianos fomentan eso.» Comentar.
+> **Continuación** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=110), ejercicio 4.14, p. 100): «La gente cree los resultados que apoyan lo que ya pensaba, y los métodos bayesianos fomentan eso.» Comentar.
 
 **Solución**
 
@@ -1029,8 +1029,8 @@ $$\boxed{\text{una función lineal de una normal sí es normal}}$$
 
 Los enunciados son adaptaciones en español; las soluciones se escribieron con las etapas del curso.
 
-- **Gelman y otros, 2014.** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa.
-- **Lee, 2012.** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
+- **[Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf).** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa. Los autores ofrecen el PDF gratis para uso no comercial: al hacer clic en la cita se abre en esa página.
+- **[Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm).** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. No está gratis en línea: el enlace lleva a la página del autor. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
 - **Solucionario de Gelman.** Gelman, A., Carlin, J., Stern, H. y Charnigo, R. *Solutions to some exercises from Bayesian Data Analysis, first edition* (3 de enero de 2003). Sigue la numeración de la 1.ª edición.
 - **Solucionario de Lee.** Lee, P. M. *Appendix D: Answers to Exercises*, de *Bayesian Statistics: An Introduction*, 3.ª ed. Las páginas citadas son las de ese documento.
 

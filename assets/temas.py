@@ -8,6 +8,25 @@ LIBROS = {  # clave: (autor corto, capítulos del libro)
     'K': ('Kruschke', 25), 'G': ('Gelman', 23), 'L': ('Lee', 10), 'C': ('Christensen', 15), 'S': ('Lesaffre', 17), 'N': ('Ntzoufras', 11),
     'Y': ('Lynch', 11), 'B': ('Barber', 28), 'J': ('Berger', 8), 'R': ('Correa', 13), 'M': ('Migon', 8), 'A': ('Casella', None)}
 
+# dónde leer cada libro: PDF oficial (con la diferencia entre la página del PDF y la impresa) o vista previa de Google Books
+PDF = {'G': ('https://sites.stat.columbia.edu/gelman/book/BDA3.pdf', 10),
+       'B': ('https://web.archive.org/web/20260528081846/http://web4.cs.ucl.ac.uk/staff/D.Barber/textbook/200620.pdf', 24)}
+GOOGLE = {'K': 'FzvLAwAAQBAJ', 'C': 'PBnSBQAAQBAJ', 'S': 'WV7KVjEQnJMC', 'N': '1yZnwnOxXsEC', 'Y': 'JN0rPpEpw3IC', 'J': 'oY_x7dE15_AC',
+          'R': 'A8tMDwAAQBAJ', 'M': 'PRwbBAAAQBAJ', 'A': 'LhgFEQAAQBAJ'}
+# la vista previa abre en otra página, o es de otra edición: se enlaza el libro, sin página
+SIN_PAGINA = {'N', 'A', 'R'}
+SIN_VISTA = {('Y', 77), ('Y', 271)}
+
+
+def enlace(l, p=None):
+    """Dónde leer el libro l, en la página impresa p si se puede."""
+    if l in PDF:
+        return PDF[l][0] + (f'#page={p + PDF[l][1]}' if p else '')
+    if l in GOOGLE:
+        return f'https://books.google.com/books?id={GOOGLE[l]}' + (f'&pg=PA{p}' if p and l not in SIN_PAGINA and (l, p) not in SIN_VISTA else '')
+    return 'https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm'   # Lee: página del autor
+
+
 # capítulos que no abren un tema nuevo: ya los cubre el curso, o son introducción, apoyo o cierre
 CURSO = {'K': [1, 2, 3, 4, 5, 6, 15], 'G': [1, 2, 3, 10, 14], 'L': [1, 2, 3, 4, 5, 6], 'C': [1, 2, 3, 4, 5, 6, 7, 9], 'S': [1, 2, 3, 4, 5, 17],
          'N': [1, 5], 'Y': [1, 2, 3, 7, 11], 'B': [1, 8], 'J': [1, 4], 'R': [1, 2, 3, 4, 6, 7, 8, 12], 'M': [1, 2, 4, 6, 7]}
@@ -167,16 +186,16 @@ CAPITULOS = [
  ('#818cf8', 'Series de tiempo', 'continúa los capítulos 5 y 6', [
   ('Modelar y pronosticar', 'seguir algo que cambia y pronosticarlo con su incertidumbre',
    'pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta', [
-   ('Modelos autorregresivos', 'Autorre-|gresivos', '¿Cuánto depende el valor de hoy del de ayer? Con priori: regresión, capítulo 5', [('B', '24.2', 499)], 0, 0),
+   ('Modelos autorregresivos', 'Autorre-|gresivos', '¿Cuánto depende el valor de hoy del de ayer? Con priori: regresión, capítulo 5', [('B', '24.2', 499)], 'series-de-tiempo-bayesianas.md#4-qué-modelo-pronostica-mejor', 0),
    ('Modelos lineales dinámicos', 'Lineales|dinámicos', '¿Y si los coeficientes cambian con el tiempo?', [('M', '8.5', 302), ('B', 'cap. 24', 497)], 0, 0),
-   ('Filtro de Kalman', 'Filtro de|Kalman', '¿Cómo actualizo la posterior de una posición con cada medida?', [('B', '24.4', 504)], 0, 0),
-   ('Estacionalidad', 'Estaciona-|lidad', '¿Qué priori describe lo que se repite cada semana o cada año?', [('G', '21.2', 505)], 0, 0),
+   ('Filtro de Kalman', 'Filtro de|Kalman', '¿Cómo actualizo la posterior de una posición con cada medida?', [('B', '24.4', 504)], 'series-de-tiempo-bayesianas.md#2-seguir-un-nivel-que-cambia', 0),
+   ('Estacionalidad', 'Estaciona-|lidad', '¿Qué priori describe lo que se repite cada semana o cada año?', [('G', '21.2', 505)], 'series-de-tiempo-bayesianas.md#1-pronosticar-con-tendencia-y-estacionalidad', 0),
    ('Volatilidad (ARCH y GARCH)', 'Volatilidad|(GARCH)', '¿Y si lo que cambia es la variación?', [('B', '24.2', 502)], 0, 1),
    ('Backtesting', 'Probar con|el pasado', '¿Mi predictiva habría acertado antes?', [('P', 'Bürkner (2020)', 'https://doi.org/10.1080/00949655.2020.1783262'), ('P', 'Li (2011)', 'https://doi.org/10.1145/1935826.1935878')], 'ab-cuando-algo-falla.md#4-backtesting-probar-con-el-pasado', 0)]),
   ('Detectar cambios', 'reconocer cuándo una serie cambió de comportamiento',
    '', [
    ('Estados ocultos', 'Estados|ocultos', '¿Qué probabilidad tiene cada estado, si no lo veo?', [('B', 'cap. 23', 469)], 0, 0),
-   ('Cambios de régimen', 'Cambios de|régimen', '¿Qué probabilidad hay de que el comportamiento haya cambiado?', [('B', 'cap. 25', 521)], 0, 0)])]),
+   ('Cambios de régimen', 'Cambios de|régimen', '¿Qué probabilidad hay de que el comportamiento haya cambiado?', [('B', 'cap. 25', 521)], 'series-de-tiempo-bayesianas.md#3-cuándo-cambió-la-serie', 0)])]),
  ('#a3acb7', 'Más lejos del curso', 'piden varios de los temas de arriba', [
   ('Especializados', 'leer modelos de mapas, imágenes, pacientes y secuencias',
    '', [
@@ -194,7 +213,7 @@ def cita(r, corto=False):
     l, d, p = r
     if l == 'P':
         return f'[{d}]({p})'
-    return f'{LIBROS[l][0]}, {d}' + (f', p. {p}' if p else '')
+    return f'[{LIBROS[l][0]}]({enlace(l, p)}), {d}' + (f', p. {p}' if p else '')
 
 
 def capitulo(d):

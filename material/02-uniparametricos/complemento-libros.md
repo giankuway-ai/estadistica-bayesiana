@@ -23,7 +23,7 @@ Lo que no está en el libro lleva la marca **(añadido)**.
 
 ### 2. Moneda: solo se sabe que salieron menos de 3 caras
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.1, p. 57)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=67), ejercicio 2.1, p. 57)
 >
 > La probabilidad $\theta$ de que una moneda salga cara tiene priori beta(4, 4). Se lanza 10 veces y solo te dicen que salieron **menos de 3 caras**. Hallar la posterior de $\theta$.
 
@@ -73,7 +73,7 @@ sum(w*(4:6)/18)   # media posterior
 
 ### 3. Ley de sucesión de Laplace
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 1; respuesta en su solucionario, p. 9)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 1; respuesta en su solucionario, p. 9)
 >
 > Un evento ha ocurrido las $n$ veces que se observó. Laplace afirmó que la probabilidad de que ocurra otra vez es $\frac{n+1}{n+2}$. ¿Qué supuestos llevan a ese resultado?
 
@@ -107,7 +107,7 @@ $$\boxed{\pr{\Pr(\tilde y=1\mid\y)=\frac{n+1}{n+2}}}$$
 
 ### 4. Priori dada por su media y su varianza
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 3; respuesta en su solucionario, p. 9)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 3; respuesta en su solucionario, p. 9)
 >
 > La priori de $\theta$ tiene media 1/3 y varianza 1/32. En 20 ensayos hay 8 éxitos. Dar un intervalo de máxima densidad (HPD) del 95 % para $\theta$.
 
@@ -149,7 +149,7 @@ h
 
 ### 5. Priori equivalente a 12 ensayos
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 4; respuesta en su solucionario, p. 9)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 4; respuesta en su solucionario, p. 9)
 >
 > Tu priori para la probabilidad $\theta$ de ganar un juego tiene media 0.4 y vale lo mismo que 12 partidas. Juegas 25 y ganas 12. Hallar la posterior.
 
@@ -176,7 +176,7 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(17,20)}},\qquad E(\theta\mid\y)=\tfrac
 
 ### 6. Proporción de mujeres en una organización
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 5; respuesta en su solucionario, p. 9)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 5; respuesta en su solucionario, p. 9)
 >
 > Antes de mirar, crees que un tercio de los socios son mujeres, y esa opinión vale lo que el 25 % de una muestra de 11. En los primeros 11 de la lista hay 3 mujeres.
 >
@@ -226,7 +226,7 @@ p
 
 ### 7. ¿Cuánto cambia la posterior según la priori no informativa?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 2; respuesta en su solucionario, p. 9)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 2; respuesta en su solucionario, p. 9)
 >
 > Comparar los HPD del 90 % de las posteriores beta(20, 12), beta(20.5, 12.5) y beta(21, 13). ¿Qué dice esto sobre la elección de una priori de referencia para la binomial?
 
@@ -263,7 +263,7 @@ rbind(h1, h2, h3)
 
 ### 8. Priori beta con media 0.6 y desviación 0.3
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.9, p. 59)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=69), ejercicio 2.9, p. 59)
 >
 > La priori de una proporción $\theta$ es beta con media 0.6 y desviación estándar 0.3.
 >
@@ -320,7 +320,7 @@ round(cbind(a, b, media = an/(an + bn),
 
 ### 9. Predictiva a priori y varianza posterior
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.5, p. 58)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=68), ejercicio 2.5, p. 58)
 >
 > $y$ es el número de caras en $n$ lanzamientos con probabilidad $\theta$.
 >
@@ -368,7 +368,7 @@ $$V(\theta)=\tfrac{1\cdot5}{6^2\cdot7}=0.0198\quad<\quad V(\theta\mid y)=\tfrac{
 
 ### 10. Priori de Haldane: uniforme en otra escala
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.7, p. 58)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=68), ejercicio 2.7, p. 58)
 >
 > Para $y\sim$ binomial$(n,\theta)$:
 >
@@ -402,7 +402,7 @@ $$\boxed{\text{posterior impropia}}$$
 
 ### 11. Beta-binomial constante solo con priori uniforme
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.16, p. 60)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=70), ejercicio 2.16, p. 60)
 >
 > $y\mid\theta\sim$ binomial$(n,\theta)$ y $\theta\sim$ beta$(\alpha,\beta)$.
 >
@@ -438,7 +438,7 @@ El solucionario usa $f(0)=f(n)$ para llegar a $\alpha=\beta$; el resultado es el
 
 ### 12. Verosimilitud estandarizada
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 1; respuesta en su solucionario, p. 5)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 1; respuesta en su solucionario, p. 5)
 >
 > $k\sim$ binomial$(n,\pi)$. Dividir la verosimilitud entre su integral, para que integre 1 en $\pi$. ¿Qué distribución es?
 
@@ -458,7 +458,7 @@ $$\boxed{\ve{\frac{L(\pi)}{\int L(\pi)\,d\pi}}=\mathcal{BE}(k+1,\;n-k+1)}$$
 
 ### 13. Jeffreys depende del diseño del experimento
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 7, ejercicio 9; respuesta en su solucionario, p. 27)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 7, ejercicio 9; respuesta en su solucionario, p. 27)
 >
 > Se hacen $n$ ensayos de Bernoulli y se cuentan $x$ éxitos. Después se sigue hasta lograr otros $n$ éxitos y se cuentan $y$ fracasos: $x\sim$ binomial$(n,\pi)$ e $y\sim$ binomial negativa$(n,\pi)$. Hallar la verosimilitud y la priori de Jeffreys.
 
@@ -498,7 +498,7 @@ $$\boxed{\ap{f(\pi)\propto\pi^{-1}(1-\pi)^{-1/2}(1+\pi)^{1/2}}}$$
 
 ### 14. Pesos de estudiantes
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.8, p. 58)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=68), ejercicio 2.8, p. 58)
 >
 > El peso de los estudiantes es normal con media $\theta$ desconocida y desviación 20 libras. La priori de $\theta$ es normal con media 180 y desviación 40. En $n$ estudiantes, el promedio es 150.
 >
@@ -565,11 +565,11 @@ round(r, 1)
 
 ### 15. Doce observaciones con priori de referencia
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 2; respuesta en su solucionario, p. 5)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 2; respuesta en su solucionario, p. 5)
 >
 > 15.644, 16.437, 17.287, 14.448, 15.308, 15.169, 18.123, 17.635, 17.259, 16.311, 15.390 y 17.252 vienen de una normal con varianza 1. Con la priori de referencia usual, hallar un HPD del 90 % para la media.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 3; respuesta en su solucionario, p. 5): hallar la predictiva de una nueva observación.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 3; respuesta en su solucionario, p. 5): hallar la predictiva de una nueva observación.
 
 :::dist
 Fundamental @ N @ y_i\mid\theta @ \theta @ 1
@@ -600,7 +600,7 @@ i
 
 ### 16. ¿Cuántos datos para reducir la varianza a la k-ésima parte?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 4; respuesta en su solucionario, p. 5)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 4; respuesta en su solucionario, p. 5)
 >
 > Se tomará una muestra de una normal$(\theta,\sigma^2)$ con $\sigma^2$ conocida. ¿De qué tamaño debe ser para reducir la varianza de $\theta$ a $1/k$ de su valor original, con $k>1$?
 
@@ -623,7 +623,7 @@ $$\boxed{n\ge(k-1)\frac{\sigma^2}{\tau_0^2}}$$
 
 ### 17. Priori plana en valores positivos: el intervalo
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 5; respuesta en su solucionario, p. 5)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 5; respuesta en su solucionario, p. 5)
 >
 > $\theta$ no puede ser negativa y su priori es constante en $\theta\ge0$. En 25 datos de una normal$(\theta,1)$ el promedio es 0.33. Hallar un HPD del 95 % para $\theta$. (La posterior es la pregunta 25 de la práctica.)
 
@@ -660,7 +660,7 @@ dnorm(c(0, b), 0.33, 0.2)
 
 ### 18. Juntar dos opiniones independientes
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 6; respuesta en su solucionario, p. 6)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 6; respuesta en su solucionario, p. 6)
 >
 > Tu opinión sobre $\theta$ es $\mathcal N(\lambda,\phi)$ y la mía es $\mathcal N(\mu,\psi)$, con razones que no se repiten. ¿Qué distribución junta toda la información?
 
@@ -682,7 +682,7 @@ $$\boxed{\po{\theta\sim\mathcal N(\theta_1,\phi_1)},\quad\frac1{\phi_1}=\frac1\p
 
 ### 19. Actualizar la normal dato por dato
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.14, p. 60)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=70), ejercicio 2.14, p. 60)
 >
 > $y_i\mid\theta\sim\mathcal N(\theta,\sigma^2)$ con $\sigma^2$ conocida y $\theta\sim\mathcal N(\mu_0,\tau_0^2)$. Demostrar las fórmulas de $\mu_n$ y $\tau_n^2$ agregando los datos de uno en uno.
 
@@ -711,7 +711,7 @@ $$\boxed{\frac1{\tau_n^2}=\frac1{\tau_0^2}+\frac n{\sigma^2},\qquad\mu_n=\tau_n^
 
 ### 20. Mixtura de normales con un solo dato
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 17; respuesta en su solucionario, p. 8)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 17; respuesta en su solucionario, p. 8)
 >
 > La priori de $\theta$ es una mixtura 2/3 a 1/3 de $\mathcal N(0,1)$ y $\mathcal N(1,1)$. Se observa $y=2$ de una $\mathcal N(\theta,1)$. Hallar $\Pr(\theta>1\mid y)$.
 
@@ -761,7 +761,7 @@ integrate(f, 1, Inf)$value/integrate(f, -Inf, Inf)$value   # otra vía
 
 ### 21. Variabilidad de las notas de un colegio
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 9; respuesta en su solucionario, p. 7)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 9; respuesta en su solucionario, p. 7)
 >
 > En 12 colegios parecidos, la desviación estándar de una prueba es cerca de 10. Para un colegio nuevo, la priori de la varianza tiene media 100 y vale por 8 datos. En 30 alumnos, la desviación estándar es 13.2. Hallar la posterior de la varianza y un intervalo del 90 %.
 
@@ -804,11 +804,11 @@ i
 
 ### 22. Soldados muertos por patadas de caballo
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 7; respuesta en su solucionario, p. 10)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 7; respuesta en su solucionario, p. 10)
 >
 > Datos de Bortkiewicz: muertes por año en cuerpos del ejército prusiano. Hubo 144 unidades con 0 muertes, 91 con 1, 32 con 2, 11 con 3 y 2 con 4. Hallar un intervalo del 95 % para la media $\lambda$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 8; respuesta en su solucionario, p. 10): repetir si la priori de $\lambda$ tiene media 0.66 y desviación 0.115.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 8; respuesta en su solucionario, p. 10): repetir si la priori de $\lambda$ tiene media 0.66 y desviación 0.115.
 
 :::dist
 Fundamental @ P @ y_i\mid\lambda @ \lambda
@@ -854,7 +854,7 @@ rbind(i1, i2)
 
 ### 23. Accidentes aéreos: ¿tasa por año o por kilómetro?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.13, p. 59)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=69), ejercicio 2.13, p. 59)
 >
 > La tabla de Gelman (p. 60) da los accidentes fatales, las muertes y la tasa de muertes por cada 100 millones de millas, de 1976 a 1985.
 >
@@ -925,7 +925,7 @@ rbind(A, B, C, D)
 
 ### 24. Media y varianza de la binomial negativa, sin integrar
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.6, p. 58)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=68), ejercicio 2.6, p. 58)
 >
 > $y_j\mid\theta_j\sim\mathcal P(10\,n_j\theta_j)$ es el número de muertes en el distrito $j$ en 10 años, con población $n_j$, y $\theta_j\sim\mathcal G(\alpha,\beta)$. Hallar la media y la varianza de $y_j$ con las fórmulas de esperanza y varianza condicional.
 
@@ -951,7 +951,7 @@ $$\boxed{V(y_j)=10\,n_j\frac\alpha\beta+(10\,n_j)^2\frac\alpha{\beta^2}}$$
 
 ### 25. Jeffreys para Poisson es casi una gamma
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.12, p. 59)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=69), ejercicio 2.12, p. 59)
 >
 > $y\mid\theta\sim\mathcal P(\theta)$. Hallar la priori de Jeffreys y decir qué gamma se le parece.
 
@@ -973,7 +973,7 @@ $$\boxed{\ap{f(\theta)\propto\theta^{-1/2}}=\text{núcleo de }\mathcal G(\tfrac1
 
 ### 26. Exposición conocida: la posterior con tasas
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.18, p. 61)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=71), ejercicio 2.18, p. 61)
 >
 > $y_i\mid\theta\sim\mathcal P(x_i\theta)$, con exposición $x_i$ conocida, y $\theta\sim\mathcal G(\alpha,\beta)$. Hallar la posterior.
 
@@ -998,7 +998,7 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal G\left(\alpha+\textstyle\sum y_i,\;\beta+\
 
 ### 27. Exponencial: priori para la tasa y para la media
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.19, p. 61)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=71), ejercicio 2.19, p. 61)
 >
 > $y\mid\theta\sim\mathcal E(\theta)$.
 >
@@ -1049,7 +1049,7 @@ $$\boxed{n=96}$$
 
 ### 28. Moneda desconocida: ¿cuántos lanzamientos más?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.2, p. 57)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=67), ejercicio 2.2, p. 57)
 >
 > La moneda $C_1$ da cara con probabilidad 0.6 y la $C_2$ con 0.4. Se elige una al azar y sus dos primeros lanzamientos son sellos. ¿Cuántos lanzamientos más se esperan hasta la primera cara?
 
@@ -1075,11 +1075,11 @@ $$\boxed{\pr{E(N\mid SS)=2.244}}$$
 
 ### 29. Seises en mil lanzamientos: dado honesto y dado dudoso
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.3, p. 57)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=67), ejercicio 2.3, p. 57)
 >
 > $y$ es el número de seises en 1000 lanzamientos de un dado honesto. Dar los percentiles 5, 25, 50, 75 y 95 con la aproximación normal.
 
-> **Continuación** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.4, p. 58): el dado puede no ser honesto. La priori de $\theta$ es 1/12, 1/6 o 1/4 con probabilidades 0.25, 0.50 y 0.25. Dar los mismos percentiles de la predictiva a priori.
+> **Continuación** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=68), ejercicio 2.4, p. 58): el dado puede no ser honesto. La priori de $\theta$ es 1/12, 1/6 o 1/4 con probabilidades 0.25, 0.50 y 0.25. Dar los mismos percentiles de la predictiva a priori.
 
 :::dist
 Fundamental @ BI @ y\mid\theta @ 1000 @ \theta
@@ -1119,7 +1119,7 @@ m
 
 ### 30. Uniforme con potencia y priori Pareto
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 13; respuesta en su solucionario, p. 11)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 13; respuesta en su solucionario, p. 11)
 >
 > $x_1,\dots,x_n$ vienen de $f(x\mid\theta)=(c+1)\theta^{-(c+1)}x^c$, con $0<x<\theta$ y $c$ conocida. ¿Cómo se haría la inferencia de $\theta$ con una priori conjugada?
 
@@ -1146,7 +1146,7 @@ $$\boxed{\po{\theta\mid\underline x\sim\text{Pareto}\left(a+n(c+1),\;\max\{b,\,x
 
 ### 31. Dos tranvías: ¿cuántos hay?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 14; respuesta en su solucionario, p. 11)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 14; respuesta en su solucionario, p. 11)
 >
 > En una ciudad los tranvías están numerados del 1 al $\nu$. Ves dos: el 71 y el 100. ¿Qué concluyes sobre $\nu$?
 
@@ -1186,7 +1186,7 @@ k
 
 ### 32. Jeffreys para la forma de una Pareto
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 11; respuesta en su solucionario, p. 10)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 11; respuesta en su solucionario, p. 10)
 >
 > $f(x\mid\gamma)=\gamma\,\xi^\gamma x^{-\gamma-1}$ para $x>\xi$, con $\xi$ conocido. Hallar la priori de Jeffreys para $\gamma$.
 
@@ -1208,7 +1208,7 @@ $$I(\gamma)=\frac1{\gamma^2}\;\Rightarrow\;\boxed{\ap{f(\gamma)\propto\frac1\gam
 
 ### 33. Una transformación que estabiliza la varianza
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 6; respuesta en su solucionario, p. 10)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 6; respuesta en su solucionario, p. 10)
 >
 > $x$ es binomial negativa de índice $n$ y parámetro $\pi$, con media $\frac{n(1-\pi)}\pi$ y varianza $\frac{n(1-\pi)}{\pi^2}$. Demostrar que $z=\operatorname{senh}^{-1}\sqrt{x/n}$ tiene varianza aproximada $\frac1{4n}$. ¿Qué priori de referencia sugiere?
 
@@ -1240,7 +1240,7 @@ $$\boxed{\ap{f(\pi)\propto\pi^{-1}(1-\pi)^{-1/2}}}$$
 
 ### 34. Tabla de antilogaritmos
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 15; respuesta en su solucionario, p. 11)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 15; respuesta en su solucionario, p. 11)
 >
 > Newcomb notó que las primeras páginas de las tablas de logaritmos se ensucian más. ¿Qué páginas se ensuciarían en una tabla de **antilogaritmos**?
 
@@ -1258,13 +1258,13 @@ $$\boxed{\psi\text{ es uniforme: todas se ensucian igual}}$$
 
 ### 35. Estadísticos suficientes
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 11; respuesta en su solucionario, p. 7)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 11; respuesta en su solucionario, p. 7)
 >
 > Hallar un estadístico suficiente para $\mu$ con una muestra de la exponencial $f(x\mid\mu)=\frac1\mu e^{-x/\mu}$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 12; respuesta en su solucionario, p. 7): hallar uno, de dos componentes, para $(\alpha,\beta)$ en la gamma $f(x\mid\alpha,\beta)=\frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)}$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 12; respuesta en su solucionario, p. 7): hallar uno, de dos componentes, para $(\alpha,\beta)$ en la gamma $f(x\mid\alpha,\beta)=\frac{x^{\alpha-1}e^{-x/\beta}}{\beta^\alpha\Gamma(\alpha)}$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 13; respuesta en su solucionario, p. 7): con $\alpha$ conocida, hallar una familia conjugada para $\beta$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 13; respuesta en su solucionario, p. 7): con $\alpha$ conocida, hallar una familia conjugada para $\beta$.
 
 :::dist
 = Criterio de factorización @ \ve{L(\theta)}=g(t(\underline x),\theta)\,h(\underline x)
@@ -1292,7 +1292,7 @@ $$\boxed{\ap{\beta\sim\mathcal{GI}(a,b)}\;\Rightarrow\;\po{\beta\mid\underline x
 
 ### 36. La tangente de un ángulo al azar es Cauchy
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 14; respuesta en su solucionario, p. 7)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 14; respuesta en su solucionario, p. 7)
 >
 > $\theta$ es uniforme en $(-\frac\pi2,\frac\pi2)$. Demostrar que $x=\tan\theta$ tiene distribución de Cauchy con centro 0 y escala 1.
 
@@ -1312,7 +1312,7 @@ $$\boxed{f(x)=\frac1{\pi(1+x^2)}},\quad x\in\mathbb R$$
 
 ### 37. El intervalo de máxima densidad cambia al transformar
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.17, p. 60)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=70), ejercicio 2.17, p. 60)
 >
 > $\frac{nv}{\sigma^2}\mid\sigma\sim\chi^2_n$ y $f(\sigma)\propto\sigma^{-1}$.
 >
@@ -1345,7 +1345,7 @@ $$\boxed{\text{absurdo: un intervalo vacío no tiene 95\%}}$$
 
 ### 38. Tres prioris para un mismo efecto
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 2.22, p. 62)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=72), ejercicio 2.22, p. 62)
 >
 > 100 universitarios lanzan 100 tiros libres, practican 50 tiros diarios durante un mes y vuelven a lanzar 100. Sea $\theta$ la mejora media en la probabilidad de acierto. Proponer una priori no informativa, una subjetiva y una débilmente informativa.
 
@@ -1362,11 +1362,11 @@ $$\boxed{\text{absurdo: un intervalo vacío no tiene 95\%}}$$
 
 ### 39. Observar por partes no cambia la información
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 19)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 19)
 >
 > Demostrar que la información total de dos observaciones es la de la primera más la información media de la segunda dada la primera. Se usa la entropía $H(x)=-E[\log f(x)]$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 20): hallar la entropía de una exponencial con densidad $\beta^{-1}e^{-x/\beta}$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 20): hallar la entropía de una exponencial con densidad $\beta^{-1}e^{-x/\beta}$.
 
 **Solución**
 
@@ -1390,8 +1390,8 @@ El solucionario no trae estos dos ejercicios (son de la 4.ª edición).
 
 Los enunciados son adaptaciones en español; las soluciones se escribieron con las etapas del curso.
 
-- **Gelman y otros, 2014.** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa.
-- **Lee, 2012.** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
+- **[Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf).** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa. Los autores ofrecen el PDF gratis para uso no comercial: al hacer clic en la cita se abre en esa página.
+- **[Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm).** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. No está gratis en línea: el enlace lleva a la página del autor. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
 - **Solucionario de Gelman.** Gelman, A., Carlin, J., Stern, H. y Charnigo, R. *Solutions to some exercises from Bayesian Data Analysis, first edition* (3 de enero de 2003). Sigue la numeración de la 1.ª edición.
 - **Solucionario de Lee.** Lee, P. M. *Appendix D: Answers to Exercises*, de *Bayesian Statistics: An Introduction*, 3.ª ed. Las páginas citadas son las de ese documento.
 

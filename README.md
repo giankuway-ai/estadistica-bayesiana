@@ -71,7 +71,7 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 
 ## Material extra
 
-**¿Quieres ir más allá?** 182 ejercicios de Gelman y otros (2014) y de Lee (2012), resueltos con las etapas del curso y comprobados en R. No es material del profesor: úsalo como complemento.
+**¿Quieres ir más allá?** 182 ejercicios de [Gelman y otros (2014)](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) y de [Lee (2012)](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), resueltos con las etapas del curso y comprobados en R. No es material del profesor: úsalo como complemento.
 
 [1. Introducción](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html) (27) · [2. Uniparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html) (44) · [3. Multiparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html) (30) · [4. Inferencia](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html) (35) · [5. Regresión](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html) (21) · [6. Computacionales](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html) (25)
 
@@ -105,6 +105,7 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 - **[Diseño de experimentos](material/00-curso/diseno-de-experimentos.md):** cuántos datos pedir, bloques, dos factores y elegir la siguiente medición.
 - **[Cuando la prueba A/B no sale como esperabas](material/00-curso/ab-cuando-algo-falla.md):** reparto roto, pocos datos, lanzar sin grupo de control y *backtesting*.
 - **[Machine learning](material/00-curso/machine-learning-bayesiano.md):** clasificar, saber si creerle al modelo, encontrar grupos, aprender mientras vendes, ajustar un modelo caro y una red neuronal que duda.
+- **[Series de tiempo](material/00-curso/series-de-tiempo-bayesianas.md):** pronosticar, seguir un nivel que cambia, encontrar cuándo cambió y comparar modelos. Con datos reales.
 
 Son **108 temas**: 93 salen de recorrer todos los capítulos de 12 libros, y 15, de papers. Cada uno trae la pregunta que responde y por dónde empezar. **[Ver los temas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
 
@@ -168,7 +169,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 | Prácticas dirigidas (6 hojas) | las preguntas resueltas paso a paso |
 | Código en R del profesor (5 scripts) y 4 bases de datos | los cálculos, adaptados a cada problema |
 | [Tabla de distribuciones](material/00-curso/distribuciones-gelman.pdf) de Gelman | los recordatorios de cada distribución |
-| Gelman y otros (2014), Lee (2012) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
+| [Gelman y otros (2014)](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf), [Lee (2012)](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm) y sus dos solucionarios | los 182 ejercicios del [material extra](#material-extra), citados con página |
 | Otros [diez libros](material/00-curso/mas-alla-del-silabo.md#los-12-libros) | los temas y las páginas del mapa [Más allá del sílabo](#más-allá-del-sílabo) |
 | [Sílabo](material/00-curso/silabo.pdf) del curso | qué entra en el curso y qué queda fuera |
 

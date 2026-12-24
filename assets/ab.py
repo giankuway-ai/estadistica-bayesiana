@@ -26,6 +26,12 @@ APRENDER = [
     ('#fb923c', ['Un modelo caro', 'de ajustar'], ['Hallar su mejor', 'configuración'], ['Optimización bayesiana:', 'probar donde promete más']),
     ('#c084fc', ['Una relación', 'muy curva'], ['Predecir, y saber', 'cuánto dudar'], ['Red neuronal con priori', 'sobre sus pesos']),
 ]
+SERIES = [
+    ('#38bdf8', ['Una serie que crece', 'y se repite cada año'], ['Pronosticar'], ['Regresión con priori:', 'tendencia y meses']),
+    ('#4ade80', ['Medidas con ruido', 'cada año'], ['Saber el nivel', 'de hoy'], ['Filtro de Kalman: la', 'posterior pasa a ser priori']),
+    ('#facc15', ['Una serie que', 'parece otra'], ['Hallar cuándo', 'cambió'], ['Una probabilidad para', 'cada fecha posible']),
+    ('#c084fc', ['Dos modelos que', 'pronostican'], ['Elegir el mejor'], ['Backtesting: comparar', 'sus predictivas']),
+]
 COLS = ['Qué pasó', 'Qué revisar', 'Qué hacer']
 
 
@@ -69,6 +75,7 @@ def celular(base, l1, l2, cols, casos):
 
 for a in (('ab', 'Cuando la prueba A/B', 'no sale como esperabas', COLS, CASOS),
           ('diseno', 'Diseñar un experimento', 'antes de tener los datos', ['Tu situación', 'Pregunta', 'Qué hacer'], DISENO),
-          ('aprender', 'Machine learning', 'con enfoque bayesiano', ['Qué tienes', 'Objetivo', 'Qué usar'], APRENDER)):
+          ('aprender', 'Machine learning', 'con enfoque bayesiano', ['Qué tienes', 'Objetivo', 'Qué usar'], APRENDER),
+          ('series', 'Series de tiempo', 'con enfoque bayesiano', ['Qué tienes', 'Objetivo', 'Qué usar'], SERIES)):
     escritorio(*a)
     celular(*a)

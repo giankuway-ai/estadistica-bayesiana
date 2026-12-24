@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from textwrap import wrap
 from pathlib import Path
-from temas import CLASICOS, CAPITULOS, TOTAL, LIBROS, CURSO, cita, capitulo, ramas, sin_ubicar
+from temas import CLASICOS, CAPITULOS, TOTAL, LIBROS, CURSO, cita, enlace, capitulo, ramas, sin_ubicar
 
 N, TXT, GRIS, FONDO, CAJA = '#fb923c', '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
 AQUI = Path(__file__).parent
@@ -187,7 +187,7 @@ def tablas():
                 for b, donde, _ in tema[3]:
                     if b == l != 'P' and capitulo(donde):
                         d.setdefault(capitulo(donde), set()).add(k)
-        lib += f'| {n} | {", ".join(map(str, CURSO.get(l, []))) or "-"} | ' + ' · '.join(f'{c} → {", ".join(map(str, sorted(v)))}' for c, v in sorted(d.items())) + ' |\n'
+        lib += f'| [{n}]({enlace(l)}) | {", ".join(map(str, CURSO.get(l, []))) or "-"} | ' + ' · '.join(f'{c} → {", ".join(map(str, sorted(v)))}' for c, v in sorted(d.items())) + ' |\n'
     doc = DOC.read_text(encoding='utf-8')
     for marca, txt in (('temas', s), ('libros', lib)):
         doc, n = re.subn(rf'(<!-- {marca} -->\n).*?(<!-- /{marca} -->)', lambda m: m[1] + '\n' + txt + '\n' + m[2], doc, flags=re.S)

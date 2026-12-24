@@ -23,7 +23,7 @@ Lo que no está en el libro lleva la marca **(añadido)**.
 
 ### 2. Peso seco de semillas
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 10; respuesta en su solucionario, p. 7)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 10; respuesta en su solucionario, p. 7)
 >
 > Pesos secos, en gramos, de diez plantas: 4.17, 5.58, 5.18, 6.11, 4.50, 4.61, 5.17, 4.53, 5.33 y 5.14. Dar intervalos del 90 % para la media y para la varianza.
 
@@ -67,7 +67,7 @@ iv
 
 ### 3. Prueba con priori normal chi-cuadrado inversa
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 16; respuesta en su solucionario, p. 8)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 16; respuesta en su solucionario, p. 8)
 >
 > Los resultados de una prueba son $\mathcal N(\mu,\sigma^2)$. La priori es normal chi-cuadrado inversa con $\nu_0=4$, $\nu_0\sigma_0^2=350$, $k_0=1$ y $\mu_0=85$. En 100 datos, $\bar y=89$ y $s^2=30$. Hallar la posterior y comparar los HPD del 50 % para $\mu$ antes y después.
 
@@ -109,7 +109,7 @@ rbind(i0, i1)
 
 ### 4. Una fórmula más estable para la suma de cuadrados
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 18; respuesta en su solucionario, p. 9)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 18; respuesta en su solucionario, p. 9)
 >
 > Demostrar que $n\bar y^2+k_0\mu_0^2-k_n\mu_n^2=\left(\frac1{k_0}+\frac1n\right)^{-1}(\bar y-\mu_0)^2$, con $k_n=k_0+n$ y $\mu_n=\frac{k_0\mu_0+n\bar y}{k_n}$.
 
@@ -127,7 +127,7 @@ $$\frac{nk_0\bar y^2+nk_0\mu_0^2-2nk_0\bar y\mu_0}{k_n}=\boxed{\frac{nk_0}{n+k_0
 
 ### 5. Medidas redondeadas
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.5, p. 80)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=90), ejercicio 3.5, p. 80)
 >
 > Un objeto se pesa cinco veces y se anota redondeado a la libra: 10, 10, 12, 11 y 9. Los pesos sin redondear son $\mathcal N(\mu,\sigma^2)$, con priori no informativa.
 >
@@ -208,7 +208,7 @@ e
 
 ### 6. Normal multivariada: completar cuadrados con matrices
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.13, p. 82)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=92), ejercicio 3.13, p. 82)
 >
 > $\underline y_i\mid\underline\mu\sim\mathcal N_d(\underline\mu,\Sigma)$ con $\Sigma$ conocida, y $\underline\mu\sim\mathcal N_d(\underline\mu_0,\Lambda_0)$. Hallar la posterior de $\underline\mu$.
 
@@ -230,7 +230,7 @@ $$\boxed{\begin{gathered}\po{\underline\mu\mid\y\sim\mathcal N_d(\underline\mu_n
 
 ### 7. Serie de tiempo: qué dicen los vecinos
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.15, p. 82)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=92), ejercicio 3.15, p. 82)
 >
 > $y_t\mid y_{t-1},y_{t-2},\dots\sim\mathcal N(0.8\,y_{t-1},\,1)$.
 >
@@ -263,7 +263,7 @@ $$\boxed{y_t\mid\text{resto}\sim\mathcal N\left(0.488\,(y_{t-1}+y_{t+1}),\;0.610
 
 ### 8. Calcio en cerebros de pollo
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.3, p. 79)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=89), ejercicio 3.3, p. 79)
 >
 > Flujo de calcio en dos grupos de pollos. Control: 32 pollos, media 1.013, desviación 0.24. Tratados con campos magnéticos: 36 pollos, media 1.173, desviación 0.20. Los datos son normales y la priori es uniforme en $(\mu_c,\mu_t,\log\sigma_c,\log\sigma_t)$.
 >
@@ -304,7 +304,7 @@ mean(d > 0)
 
 ### 9. Dos analistas, mismos días
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 1; respuesta en su solucionario, p. 16)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 1; respuesta en su solucionario, p. 16)
 >
 > Dos analistas miden el porcentaje de amoníaco durante 9 días. A: 12.04, 12.37, 12.35, 12.43, 12.34, 12.36, 12.48, 12.33, 12.33. B: 12.18, 12.37, 12.38, 12.36, 12.47, 12.48, 12.57, 12.28, 12.42. Dar un intervalo del 90 % para la diferencia media $\theta$.
 
@@ -344,7 +344,7 @@ i
 
 ### 10. Pares con varianzas distintas
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 3; respuesta en su solucionario, p. 16)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 3; respuesta en su solucionario, p. 16)
 >
 > $x_i\sim\mathcal N(\theta,\sigma_i^2)$ e $y_i\sim\mathcal N(\theta,\sigma_i^2)$ son independientes para $i=1,\dots,n$, pero las $\sigma_i^2$ no son iguales entre sí. ¿Qué estadístico usarías para $\theta$?
 
@@ -367,7 +367,7 @@ $$\boxed{t=\frac{\sum(x_i+y_i)-2n\theta}{\sqrt{\sum(x_i-y_i)^2}}},\qquad\hat\the
 
 ### 11. Dos analistas con muestras distintas
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 5; respuesta en su solucionario, p. 17)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 5; respuesta en su solucionario, p. 17)
 >
 > Porcentaje de fibra. A: 12.38, 12.53, 12.25, 12.37, 12.48, 12.58, 12.43, 12.43, 12.30. B: 12.25, 12.45, 12.31, 12.31, 12.30, 12.20, 12.25, 12.25, 12.26, 12.42, 12.17, 12.09. Dar un intervalo del 90 % para la diferencia de medias:
 >
@@ -412,7 +412,7 @@ rbind(ia, ib)
 
 ### 12. Una muestra con el doble de varianza
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 6; respuesta en su solucionario, p. 17)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 6; respuesta en su solucionario, p. 17)
 >
 > $x_1,\dots,x_m\sim\mathcal N(\lambda,\sigma^2)$ e $y_1,\dots,y_n\sim\mathcal N(\mu,2\sigma^2)$. Con priori $f(\lambda,\mu,\sigma^2)\propto1/\sigma^2$, hallar las posteriores de $\sigma^2$ y de $\delta=\lambda-\mu$.
 
@@ -444,7 +444,7 @@ $$\boxed{\po{\delta\mid\underline x,\y\sim\mathcal T_\nu\left(\bar x-\bar y,\;\t
 
 ### 13. Huevos de cucú
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 8; respuesta en su solucionario, p. 18)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 8; respuesta en su solucionario, p. 18)
 >
 > Longitud (mm) de huevos de cucú en nidos de dos especies. Acentor: 22.0, 23.9, 20.9, 23.8, 25.0, 24.0, 21.7, 23.8, 22.8, 23.1. Carricero: 23.2, 22.0, 22.2, 21.2, 21.6, 21.9, 22.0, 22.9, 22.8. Sin suponer varianzas iguales, dar un intervalo del 90 % para la diferencia de medias.
 
@@ -483,7 +483,7 @@ q
 
 ### 14. Cociente de dos varianzas: aparece la F
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.10, p. 82)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=92), ejercicio 3.10, p. 82)
 >
 > Dos muestras normales independientes, con priori $f(\mu_j,\sigma_j^2)\propto\sigma_j^{-2}$ en cada una. Demostrar que $\frac{s_1^2/s_2^2}{\sigma_1^2/\sigma_2^2}\mid\y$ tiene distribución $F$ con $n_1-1$ y $n_2-1$ grados.
 
@@ -507,11 +507,11 @@ $$\boxed{\frac{w_1/(n_1-1)}{w_2/(n_2-1)}=\frac{s_1^2/\sigma_1^2}{s_2^2/\sigma_2^
 
 ### 15. ¿Qué método es más preciso?
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 12; respuesta en su solucionario, p. 18)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 12; respuesta en su solucionario, p. 18)
 >
 > Dos métodos microscópicos. A: 15 medidas, varianza 7.533. B: 25 medidas, varianza 1.112. Dar un intervalo del 95 % para $\kappa=\sigma_A^2/\sigma_B^2$.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 13; respuesta en su solucionario, p. 18): con dos instrumentos y 10 medidas en cada uno, una desviación muestral es el triple de la otra. Dar un intervalo del 99 % para la razón de las **desviaciones**.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 13; respuesta en su solucionario, p. 18): con dos instrumentos y 10 medidas en cada uno, una desviación muestral es el triple de la otra. Dar un intervalo del 99 % para la razón de las **desviaciones**.
 
 :::dist
 = Resultado del ejercicio anterior @ \frac{s_1^2/s_2^2}{\sigma_1^2/\sigma_2^2}\;\Big|\;\y\sim F(n_1-1,\,n_2-1)
@@ -546,7 +546,7 @@ rbind(i1, i2)
 
 ### 16. De la F a la beta
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 11; respuesta en su solucionario, p. 18)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 11; respuesta en su solucionario, p. 18)
 >
 > Demostrar que si $x\sim F(\nu_1,\nu_2)$, entonces $\frac{\nu_1x}{\nu_2+\nu_1x}\sim\mathcal{BE}\left(\frac{\nu_1}2,\frac{\nu_2}2\right)$.
 
@@ -569,7 +569,7 @@ $$\boxed{f(w)\propto w^{\frac{\nu_1}2-1}(1-w)^{\frac{\nu_2}2-1}}$$
 
 ### 17. El debate presidencial
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.2, p. 79)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=89), ejercicio 3.2, p. 79)
 >
 > Encuesta en EE. UU. antes y después de un debate, con 639 personas distintas en cada una. Antes: Bush 294, Dukakis 307, otros 38. Después: 288, 332 y 19. Sea $\alpha_j$ la proporción de Bush entre quienes prefieren a uno de los dos. ¿Con qué probabilidad subió Bush?
 
@@ -613,11 +613,11 @@ quantile(d, c(0.025, 0.5, 0.975))
 
 ### 18. La trinomial es familia exponencial, y su Jeffreys
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 2, ejercicio 15; respuesta en su solucionario, p. 7)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 2, ejercicio 15; respuesta en su solucionario, p. 7)
 >
 > $(x,y,z)$ es trinomial con índice $n$ y probabilidades $\pi$, $\rho$ y $1-\pi-\rho$. Demostrar que pertenece a la familia exponencial de dos parámetros.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 10; respuesta en su solucionario, p. 10): hallar la priori de Jeffreys para $(\pi,\rho)$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 10; respuesta en su solucionario, p. 10): hallar la priori de Jeffreys para $(\pi,\rho)$.
 
 :::dist
 = Fundamental @ \fu{f(x,y,z)=\frac{n!}{x!\,y!\,z!}\pi^x\rho^y(1-\pi-\rho)^z}
@@ -653,7 +653,7 @@ $$\boxed{\ap{f(\pi,\rho)\propto\pi^{-1/2}\rho^{-1/2}(1-\pi-\rho)^{-1/2}}=D(\tfra
 
 ### 19. Uniforme con los dos extremos desconocidos
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 3, ejercicio 12; respuesta en su solucionario, p. 10)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 3, ejercicio 12; respuesta en su solucionario, p. 10)
 >
 > Se toma una muestra de una uniforme$(\alpha,\beta)$ con ambos extremos desconocidos y priori Pareto bivariada. ¿Cuántos datos hacen falta para que el coeficiente de variación de la longitud $\beta-\alpha$ sea 0.01 o menos?
 
@@ -704,7 +704,7 @@ c(cv(n - 1), cv(n))
 
 ### 20. Betabloqueadores: razón de odds
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.4, p. 80)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=90), ejercicio 3.4, p. 80)
 >
 > De 674 pacientes con placebo murieron 39; de 680 con betabloqueadores, 22. Sean $p_0$ y $p_1$ las probabilidades de muerte.
 >
@@ -757,7 +757,7 @@ round(r, 3)
 
 ### 21. Radiación en cáncer de pulmón
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 17; respuesta en su solucionario, p. 19)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 17; respuesta en su solucionario, p. 19)
 >
 > De 308 pacientes con radiación, 56 sobrevivieron un año; de 246 con placebo, 34. ¿Cuáles son las odds posteriores de que la supervivencia con radiación sea al menos 0.01 mayor?
 
@@ -799,7 +799,7 @@ mean(rbeta(200000, 56, 252) - rbeta(200000, 34, 212) > 0.01)   # sin aproximar
 
 ### 22. Penicilina con información previa
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 14; respuesta en su solucionario, p. 18)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 14; respuesta en su solucionario, p. 18)
 >
 > En un experimento con ratones, con la inyección estándar sobrevivieron 8 y murieron 12; con penicilina, 48 y 62. La priori vale por 6 ratones en cada grupo, con media 1/2 para la estándar y 2/3 para la penicilina. ¿Con qué probabilidad es mejor la estándar?
 
@@ -836,11 +836,11 @@ mean(rbeta(200000, 11, 15) > rbeta(200000, 52, 64))   # sin aproximar
 
 ### 23. Género gramatical y símbolos
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 15; respuesta en su solucionario, p. 19)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 15; respuesta en su solucionario, p. 19)
 >
 > Una tabla cruza el género en galés de 132 palabras con su género simbólico según Freud. De 73 masculinas en gramática, 45 lo son también en el símbolo. De 59 femeninas, 30 son masculinas en el símbolo. Hallar la probabilidad posterior de que el log de la razón de odds sea positivo.
 
-> **Continuación** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 16; respuesta en su solucionario, p. 19): demostrar que si $\pi-\rho=\alpha$ es chico, el log de la razón de odds es aproximadamente $\frac\alpha{\pi(1-\pi)}$.
+> **Continuación** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 16; respuesta en su solucionario, p. 19): demostrar que si $\pi-\rho=\alpha$ es chico, el log de la razón de odds es aproximadamente $\frac\alpha{\pi(1-\pi)}$.
 
 :::dist
 = Log razón de odds, aproximación normal @ \log\frac{ad}{bc}\;\text{con varianza}\;\tfrac1a+\tfrac1b+\tfrac1c+\tfrac1d
@@ -875,7 +875,7 @@ mean(rbeta(200000, 45.5, 28.5) > rbeta(200000, 30.5, 29.5))   # Jeffreys, sin ap
 
 ### 24. Bicicletas y autos: dos modelos, una verosimilitud
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.7, p. 81)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=91), ejercicio 3.7, p. 81)
 >
 > En una hora pasan $b$ bicicletas y $v$ otros vehículos. Modelo 1: $b\sim\mathcal P(\theta_b)$ y $v\sim\mathcal P(\theta_v)$, independientes. Modelo 2: $b\sim$ binomial$(b+v,\,p)$. Demostrar que tienen la misma verosimilitud para $p=\frac{\theta_b}{\theta_b+\theta_v}$.
 
@@ -898,7 +898,7 @@ $$\boxed{\ve{L(p)\propto p^b(1-p)^v}}$$
 
 ### 25. Ciclovías: ¿pasan más bicicletas?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.8, p. 81)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=91), ejercicio 3.8, p. 81)
 >
 > En calles residenciales de Berkeley se contaron bicicletas y otros vehículos por una hora. Con ciclovía (10 cuadras): 16/58, 9/90, 10/48, 13/57, 19/103, 20/57, 18/86, 17/112, 35/273, 55/64. Sin ciclovía (8 cuadras): 12/113, 1/18, 2/14, 4/44, 9/208, 7/67, 9/29, 8/154. Sean $y_i$ y $z_i$ las proporciones de bicicletas. Proponer un modelo, hallar la posterior y comparar las medias $\mu_y$ y $\mu_z$.
 
@@ -937,7 +937,7 @@ mean(d > 0)
 
 ### 26. Diferencia de dos Poisson
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 5, ejercicio 18; respuesta en su solucionario, p. 19)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 5, ejercicio 18; respuesta en su solucionario, p. 19)
 >
 > $x\sim\mathcal P(8.5)$ e $y\sim\mathcal P(11)$ son independientes. ¿Qué distribución aproximada tiene $x-y$?
 
@@ -964,7 +964,7 @@ c(exacta = d, normal = pnorm((-0.5 + 2.5)/sqrt(19.5)))
 
 ### 27. Contar animales sin saber cuántos hay ni cuántos se ven
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.6, p. 80)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=90), ejercicio 3.6, p. 80)
 >
 > En cinco días se cuentan 53, 57, 66, 67 y 72 antílopes, con $y_i\sim$ binomial$(N,\theta)$ y los dos parámetros desconocidos. Raftery propone $N\sim\mathcal P(\mu)$, con $\lambda=\mu\theta$ y priori $f(\lambda,\theta)\propto\lambda^{-1}$.
 >
@@ -1018,7 +1018,7 @@ N[sapply(c(0.025, 0.5, 0.975), function(q) which(cumsum(f) >= q)[1])]
 
 ### 28. Accidentes aéreos con tendencia
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 3.12, p. 82)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=92), ejercicio 3.12, p. 82)
 >
 > Con los accidentes de 1976 a 1985 (24, 25, 31, 31, 22, 21, 26, 20, 16, 22), suponer $y_t\sim\mathcal P(\alpha+\beta t)$. Con priori uniforme en $(\alpha,\beta)$, simular la posterior, y dar el número esperado y un intervalo predictivo del 95 % para 1986.
 
@@ -1079,8 +1079,8 @@ qp
 
 Los enunciados son adaptaciones en español; las soluciones se escribieron con las etapas del curso.
 
-- **Gelman y otros, 2014.** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa.
-- **Lee, 2012.** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
+- **[Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf).** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa. Los autores ofrecen el PDF gratis para uso no comercial: al hacer clic en la cita se abre en esa página.
+- **[Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm).** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. No está gratis en línea: el enlace lleva a la página del autor. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
 - **Solucionario de Gelman.** Gelman, A., Carlin, J., Stern, H. y Charnigo, R. *Solutions to some exercises from Bayesian Data Analysis, first edition* (3 de enero de 2003). Sigue la numeración de la 1.ª edición.
 - **Solucionario de Lee.** Lee, P. M. *Appendix D: Answers to Exercises*, de *Bayesian Statistics: An Introduction*, 3.ª ed. Las páginas citadas son las de ese documento.
 

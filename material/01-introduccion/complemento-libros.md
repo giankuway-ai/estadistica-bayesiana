@@ -26,7 +26,7 @@ Lo que no está en el libro lleva la marca **(añadido)**. Cada solución se com
 
 ### 2. Gemelos: ¿idénticos o mellizos?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.6, p. 28)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=38), ejercicio 1.6, p. 28)
 >
 > De cada 300 partos, 1 es de gemelos idénticos; de cada 125, 1 es de mellizos. Un hombre tuvo un hermano varón nacido en el mismo parto. Cada sexo tiene probabilidad 1/2. ¿Cuál es la probabilidad de que fueran idénticos?
 
@@ -81,7 +81,7 @@ previa*vero/sum(previa*vero)
 
 ### 3. Gemelos cuando niño y niña no son igual de probables
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 4; respuesta en su solucionario, p. 2)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 4; respuesta en su solucionario, p. 2)
 >
 > La probabilidad de que nazca una niña es $p$. Se conoce $g$, la proporción de partos dobles en los que ambas son niñas. Hallar la proporción $\Pr(I)$ de gemelos idénticos.
 
@@ -110,7 +110,7 @@ $$\boxed{\Pr(I)=\frac{g-p^2}{p(1-p)}}$$
 
 ### 4. Las tres cajas: ¿conviene cambiar?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.7, p. 28)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=38), ejercicio 1.7, p. 28)
 >
 > Un premio está en una de tres cajas. Eliges la caja 1. El presentador, que sabe dónde está el premio, abre otra caja sin premio y nunca la tuya: abre la 3. Si puede elegir entre dos, lo hace al azar. ¿Te conviene cambiar a la caja 2?
 
@@ -171,7 +171,7 @@ mean(premio != 1)   # cambiar gana cuando el premio no estaba en la caja 1
 
 ### 5. Color de ojos: la posterior se vuelve priori
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.3, p. 27)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=37), ejercicio 1.3, p. 27)
 >
 > El color de ojos depende de dos genes: $xx$ da azul; $Xx$ y $XX$, café. En la población, $xx$ tiene proporción $p^2$ y $Xx$, $2p(1-p)$. Las parejas se forman al azar.
 >
@@ -241,7 +241,7 @@ w
 
 ### 6. Cartas: qué cambia al saber algo más
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 1; respuesta en su solucionario, p. 1)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 1; respuesta en su solucionario, p. 1)
 >
 > Se reparten 52 cartas entre cuatro jugadores, 13 a cada uno. Hay 13 triunfos. Dos compañeros suman 10 triunfos, así que los otros dos, E y O, tienen 3.
 >
@@ -277,7 +277,7 @@ $$\boxed{\Pr=\tfrac{39}{50}\cdot\tfrac13=\tfrac{13}{50}=\mathbf{0.26}}$$
 
 ### 7. El ratón negro: dato por dato
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 3; respuesta en su solucionario, p. 1)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 3; respuesta en su solucionario, p. 1)
 >
 > El color de un ratón depende de dos genes: es café solo si es $bb$; con $BB$ o $Bb$ es negro. De dos padres $Bb$ nace un ratón negro.
 >
@@ -363,7 +363,7 @@ p*1 + (1 - p)*1/2
 
 ### 8. Conteo incompleto: Poisson con binomial
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 18; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 18; respuesta en su solucionario, p. 4)
 >
 > El número total $N$ de sucesos tiene distribución de Poisson con parámetro $\lambda$. Cada suceso se registra con probabilidad $\pi$, así que los registrados son $y\mid N\sim\text{binomial}(N,\pi)$.
 >
@@ -436,7 +436,7 @@ c(m, sum((N - m)^2*post))
 
 ### 9. Suma de dos Poisson y reparto binomial
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 7; respuesta en su solucionario, p. 2)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 7; respuesta en su solucionario, p. 2)
 >
 > $m\sim\mathcal P(\lambda)$ y $n\sim\mathcal P(\mu)$ son independientes, y $k=m+n$.
 >
@@ -484,7 +484,7 @@ $$\boxed{m\mid k\sim\text{binomial}\left(k,\;\frac{\lambda}{\lambda+\mu}\right)}
 
 ### 10. Pronósticos: frecuencia o modelo
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.4, p. 27)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=37), ejercicio 1.4, p. 27)
 >
 > En 12 partidos, el favorito debía ganar por 8 puntos. Las diferencias finales fueron −7, −5, −3, −3, 1, 6, 7, 13, 15, 16, 20 y 21 (positivo: ganó el favorito). Estimar la probabilidad de que el favorito: gane; gane por 8 o más; gane por 8 o más si se sabe que ganó.
 >
@@ -527,7 +527,7 @@ c(gana, por8, por8/gana)
 
 ### 11. Un evento muy raro
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.5, p. 27)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=37), ejercicio 1.5, p. 27)
 >
 > En 20 597 elecciones de distrito, 49 se decidieron por menos de 100 votos. En la próxima jornada hay 435 elecciones. Estimar la probabilidad de que al menos una termine empatada.
 
@@ -567,7 +567,7 @@ empate <- 49/20597/199
 
 ### 12. ¿La probabilidad es subjetiva?
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.8, p. 28)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=38), ejercicio 1.8, p. 28)
 >
 > Dos personas razonables, A y B, pueden dar probabilidades distintas al mismo evento $E$. Explicarlo con: **a.** un dado que A ya vio y B no; **b.** el campeón del próximo Mundial, si A no sabe de fútbol y B sí.
 
@@ -596,7 +596,7 @@ $$\Pr_A(E)=\Pr(E\mid I_A),\qquad\Pr_B(E)=\Pr(E\mid I_B)$$
 
 ### 13. Simular una sala de espera
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.9, p. 28)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=38), ejercicio 1.9, p. 28)
 >
 > Un centro con tres médicos recibe pacientes desde las 9:00. El tiempo entre llegadas es exponencial con media 10 minutos. Cada consulta dura entre 5 y 20 minutos, con distribución uniforme. A las 16:00 deja de recibir y cierra cuando sale el último.
 >
@@ -654,7 +654,7 @@ La espera media se calcula solo entre quienes esperaron. El cierre está en hora
 
 ### 14. Independencia de a pares y conjunta
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 2; respuesta en su solucionario, p. 1)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 2; respuesta en su solucionario, p. 1)
 >
 > **a.** ¿Cuándo un evento es independiente de sí mismo?
 >
@@ -689,7 +689,7 @@ $$\boxed{\Pr(A\cap B\cap C)=\tfrac18=\tfrac12\cdot\tfrac12\cdot\tfrac12}$$
 
 ### 15. Independencia con funciones de distribución
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 11; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 11; respuesta en su solucionario, p. 4)
 >
 > Demostrar que $f(x,y)=f(x)f(y)$ para todo $x,y$ si y solo si $F(x,y)=F(x)F(y)$ para todo $x,y$. Hacerlo en el caso continuo y en el discreto.
 
@@ -714,7 +714,7 @@ $$[F(x)-F(x-1)]\,[F(y)-F(y-1)]=f(x)f(y)$$
 
 ### 16. Correlación cero no es independencia
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 16; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 16; respuesta en su solucionario, p. 4)
 >
 > $(x,y)$ toma los valores $(1,0)$, $(-1,0)$, $(0,1)$ y $(0,-1)$, cada uno con probabilidad $\frac14$. Demostrar que no están correlacionadas y que no son independientes.
 
@@ -734,7 +734,7 @@ $$\boxed{\Pr(0,0)=0\ne\tfrac14}$$
 
 ### 17. Función de probabilidad y de distribución con dos dados
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 5; respuesta en su solucionario, p. 2)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 5; respuesta en su solucionario, p. 2)
 >
 > Se lanzan un dado rojo y uno azul. Sea $x$ el rojo más el doble del azul. Hallar la función de probabilidad y la de distribución de $x$.
 
@@ -768,7 +768,7 @@ cumsum(f)   # entre 36 es F(x)
 
 ### 18. La Poisson como límite de la binomial
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 6; respuesta en su solucionario, p. 2)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 6; respuesta en su solucionario, p. 2)
 >
 > $k\sim\text{binomial}(n,\pi)$, con $n$ grande, $\pi$ pequeña y $\lambda=n\pi$ fijo. Demostrar que $k$ es aproximadamente $\mathcal P(\lambda)$.
 
@@ -794,7 +794,7 @@ round(rbind(binomial = dbinom(0:5, n, 3/n), poisson = dpois(0:5, 3)), 4)
 
 ### 19. El cuadrado de una normal es ji-cuadrado
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 8; respuesta en su solucionario, p. 3)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 8; respuesta en su solucionario, p. 3)
 >
 > Hallar la densidad de $y=x^2$ en función de la de $x$. Usarla para demostrar que si $x\sim\mathcal N(0,1)$, entonces $x^2\sim\chi^2_1$. ¿Cómo queda si $x$ es discreta?
 
@@ -822,7 +822,7 @@ $$\boxed{f_y(y)=\frac{1}{\sqrt{2\pi}}\,y^{\frac12-1}e^{-y/2},\quad y>0\;\Rightar
 
 ### 20. Máximo y mínimo de una muestra
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 9; respuesta en su solucionario, p. 3)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 9; respuesta en su solucionario, p. 3)
 >
 > $x_1,\dots,x_n$ son independientes, con densidad $f$ y función de distribución $F$. Hallar la distribución del máximo $M$ y del mínimo $m$.
 
@@ -848,7 +848,7 @@ $$\boxed{f_m(t)=n\,[1-F(t)]^{n-1}f(t)}$$
 
 ### 21. Partir un segmento al azar
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 10; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 10; respuesta en su solucionario, p. 4)
 >
 > Dos puntos $u$ y $v$, uniformes e independientes, parten $[0,1]$ en tres tramos. Hallar la densidad conjunta de las longitudes del primero y del segundo.
 
@@ -866,7 +866,7 @@ $$\boxed{f(m,c)=1+1=2,\qquad m>0,\;c>0,\;m+c<1}$$
 
 ### 22. Media y varianza de la binomial negativa
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 12; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 12; respuesta en su solucionario, p. 4)
 >
 > $x$ tiene distribución binomial negativa: $f(x)=\binom{n+x-1}{x}\pi^n(1-\pi)^x$, $x=0,1,2,\dots$ Hallar su media y su varianza.
 
@@ -909,7 +909,7 @@ c(sum(x^2*f) - sum(x*f)^2, n*(1 - p)/p^2)
 
 ### 23. Media y varianza de la ji-cuadrado
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 13; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 13; respuesta en su solucionario, p. 4)
 >
 > $x=z_1^2+\dots+z_\nu^2$, con $z_i\sim\mathcal N(0,1)$ independientes, $E(z_i^2)=1$ y $E(z_i^4)=3$. Hallar la media y la varianza de $x$, y confirmarlas con su densidad.
 
@@ -933,7 +933,7 @@ $$E(x^r)=\frac{2^r\,\Gamma(\nu/2+r)}{\Gamma(\nu/2)}$$
 
 ### 24. Asimetría de la binomial
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 14; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 14; respuesta en su solucionario, p. 4)
 >
 > La asimetría de $x$ es $\gamma_1=\frac{E[(x-\mu)^3]}{\sigma^3}$. Hallarla para $x\sim\text{binomial}(n,\pi)$.
 
@@ -957,7 +957,7 @@ $$\boxed{\gamma_1=\frac{1-2\pi}{\sqrt{n\pi(1-\pi)}}}$$
 
 ### 25. Desigualdad de Chebyshev
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 15; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 15; respuesta en su solucionario, p. 4)
 >
 > $x$ tiene media $\mu$ y varianza $\sigma^2$. Demostrar que $\Pr(|x-\mu|\ge c)\le\frac{\sigma^2}{c^2}$ para $c>0$.
 
@@ -978,7 +978,7 @@ $$\boxed{\Pr(|x-\mu|\ge c)\le\frac{\sigma^2}{c^2}}$$
 
 ### 26. Correlación entre los cuadrados de dos normales
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 17; respuesta en su solucionario, p. 4)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 17; respuesta en su solucionario, p. 4)
 >
 > $(x,y)$ es normal bivariada con medias 0, varianzas 1 y correlación $\rho$. Demostrar que la correlación entre $x^2$ y $y^2$ es $\rho^2$.
 
@@ -1004,7 +1004,7 @@ $$\boxed{\frac{2\rho^2}{\sqrt2\,\sqrt2}=\rho^2}$$
 
 ### 27. Por qué la normal lleva √(2π)
 
-> **Enunciado** (📖 adaptado de Lee, 2012, cap. 1, ejercicio 19; respuesta en su solucionario, p. 5)
+> **Enunciado** (📖 adaptado de [Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), cap. 1, ejercicio 19; respuesta en su solucionario, p. 5)
 >
 > Demostrar que $I=\int_0^\infty e^{-z^2/2}\,dz=\sqrt{\pi/2}$, y que la densidad normal estándar integra 1.
 
@@ -1031,7 +1031,7 @@ $$\boxed{I=\sqrt{\pi/2}}$$
 
 ### 28. Media y varianza por partes, con vectores
 
-> **Enunciado** (📖 adaptado de Gelman y otros, 2014, ejercicio 1.2, p. 27)
+> **Enunciado** (📖 adaptado de [Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=37), ejercicio 1.2, p. 27)
 >
 > Para $u$ escalar se cumple $E(u)=E[E(u\mid v)]$ y $V(u)=E[V(u\mid v)]+V[E(u\mid v)]$. Demostrar que también valen si $u$ es un vector.
 
@@ -1059,8 +1059,8 @@ $$\boxed{=E(u_iu_j)-E(u_i)E(u_j)=C(u_i,u_j)}$$
 
 Los enunciados son adaptaciones en español; las soluciones se escribieron con las etapas del curso.
 
-- **Gelman y otros, 2014.** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa.
-- **Lee, 2012.** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
+- **[Gelman y otros, 2014](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf).** Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A. y Rubin, D. B. *Bayesian Data Analysis*, 3.ª ed. CRC Press, Taylor & Francis. Las páginas son las de la edición impresa. Los autores ofrecen el PDF gratis para uso no comercial: al hacer clic en la cita se abre en esa página.
+- **[Lee, 2012](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm).** Lee, P. M. *Bayesian Statistics: An Introduction*, 4.ª ed. John Wiley & Sons. No está gratis en línea: el enlace lleva a la página del autor. Se consultó la edición electrónica, que **no trae número de página**: por eso se cita el capítulo y el ejercicio.
 - **Solucionario de Gelman.** Gelman, A., Carlin, J., Stern, H. y Charnigo, R. *Solutions to some exercises from Bayesian Data Analysis, first edition* (3 de enero de 2003). Sigue la numeración de la 1.ª edición.
 - **Solucionario de Lee.** Lee, P. M. *Appendix D: Answers to Exercises*, de *Bayesian Statistics: An Introduction*, 3.ª ed. Las páginas citadas son las de ese documento.
 
