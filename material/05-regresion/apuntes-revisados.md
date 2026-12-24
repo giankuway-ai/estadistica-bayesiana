@@ -199,6 +199,11 @@ sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
 beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 5000)
 print(beta[:3])                       # tres simulaciones
 print(sigma[:3])
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
 #> [[53.69736328  0.3368986   0.57730079 -1.19578629]
 #>  [79.88585014  0.26716755  1.60576938 -4.03399503]
 #>  [75.10983384  0.27192695  2.01719008 -3.96364123]]
@@ -286,6 +291,10 @@ which(AlfaroSolano$Precio < cuantil.pred.precio.X[1,] | AlfaroSolano$Precio > cu
 pred_X = beta @ X.T + sigma[:, None]*rng.standard_normal((5000, len(y)))
 abajo, arriba = np.quantile(pred_X, [0.05, 0.95], axis=0)
 print(np.flatnonzero((y < abajo) | (y > arriba)) + 1)   # quién sale de su intervalo: nadie
+import matplotlib.pyplot as plt
+obsv = np.arange(1, len(y) + 1)
+plt.vlines(obsv, abajo, arriba); plt.plot(obsv, y, 'bo')
+plt.xlabel('Observaciones'); plt.ylabel('Precio'); plt.show()
 #> []
 ```
 + ![Intervalos predictivos del 5 al 95 % y precio observado de los 21 departamentos](diagramas/intervalos-ej21.svg)
@@ -335,6 +344,11 @@ def outlier(k):
 np.set_printoptions(suppress=True)   # sin notación científica
 print(outlier(2).round(4))
 print((2*stats.norm.cdf(-2)).round(8))
+import matplotlib.pyplot as plt
+for nombre in ['Area', 'Distancia', 'Antiguedad']:
+    plt.scatter(d[nombre], outlier(2)); plt.xlabel(nombre)
+    for i, q in enumerate(outlier(2)): plt.annotate(i + 1, (d[nombre][i], q))
+    plt.show()
 #> [0.0152 0.141  0.0641 0.019  0.     0.     0.0002 0.0128 0.     0.
 #>  0.     0.     0.0056 0.0363 0.0013 0.0948 0.1429 0.0002 0.     0.0091
 #>  0.074 ]

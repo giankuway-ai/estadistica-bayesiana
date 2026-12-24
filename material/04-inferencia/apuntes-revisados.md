@@ -377,6 +377,45 @@ shadeDist(c(0.1622986, 1.19168), "dgamma", parm1 = alpha.n, parm2 = beta.n,
 shadeDist(c(0.1262341, 1.1174434), "dgamma", parm1 = alpha.n, parm2 = beta.n,
           lower.tail = FALSE, col = c("black", "lightblue"))
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+#> 4 6 11
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+```
 :::
 
 :::paso f Dist. fundamental
@@ -627,6 +666,24 @@ odds.posterior
 
 B <- odds.posterior/odds.priori
 B
+```
+```python
+from scipy import stats
+# (posterior del Ejemplo 20, para que lo siguiente corra)
+alpha, beta = 2, 1; alpha_n, beta_n = 6, 11
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
 ```
 :::
 

@@ -126,6 +126,22 @@ for (i in 1:5000){
   ifelse (u < R, aceptacion[i] <- 1, aceptacion[i] <- 0)
 }
 ```
+```python
+import numpy as np
+from scipy import stats
+# (Ejemplo 25: la posterior y la envolvente)
+posterior = lambda t: 114.5456*t**3*np.exp(-5*t - t**2/8)
+g = stats.gamma(2, scale=0.5); m = 2
+
+# Muestreo de rechazo, todos los valores a la vez (el profesor usa un for)
+rng = np.random.default_rng(4572)
+theta = g.rvs(5000, random_state=rng)
+R = posterior(theta)/(m*g.pdf(theta))
+aceptacion = rng.uniform(size=5000) < R
+
+print(aceptacion.mean())
+#> 0.5006
+```
 :::
 
 > **💡 Pistas**

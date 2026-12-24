@@ -425,6 +425,30 @@ odds.posterior
 B <- odds.posterior/odds.priori
 B
 ```
+```python
+from scipy import stats
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+```
 :::
 
 > **💡 Pistas**
@@ -564,6 +588,13 @@ Fundamental @ U @ y\mid\theta @ 0 @ \theta
  # código del profesor (capítulo 4: integrales)
 integrand <- function(theta) {theta*exp(-0.5*theta^2)}
 integrate(integrand, lower = 2, upper = Inf)
+```
+```python
+import numpy as np
+from scipy.integrate import quad
+# Una integral numérica
+print(round(quad(lambda t: t*np.exp(-0.5*t**2), 2, np.inf)[0], 7))
+#> 0.1353353
 ```
 :::
 
@@ -724,6 +755,22 @@ tau2.n
 
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
 ```
+```python
+import numpy as np
+from scipy import stats
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+#> -3.721212 3.030303
+#> 0.9837284
+```
 :::
 
 > **💡 Pistas**
@@ -866,6 +913,13 @@ print(p @ L)
  # código del profesor (capítulo 4: integrales)
 integrand <- function(theta) {theta*exp(-0.5*theta^2)}
 integrate(integrand, lower = 2, upper = Inf)
+```
+```python
+import numpy as np
+from scipy.integrate import quad
+# Una integral numérica
+print(round(quad(lambda t: t*np.exp(-0.5*t**2), 2, np.inf)[0], 7))
+#> 0.1353353
 ```
 :::
 
@@ -1261,6 +1315,57 @@ odds.posterior
 B <- odds.posterior/odds.priori
 B
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+```
 :::
 
 > **💡 Pistas**
@@ -1556,6 +1661,57 @@ odds.posterior
 B <- odds.posterior/odds.priori
 B
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+```
 :::
 
 > **💡 Pistas**
@@ -1837,6 +1993,56 @@ odds.posterior
 B <- odds.posterior/odds.priori
 B
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# (posterior del Ejemplo 20, para que lo siguiente corra)
+alpha, beta = 2, 1; alpha_n, beta_n = 6, 11
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> -3.721212 3.030303
+#> 0.9837284
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+```
 :::
 
 > **💡 Pistas**
@@ -2102,6 +2308,57 @@ odds.posterior
 B <- odds.posterior/odds.priori
 B
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+```
 :::
 
 > **💡 Pistas**
@@ -2357,6 +2614,44 @@ shadeDist(c(0.1622986, 1.19168), "dgamma", parm1 = alpha.n, parm2 = beta.n,
 shadeDist(c(0.1262341, 1.1174434), "dgamma", parm1 = alpha.n, parm2 = beta.n,
           lower.tail = FALSE, col = c("black", "lightblue"))
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# (posterior del Ejemplo 20, para que lo siguiente corra)
+alpha, beta = 2, 1; alpha_n, beta_n = 6, 11
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+#> -3.721212 3.030303
+#> 0.9837284
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+```
 :::
 
 > **💡 Pistas**
@@ -2554,6 +2849,57 @@ odds.posterior
 
 B <- odds.posterior/odds.priori
 B
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
 ```
 :::
 
@@ -2842,6 +3188,38 @@ odds.posterior
 
 B <- odds.posterior/odds.priori
 B
+```
+```python
+from scipy import stats
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
 ```
 :::
 
@@ -3132,6 +3510,66 @@ odds.posterior
 
 B <- odds.posterior/odds.priori
 B
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 8: normal con media conocida
+y = np.array([499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+              500.27, 499.75, 499.81, 499.95])
+n = len(y); theta = 500
+v0, sigma2_0 = 4, 0.025
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+print(vn, sigma2_n.round(8))
+
+# Probabilidad posterior
+print(chi2inv(vn, sigma2_n).sf(0.05).round(7))
+
+# (posterior del Ejemplo 20, para que lo siguiente corra)
+alpha, beta = 2, 1; alpha_n, beta_n = 6, 11
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 18 0.04405556
+#> 0.3976826
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
 ```
 :::
 
@@ -3450,6 +3888,38 @@ odds.posterior
 B <- odds.posterior/odds.priori
 B
 ```
+```python
+from scipy import stats
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: un estimador por función de pérdida
+print(post.mean().round(7))                       # cuadrática: la media
+print(post.median().round(7))                     # valor absoluto: la mediana
+print(round((alpha_n - 1)/beta_n, 7))             # 0-1: la moda
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+```
 :::
 
 > **💡 Pistas**
@@ -3692,6 +4162,30 @@ odds.posterior
 B <- odds.posterior/odds.priori
 B
 ```
+```python
+from scipy import stats
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+#> 4 6 11
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+```
 :::
 
 > **💡 Pistas**
@@ -3874,6 +4368,24 @@ beta.n
 integrand <- function(theta) {theta*exp(-0.5*theta^2)}
 integrate(integrand, lower = 2, upper = Inf)
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Una integral numérica
+print(round(quad(lambda t: t*np.exp(-0.5*t**2), 2, np.inf)[0], 7))
+#> 4 6 11
+#> 0.1353353
+```
 :::
 
 > **💡 Pistas**
@@ -4039,6 +4551,36 @@ B
  # código del profesor (capítulo 4: integrales)
 integrand <- function(theta) {theta*exp(-0.5*theta^2)}
 integrate(integrand, lower = 2, upper = Inf)
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+
+# Una integral numérica
+print(round(quad(lambda t: t*np.exp(-0.5*t**2), 2, np.inf)[0], 7))
+#> 4 6 11
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+#> 0.1353353
 ```
 :::
 
@@ -4285,6 +4827,36 @@ B
 integrand <- function(theta) {theta*exp(-0.5*theta^2)}
 integrate(integrand, lower = 2, upper = Inf)
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: prueba de hipótesis
+pi_1 = stats.gamma.cdf(1, alpha, scale=1/beta); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(pi_1.round(7), pi_0.round(7), odds_priori.round(6))
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(alpha_1.round(7), alpha_0.round(8), odds_posterior.round(5))
+print((odds_posterior/odds_priori).round(5))      # factor de Bayes
+
+# Una integral numérica
+print(round(quad(lambda t: t*np.exp(-0.5*t**2), 2, np.inf)[0], 7))
+#> 4 6 11
+#> 0.2642411 0.7357589 0.359141
+#> 0.9624802 0.03751981 25.65258
+#> 71.42763
+#> 0.1353353
+```
 :::
 
 > **💡 Pistas**
@@ -4508,6 +5080,37 @@ shadeDist(c(0.1622986, 1.19168), "dgamma", parm1 = alpha.n, parm2 = beta.n,
 shadeDist(c(0.1262341, 1.1174434), "dgamma", parm1 = alpha.n, parm2 = beta.n,
           lower.tail = FALSE, col = c("black", "lightblue"))
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.optimize import minimize_scalar
+# Ejemplo 20: Poisson con priori gamma
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(sum(y), alpha_n, beta_n)
+post = stats.gamma(alpha_n, scale=1/beta_n)       # scale = 1/tasa
+
+# Ejemplo 20: intervalo central y de máxima densidad, al 98 %
+print(post.ppf([0.01, 0.99]).round(7))
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98).round(6))
+
+# Gráficos de los dos intervalos
+t = np.linspace(0, 2, 500)
+for li, ls in [(0.1622986, 1.19168), (0.1262341, 1.1174434)]:
+    dentro = (t >= li) & (t <= ls)
+    plt.plot(t, post.pdf(t), 'k'); plt.fill_between(t[dentro], post.pdf(t[dentro]), color='lightblue'); plt.show()
+#> 4 6 11
+#> [0.1622986 1.1916803]
+#> [0.126234 1.117443]
+```
 :::
 
 > **💡 Pistas**
@@ -4621,6 +5224,13 @@ print(hpd(stats.beta(alpha_n, beta_n), 0.95))
  # código del profesor (capítulo 4: integrales)
 integrand <- function(theta) {theta*exp(-0.5*theta^2)}
 integrate(integrand, lower = 2, upper = Inf)
+```
+```python
+import numpy as np
+from scipy.integrate import quad
+# Una integral numérica
+print(round(quad(lambda t: t*np.exp(-0.5*t**2), 2, np.inf)[0], 7))
+#> 0.1353353
 ```
 :::
 
@@ -4809,6 +5419,15 @@ alpha.post.3 <- alpha.3 + y3
 alpha.post.1
 alpha.post.2
 alpha.post.3
+```
+```python
+import numpy as np
+# Ejemplo 17: multinomial con priori Dirichlet
+y = np.array([660, 581, 329])
+alpha = np.array([2, 2, 2])
+alpha_post = alpha + y
+print(alpha_post)
+#> [662 583 331]
 ```
 :::
 

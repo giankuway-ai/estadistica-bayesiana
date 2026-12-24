@@ -33,6 +33,19 @@ k
 
  #
 ```
+```python
+from math import factorial
+# Ejemplo 22, pregunta 1: la constante, sumando
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+suma = 0
+for n in range(5, 51):                            # range no incluye el 51
+    suma += termino(n)
+print(round(suma, 5))                             # el profesor imprime cada suma parcial
+k = 1/14.92992
+print(round(k, 8))
+#> 14.92992
+#> 0.0669796
+```
 :::
 
 > **💡 Pistas**
@@ -138,6 +151,18 @@ for (n in 5:50){
 E.2 - E^2
 
  #
+```
+```python
+from math import factorial
+# (de la pregunta 1)
+k = 1/14.92992
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+
+# Pregunta 2: esperanza y varianza
+E = sum(n*k*termino(n) for n in range(5, 51))
+E2 = sum(n**2*k*termino(n) for n in range(5, 51))
+print(round(E, 5), round(E2, 4), round(E2 - E**2, 5))
+#> 8.6 79.72 5.76
 ```
 :::
 
@@ -254,6 +279,29 @@ for (n in 5:50){
   print(p)
 }
 ```
+```python
+from math import factorial
+# (de la pregunta 1)
+k = 1/14.92992
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+
+# Pregunta 3: n, probabilidad acumulada y probabilidad
+suma = 0
+for n in range(5, 51):
+    p = k*termino(n); suma += p
+    if n <= 15: print(n, round(suma, 6), round(p, 6))   # solo las primeras filas
+#> 5 0.059605 0.059605
+#> 6 0.193715 0.13411
+#> 7 0.369735 0.17602
+#> 8 0.545755 0.17602
+#> 9 0.694272 0.148517
+#> 10 0.80566 0.111388
+#> 11 0.882239 0.076579
+#> 12 0.931468 0.049229
+#> 13 0.961467 0.029999
+#> 14 0.978967 0.017499
+#> 15 0.98881 0.009843
+```
 :::
 
 > **💡 Pistas**
@@ -363,6 +411,19 @@ k
 
  #
 ```
+```python
+from math import factorial
+# Ejemplo 22, pregunta 1: la constante, sumando
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+suma = 0
+for n in range(5, 51):                            # range no incluye el 51
+    suma += termino(n)
+print(round(suma, 5))                             # el profesor imprime cada suma parcial
+k = 1/14.92992
+print(round(k, 8))
+#> 14.92992
+#> 0.0669796
+```
 :::
 
 > **💡 Pistas**
@@ -462,6 +523,29 @@ for (n in 5:50){
   print(n)
   print(p)
 }
+```
+```python
+from math import factorial
+# (de la pregunta 1)
+k = 1/14.92992
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+
+# Pregunta 3: n, probabilidad acumulada y probabilidad
+suma = 0
+for n in range(5, 51):
+    p = k*termino(n); suma += p
+    if n <= 15: print(n, round(suma, 6), round(p, 6))   # solo las primeras filas
+#> 5 0.059605 0.059605
+#> 6 0.193715 0.13411
+#> 7 0.369735 0.17602
+#> 8 0.545755 0.17602
+#> 9 0.694272 0.148517
+#> 10 0.80566 0.111388
+#> 11 0.882239 0.076579
+#> 12 0.931468 0.049229
+#> 13 0.961467 0.029999
+#> 14 0.978967 0.017499
+#> 15 0.98881 0.009843
 ```
 :::
 
@@ -569,6 +653,29 @@ for (n in 5:50){
   print(p)
 }
 ```
+```python
+from math import factorial
+# (de la pregunta 1)
+k = 1/14.92992
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+
+# Pregunta 3: n, probabilidad acumulada y probabilidad
+suma = 0
+for n in range(5, 51):
+    p = k*termino(n); suma += p
+    if n <= 15: print(n, round(suma, 6), round(p, 6))   # solo las primeras filas
+#> 5 0.059605 0.059605
+#> 6 0.193715 0.13411
+#> 7 0.369735 0.17602
+#> 8 0.545755 0.17602
+#> 9 0.694272 0.148517
+#> 10 0.80566 0.111388
+#> 11 0.882239 0.076579
+#> 12 0.931468 0.049229
+#> 13 0.961467 0.029999
+#> 14 0.978967 0.017499
+#> 15 0.98881 0.009843
+```
 :::
 
 > **💡 Pistas**
@@ -672,6 +779,19 @@ k <- 1/14.92992
 k
 
  #
+```
+```python
+from math import factorial
+# Ejemplo 22, pregunta 1: la constante, sumando
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+suma = 0
+for n in range(5, 51):                            # range no incluye el 51
+    suma += termino(n)
+print(round(suma, 5))                             # el profesor imprime cada suma parcial
+k = 1/14.92992
+print(round(k, 8))
+#> 14.92992
+#> 0.0669796
 ```
 :::
 
@@ -780,6 +900,18 @@ for (n in 5:50){
 E.2 - E^2
 
  #
+```
+```python
+from math import factorial
+# (de la pregunta 1)
+k = 1/14.92992
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+
+# Pregunta 2: esperanza y varianza
+E = sum(n*k*termino(n) for n in range(5, 51))
+E2 = sum(n**2*k*termino(n) for n in range(5, 51))
+print(round(E, 5), round(E2, 4), round(E2 - E**2, 5))
+#> 8.6 79.72 5.76
 ```
 :::
 
@@ -899,6 +1031,29 @@ for (n in 5:50){
   print(p)
 }
 ```
+```python
+from math import factorial
+# (de la pregunta 1)
+k = 1/14.92992
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+
+# Pregunta 3: n, probabilidad acumulada y probabilidad
+suma = 0
+for n in range(5, 51):
+    p = k*termino(n); suma += p
+    if n <= 15: print(n, round(suma, 6), round(p, 6))   # solo las primeras filas
+#> 5 0.059605 0.059605
+#> 6 0.193715 0.13411
+#> 7 0.369735 0.17602
+#> 8 0.545755 0.17602
+#> 9 0.694272 0.148517
+#> 10 0.80566 0.111388
+#> 11 0.882239 0.076579
+#> 12 0.931468 0.049229
+#> 13 0.961467 0.029999
+#> 14 0.978967 0.017499
+#> 15 0.98881 0.009843
+```
 :::
 
 > **💡 Pistas**
@@ -1014,6 +1169,19 @@ k <- 1/14.92992
 k
 
  #
+```
+```python
+from math import factorial
+# Ejemplo 22, pregunta 1: la constante, sumando
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+suma = 0
+for n in range(5, 51):                            # range no incluye el 51
+    suma += termino(n)
+print(round(suma, 5))                             # el profesor imprime cada suma parcial
+k = 1/14.92992
+print(round(k, 8))
+#> 14.92992
+#> 0.0669796
 ```
 :::
 
@@ -1143,6 +1311,35 @@ for (n in 5:50){
   print(p)
 }
 ```
+```python
+from math import factorial
+# (de la pregunta 1)
+k = 1/14.92992
+termino = lambda n: factorial(n)/factorial(n - 5)*0.375**n
+
+# Pregunta 2: esperanza y varianza
+E = sum(n*k*termino(n) for n in range(5, 51))
+E2 = sum(n**2*k*termino(n) for n in range(5, 51))
+print(round(E, 5), round(E2, 4), round(E2 - E**2, 5))
+
+# Pregunta 3: n, probabilidad acumulada y probabilidad
+suma = 0
+for n in range(5, 51):
+    p = k*termino(n); suma += p
+    if n <= 15: print(n, round(suma, 6), round(p, 6))   # solo las primeras filas
+#> 8.6 79.72 5.76
+#> 5 0.059605 0.059605
+#> 6 0.193715 0.13411
+#> 7 0.369735 0.17602
+#> 8 0.545755 0.17602
+#> 9 0.694272 0.148517
+#> 10 0.80566 0.111388
+#> 11 0.882239 0.076579
+#> 12 0.931468 0.049229
+#> 13 0.961467 0.029999
+#> 14 0.978967 0.017499
+#> 15 0.98881 0.009843
+```
 :::
 
 > **💡 Pistas**
@@ -1266,6 +1463,21 @@ curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posteri
 
  #
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import quad
+# Ejemplo 23, pregunta 1: la constante, con una integral
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+print(round(k, 4))
+posterior = lambda t: k*f(t)
+t = np.linspace(0, 2, 400)
+plt.plot(t, posterior(t)); plt.ylabel('Distribución posterior'); plt.show()
+#> 7527.9682
+```
 :::
 
 > **💡 Pistas**
@@ -1387,6 +1599,34 @@ abline(v = 0.4957732, col = 'red')
 
  #
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq, minimize_scalar
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+# Pregunta 2: esperanza y varianza
+E = quad(lambda t: t*posterior(t), 0, np.inf)[0]
+E2 = quad(lambda t: t**2*posterior(t), 0, np.inf)[0]
+print(round(E, 7), round(E2, 7), round(E2 - E**2, 8))
+
+# Pregunta 3: mediana y moda
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+print(round(brentq(cuantiles, 0.4, 1.0, args=(0.5,)), 7))
+r = minimize_scalar(lambda t: -posterior(t), bounds=(0, 4), method='bounded', options={'xatol': 1e-10})
+print(round(r.x, 7), round(-r.fun, 6))
+t = np.linspace(0, 2, 400)
+plt.plot(t, posterior(t)); plt.axvline(r.x, color='red'); plt.show()
+#> 0.5905763 0.4052861 0.05650573
+#> 0.5590199
+#> 0.4957422 1.808853
+```
 :::
 
 > **💡 Pistas**
@@ -1507,6 +1747,23 @@ uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
  #
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+
+# Pregunta 4: intervalo central
+print(round(brentq(cuantiles, 0, 0.5, args=(0.04,)), 5), round(brentq(cuantiles, 1, 1.5, args=(0.96,)), 5))
+#> 0.24692 1.06462
+```
 :::
 
 > **💡 Pistas**
@@ -1612,6 +1869,23 @@ uniroot(cuantiles, interval = c(0, 0.5), q = 0.04)$root
 uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
  #
+```
+```python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+
+# Pregunta 4: intervalo central
+print(round(brentq(cuantiles, 0, 0.5, args=(0.04,)), 5), round(brentq(cuantiles, 1, 1.5, args=(0.96,)), 5))
+#> 0.24692 1.06462
 ```
 :::
 
@@ -1726,6 +2000,21 @@ posterior <- function(theta) {
 curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posterior')
 
  #
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import quad
+# Ejemplo 23, pregunta 1: la constante, con una integral
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+print(round(k, 4))
+posterior = lambda t: k*f(t)
+t = np.linspace(0, 2, 400)
+plt.plot(t, posterior(t)); plt.ylabel('Distribución posterior'); plt.show()
+#> 7527.9682
 ```
 :::
 
@@ -1851,6 +2140,34 @@ abline(v = 0.4957732, col = 'red')
 
  #
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq, minimize_scalar
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+# Pregunta 2: esperanza y varianza
+E = quad(lambda t: t*posterior(t), 0, np.inf)[0]
+E2 = quad(lambda t: t**2*posterior(t), 0, np.inf)[0]
+print(round(E, 7), round(E2, 7), round(E2 - E**2, 8))
+
+# Pregunta 3: mediana y moda
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+print(round(brentq(cuantiles, 0.4, 1.0, args=(0.5,)), 7))
+r = minimize_scalar(lambda t: -posterior(t), bounds=(0, 4), method='bounded', options={'xatol': 1e-10})
+print(round(r.x, 7), round(-r.fun, 6))
+t = np.linspace(0, 2, 400)
+plt.plot(t, posterior(t)); plt.axvline(r.x, color='red'); plt.show()
+#> 0.5905763 0.4052861 0.05650573
+#> 0.5590199
+#> 0.4957422 1.808853
+```
 :::
 
 > **💡 Pistas**
@@ -1970,6 +2287,23 @@ uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
  #
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+
+# Pregunta 4: intervalo central
+print(round(brentq(cuantiles, 0, 0.5, args=(0.04,)), 5), round(brentq(cuantiles, 1, 1.5, args=(0.96,)), 5))
+#> 0.24692 1.06462
+```
 :::
 
 > **💡 Pistas**
@@ -2069,6 +2403,23 @@ uniroot(cuantiles, interval = c(0, 0.5), q = 0.04)$root
 uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
  #
+```
+```python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+
+# Pregunta 4: intervalo central
+print(round(brentq(cuantiles, 0, 0.5, args=(0.04,)), 5), round(brentq(cuantiles, 1, 1.5, args=(0.96,)), 5))
+#> 0.24692 1.06462
 ```
 :::
 
@@ -2188,6 +2539,21 @@ curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posteri
 
  #
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import quad
+# Ejemplo 23, pregunta 1: la constante, con una integral
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+print(round(k, 4))
+posterior = lambda t: k*f(t)
+t = np.linspace(0, 2, 400)
+plt.plot(t, posterior(t)); plt.ylabel('Distribución posterior'); plt.show()
+#> 7527.9682
+```
 :::
 
 > **💡 Pistas**
@@ -2294,6 +2660,28 @@ optimize(posterior, interval = c(0,4, 0.6), maximum = TRUE, tol = 1e-10)
 abline(v = 0.4957732, col = 'red')
 
  #
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq, minimize_scalar
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+# Pregunta 3: mediana y moda
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+print(round(brentq(cuantiles, 0.4, 1.0, args=(0.5,)), 7))
+r = minimize_scalar(lambda t: -posterior(t), bounds=(0, 4), method='bounded', options={'xatol': 1e-10})
+print(round(r.x, 7), round(-r.fun, 6))
+t = np.linspace(0, 2, 400)
+plt.plot(t, posterior(t)); plt.axvline(r.x, color='red'); plt.show()
+#> 0.5590199
+#> 0.4957422 1.808853
 ```
 :::
 
@@ -2475,6 +2863,24 @@ ee.h
 
 hist(log(theta), freq = FALSE)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+# Ejemplo 24: posterior
+n, y = 16, 7
+alpha, beta = 2, 4
+alpha_n = y + alpha
+beta_n = n - y + beta
+print(alpha_n, beta_n)
+
+# Monte Carlo para h = log(theta)
+rng = np.random.default_rng(500)
+h = np.log(rng.beta(alpha_n, beta_n, 1000))
+print(h.mean().round(7), (h.std(ddof=1)/np.sqrt(1000)).round(8))   # estimación y su error estándar
+plt.hist(h, density=True); plt.show()
+#> 9 13
+#> -0.9223179 0.00862801
+```
 :::
 
 > **💡 Pistas**
@@ -2651,6 +3057,24 @@ ee.h
 
 hist(log(theta), freq = FALSE)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+# Ejemplo 24: posterior
+n, y = 16, 7
+alpha, beta = 2, 4
+alpha_n = y + alpha
+beta_n = n - y + beta
+print(alpha_n, beta_n)
+
+# Monte Carlo para h = log(theta)
+rng = np.random.default_rng(500)
+h = np.log(rng.beta(alpha_n, beta_n, 1000))
+print(h.mean().round(7), (h.std(ddof=1)/np.sqrt(1000)).round(8))   # estimación y su error estándar
+plt.hist(h, density=True); plt.show()
+#> 9 13
+#> -0.9223179 0.00862801
+```
 :::
 
 > **💡 Pistas**
@@ -2788,6 +3212,37 @@ length(muestra.si)
 
 hist(muestra.si, freq = FALSE)
 curve(posterior, from = 0, to = 3, add = TRUE, col = "blue")
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+# Ejemplo 25, pregunta 1: la constante
+f = lambda t: t**3*np.exp(-5*t - t**2/8)
+I = quad(f, 0, np.inf)[0]
+print(round(I, 9), round(1/I, 4))
+posterior = lambda t: 114.5456*f(t)
+
+# Pregunta 2: la envolvente con m = 1 no cubre a la posterior; con m = 2, sí
+g = stats.gamma(2, scale=0.5)
+t = np.linspace(0, 3, 400)
+plt.plot(t, posterior(t), 'k'); plt.plot(t, 1*g.pdf(t), 'b'); plt.plot(t, 2*g.pdf(t), 'r'); plt.show()
+m = 2
+
+# Muestreo de rechazo, todos los valores a la vez (el profesor usa un for)
+rng = np.random.default_rng(4572)
+theta = g.rvs(5000, random_state=rng)
+R = posterior(theta)/(m*g.pdf(theta))
+aceptacion = rng.uniform(size=5000) < R
+
+muestra_si = theta[aceptacion]
+print(theta[:6].round(7), aceptacion[:6]*1)
+print(len(muestra_si))
+plt.hist(muestra_si, bins=30, density=True); plt.plot(t, posterior(t), 'b'); plt.show()
+#> 0.008730146 114.5456
+#> [0.5287236 2.7425378 0.6902775 1.299498  2.0227682 1.3420838] [1 0 1 0 0 0]
+#> 2503
 ```
 :::
 
@@ -2974,6 +3429,21 @@ curve(posterior, from = 0, to = 2, xname = 'theta', ylab = 'Distribucion posteri
 
  #
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import quad
+# Ejemplo 23, pregunta 1: la constante, con una integral
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+print(round(k, 4))
+posterior = lambda t: k*f(t)
+t = np.linspace(0, 2, 400)
+plt.plot(t, posterior(t)); plt.ylabel('Distribución posterior'); plt.show()
+#> 7527.9682
+```
 :::
 
 > **💡 Pistas**
@@ -3060,6 +3530,23 @@ uniroot(cuantiles, interval = c(0, 0.5), q = 0.04)$root
 uniroot(cuantiles, interval = c(1, 1.5), q = 0.96)$root
 
  #
+```
+```python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+# (Ejemplo 23, pregunta 1: la posterior)
+y = np.array([1.61, 3.72, 2.00, 1.53, 0.43])
+n = len(y); suma_y = y.sum()
+f = lambda t: t**n*np.exp(-t*suma_y)/(1 + t**2)
+k = 1/quad(f, 0, np.inf)[0]
+posterior = lambda t: k*f(t)
+
+cuantiles = lambda t, q: quad(posterior, 0, t)[0] - q
+
+# Pregunta 4: intervalo central
+print(round(brentq(cuantiles, 0, 0.5, args=(0.04,)), 5), round(brentq(cuantiles, 1, 1.5, args=(0.96,)), 5))
+#> 0.24692 1.06462
 ```
 :::
 
@@ -3201,6 +3688,37 @@ length(muestra.si)
 hist(muestra.si, freq = FALSE)
 curve(posterior, from = 0, to = 3, add = TRUE, col = "blue")
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+# Ejemplo 25, pregunta 1: la constante
+f = lambda t: t**3*np.exp(-5*t - t**2/8)
+I = quad(f, 0, np.inf)[0]
+print(round(I, 9), round(1/I, 4))
+posterior = lambda t: 114.5456*f(t)
+
+# Pregunta 2: la envolvente con m = 1 no cubre a la posterior; con m = 2, sí
+g = stats.gamma(2, scale=0.5)
+t = np.linspace(0, 3, 400)
+plt.plot(t, posterior(t), 'k'); plt.plot(t, 1*g.pdf(t), 'b'); plt.plot(t, 2*g.pdf(t), 'r'); plt.show()
+m = 2
+
+# Muestreo de rechazo, todos los valores a la vez (el profesor usa un for)
+rng = np.random.default_rng(4572)
+theta = g.rvs(5000, random_state=rng)
+R = posterior(theta)/(m*g.pdf(theta))
+aceptacion = rng.uniform(size=5000) < R
+
+muestra_si = theta[aceptacion]
+print(theta[:6].round(7), aceptacion[:6]*1)
+print(len(muestra_si))
+plt.hist(muestra_si, bins=30, density=True); plt.plot(t, posterior(t), 'b'); plt.show()
+#> 0.008730146 114.5456
+#> [0.5287236 2.7425378 0.6902775 1.299498  2.0227682 1.3420838] [1 0 1 0 0 0]
+#> 2503
+```
 :::
 
 > **💡 Pistas**
@@ -3327,6 +3845,37 @@ length(muestra.si)
 
 hist(muestra.si, freq = FALSE)
 curve(posterior, from = 0, to = 3, add = TRUE, col = "blue")
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+# Ejemplo 25, pregunta 1: la constante
+f = lambda t: t**3*np.exp(-5*t - t**2/8)
+I = quad(f, 0, np.inf)[0]
+print(round(I, 9), round(1/I, 4))
+posterior = lambda t: 114.5456*f(t)
+
+# Pregunta 2: la envolvente con m = 1 no cubre a la posterior; con m = 2, sí
+g = stats.gamma(2, scale=0.5)
+t = np.linspace(0, 3, 400)
+plt.plot(t, posterior(t), 'k'); plt.plot(t, 1*g.pdf(t), 'b'); plt.plot(t, 2*g.pdf(t), 'r'); plt.show()
+m = 2
+
+# Muestreo de rechazo, todos los valores a la vez (el profesor usa un for)
+rng = np.random.default_rng(4572)
+theta = g.rvs(5000, random_state=rng)
+R = posterior(theta)/(m*g.pdf(theta))
+aceptacion = rng.uniform(size=5000) < R
+
+muestra_si = theta[aceptacion]
+print(theta[:6].round(7), aceptacion[:6]*1)
+print(len(muestra_si))
+plt.hist(muestra_si, bins=30, density=True); plt.plot(t, posterior(t), 'b'); plt.show()
+#> 0.008730146 114.5456
+#> [0.5287236 2.7425378 0.6902775 1.299498  2.0227682 1.3420838] [1 0 1 0 0 0]
+#> 2503
 ```
 :::
 

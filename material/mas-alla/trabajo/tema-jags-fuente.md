@@ -805,6 +805,19 @@ Fundamental @ N @ y_i\mid\underline\beta,\sigma^2 @ \underline x_i'\underline\be
 ```r-fijo
 modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)
 ```
+```python
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('../05-regresion/AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+```
 :::
 
 > **💡 Pistas**

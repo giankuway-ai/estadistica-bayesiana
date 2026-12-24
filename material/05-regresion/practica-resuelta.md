@@ -24,6 +24,20 @@
 modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)
 modelo
 ```
+```python
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
+```
 :::
 
 > **💡 Pistas**
@@ -127,6 +141,43 @@ hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
  # Pregunta 3: Estimacion de los coeficientes de regresion
 
 apply(theta$beta, 2, median)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 3: un número por coeficiente
+print(np.median(beta, axis=0).round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> [75.9967  0.2843  0.9038 -3.3879]
 ```
 :::
 
@@ -311,6 +362,56 @@ hist(media.precio[,4], main = "xD", xlab = "Precio promedio", freq = FALSE)
 
 apply(media.precio, 2, median)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# (Ejemplo 21, pregunta 1: el modelo)
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 4: el precio promedio de cada combinación
+casos = np.array([[1, 200, 8, 0], [1, 150, 8, 0], [1, 200, 10, 1], [1, 150, 10, 1]])
+media = beta @ casos.T
+print(media.shape)
+print(media[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, media.T, ['xA', 'xB', 'xC', 'xD']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+print(np.median(media, axis=0).round(4))
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> (5000, 4)
+#> [[125.6955 108.8506 125.6543 108.8094]
+#>  [146.1655 132.8071 145.3431 131.9847]
+#>  [145.6327 132.0364 145.7035 132.1071]
+#>  [166.2752 153.4503 164.2376 151.4126]
+#>  [114.6052  99.7594 110.9513  96.1054]
+#>  [114.6545  99.5834 113.9771  98.906 ]]
+#> [140.0717 125.9694 138.5849 124.4037]
+```
 :::
 
 > **💡 Pistas**
@@ -483,6 +584,58 @@ hist(pred.precio[,4], main = "xD",xlab = "Precio", freq = FALSE)
  # Pregunta 6: Estimacion del precio de los departamentos
 
 apply(pred.precio, 2, median)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# (Ejemplo 21, pregunta 1: el modelo)
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# (las cuatro combinaciones de la pregunta 4)
+casos = np.array([[1, 200, 8, 0], [1, 150, 8, 0], [1, 200, 10, 1], [1, 150, 10, 1]])
+
+# Preguntas 5 y 6: el precio de un departamento (se suma su error)
+pred = beta @ casos.T + sigma[:, None]*rng.standard_normal((5000, 4))
+print(pred.shape)
+print(pred[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, pred.T, ['xA', 'xB', 'xC', 'xD']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+print(np.median(pred, axis=0).round(4))
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> (5000, 4)
+#> [[127.843  121.7803 123.3177 104.6759]
+#>  [133.2634 148.3069 129.9692 116.6466]
+#>  [131.9671 110.4683 145.0287 130.6037]
+#>  [164.6679 177.9524 178.3222 132.482 ]
+#>  [100.1517  76.5318 116.5582  94.9808]
+#>  [105.6694 100.1764 111.2844  68.1128]]
+#> [139.8514 125.5633 138.6016 124.3138]
 ```
 :::
 
@@ -684,6 +837,57 @@ text(AlfaroSolano$Distancia, prob.outlier, labels = 1:21, pos = 1)
 plot(AlfaroSolano$Antiguedad, prob.outlier)
 text(AlfaroSolano$Antiguedad, prob.outlier, labels = 1:21, pos = 1)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy import stats
+# (Ejemplo 21, pregunta 1: el modelo)
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 7: validar el modelo
+pred_X = beta @ X.T + sigma[:, None]*rng.standard_normal((5000, len(y)))
+print(pred_X.shape)
+abajo, arriba = np.quantile(pred_X, [0.05, 0.95], axis=0)
+# lo que hace bayesresiduals: probabilidad de que el error pase de k desviaciones
+def outlier(k):
+    e = (y - X @ b)[:, None]/sigma
+    h = np.sqrt((X @ V * X).sum(axis=1))[:, None]
+    return (stats.norm.sf((k - e)/h) + stats.norm.cdf((-k - e)/h)).mean(axis=1)
+prob = outlier(2)
+obsv = np.arange(1, len(y) + 1)
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+ax[0, 0].vlines(obsv, abajo, arriba); ax[0, 0].plot(obsv, y, 'bo'); ax[0, 0].set_ylabel('Precio')
+for a, nombre in zip(ax.flat[1:], ['Area', 'Distancia', 'Antiguedad']):
+    a.scatter(d[nombre], prob); a.set_xlabel(nombre)
+    for i in range(len(y)): a.annotate(i + 1, (d[nombre][i], prob[i]), fontsize=8)
+plt.show()
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> (5000, 21)
+```
 :::
 
 > **💡 Pistas**
@@ -818,6 +1022,10 @@ print(prob.round(4))
 print((2*stats.norm.cdf(-1.5)).round(7))   # antes de ver los datos
 i = prob.argmax()
 print(i + 1, d.iloc[i].to_dict())          # Python cuenta desde 0
+import matplotlib.pyplot as plt
+plt.scatter(d['Tiempo'], prob); plt.xlabel('Tiempo')
+for i in range(len(y)): plt.annotate(i + 1, (d['Tiempo'][i], prob[i]))
+plt.show()
 #> [-1610.2825   120.8943  -163.0393]
 #> [0.4371 0.0907 0.0005 0.6384 0.0189 0.     0.0024 0.3837 0.3098 0.1018
 #>  0.1447 0.     0.4171 0.0699 0.0105 0.0001 0.0214 0.0047 0.0002 0.056
@@ -874,6 +1082,43 @@ hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
  # Pregunta 3: Estimacion de los coeficientes de regresion
 
 apply(theta$beta, 2, median)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 3: un número por coeficiente
+print(np.median(beta, axis=0).round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> [75.9967  0.2843  0.9038 -3.3879]
 ```
 :::
 
@@ -1059,6 +1304,58 @@ hist(pred.precio[,4], main = "xD",xlab = "Precio", freq = FALSE)
 
 apply(pred.precio, 2, median)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# (Ejemplo 21, pregunta 1: el modelo)
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# (las cuatro combinaciones de la pregunta 4)
+casos = np.array([[1, 200, 8, 0], [1, 150, 8, 0], [1, 200, 10, 1], [1, 150, 10, 1]])
+
+# Preguntas 5 y 6: el precio de un departamento (se suma su error)
+pred = beta @ casos.T + sigma[:, None]*rng.standard_normal((5000, 4))
+print(pred.shape)
+print(pred[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, pred.T, ['xA', 'xB', 'xC', 'xD']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+print(np.median(pred, axis=0).round(4))
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> (5000, 4)
+#> [[127.843  121.7803 123.3177 104.6759]
+#>  [133.2634 148.3069 129.9692 116.6466]
+#>  [131.9671 110.4683 145.0287 130.6037]
+#>  [164.6679 177.9524 178.3222 132.482 ]
+#>  [100.1517  76.5318 116.5582  94.9808]
+#>  [105.6694 100.1764 111.2844  68.1128]]
+#> [139.8514 125.5633 138.6016 124.3138]
+```
 :::
 
 > **💡 Pistas**
@@ -1234,6 +1531,43 @@ hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
  # Pregunta 3: Estimacion de los coeficientes de regresion
 
 apply(theta$beta, 2, median)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 3: un número por coeficiente
+print(np.median(beta, axis=0).round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> [75.9967  0.2843  0.9038 -3.3879]
 ```
 :::
 
@@ -1411,6 +1745,58 @@ hist(pred.precio[,4], main = "xD",xlab = "Precio", freq = FALSE)
 
 apply(pred.precio, 2, median)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# (Ejemplo 21, pregunta 1: el modelo)
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# (las cuatro combinaciones de la pregunta 4)
+casos = np.array([[1, 200, 8, 0], [1, 150, 8, 0], [1, 200, 10, 1], [1, 150, 10, 1]])
+
+# Preguntas 5 y 6: el precio de un departamento (se suma su error)
+pred = beta @ casos.T + sigma[:, None]*rng.standard_normal((5000, 4))
+print(pred.shape)
+print(pred[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, pred.T, ['xA', 'xB', 'xC', 'xD']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+print(np.median(pred, axis=0).round(4))
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> (5000, 4)
+#> [[127.843  121.7803 123.3177 104.6759]
+#>  [133.2634 148.3069 129.9692 116.6466]
+#>  [131.9671 110.4683 145.0287 130.6037]
+#>  [164.6679 177.9524 178.3222 132.482 ]
+#>  [100.1517  76.5318 116.5582  94.9808]
+#>  [105.6694 100.1764 111.2844  68.1128]]
+#> [139.8514 125.5633 138.6016 124.3138]
+```
 :::
 
 > **💡 Pistas**
@@ -1586,6 +1972,43 @@ hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
  # Pregunta 3: Estimacion de los coeficientes de regresion
 
 apply(theta$beta, 2, median)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 3: un número por coeficiente
+print(np.median(beta, axis=0).round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> [75.9967  0.2843  0.9038 -3.3879]
 ```
 :::
 
@@ -1766,6 +2189,41 @@ hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
 
 apply(theta$beta, 2, median)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+# (Ejemplo 21, pregunta 1: el modelo)
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 3: un número por coeficiente
+print(np.median(beta, axis=0).round(4))
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> [75.9967  0.2843  0.9038 -3.3879]
+```
 :::
 
 > **💡 Pistas**
@@ -1930,6 +2388,57 @@ text(AlfaroSolano$Distancia, prob.outlier, labels = 1:21, pos = 1)
 plot(AlfaroSolano$Antiguedad, prob.outlier)
 text(AlfaroSolano$Antiguedad, prob.outlier, labels = 1:21, pos = 1)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy import stats
+# (Ejemplo 21, pregunta 1: el modelo)
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+
+# Pregunta 2. Lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(4), V, 5000)
+print(beta[:6].round(4))
+print(sigma[:6].round(4))
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+for a, v, nombre in zip(ax.flat, [*beta[:, 1:].T, sigma**2], ['Area', 'Distancia', 'Antiguedad', 'Varianza']):
+    a.hist(v, bins=30, density=True); a.set_title(nombre)
+plt.show()
+
+# Pregunta 7: validar el modelo
+pred_X = beta @ X.T + sigma[:, None]*rng.standard_normal((5000, len(y)))
+print(pred_X.shape)
+abajo, arriba = np.quantile(pred_X, [0.05, 0.95], axis=0)
+# lo que hace bayesresiduals: probabilidad de que el error pase de k desviaciones
+def outlier(k):
+    e = (y - X @ b)[:, None]/sigma
+    h = np.sqrt((X @ V * X).sum(axis=1))[:, None]
+    return (stats.norm.sf((k - e)/h) + stats.norm.cdf((-k - e)/h)).mean(axis=1)
+prob = outlier(2)
+obsv = np.arange(1, len(y) + 1)
+fig, ax = plt.subplots(2, 2, figsize=(9, 7), layout='constrained')
+ax[0, 0].vlines(obsv, abajo, arriba); ax[0, 0].plot(obsv, y, 'bo'); ax[0, 0].set_ylabel('Precio')
+for a, nombre in zip(ax.flat[1:], ['Area', 'Distancia', 'Antiguedad']):
+    a.scatter(d[nombre], prob); a.set_xlabel(nombre)
+    for i in range(len(y)): a.annotate(i + 1, (d[nombre][i], prob[i]), fontsize=8)
+plt.show()
+#> [[53.6974  0.3369  0.5773 -1.1958]
+#>  [79.8859  0.2672  1.6058 -4.034 ]
+#>  [75.1098  0.2719  2.0172 -3.9636]
+#>  [96.6307  0.2565  2.2931 -6.6238]
+#>  [66.4015  0.2969 -1.3974 -0.8591]
+#>  [56.4455  0.3014 -0.2594 -0.1585]]
+#> [13.7625 16.291  11.3919 19.2064 19.5817 13.4377]
+#> (5000, 21)
+```
 :::
 
 > **💡 Pistas**
@@ -2076,6 +2585,20 @@ Fundamental @ N @ y_i\mid\boldsymbol\beta,\sigma^2 @ \mathbf x_i\boldsymbol\beta
 
 modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)
 modelo
+```
+```python
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
 ```
 :::
 

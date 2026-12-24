@@ -312,9 +312,9 @@ with pm.Model() as modelo:
 tabla, _ = correr(modelo, ['mu', 'nueva', 'sigma2'])
 print(tabla.round(2).to_string())
 #>         media   q025   q500   q975  Rhat       ESS
-#> mu      27.75  26.48  27.75  29.04   1.0  19544.31
-#> nueva   27.77  17.55  27.78  37.94   1.0  18921.54
-#> sigma2  26.65  18.61  26.07  37.78   1.0  20194.46
+#> mu      27.75  26.47  27.75  29.02   1.0  20501.94
+#> nueva   27.71  17.31  27.78  38.09   1.0  20587.08
+#> sigma2  26.69  18.75  26.15  37.93   1.0  19555.43
 ```
 :::
 
@@ -438,7 +438,7 @@ print(pd.DataFrame({'bien': bien.loc['theta'], 'mal': mal.loc['theta']}).T.round
 print('exacto', np.array([k*quad(lambda t: t*f(t), -np.inf, np.inf)[0], q(0.025), q(0.5), q(0.975)]).round(3))
 #>       media   q025   q500   q975  Rhat        ESS
 #> bien  5.370  4.101  5.368  6.595   1.0  14597.527
-#> mal   5.502  5.189  5.501  5.817   1.0  14141.432
+#> mal   5.501  5.184  5.501  5.814   1.0  14364.822
 #> exacto [5.364 4.106 5.365 6.618]
 ```
 $$\boxed{\hat\theta=5.363\qquad(4.11,\,6.63)}$$
@@ -833,12 +833,12 @@ print(tn.round(2).to_string())
 print(dos_muestras(True)[0].round(2).to_string())
 print('Pr_mu2_mayor', (xn['dif'] < 0).mean().round(3))
 #>        media  q025  q500  q975  Rhat       ESS
-#> dif    -0.94 -1.75 -0.94 -0.12   1.0  13445.56
-#> razon   0.97  0.55  0.94  1.62   1.0  13412.31
+#> dif    -0.94 -1.76 -0.94 -0.12   1.0  14931.94
+#> razon   0.97  0.54  0.93  1.60   1.0  15775.12
 #>        media  q025   q500    q975  Rhat       ESS
-#> dif    -0.95 -1.80  -0.95   -0.12   1.0  14210.36
-#> razon   0.96  0.52   0.92    1.64   1.0  14160.50
-#> nu     39.32  5.35  30.35  124.94   1.0  15933.26
+#> dif    -0.94 -1.78  -0.94   -0.11   1.0  15028.34
+#> razon   0.96  0.52   0.92    1.63   1.0  13493.05
+#> nu     38.62  5.18  30.04  120.55   1.0  13649.87
 #> Pr_mu2_mayor 0.987
 ```
 :::
@@ -880,6 +880,20 @@ Fundamental @ N @ y_i\mid\underline\beta,\sigma^2 @ \underline x_i'\underline\be
 = A priori no informativa @ \ap{f(\underline\beta,\sigma^2)\propto\frac1{\sigma^2}}
 ```r
 modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)
+```
+```python
+import numpy as np
+import pandas as pd
+# Ejemplo 21: mínimos cuadrados
+d = pd.read_csv('../05-regresion/AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
 ```
 :::
 
@@ -945,14 +959,14 @@ centrado = regresion(X - X.mean(axis=0))
 print(centrado.round(2).to_string())
 print(pd.DataFrame({'ESS crudo': crudo.ESS, 'ESS centrado': centrado.ESS}).T.round().to_string())
 #>         media    q025    q500    q975  Rhat       ESS
-#> b[1]     0.28    0.22    0.28    0.35   1.0  11592.40
-#> b[2]     0.91   -1.91    0.91    3.72   1.0  14060.85
-#> b[3]    -3.38   -6.47   -3.38   -0.25   1.0  12343.35
-#> b0     112.90  105.77  112.93  119.85   1.0  14510.45
-#> sigma   15.87   11.35   15.44   22.76   1.0  10261.01
+#> b[1]     0.28    0.22    0.28    0.35   1.0  11557.32
+#> b[2]     0.93   -1.87    0.92    3.79   1.0  15326.33
+#> b[3]    -3.38   -6.50   -3.37   -0.27   1.0  12154.21
+#> b0     112.92  105.98  112.92  119.88   1.0  14670.66
+#> sigma   15.83   11.38   15.42   22.69   1.0  10297.66
 #>                  b[1]     b[2]     b[3]       b0    sigma
-#> ESS crudo      5148.0   7433.0   4767.0   4477.0   5592.0
-#> ESS centrado  11592.0  14061.0  12343.0  14510.0  10261.0
+#> ESS crudo      5506.0   9800.0   5196.0   5072.0   5087.0
+#> ESS centrado  11557.0  15326.0  12154.0  14671.0  10298.0
 ```
 :::
 

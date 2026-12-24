@@ -533,6 +533,8 @@ c = [0.025, 0.975]
 print(stats.t.ppf(c, n - 1, y_mean, np.sqrt(s2/n)))             # Pregunta 1: la media
 print(chi2inv(n - 1, s2).ppf(c))                                # Pregunta 2: la varianza
 print(stats.t.ppf(c, n - 1, y_mean, np.sqrt((1 + 1/n)*s2)))     # Pregunta 3: una nueva observación
+import matplotlib.pyplot as plt
+plt.hist(y, density=True); plt.show()
 #> [26.48019674 29.01980326]
 #> [18.74936861 37.90429758]
 #> [17.51251882 37.98748118]
@@ -724,6 +726,8 @@ rng = np.random.default_rng(200)
 sigma2 = chi2inv(vn, sigma2_n).rvs(1000, random_state=rng)
 mu = rng.normal(mu_n, np.sqrt(sigma2/kn))
 print(np.quantile(mu, c))                               # parecido al de la Pregunta 1
+import matplotlib.pyplot as plt
+plt.hist(mu, density=True); plt.show()
 #> 11.545455 22 23 0.6466091
 #> [11.19080601 11.90010308]
 #> [0.39059129 1.27235679]
@@ -888,6 +892,8 @@ theta = rng.dirichlet(alpha_n, 1000)   # Pregunta 2
 print(theta[:3])
 dif = theta[:, 0] - theta[:, 1]        # Python cuenta desde 0
 print((dif > 0).mean())
+import matplotlib.pyplot as plt
+plt.hist(dif, density=True); plt.title('theta1 - theta2'); plt.show()
 #> 662 583 331
 #> [[0.41810786 0.37150023 0.21039191]
 #>  [0.41260341 0.38132291 0.20607368]

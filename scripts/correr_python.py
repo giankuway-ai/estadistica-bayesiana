@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["numpy", "scipy", "pandas"]
+# dependencies = ["numpy", "scipy", "pandas", "matplotlib"]
 # ///
 """Ejecuta los bloques ```python del material, escribe su salida como `#> valor` y la compara con la de R.
 
@@ -11,6 +11,7 @@ Lo simulado (default_rng) no puede dar el mismo número: ahí solo avisa si se a
 import contextlib, glob, io, os, re, sys, traceback, warnings
 from concurrent.futures import ProcessPoolExecutor
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.environ['MPLBACKEND'] = 'Agg'   # los gráficos se prueban sin abrir ventanas
 BLOQUE = re.compile(r'(?ms)^```(r|python)[^\n]*\n(.*?)^```')
 NUM = re.compile(r'(?<![\w.])-?\d+\.?\d*(?:e[+-]?\d+)?(?![\w])')
 
@@ -49,13 +50,16 @@ def archivo(f):
             if m[1] == 'r':
                 previo = m[2]; return m[0]
             n += 1
+            # el código del profesor (recordatorio) corre solo: no comparte variables con la solución
+            suelto = p[:m.start()].rfind('\n:::dist') > p[:m.start()].rfind('\n:::\n')
             cod = '\n'.join(l for l in m[2].rstrip().split('\n') if not l.startswith('#>'))
-            azar = azar or 'default_rng' in cod or 'pymc' in cod
+            if not suelto: azar = azar or 'default_rng' in cod or 'pymc' in cod
             s = io.StringIO()
             try:
-                with contextlib.redirect_stdout(s): exec(compile(cod, tit, 'exec'), ns)
+                with contextlib.redirect_stdout(s): exec(compile(cod, tit, 'exec'), {'__name__': 'x'} if suelto else ns)
             except Exception:
                 avisos.append(f'  ERROR {tit}: {traceback.format_exc().strip().splitlines()[-1]} | {cod[:70]!r}'); return m[0]
+            if 'matplotlib.pyplot' in sys.modules: sys.modules['matplotlib.pyplot'].close('all')
             sal = [('#> ' + l).rstrip() for l in s.getvalue().rstrip().split('\n')] if s.getvalue().strip() else []
             nuevo = '\n'.join([cod, *sal])
             if previo is not None:

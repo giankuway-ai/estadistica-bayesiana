@@ -45,6 +45,24 @@ library(LearnBayes)
 library(extraDistr)
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 ```
+```python
+from scipy import stats
+# Ejemplo 6: posterior
+alpha, beta = 3, 7
+n, suma_y = 15, 9
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: sf es 1 - cdf
+print(stats.beta.sf(0.6, alpha_n, beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 12 13
+#> 0.1142651
+#> 0.2988506
+```
 :::
 
 > **💡 Pistas**
@@ -207,6 +225,24 @@ library(LearnBayes)
 library(extraDistr)
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 ```
+```python
+from scipy import stats
+# Ejemplo 6: posterior
+alpha, beta = 3, 7
+n, suma_y = 15, 9
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: sf es 1 - cdf
+print(stats.beta.sf(0.6, alpha_n, beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 12 13
+#> 0.1142651
+#> 0.2988506
+```
 :::
 
 > **💡 Pistas**
@@ -365,6 +401,24 @@ library(LearnBayes)
 
 library(extraDistr)
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
+```python
+from scipy import stats
+# Ejemplo 6: posterior
+alpha, beta = 3, 7
+n, suma_y = 15, 9
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: sf es 1 - cdf
+print(stats.beta.sf(0.6, alpha_n, beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 12 13
+#> 0.1142651
+#> 0.2988506
 ```
 :::
 
@@ -528,6 +582,26 @@ pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
 
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
 ```
+```python
+import numpy as np
+from scipy import stats
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# Probabilidad predictiva posterior: se suma la varianza del dato nuevo
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n + sigma2)).round(7))
+#> -3.721212 3.030303
+#> 0.9837284
+#> 0.7589294
+```
 :::
 
 > **💡 Pistas**
@@ -690,6 +764,26 @@ pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
+```python
+import numpy as np
+from scipy import stats
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# Probabilidad predictiva posterior: se suma la varianza del dato nuevo
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n + sigma2)).round(7))
+#> -3.721212 3.030303
+#> 0.9837284
+#> 0.7589294
 ```
 :::
 
@@ -860,6 +954,27 @@ sigma2.n
 library(LaplacesDemon)
 pst(q = , mu = , sigma = , nu = )
 ```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 8: normal con media conocida
+y = np.array([499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+              500.27, 499.75, 499.81, 499.95])
+n = len(y); theta = 500
+v0, sigma2_0 = 4, 0.025
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+print(vn, sigma2_n.round(8))
+
+# Probabilidad posterior
+print(chi2inv(vn, sigma2_n).sf(0.05).round(7))
+
+# Otras funciones importantes
+# t escalada:  stats.t.cdf(q, nu, mu, sigma)
+#> 18 0.04405556
+#> 0.3976826
+```
 :::
 
 > **💡 Pistas**
@@ -1017,6 +1132,27 @@ sigma2.n
  # Otras funciones importantes
 library(LaplacesDemon)
 pst(q = , mu = , sigma = , nu = )
+```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 8: normal con media conocida
+y = np.array([499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+              500.27, 499.75, 499.81, 499.95])
+n = len(y); theta = 500
+v0, sigma2_0 = 4, 0.025
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+print(vn, sigma2_n.round(8))
+
+# Probabilidad posterior
+print(chi2inv(vn, sigma2_n).sf(0.05).round(7))
+
+# Otras funciones importantes
+# t escalada:  stats.t.cdf(q, nu, mu, sigma)
+#> 18 0.04405556
+#> 0.3976826
 ```
 :::
 
@@ -1178,6 +1314,25 @@ pgamma(1, shape = alpha.n, rate = beta.n)
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
+```python
+from scipy import stats
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 6 11
+#> 0.9624802
+#> 0.9764601
 ```
 :::
 
@@ -1371,6 +1526,25 @@ pgamma(1, shape = alpha.n, rate = beta.n)
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
 ```
+```python
+from scipy import stats
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 6 11
+#> 0.9624802
+#> 0.9764601
+```
 :::
 
 > **💡 Pistas**
@@ -1531,6 +1705,25 @@ pgamma(1, shape = alpha.n, rate = beta.n)
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
+```python
+from scipy import stats
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 6 11
+#> 0.9624802
+#> 0.9764601
 ```
 :::
 
@@ -1716,6 +1909,25 @@ library(extraDistr)
 ppareto(q = , a = , b = )
 pbetapr(q, shape1 = , shape2 = )
 pf(q = , df1 = , df2 = )
+```
+```python
+from scipy import stats
+# Ejemplo 10: exponencial con priori gamma
+y = [0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007]
+n = len(y)
+alpha, beta = 45, 5
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print(alpha_n, round(beta_n, 6))
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(10, alpha_n, scale=1/beta_n).round(7))
+
+# Pareto:      stats.pareto.cdf(q, a, scale=b)
+# beta prima:  stats.betaprime.cdf(q, shape1, shape2)
+# F:           stats.f.cdf(q, df1, df2)
+#> 55 6.066
+#> 0.7832084
 ```
 :::
 
@@ -1917,6 +2129,25 @@ ppareto(q = , a = , b = )
 pbetapr(q, shape1 = , shape2 = )
 pf(q = , df1 = , df2 = )
 ```
+```python
+from scipy import stats
+# Ejemplo 10: exponencial con priori gamma
+y = [0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007]
+n = len(y)
+alpha, beta = 45, 5
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print(alpha_n, round(beta_n, 6))
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(10, alpha_n, scale=1/beta_n).round(7))
+
+# Pareto:      stats.pareto.cdf(q, a, scale=b)
+# beta prima:  stats.betaprime.cdf(q, shape1, shape2)
+# F:           stats.f.cdf(q, df1, df2)
+#> 55 6.066
+#> 0.7832084
+```
 :::
 
 > **💡 Pistas**
@@ -2104,6 +2335,21 @@ beta.n
 
 pgamma(10, shape = alpha.n, rate = beta.n)
 ```
+```python
+from scipy import stats
+# Ejemplo 10: exponencial con priori gamma
+y = [0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007]
+n = len(y)
+alpha, beta = 45, 5
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print(alpha_n, round(beta_n, 6))
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(10, alpha_n, scale=1/beta_n).round(7))
+#> 55 6.066
+#> 0.7832084
+```
 :::
 
 > **💡 Pistas**
@@ -2190,6 +2436,26 @@ pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
+```python
+import numpy as np
+from scipy import stats
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# Probabilidad predictiva posterior: se suma la varianza del dato nuevo
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n + sigma2)).round(7))
+#> -3.721212 3.030303
+#> 0.9837284
+#> 0.7589294
 ```
 :::
 
@@ -2302,6 +2568,24 @@ sigma2.n
  # Pregunta 2: Probabilidad posterior
 
 1 - pinvchisq(0.05, nu = vn, tau = sigma2.n)
+```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 8: normal con media conocida
+y = np.array([499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+              500.27, 499.75, 499.81, 499.95])
+n = len(y); theta = 500
+v0, sigma2_0 = 4, 0.025
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+print(vn, sigma2_n.round(8))
+
+# Probabilidad posterior
+print(chi2inv(vn, sigma2_n).sf(0.05).round(7))
+#> 18 0.04405556
+#> 0.3976826
 ```
 :::
 
@@ -2426,6 +2710,28 @@ triplot(prior = c(alpha, beta), data = c(n, n - sum.y))
  # Pregunta 3: Probabilidad predictiva posterior
 
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+# Ejemplo 11: posterior con la priori de Jeffreys
+n, suma_y = 15, 9
+alpha, beta = 1/2, 1/2
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# triplot: priori, verosimilitud y posterior juntas
+t = np.linspace(0.001, 0.999, 500)
+for a, b, nombre in [(alpha, beta, 'a priori'), (suma_y + 1, n - suma_y + 1, 'verosimilitud'), (alpha_n, beta_n, 'posterior')]:
+    plt.plot(t, stats.beta.pdf(t, a, b), label=nombre)
+plt.legend(); plt.show()
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 9.5 6.5
+#> 0.222168
 ```
 :::
 
@@ -2574,6 +2880,28 @@ triplot(prior = c(alpha, beta), data = c(n, n - sum.y))
 
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+# Ejemplo 11: posterior con la priori de Jeffreys
+n, suma_y = 15, 9
+alpha, beta = 1/2, 1/2
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# triplot: priori, verosimilitud y posterior juntas
+t = np.linspace(0.001, 0.999, 500)
+for a, b, nombre in [(alpha, beta, 'a priori'), (suma_y + 1, n - suma_y + 1, 'verosimilitud'), (alpha_n, beta_n, 'posterior')]:
+    plt.plot(t, stats.beta.pdf(t, a, b), label=nombre)
+plt.legend(); plt.show()
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 9.5 6.5
+#> 0.222168
+```
 :::
 
 > **💡 Pistas**
@@ -2665,6 +2993,37 @@ pgamma(1, shape = alpha.n, rate = beta.n)
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
+```python
+from scipy import stats
+# Ejemplo 11: posterior con la priori de Jeffreys
+n, suma_y = 15, 9
+alpha, beta = 1/2, 1/2
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 9.5 6.5
+#> 0.222168
+#> 6 11
+#> 0.9624802
+#> 0.9764601
 ```
 :::
 
@@ -2778,6 +3137,25 @@ pgamma(1, shape = alpha.n, rate = beta.n)
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
 ```
+```python
+from scipy import stats
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 6 11
+#> 0.9624802
+#> 0.9764601
+```
 :::
 
 > **💡 Pistas**
@@ -2863,6 +3241,21 @@ beta.n
  # Pregunta 2: Probabilidad posterior
 
 pgamma(10, shape = alpha.n, rate = beta.n)
+```
+```python
+from scipy import stats
+# Ejemplo 10: exponencial con priori gamma
+y = [0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007]
+n = len(y)
+alpha, beta = 45, 5
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print(alpha_n, round(beta_n, 6))
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(10, alpha_n, scale=1/beta_n).round(7))
+#> 55 6.066
+#> 0.7832084
 ```
 :::
 
@@ -2965,6 +3358,32 @@ triplot(prior = c(alpha, beta), data = c(n, n - suma.y), where = "topleft")
 library(extraDistr)
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+# Ejemplo 6: posterior
+alpha, beta = 3, 7
+n, suma_y = 15, 9
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# triplot: priori, verosimilitud y posterior juntas
+t = np.linspace(0.001, 0.999, 500)
+for a, b, nombre in [(alpha, beta, 'a priori'), (suma_y + 1, n - suma_y + 1, 'verosimilitud'), (alpha_n, beta_n, 'posterior')]:
+    plt.plot(t, stats.beta.pdf(t, a, b), label=nombre)
+plt.legend(); plt.show()
+
+# Probabilidad posterior: sf es 1 - cdf
+print(stats.beta.sf(0.6, alpha_n, beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 12 13
+#> 0.1142651
+#> 0.2988506
+```
 :::
 
 > **💡 Pistas**
@@ -3050,6 +3469,26 @@ pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
+```python
+import numpy as np
+from scipy import stats
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# Probabilidad predictiva posterior: se suma la varianza del dato nuevo
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n + sigma2)).round(7))
+#> -3.721212 3.030303
+#> 0.9837284
+#> 0.7589294
 ```
 :::
 
@@ -3137,6 +3576,21 @@ beta.n
 
 pgamma(10, shape = alpha.n, rate = beta.n)
 ```
+```python
+from scipy import stats
+# Ejemplo 10: exponencial con priori gamma
+y = [0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007]
+n = len(y)
+alpha, beta = 45, 5
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print(alpha_n, round(beta_n, 6))
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(10, alpha_n, scale=1/beta_n).round(7))
+#> 55 6.066
+#> 0.7832084
+```
 :::
 
 > **💡 Pistas**
@@ -3223,6 +3677,28 @@ triplot(prior = c(alpha, beta), data = c(n, n - sum.y))
 
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+# Ejemplo 11: posterior con la priori de Jeffreys
+n, suma_y = 15, 9
+alpha, beta = 1/2, 1/2
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# triplot: priori, verosimilitud y posterior juntas
+t = np.linspace(0.001, 0.999, 500)
+for a, b, nombre in [(alpha, beta, 'a priori'), (suma_y + 1, n - suma_y + 1, 'verosimilitud'), (alpha_n, beta_n, 'posterior')]:
+    plt.plot(t, stats.beta.pdf(t, a, b), label=nombre)
+plt.legend(); plt.show()
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 9.5 6.5
+#> 0.222168
+```
 :::
 
 > **💡 Pistas**
@@ -3303,6 +3779,26 @@ pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
+```python
+import numpy as np
+from scipy import stats
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# Probabilidad predictiva posterior: se suma la varianza del dato nuevo
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n + sigma2)).round(7))
+#> -3.721212 3.030303
+#> 0.9837284
+#> 0.7589294
 ```
 :::
 
@@ -3431,6 +3927,50 @@ pgamma(1, shape = alpha.n, rate = beta.n)
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> 6 11
+#> 0.9624802
+#> 0.9764601
 ```
 :::
 
@@ -3632,6 +4172,50 @@ pgamma(1, shape = alpha.n, rate = beta.n)
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> 6 11
+#> 0.9624802
+#> 0.9764601
 ```
 :::
 
@@ -3835,6 +4419,50 @@ pgamma(1, shape = alpha.n, rate = beta.n)
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> 6 11
+#> 0.9624802
+#> 0.9764601
+```
 :::
 
 > **💡 Pistas**
@@ -4010,6 +4638,50 @@ pgamma(1, shape = alpha.n, rate = beta.n)
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> 6 11
+#> 0.9624802
+#> 0.9764601
+```
 :::
 
 > **💡 Pistas**
@@ -4181,6 +4853,50 @@ pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Ejemplo 7: normal con varianza conocida
+y = np.array([3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9])
+sigma2 = 25; n = len(y)
+mu_0, tau2_0 = 0, 100
+mu_n = (mu_0/tau2_0 + n*y.mean()/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(mu_n.round(6), round(tau2_n, 6))
+
+# Probabilidad posterior
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+
+# Probabilidad predictiva posterior: se suma la varianza del dato nuevo
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n + sigma2)).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> -3.721212 3.030303
+#> 0.9837284
+#> 0.7589294
 ```
 :::
 
@@ -4371,6 +5087,68 @@ triplot(prior = c(alpha, beta), data = c(n, n - suma.y), where = "topleft")
 library(extraDistr)
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Gráficos
+theta = np.arange(0, 1.01, 0.01)
+plt.plot(theta, 0.25*stats.beta.pdf(theta, 6, 14) + 0.75*stats.beta.pdf(theta, 7, 3), 'r'); plt.show()
+plt.plot(theta, 0.4719616*stats.beta.pdf(theta, 10, 20) + 0.5280384*stats.beta.pdf(theta, 11, 9), 'b'); plt.show()
+
+# Otras funciones importantes
+# t escalada:  stats.t.cdf(q, nu, mu, sigma)
+
+# Pareto:      stats.pareto.cdf(q, a, scale=b)
+# beta prima:  stats.betaprime.cdf(q, shape1, shape2)
+# F:           stats.f.cdf(q, df1, df2)
+
+# Ejemplo 6: posterior
+alpha, beta = 3, 7
+n, suma_y = 15, 9
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(alpha_n, beta_n)
+
+# triplot: priori, verosimilitud y posterior juntas
+t = np.linspace(0.001, 0.999, 500)
+for a, b, nombre in [(alpha, beta, 'a priori'), (suma_y + 1, n - suma_y + 1, 'verosimilitud'), (alpha_n, beta_n, 'posterior')]:
+    plt.plot(t, stats.beta.pdf(t, a, b), label=nombre)
+plt.legend(); plt.show()
+
+# Probabilidad posterior: sf es 1 - cdf
+print(stats.beta.sf(0.6, alpha_n, beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> 12 13
+#> 0.1142651
+#> 0.2988506
+```
 :::
 
 > **💡 Pistas**
@@ -4511,6 +5289,63 @@ pgamma(1, shape = alpha.n, rate = beta.n)
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Gráficos
+theta = np.arange(0, 1.01, 0.01)
+plt.plot(theta, 0.25*stats.beta.pdf(theta, 6, 14) + 0.75*stats.beta.pdf(theta, 7, 3), 'r'); plt.show()
+plt.plot(theta, 0.4719616*stats.beta.pdf(theta, 10, 20) + 0.5280384*stats.beta.pdf(theta, 11, 9), 'b'); plt.show()
+
+# Otras funciones importantes
+# t escalada:  stats.t.cdf(q, nu, mu, sigma)
+
+# Pareto:      stats.pareto.cdf(q, a, scale=b)
+# beta prima:  stats.betaprime.cdf(q, shape1, shape2)
+# F:           stats.f.cdf(q, df1, df2)
+
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> 6 11
+#> 0.9624802
+#> 0.9764601
 ```
 :::
 
@@ -4665,6 +5500,59 @@ beta.n
  # Pregunta 2: Probabilidad posterior
 
 pgamma(10, shape = alpha.n, rate = beta.n)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+# Ejemplo 12: mixtura de betas
+beta_priori = np.array([[6, 14], [7, 3]])
+probs = np.array([1, 3]); s, f = 4, 6             # pesos a priori, éxitos y fracasos
+print(beta_priori)
+# lo que hace binomial.beta.mix: actualiza cada beta y el peso de cada una
+beta_post = beta_priori + [s, f]
+w = probs*np.exp(betaln(*beta_post.T) - betaln(*beta_priori.T))
+probs_post = w/w.sum()
+print(probs_post.round(7))
+print(beta_post)
+
+# Probabilidad posterior: la de cada beta, pesada
+p = stats.beta.cdf(0.7, *beta_post.T) - stats.beta.cdf(0.3, *beta_post.T)
+print(p.round(7))
+print((probs_post @ p).round(7))
+
+# Gráficos
+theta = np.arange(0, 1.01, 0.01)
+plt.plot(theta, 0.25*stats.beta.pdf(theta, 6, 14) + 0.75*stats.beta.pdf(theta, 7, 3), 'r'); plt.show()
+plt.plot(theta, 0.4719616*stats.beta.pdf(theta, 10, 20) + 0.5280384*stats.beta.pdf(theta, 11, 9), 'b'); plt.show()
+
+# Otras funciones importantes
+# t escalada:  stats.t.cdf(q, nu, mu, sigma)
+
+# Pareto:      stats.pareto.cdf(q, a, scale=b)
+# beta prima:  stats.betaprime.cdf(q, shape1, shape2)
+# F:           stats.f.cdf(q, df1, df2)
+
+# Ejemplo 10: exponencial con priori gamma
+y = [0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007]
+n = len(y)
+alpha, beta = 45, 5
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print(alpha_n, round(beta_n, 6))
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(10, alpha_n, scale=1/beta_n).round(7))
+#> [[ 6 14]
+#>  [ 7  3]]
+#> [0.4719616 0.5280384]
+#> [[10 20]
+#>  [11  9]]
+#> [0.6359788 0.9055437]
+#> 0.7783194
+#> 55 6.066
+#> 0.7832084
 ```
 :::
 

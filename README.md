@@ -17,13 +17,14 @@
 <a href="material/mas-alla/README.md#los-108-temas">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
-<img src="assets/inventario.svg" width="100%" alt="133 temas en 11 capítulos: 25 del profesor, 40 extra para leer aquí y 68 extra con enlace a su fuente. Introducción: 3, 1 y 6; Un parámetro: 7, 1 y 4; Varios parámetros: 4, 3 y 3; Inferencia: 5, 2 y 5; Regresión: 3, 6 y 13; Simulación: 3, 6 y 3; Machine learning: 0, 4 y 15; Diseños experimentales: 0, 9 y 4; No paramétrica: 0, 2 y 9; Series de tiempo: 0, 5 y 3; Más lejos del curso: 0, 1 y 3">
+<img src="assets/inventario.svg" width="100%" alt="133 temas en 11 capítulos: 25 del profesor, 40 extra para leer aquí y 68 extra con enlace a su fuente. Introducción: 3, 1 y 6; Un parámetro: 7, 1 y 4; Varios parámetros: 4, 3 y 3; Inferencia: 5, 2 y 5; Regresión: 3, 6 y 13; Simulación: 3, 6 y 3; Machine learning: 0, 4 y 15; Diseños experimentales: 0, 9 y 4; No paramétrica: 0, 2 y 9; Series de tiempo: 0, 5 y 3; Más lejos del curso: 0, 1 y 3. Aparte, 54 papers de 1956 a 2026">
 </picture>
 </a>
 
 - **Del profesor (25):** lo que enseña en sus seis capítulos. Es lo primero.
 - **Extra, para leer aquí (40):** 25 tienen explicación o casos en R; los otros 15, por ahora, solo ejercicios resueltos.
 - **Extra, con enlace a su fuente (68):** aquí está la pregunta que responde y en qué libro o paper estudiarlo. En 44, al menos un libro se lee gratis y completo; en los demás suele ser una vista previa.
+- **[Papers](#papers) (54):** los de la línea de tiempo, cada uno con su enlace. Van aparte: no se suman a los 133 temas.
 
 <details>
 <summary><b>Qué material extra hay en cada capítulo</b></summary>
@@ -42,8 +43,6 @@
 | 10. Series de tiempo | [casos en R: series de tiempo](material/mas-alla/series-de-tiempo-bayesianas.md) · [casos en R: pruebas A/B que fallan](material/mas-alla/ab-cuando-algo-falla.md) |
 | 11. Más lejos del curso | [casos en R: machine learning](material/mas-alla/machine-learning-bayesiano.md) |
 
-Aparte están los [papers](#papers).
-
 </details>
 <!-- /inventario -->
 
@@ -52,7 +51,7 @@ Aparte están los [papers](#papers).
 - **Descargar** guarda un HTML con la teoría, los apuntes, la práctica resuelta y «Resolverla yo». Funciona sin internet, en el celular o la PC.
 - **Ejercicios de libros**: de Gelman y Lee, resueltos y citados con página.
 - **Script**: el código en R del profesor.
-- **Python**: debajo de cada solución en R hay un 🐍 **Ver en Python** con el mismo cálculo. Es un añadido; el curso usa R.
+- **Python**: debajo de cada código en R, también el del profesor, hay un 🐍 **Ver en Python** con lo mismo. Es un añadido; el curso usa R.
 - **Del curso**: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](material/00-curso/trabajo-encargado.pdf) · [distribuciones](material/00-curso/distribuciones-gelman.pdf)
 
 <table>

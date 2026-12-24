@@ -3,10 +3,11 @@ Genera inventario*.svg y las secciones «Cuánto hay para estudiar». Uso: pytho
 import re
 from pathlib import Path
 from temas import CAPITULOS, TOTAL, TOTAL_VISTO, VISTO
+from frontera import GRUPOS, fichas     # al importarlo, vuelve a dibujar los papers
 
 RAIZ = Path(__file__).parents[2]
 TXT, GRIS, FONDO, CAJA = '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
-PROFE, AQUI, FUERA = '#4ade80', '#60a5fa', '#8b949e'
+PROFE, AQUI, FUERA, PAPER = '#4ade80', '#60a5fa', '#8b949e', '#c084fc'
 PAGINAS = {'diseno-de-experimentos': 'diseño de experimentos', 'ab-cuando-algo-falla': 'pruebas A/B que fallan', 'machine-learning-bayesiano': 'machine learning', 'series-de-tiempo-bayesianas': 'series de tiempo',
            'bayes-experimentos-no-parametrica': 'prueba A/B y Mann-Whitney'}
 REL = 'https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/'
@@ -31,7 +32,10 @@ for i, cap in enumerate(CAPITULOS, 1):
 LEER, ENLACE = sum(f[3] for f in FILAS), sum(f[4] for f in FILAS)
 assert LEER + ENLACE == TOTAL and sum(f[2] for f in FILAS) == TOTAL_VISTO
 TODO = TOTAL + TOTAL_VISTO
-ALT = f'{TODO} temas en {len(FILAS)} capítulos: {TOTAL_VISTO} del profesor, {LEER} extra para leer aquí y {ENLACE} extra con enlace a su fuente. ' + '; '.join(f'{f[1]}: {f[2]}, {f[3]} y {f[4]}' for f in FILAS)
+# papers distintos de la línea de tiempo: algunos salen en dos fichas, y una ficha junta dos («Blundell; Gal»)
+PAPERS = {(p[0], q.strip(' ◆◇')) for _, _, lineas in GRUPOS for n in lineas for e in fichas(n) for p in e for q in p[1].split(';')}
+ANIOS = f'de {min(PAPERS)[0]} a {max(PAPERS)[0]}'
+ALT = f'{TODO} temas en {len(FILAS)} capítulos: {TOTAL_VISTO} del profesor, {LEER} extra para leer aquí y {ENLACE} extra con enlace a su fuente. ' + '; '.join(f'{f[1]}: {f[2]}, {f[3]} y {f[4]}' for f in FILAS) + f'. Aparte, {len(PAPERS)} papers {ANIOS}'
 
 
 def t(x, y, s, c=TXT, f=15, b=False, a='start'):
@@ -46,17 +50,19 @@ def tramo(x, y, w, h, n, col):
 
 parte = lambda n: f'{100 * n / TODO:.0f} % del total'
 KPIS = [(len(FILAS), 'capítulos', '6 del curso, 5 nuevos', TXT), (TODO, 'temas', 'para estudiar', TXT), (TOTAL_VISTO, 'del profesor', parte(TOTAL_VISTO), PROFE),
-        (LEER, 'para leer aquí', parte(LEER), AQUI), (ENLACE, 'con enlace', parte(ENLACE), FUERA)]
+        (LEER, 'para leer aquí', parte(LEER), AQUI), (ENLACE, 'con enlace', parte(ENLACE), FUERA), (len(PAPERS), 'papers', ANIOS, PAPER)]
 
 
 def dibuja(archivo, w, cel):
     s = []
     for i, (n, a, b, col) in enumerate(KPIS):
         if cel: cw = 195 if i < 2 else 126; x, y = (20 + i * 205, 20) if i < 2 else (20 + (i - 2) * 137, 132)
-        else: cw = 164; x, y = 20 + i * 174, 20
+        else: cw = 160 if i == 0 else 132; x, y = 20 if i == 0 else 188 + (i - 1) * 140, 20
+        if cel and i == 5:      # en el celular, los papers van en una franja propia
+            s.append(f'<rect x="20" y="244" width="400" height="62" rx="12" fill="{CAJA}"/>' + t(34, 287, n, col, 36, True) + t(92, 271, a, TXT, 14, True) + t(92, 291, b, GRIS, 13)); continue
         s.append(f'<rect x="{x}" y="{y}" width="{cw}" height="102" rx="12" fill="{CAJA}"' + (f' stroke="{col}" stroke-width="1.5" stroke-dasharray="4 3"' if col == FUERA else '') + '/>'
                  + t(x + 14, y + 44, n, TXT if col == FUERA else col, 36, True) + t(x + 14, y + 69, a, TXT, 14, True) + t(x + 14, y + 89, b, GRIS, 13))
-    y = 268 if cel else 156
+    y = 342 if cel else 156
     x0 = 20 if cel else 250
     esc = (w - x0 - (20 if cel else 70)) / max(sum(f[2:5]) for f in FILAS)
     for i, nom, *ns, _ in FILAS:
@@ -84,21 +90,20 @@ def figura(pre, va):
 NOTA = f"""- **Del profesor ({TOTAL_VISTO}):** lo que enseña en sus seis capítulos. Es lo primero.
 - **Extra, para leer aquí ({LEER}):** {LEER - SOLO_EJ} tienen explicación o casos en R; los otros {SOLO_EJ}, por ahora, solo ejercicios resueltos.
 - **Extra, con enlace a su fuente ({ENLACE}):** aquí está la pregunta que responde y en qué libro o paper estudiarlo. En {LIBRE}, al menos un libro se lee gratis y completo; en los demás suele ser una vista previa.
+- **[Papers](PAG_PAPERS) ({len(PAPERS)}):** los de la línea de tiempo, cada uno con su enlace. Van aparte: no se suman a los {TODO} temas.
 """
 TABLA = '| Capítulo | Material extra para leer aquí |\n|---|---|\n' + '\n'.join(f'| {f[0]}. {f[1]} | {f[5] or "todavía nada"} |' for f in FILAS)
 PORTADA = figura('assets/inventario', 'material/mas-alla/README.md#los-108-temas') + f"""
 
-{NOTA}
+{NOTA.replace('PAG_PAPERS', '#papers')}
 <details>
 <summary><b>Qué material extra hay en cada capítulo</b></summary>
 
 {TABLA}
 
-Aparte están los [papers](#papers).
-
 </details>
 """
-for f, txt in ((RAIZ / 'README.md', PORTADA), (RAIZ / 'material/mas-alla/README.md', figura('../../assets/inventario', '#los-108-temas') + '\n\n' + NOTA)):
+for f, txt in ((RAIZ / 'README.md', PORTADA), (RAIZ / 'material/mas-alla/README.md', figura('../../assets/inventario', '#los-108-temas') + '\n\n' + NOTA.replace('PAG_PAPERS', '../../README.md#papers'))):
     doc, n = re.subn(r'(<!-- inventario -->\n).*?(<!-- /inventario -->)', lambda m: m[1] + txt + m[2], f.read_text(encoding='utf-8'), flags=re.S)
     assert n == 1, f
     f.write_text(doc, encoding='utf-8')

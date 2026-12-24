@@ -503,6 +503,45 @@ mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
 
 hist(mu, freq = FALSE)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 15: normal con priori no informativa
+y = np.array([28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+              36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+              28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+              29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)   # ddof=1: divide entre n - 1
+plt.hist(y, density=True); plt.show()
+c = [0.025, 0.975]
+print(stats.t.ppf(c, n - 1, y_mean, np.sqrt(s2/n)).round(5))             # Pregunta 1: la media
+print(chi2inv(n - 1, s2).ppf(c).round(5))                                # Pregunta 2: la varianza
+print(stats.t.ppf(c, n - 1, y_mean, np.sqrt((1 + 1/n)*s2)).round(5))     # Pregunta 3: una nueva observación
+
+# Ejemplo 16: normal con priori conjugada
+n, y_mean, s2 = 20, 11.5, 0.3567**2
+mu_0, k0, v0, sigma2_0 = 12, 2, 3, 4
+mu_n = k0/(k0 + n)*mu_0 + n/(k0 + n)*y_mean
+kn, vn = k0 + n, v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 5), kn, vn, round(sigma2_n, 7))
+c = [0.025, 0.975]
+print(stats.t.ppf(c, vn, mu_n, np.sqrt(sigma2_n/kn)).round(5))   # Pregunta 1: la media
+print(chi2inv(vn, sigma2_n).ppf(c).round(7))                     # Pregunta 2: la varianza
+# Preguntas 3 y 4: simular la varianza y, con ella, la media
+rng = np.random.default_rng(200)
+sigma2 = chi2inv(vn, sigma2_n).rvs(1000, random_state=rng)
+mu = rng.normal(mu_n, np.sqrt(sigma2/kn))
+plt.hist(mu, density=True); plt.show()
+#> [26.4802 29.0198]
+#> [18.74937 37.9043 ]
+#> [17.51252 37.98748]
+#> 11.54545 22 23 0.6466091
+#> [11.19081 11.9001 ]
+#> [0.3905913 1.2723568]
+```
 :::
 
 > **💡 Pistas**
@@ -760,6 +799,45 @@ mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
 
 hist(mu, freq = FALSE)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 15: normal con priori no informativa
+y = np.array([28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+              36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+              28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+              29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)   # ddof=1: divide entre n - 1
+plt.hist(y, density=True); plt.show()
+c = [0.025, 0.975]
+print(stats.t.ppf(c, n - 1, y_mean, np.sqrt(s2/n)).round(5))             # Pregunta 1: la media
+print(chi2inv(n - 1, s2).ppf(c).round(5))                                # Pregunta 2: la varianza
+print(stats.t.ppf(c, n - 1, y_mean, np.sqrt((1 + 1/n)*s2)).round(5))     # Pregunta 3: una nueva observación
+
+# Ejemplo 16: normal con priori conjugada
+n, y_mean, s2 = 20, 11.5, 0.3567**2
+mu_0, k0, v0, sigma2_0 = 12, 2, 3, 4
+mu_n = k0/(k0 + n)*mu_0 + n/(k0 + n)*y_mean
+kn, vn = k0 + n, v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 5), kn, vn, round(sigma2_n, 7))
+c = [0.025, 0.975]
+print(stats.t.ppf(c, vn, mu_n, np.sqrt(sigma2_n/kn)).round(5))   # Pregunta 1: la media
+print(chi2inv(vn, sigma2_n).ppf(c).round(7))                     # Pregunta 2: la varianza
+# Preguntas 3 y 4: simular la varianza y, con ella, la media
+rng = np.random.default_rng(200)
+sigma2 = chi2inv(vn, sigma2_n).rvs(1000, random_state=rng)
+mu = rng.normal(mu_n, np.sqrt(sigma2/kn))
+plt.hist(mu, density=True); plt.show()
+#> [26.4802 29.0198]
+#> [18.74937 37.9043 ]
+#> [17.51252 37.98748]
+#> 11.54545 22 23 0.6466091
+#> [11.19081 11.9001 ]
+#> [0.3905913 1.2723568]
+```
 :::
 
 > **💡 Pistas**
@@ -998,6 +1076,30 @@ mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
 
 hist(mu, freq = FALSE)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 16: normal con priori conjugada
+n, y_mean, s2 = 20, 11.5, 0.3567**2
+mu_0, k0, v0, sigma2_0 = 12, 2, 3, 4
+mu_n = k0/(k0 + n)*mu_0 + n/(k0 + n)*y_mean
+kn, vn = k0 + n, v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 5), kn, vn, round(sigma2_n, 7))
+c = [0.025, 0.975]
+print(stats.t.ppf(c, vn, mu_n, np.sqrt(sigma2_n/kn)).round(5))   # Pregunta 1: la media
+print(chi2inv(vn, sigma2_n).ppf(c).round(7))                     # Pregunta 2: la varianza
+# Preguntas 3 y 4: simular la varianza y, con ella, la media
+rng = np.random.default_rng(200)
+sigma2 = chi2inv(vn, sigma2_n).rvs(1000, random_state=rng)
+mu = rng.normal(mu_n, np.sqrt(sigma2/kn))
+plt.hist(mu, density=True); plt.show()
+#> 11.54545 22 23 0.6466091
+#> [11.19081 11.9001 ]
+#> [0.3905913 1.2723568]
+```
 :::
 
 > **💡 Pistas**
@@ -1159,6 +1261,30 @@ mu <- rnorm(1000, mean = mu.n, sd = sqrt(sigma2/kn))
 
 hist(mu, freq = FALSE)
 ```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+# Ejemplo 16: normal con priori conjugada
+n, y_mean, s2 = 20, 11.5, 0.3567**2
+mu_0, k0, v0, sigma2_0 = 12, 2, 3, 4
+mu_n = k0/(k0 + n)*mu_0 + n/(k0 + n)*y_mean
+kn, vn = k0 + n, v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 5), kn, vn, round(sigma2_n, 7))
+c = [0.025, 0.975]
+print(stats.t.ppf(c, vn, mu_n, np.sqrt(sigma2_n/kn)).round(5))   # Pregunta 1: la media
+print(chi2inv(vn, sigma2_n).ppf(c).round(7))                     # Pregunta 2: la varianza
+# Preguntas 3 y 4: simular la varianza y, con ella, la media
+rng = np.random.default_rng(200)
+sigma2 = chi2inv(vn, sigma2_n).rvs(1000, random_state=rng)
+mu = rng.normal(mu_n, np.sqrt(sigma2/kn))
+plt.hist(mu, density=True); plt.show()
+#> 11.54545 22 23 0.6466091
+#> [11.19081 11.9001 ]
+#> [0.3905913 1.2723568]
+```
 :::
 
 > **💡 Pistas**
@@ -1302,6 +1428,31 @@ hist(theta[, 1] - theta[, 2], freq = FALSE, xlab = "theta1 - theta2",
      main = "Histograma de theta1 - theta2")
 
 mean(theta[, 1] - theta[, 2] > 0)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+# Ejemplo 17: multinomial con priori Dirichlet
+y = np.array([660, 581, 329])
+alpha = np.array([2, 2, 2])
+alpha_post = alpha + y
+print(alpha_post)
+
+# Simulación de la posterior
+rng = np.random.default_rng(300)
+theta = rng.dirichlet(alpha_post, 1000)
+print(theta[:6].round(7))
+dif = theta[:, 0] - theta[:, 1]                   # Python cuenta desde 0
+plt.hist(dif, density=True); plt.title('theta1 - theta2'); plt.show()
+print((dif > 0).mean())
+#> [662 583 331]
+#> [[0.4181079 0.3715002 0.2103919]
+#>  [0.4126034 0.3813229 0.2060737]
+#>  [0.4152985 0.3799246 0.204777 ]
+#>  [0.4190928 0.3726783 0.208229 ]
+#>  [0.3940241 0.390333  0.2156429]
+#>  [0.4362141 0.3617626 0.2020233]]
+#> 0.987
 ```
 :::
 
@@ -1569,6 +1720,31 @@ hist(theta[, 1] - theta[, 2], freq = FALSE, xlab = "theta1 - theta2",
      main = "Histograma de theta1 - theta2")
 
 mean(theta[, 1] - theta[, 2] > 0)
+```
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+# Ejemplo 17: multinomial con priori Dirichlet
+y = np.array([660, 581, 329])
+alpha = np.array([2, 2, 2])
+alpha_post = alpha + y
+print(alpha_post)
+
+# Simulación de la posterior
+rng = np.random.default_rng(300)
+theta = rng.dirichlet(alpha_post, 1000)
+print(theta[:6].round(7))
+dif = theta[:, 0] - theta[:, 1]                   # Python cuenta desde 0
+plt.hist(dif, density=True); plt.title('theta1 - theta2'); plt.show()
+print((dif > 0).mean())
+#> [662 583 331]
+#> [[0.4181079 0.3715002 0.2103919]
+#>  [0.4126034 0.3813229 0.2060737]
+#>  [0.4152985 0.3799246 0.204777 ]
+#>  [0.4190928 0.3726783 0.208229 ]
+#>  [0.3940241 0.390333  0.2156429]
+#>  [0.4362141 0.3617626 0.2020233]]
+#> 0.987
 ```
 :::
 
@@ -1919,6 +2095,25 @@ pgamma(1, shape = alpha.n, rate = beta.n)
  # Pregunta 3: Probabilidad predictiva posterior
 
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
+```
+```python
+from scipy import stats
+# Ejemplo 9: Poisson con priori gamma
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]
+n = len(y)
+alpha, beta = 2, 1
+alpha_n = alpha + sum(y)
+beta_n = beta + n
+print(alpha_n, beta_n)
+
+# Probabilidad posterior: scale = 1/tasa
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))
+
+# Probabilidad predictiva posterior
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 6 11
+#> 0.9624802
+#> 0.9764601
 ```
 :::
 
