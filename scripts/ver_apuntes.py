@@ -268,7 +268,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('figure img, .txt img
 window.MathJax={tex:{inlineMath:[['$','$']],macros:{fu:['\\textcolor[RGB]{29,78,216}{#1}',1],ve:['\\textcolor[RGB]{8,145,178}{#1}',1],ap:['\\textcolor[RGB]{194,65,12}{#1}',1],po:['\\textcolor[RGB]{21,128,61}{#1}',1],pr:['\\textcolor[RGB]{126,34,206}{#1}',1],y:'\\underline{y}'}}};
 const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js'; document.body.appendChild(s);
 </script></html>'''
-for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md') + glob.glob('material/*/super.md') + glob.glob('material/*/complemento-libros.md') + [f for f in glob.glob('material/*/tema-*.md') if not f.endswith('-fuente.md')]):
+for md in sorted(glob.glob('material/*/trabajo/apuntes-clase.md') + glob.glob('material/*/apuntes-revisados.md') + glob.glob('material/*/super.md') + glob.glob('material/*/complemento-libros.md') + glob.glob('material/mas-alla/tema-*.md')):
     tema = os.path.basename(md).startswith('tema-')
     libros = 'complemento-libros' in md or tema
     t = expandir(open(md).read())
@@ -286,7 +286,7 @@ for md in sorted(glob.glob('material/*/apuntes-clase.md') + glob.glob('material/
         if m['sec']: secciones.append({'nombre': m['sec'], 'apuntes': []})
         secciones[-1]['apuntes'].append({'titulo': m['tit'], 'foto': m['foto'], 'texto': texto, 'aviso': aviso})
     print(len(ms), end=' ')
-    html = PLANTILLA.replace('__RETOS__', json.dumps(json.load(open(os.path.join(os.path.dirname(md), 'retos.json'))) if 'super' in md and os.path.exists(os.path.join(os.path.dirname(md), 'retos.json')) else {}).replace('</', '<\\/')).replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
+    html = PLANTILLA.replace('__RETOS__', json.dumps(json.load(open(os.path.join(os.path.dirname(md), 'trabajo/retos.json'))) if 'super' in md and os.path.exists(os.path.join(os.path.dirname(md), 'trabajo/retos.json')) else {}).replace('</', '<\\/')).replace('__TITULO__', titulo).replace('__DATOS__', json.dumps(secciones).replace('</', '<\\/'))
     rev = 'revisados' in md or 'super' in md or libros
     html = html.replace('__FLUJO__', 'true' if rev else 'false')
     if rev:

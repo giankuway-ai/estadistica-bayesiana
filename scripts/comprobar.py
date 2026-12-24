@@ -22,7 +22,7 @@ with sync_playwright() as p:
               return [document.querySelectorAll('article').length,document.querySelectorAll('mjx-container').length,bad.slice(0,12),bad.length,crudo.slice(0,10),[...new Set(anchas)]]}"""
             print(cap,pag,g.evaluate(q),errs)
             if pag=='super.html':
-                retos=json.load(open(R+cap+'/retos.json'))
+                retos=json.load(open(R+cap+'/trabajo/retos.json'))
                 print(' botones resolver',g.locator('.resolver').count(),'de',len(retos))
                 g.evaluate("document.querySelectorAll('article').forEach(a=>a.dataset.n=0)")
                 res=g.evaluate("""async()=>{let n=0,fail=[];for(const b of document.querySelectorAll('.resolver')){b.click();const art=b.closest('article');

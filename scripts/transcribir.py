@@ -1,5 +1,5 @@
 import json, os, subprocess, sys, time
-os.chdir('/home/gian/desarrollo/estadistica-bayesiana')
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 fuera = {'IMG-20260615-WA0043.jpg','IMG-20261012-WA0012.jpg','IMG-20261012-WA0013.jpg',
          'IMG-20261012-WA0014.jpg','IMG-20261012-WA0015.jpg','IMG-20261211-WA0014.jpg'}
 g = json.load(open('transcripciones/_repetidas.json'))

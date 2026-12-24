@@ -17,5 +17,5 @@ for pdf in sorted(glob.glob('material/0[1-6]-*/teoria.pdf')):
         if not resto.strip(): continue
         n += 1
         out += [f'## {n}. {titulo}', '', '```text', resto, '```', '']
-    open(pdf[:-3] + 'md', 'w').write('\n'.join(out))
+    open(os.path.dirname(pdf) + '/trabajo/teoria.md', 'w').write('\n'.join(out))
     print(pdf, n, 'diapositivas')

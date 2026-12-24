@@ -53,8 +53,8 @@ El profesor comparte su código y espera que se **adapte**, no que se escriba un
 | `teoria-complemento.md` | mapa del capítulo, secuencia, temas explicados, tablas resumen |
 | `apuntes-revisados.md` | teoría y ejemplos de clase, con fotos (`<!-- en-practica -->` excluye del material completo) |
 | `practica-resuelta.md` | todas las preguntas, con recordatorio y `💡 Pistas` |
-| `retos.json` | modo «resolverla yo»: `[color, nombre, consigna, correcta, [[mala, porqué]]]`; dentro de `$…$` usar `\lt` |
-| `diagramas/` | SVG generados por `scripts/diagramas.py` |
+| `trabajo/retos.json` | modo «resolverla yo»: `[color, nombre, consigna, correcta, [[mala, porqué]]]`; dentro de `$…$` usar `\lt` |
+| `diagramas/` | SVG generados por `scripts/graficos/diagramas.py` |
 
 Bloques propios: `:::paso <f|v|a|p|r|n> Título` (`? qué queremos`, `+ renglón`), `:::dist` (`Rol @ clave @ variable @ parámetros`, `= título @ fórmula`, `~ aviso`, y al final un bloque de código) y chips `[[f texto]]`.
 
@@ -65,7 +65,7 @@ Abrir con un **mapa del capítulo** que muestre cómo se conectan los subtemas (
 ## Construir y comprobar
 
 ```bash
-uv run scripts/diagramas.py            # si cambiaron los diagramas
+uv run scripts/graficos/diagramas.py            # si cambiaron los diagramas
 uv run python scripts/armar_super.py
 uv run python scripts/ver_apuntes.py
 uv run python scripts/hacer_inicio.py
@@ -85,7 +85,7 @@ Cuando el usuario corrija algo o aparezca un patrón nuevo del profesor, anótal
 
 ## Publicar los archivos para descargar
 
-Están en el Release `material` del repositorio privado. Tras regenerarlos, y con el visto bueno del usuario:
+Están en el Release `material` del repositorio público. Tras regenerarlos, y con el visto bueno del usuario:
 
 ```bash
 gh release upload material compartir/*.html compartir/libros/*.html --clobber

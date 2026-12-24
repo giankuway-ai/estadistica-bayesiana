@@ -8,13 +8,27 @@ Teorema de Bayes, posterior y predictiva.
 
 **[⬇️ Descargar el capítulo completo](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html)** (HTML, funciona sin internet)
 
+## Para estudiar
+
 | Material | Archivo |
 |---|---|
 | Apuntes revisados | [apuntes-revisados.md](apuntes-revisados.md) |
 | Práctica resuelta | [practica-resuelta.md](practica-resuelta.md) |
 | Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
+
+## Del profesor
+
+| Material | Archivo |
+|---|---|
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
+
+## Material extra
+
+| Material | Archivo |
+|---|---|
 | Ejercicios de libros | [descargar](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html), resueltos y citados con página (HTML) |
+
+<sub>`trabajo/` tiene los textos de los que salen estas páginas: no hace falta para estudiar.</sub>
 
 [Inicio](../../README.md) · [Cómo leer](../00-curso/como-leer.md) · [2. Modelos uniparamétricos →](../02-uniparametricos/README.md)

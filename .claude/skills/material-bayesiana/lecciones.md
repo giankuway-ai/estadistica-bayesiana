@@ -59,7 +59,7 @@
 - Los solucionarios tienen errores: recalcular siempre en R. No se repiten los ejercicios que ya están en la práctica del profesor.
 
 ## Temas extra: MCMC (2026-12-24)
-- Cada tema más allá del sílabo es un `tema-X-fuente.md` en el capítulo del que sale; da un HTML aparte en `compartir/libros/`. Los diagramas de MCMC salen de `scripts/diagramas_mcmc.py`, con cadenas de R.
+- Cada tema más allá del sílabo es un `material/mas-alla/trabajo/tema-X-fuente.md`; da un HTML aparte en `compartir/libros/`. Los diagramas de MCMC salen de `scripts/graficos/diagramas_mcmc.py`, con cadenas de R.
 - Partir de un ejemplo del profesor con respuesta exacta: así el método nuevo se comprueba. Decir cuándo no hace falta (Gibbs en el Ejemplo 15).
 - El error estándar de las diapositivas supone valores independientes: con una cadena hay que usar el tamaño efectivo.
 - Antes de escribir ejercicios nuevos, revisar los que ya están en `libros-fuente.md` y enlazarlos.
@@ -70,3 +70,5 @@
 - Los mensajes de error se prueban antes de escribirlos: un 3 en una Bernoulli no da error en JAGS.
 - Para confirmar que un tema se puede copiar y pegar, correr de corrido los bloques visibles y comparar con las salidas `#>`.
 - Los datos de Ntzoufras salen con espacios y signos dudosos en el texto del PDF: contrastar con la imagen de la página.
+
+- **Orden de la repo (2026-12-24, pedido del usuario):** en cada carpeta de `material/` queda a la vista solo lo que se lee; lo que usan los scripts va en `trabajo/`. Lo que pasa del sílabo va en `material/mas-alla/`, los planes en `planes/`, y nada suelto en la raíz. Símbolos y nombres: `material/00-curso/como-leer.md`.

@@ -1,4 +1,4 @@
-"""Arma material/<cap>/complemento-libros.md desde libros-fuente.md, y tema-X.md desde tema-X-fuente.md.
+"""Arma material/<cap>/complemento-libros.md desde trabajo/libros-fuente.md, y material/mas-alla/tema-X.md desde trabajo/tema-X-fuente.md.
 
 En la fuente, cada ejercicio empieza con «### Título» y puede usar:
   {G2.1} {L2.3}   cita con página (Gelman, Lee; también K Kruschke, Y Lynch, N Ntzoufras)
@@ -12,7 +12,7 @@ El tema jags necesita el programa JAGS y el paquete rjags.
 import glob, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, 'assets')
+sys.path.insert(0, 'scripts/graficos')
 from temas import enlace
 PAG = json.load(open('scripts/paginas-libros.json'))
 usadas = set()
@@ -60,15 +60,15 @@ def ejercicio(t):
     return re.sub(r'\{([GLKYN])(\d+\.\d+)\}', cita, t).strip()
 
 FIN = open('scripts/fuentes-libros.md').read()
-for f in sorted(glob.glob('material/*/libros-fuente.md') + glob.glob('material/*/tema-*-fuente.md')):
+for f in sorted(glob.glob('material/*/trabajo/libros-fuente.md') + glob.glob('material/mas-alla/trabajo/tema-*-fuente.md')):
     tema = 'tema-' in f
-    if sys.argv[1:] and not any(a == os.path.basename(f)[5:-10] if tema else os.path.basename(os.path.dirname(f)).startswith(a) for a in sys.argv[1:]): continue
+    if sys.argv[1:] and not any(a == os.path.basename(f)[5:-10] if tema else f.split('/')[1].startswith(a) for a in sys.argv[1:]): continue
     partes = re.split(r'(?m)^(?=### |## )', open(f).read() + ('' if tema else '\n\n' + FIN))
     with ThreadPoolExecutor(4) as ex: partes = list(ex.map(ejercicio, partes))
     n = 0; out = []
     for p in partes:
         if p.startswith('### '): n += 1; p = f'### {n}. ' + p[4:]
         out.append(p)
-    open(f.replace('-fuente', '') if tema else f.replace('libros-fuente', 'complemento-libros'), 'w').write('\n\n'.join(out) + '\n')
+    open(f.replace('trabajo/', '').replace('-fuente', '') if tema else f.replace('trabajo/libros-fuente', 'complemento-libros'), 'w').write('\n\n'.join(out) + '\n')
     print(f, n, 'apartados')
 print(len(usadas), 'ejercicios citados')

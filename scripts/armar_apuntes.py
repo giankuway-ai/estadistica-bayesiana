@@ -65,7 +65,7 @@ for cap, (carpeta, nombre) in CAPS.items():
     if nuevas: secciones.append(('Por ordenar', nuevas))
     total = sum(len(l) for _, l in secciones)
     if not total: continue
-    dest = f'material/{carpeta}'; shutil.rmtree(f'{dest}/fotos', ignore_errors=True); os.makedirs(f'{dest}/fotos')
+    dest = f'material/{carpeta}'; shutil.rmtree(f'{dest}/fotos', ignore_errors=True); os.makedirs(f'{dest}/fotos'); os.makedirs(f'{dest}/trabajo', exist_ok=True)
     out = [f'# {nombre}: apuntes de clase', '', '> Transcripción automática de las fotos, todavía sin revisar. Ante una duda, manda la foto.', '']
     k = 0
     for sec, lista in secciones:
@@ -76,13 +76,13 @@ for cap, (carpeta, nombre) in CAPS.items():
             foto = f'fotos/{k:02d}-{n}.jpg'
             shutil.copy(f'fotos-mejoradas/IMG-20{n}.jpg', f'{dest}/{foto}')
             aviso = ['> [!warning] Hay partes ilegibles: revisar con la foto.', ''] if '[ilegible]' in cuerpo else []
-            out += [f'### {k}. {tit}', '', f'![foto {k}]({foto})', ''] + aviso + [cuerpo, '']
-    open(f'{dest}/apuntes-clase.md', 'w').write('\n'.join(out))
+            out += [f'### {k}. {tit}', '', f'![foto {k}](../{foto})', ''] + aviso + [cuerpo, '']
+    open(f'{dest}/trabajo/apuntes-clase.md', 'w').write('\n'.join(out))
     resumen.append((nombre, k, sum('[ilegible]' in datos[n][2] for _, l in secciones for n in l)))
 # pendientes
 total = json.load(open('transcripciones/_repetidas.json'))
 fuera = {'IMG-20260615-WA0043.jpg','IMG-20261012-WA0012.jpg','IMG-20261012-WA0013.jpg','IMG-20261012-WA0014.jpg','IMG-20261012-WA0015.jpg','IMG-20261211-WA0014.jpg'}
 pend = sorted(k for k, v in total.items() if k not in fuera and not fuera & set(v) and not os.path.exists(f'transcripciones/{k[:-4]}.md'))
-open('pendientes.md','w').write(f'# Fotos pendientes de transcribir: {len(pend)}\n\nPara retomar: `uv run python scripts/transcribir.py` y luego `uv run python scripts/armar_apuntes.py`.\n\n' + ''.join(f'- [ ] [{p}](fotos-mejoradas/{p})\n' for p in pend))
+open('transcripciones/_pendientes.md','w').write(f'# Fotos pendientes de transcribir: {len(pend)}\n\nPara retomar: `uv run python scripts/transcribir.py` y luego `uv run python scripts/armar_apuntes.py`.\n\n' + ''.join(f'- [ ] [{p}](../fotos-mejoradas/{p})\n' for p in pend))
 for r in resumen: print(r)
 print('usadas', len(usadas), 'de', len(datos), '| pendientes', len(pend), '| sin usar', sorted(set(datos)-usadas))
