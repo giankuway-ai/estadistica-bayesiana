@@ -1,6 +1,6 @@
 # Más allá del sílabo
 
-El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **82 temas**, ordenados según el capítulo que continúan. Salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en un tema.
+El curso llega hasta posteriores con fórmula conocida, regresión lineal y una primera simulación. A partir de ahí se abren **83 temas**, ordenados según el capítulo que continúan. Salen de recorrer todos los capítulos de los 12 libros disponibles: cada uno quedó ubicado en el curso o en un tema.
 
 Hay tres mapas, y cada uno responde una pregunta:
 
@@ -23,13 +23,14 @@ Hay tres mapas, y cada uno responde una pregunta:
 
 **Cómo leerlo:** hay un bloque por capítulo del curso, con los temas que lo continúan. Dentro de cada bloque, los temas van agrupados en ramas.
 
-- **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 30 de los 82; algunos tienen casos sencillos que se resuelven sin MCMC.
+- **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 30 de los 83; algunos tienen casos sencillos que se resuelven sin MCMC.
 - **Círculo naranja relleno:** ya tiene ejercicios en este repositorio.
+- **Machine learning:** tiene su propio bloque, porque continúa varios capítulos. Separa lo supervisado (hay una respuesta conocida) de lo no supervisado (nadie la dio).
 - **Más lejos del curso:** cuatro temas que piden varios de los anteriores.
 
 <picture>
 <source media="(max-width: 600px)" srcset="../../assets/mapa-celular.svg">
-<img src="../../assets/mapa.svg" width="100%" alt="Mapa de 82 temas ordenados por los seis capítulos del curso, con una M en los que suelen necesitar MCMC. Un último bloque reúne los más lejanos">
+<img src="../../assets/mapa.svg" width="100%" alt="Mapa de 83 temas ordenados por los seis capítulos del curso, más un bloque de machine learning y otro con los temas más lejanos. Una M marca los que suelen necesitar MCMC">
 </picture>
 
 ## 3. Por libros: ¿cuál uso y a qué llego?
@@ -45,7 +46,7 @@ Hay tres mapas, y cada uno responde una pregunta:
 
 ## Por dónde ir
 
-Nadie necesita los 82. **MCMC (6.2)** es la puerta: otros 29 temas suelen necesitarlo.
+Nadie necesita los 83. **MCMC (6.2)** es la puerta: otros 29 temas suelen necesitarlo.
 
 | Si quieres… | Recorrido | Libro principal |
 |---|---|---|
@@ -53,13 +54,13 @@ Nadie necesita los 82. **MCMC (6.2)** es la puerta: otros 29 temas suelen necesi
 | analizar datos en el trabajo | lo esencial → revisión predictiva (5.9) → logística (5.3) → tamaño de muestra (4.10) | Kruschke y Gelman |
 | experimentos y pruebas A/B | prueba A/B (4.9) → tamaño de muestra (4.10) → cuándo parar (4.11) → ¿da igual? (4.5) → factoriales (4.13) | Kruschke, caps. 11 a 13, 16 y 20 |
 | salud | pruebas diagnósticas (1.3) → MCMC (6.2) → 5.2 → 2.5 → 5.8 → 5.20 | Christensen y Lesaffre |
-| machine learning | redes (1.5) → Naive Bayes (1.4) → clasificar (5.28) → SVM (5.30) → procesos gaussianos (5.15) → mezclas (2.6) → 6.9 | Barber |
+| machine learning | redes (1.4) → Naive Bayes (7.1) → clasificar (7.2) → procesos gaussianos (5.15) → factores (7.5) → mezclas (7.6) → 6.9 | Barber |
 | series de tiempo | autorregresivos (5.21) → dinámicos (5.22) → Kalman (5.23) → estacionalidad (5.24) → cambios de régimen (5.27) | Barber, Migon y Gelman |
-| teoría o posgrado | elegir la priori (2.1 a 2.3) → 4.4 → 4.6 → 3.2 → 2.7 | Berger y Gelman |
+| teoría o posgrado | elegir la priori (2.1 a 2.3) → 4.4 → 4.6 → 3.2 → 7.7 | Berger y Gelman |
 
-«6.2» es el tema 2 del capítulo 6. Los que empiezan con 7 están en «Más lejos del curso».
+«6.2» es el tema 2 del capítulo 6. Los que empiezan con 7 son de machine learning, y con 8, de «Más lejos del curso».
 
-## Los 82 temas
+## Los 83 temas
 
 🟠 ya tiene ejercicios · Ⓜ️ suele necesitar MCMC
 
@@ -76,12 +77,11 @@ En el curso: teorema de Bayes y predictiva.
 | 1.1 | **Intercambiabilidad** | ¿Por qué puedo tratar los datos como iid dado θ? | Lesaffre, 3.5, p. 58 | Migon, 2.4, p. 37 · Gelman, 5.2, p. 104 |
 | 1.2 | 🟠 **Principio de verosimilitud y reglas de parada** | ¿Importa por qué dejé de tomar datos? | Lee, 7.1 | Berger, 1.6, p. 27 · Kruschke, cap. 11, p. 297 |
 
-**Clasificar y diagnosticar.** Al terminar puedes decir qué tan buena es una prueba y a qué grupo pertenece un caso.
+**Diagnosticar.** Al terminar puedes decir qué tan buena es una prueba.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
 | 1.3 | **Pruebas diagnósticas** | ¿Qué tan buena es una prueba? | Christensen, cap. 14, p. 365 | Lesaffre, 13.2, p. 382 |
-| 1.4 | **Naive Bayes** | ¿Cómo clasifico con el teorema del capítulo 1? | Barber, cap. 10, p. 241 | - |
 
 *Proyecto para cerrar:* estimar la sensibilidad de una prueba sin una referencia perfecta y ver cuánto cambia con la prevalencia.
 
@@ -89,11 +89,12 @@ En el curso: teorema de Bayes y predictiva.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 1.5 | **Redes bayesianas** | ¿Cómo aplico Bayes con diez variables conectadas? | Barber, cap. 3, p. 37 | Barber, cap. 2, p. 29 |
-| 1.6 | **Calcular en una red** | ¿Cómo se hace la cuenta sin sumar todo? | Barber, cap. 5, p. 83 | Barber, cap. 4, p. 65 · Barber, cap. 6, p. 107 |
-| 1.7 | **Aprender la red de los datos** | ¿Quién está conectado con quién? | Barber, cap. 9, p. 203 | - |
+| 1.4 | **Redes bayesianas** | ¿Cómo aplico Bayes con diez variables conectadas? | Barber, cap. 3, p. 37 | Barber, cap. 2, p. 29 |
+| 1.5 | **Calcular en una red** | ¿Cómo se hace la cuenta sin sumar todo? | Barber, cap. 5, p. 83 | Barber, cap. 4, p. 65 · Barber, cap. 6, p. 107 |
+| 1.6 | **Aprender la red de los datos** | ¿Quién está conectado con quién? | Barber, cap. 9, p. 203 | - |
+| 1.7 | **Causas con una red** | ¿Qué pasa si intervengo, en vez de solo mirar? | Barber, 3.4, p. 53 | Gelman, 8.6, p. 220 |
 
-*Proyecto para cerrar:* construir una red bayesiana de cinco variables y un filtro de correo no deseado con Naive Bayes.
+*Proyecto para cerrar:* construir una red bayesiana de cinco variables y usarla para responder preguntas.
 
 ### 2. Un parámetro
 
@@ -116,15 +117,6 @@ En el curso: conjugadas, Jeffreys y mixturas de prioris.
 | 2.4 | 🟠 **Censura y truncamiento** | ¿Y si solo sé que el valor es mayor que un límite? | Gelman, 8.7, p. 224 | Kruschke, 25.4, p. 732 |
 | 2.5 | **Supervivencia** | ¿Cuánto tarda en ocurrir algo, si algunos casos no terminaron? | Christensen, cap. 12, p. 301 | Lesaffre, cap. 14, p. 390 |
 
-**Grupos ocultos.** Al terminar puedes encontrar grupos que nadie anotó.
-
-| | Tema | Qué responde | Empieza por | Además |
-|---|---|---|---|---|
-| 2.6 | **Mezclas** Ⓜ️ | ¿Hay subgrupos que nadie registró? | Gelman, cap. 22, p. 519 | Barber, cap. 20, p. 417 |
-| 2.7 | **Procesos de Dirichlet** Ⓜ️ | ¿Y si no sé cuántos grupos hay? | Christensen, cap. 15, p. 385 | Gelman, cap. 23, p. 545 |
-
-*Proyecto para cerrar:* buscar cuántos grupos hay en una base de clientes simulada.
-
 ### 3. Varios parámetros
 
 En el curso: normal con media y varianza, multinomial.
@@ -141,13 +133,11 @@ En el curso: normal con media y varianza, multinomial.
 
 *Proyecto para cerrar:* estimar la tasa de cada distrito o tienda con un modelo jerárquico y ver cuáles se mueven más hacia el promedio.
 
-**Muchas variables.** Al terminar puedes resumir muchas variables y completar los datos que faltan.
+**Datos incompletos.** Al terminar puedes completar los datos que faltan sin inventar información.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 3.6 | **Factores y componentes** | ¿Puedo resumir muchas variables en pocas? | Barber, cap. 21, p. 443 | Barber, cap. 15, p. 323 |
-| 3.7 | **Datos faltantes** Ⓜ️ | ¿Cómo uso filas incompletas? | Gelman, cap. 18, p. 449 | Lynch, 7.4, p. 182 · Lesaffre, 15.3, p. 420 · Christensen, 10.5, p. 285 |
-| 3.8 | **Temas en textos** Ⓜ️ | ¿De qué hablan miles de documentos? | Barber, 20.6, p. 433 | - |
+| 3.6 | **Datos faltantes** Ⓜ️ | ¿Cómo uso filas incompletas? | Gelman, cap. 18, p. 449 | Lynch, 7.4, p. 182 · Lesaffre, 15.3, p. 420 · Christensen, 10.5, p. 285 |
 
 *Proyecto para cerrar:* borrar a propósito el 20 % de una base, completarla de dos formas y comparar con la verdadera.
 
@@ -256,18 +246,6 @@ En el curso: regresión lineal y validación del modelo.
 
 *Proyecto para cerrar:* pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta.
 
-**Machine learning.** Al terminar puedes clasificar y recomendar sabiendo cuánta duda queda.
-
-| | Tema | Qué responde | Empieza por | Además |
-|---|---|---|---|---|
-| 5.28 | **Clasificación bayesiana** | ¿Qué gana un clasificador si conoce su incertidumbre? | Barber, cap. 18, p. 381 | Barber, cap. 13, p. 303 · Barber, cap. 14, p. 317 · Barber, cap. 16, p. 351 · Barber, cap. 17, p. 359 |
-| 5.29 | **Vecinos más cercanos** | ¿A qué se parece este caso nuevo? | Barber, cap. 14, p. 317 | - |
-| 5.30 | **Vectores de soporte y de relevancia** | ¿Cómo separo dos grupos con una frontera curva? | Barber, 17.5, p. 373 | Barber, 18.1, p. 388 |
-| 5.31 | **Sistemas de recomendación** | ¿Qué le gustaría a esta persona, si vio pocas cosas? | Barber, 15.5, p. 335 | - |
-| 5.32 | **Aprendizaje por refuerzo** | ¿Cómo aprende un programa por prueba y error? | Barber, 7.9, p. 154 | Barber, 7.5, p. 143 |
-
-*Proyecto para cerrar:* entrenar tres clasificadores con los mismos datos y comparar no solo cuántos aciertan, sino si sus probabilidades son creíbles.
-
 ### 6. Simulación
 
 En el curso: Monte Carlo y muestreo de rechazo.
@@ -293,6 +271,39 @@ En el curso: Monte Carlo y muestreo de rechazo.
 | 6.8 | 🟠 **EM y aumento de datos** | ¿Ayuda inventar una variable que no se ve? | Lee, 9.2 | Gelman, 13.4, p. 320 · Barber, cap. 11, p. 253 · Lesaffre, 7.5, p. 195 · Casella, 7.2.4, p. 326 |
 | 6.9 | **Inferencia aproximada: variacional y ABC** | ¿Qué hago si simular tarda demasiado o no puedo escribir la verosimilitud? | Lee, cap. 10 | Gelman, cap. 13, p. 311 · Barber, cap. 28, p. 585 · Migon, cap. 5, p. 163 |
 
+### Machine learning
+
+Continúa los capítulos 1, 2, 3 y 5.
+
+**Supervisado: hay una respuesta conocida.** Al terminar puedes clasificar y predecir sabiendo cuánta duda queda.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 7.1 | **Naive Bayes** | ¿Cómo clasifico con el teorema del capítulo 1? | Barber, cap. 10, p. 241 | - |
+| 7.2 | **Clasificación bayesiana** | ¿Qué gana un clasificador si conoce su incertidumbre? | Barber, cap. 18, p. 381 | Barber, cap. 13, p. 303 · Barber, cap. 14, p. 317 · Barber, cap. 16, p. 351 · Barber, cap. 17, p. 359 |
+| 7.3 | **Vecinos más cercanos** | ¿A qué se parece este caso nuevo? | Barber, cap. 14, p. 317 | - |
+| 7.4 | **Vectores de soporte y de relevancia** | ¿Cómo separo dos grupos con una frontera curva? | Barber, 17.5, p. 373 | Barber, 18.1, p. 388 |
+
+*Proyecto para cerrar:* entrenar un filtro de correo no deseado con Naive Bayes, compararlo con otros dos clasificadores y ver si sus probabilidades son creíbles.
+
+**No supervisado: nadie dio la respuesta.** Al terminar puedes encontrar grupos y resumir variables que nadie etiquetó.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 7.5 | **Factores y componentes** | ¿Puedo resumir muchas variables en pocas? | Barber, cap. 21, p. 443 | Barber, cap. 15, p. 323 |
+| 7.6 | **Mezclas** Ⓜ️ | ¿Hay subgrupos que nadie registró? | Gelman, cap. 22, p. 519 | Barber, cap. 20, p. 417 |
+| 7.7 | **Procesos de Dirichlet** Ⓜ️ | ¿Y si no sé cuántos grupos hay? | Christensen, cap. 15, p. 385 | Gelman, cap. 23, p. 545 |
+| 7.8 | **Temas en textos** Ⓜ️ | ¿De qué hablan miles de documentos? | Barber, 20.6, p. 433 | - |
+
+*Proyecto para cerrar:* buscar cuántos grupos hay en una base de clientes simulada.
+
+**Recomendar y aprender actuando.** Al terminar puedes elegir la siguiente acción mientras todavía aprendes.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 7.9 | **Sistemas de recomendación** | ¿Qué le gustaría a esta persona, si vio pocas cosas? | Barber, 15.5, p. 335 | - |
+| 7.10 | **Aprendizaje por refuerzo** | ¿Cómo aprende un programa por prueba y error? | Barber, 7.9, p. 154 | Barber, 7.5, p. 143 |
+
 ### Más lejos del curso
 
 Piden varios de los temas de arriba.
@@ -301,10 +312,10 @@ Piden varios de los temas de arriba.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 7.1 | **Redes de neuronas** | ¿Cómo aprende secuencias una red? | Barber, cap. 26, p. 539 | - |
-| 7.2 | **Mapas de enfermedades** Ⓜ️ | ¿Los distritos vecinos se parecen? | Lesaffre, cap. 16, p. 430 | - |
-| 7.3 | **Análisis de imágenes** Ⓜ️ | ¿Cómo limpio una imagen con ruido? | Lesaffre, 16.3, p. 444 | - |
-| 7.4 | **Supervivencia con medidas repetidas** Ⓜ️ | ¿La evolución del paciente anuncia el evento? | Lesaffre, 15.4, p. 424 | - |
+| 8.1 | **Redes de neuronas** | ¿Cómo aprende secuencias una red? | Barber, cap. 26, p. 539 | - |
+| 8.2 | **Mapas de enfermedades** Ⓜ️ | ¿Los distritos vecinos se parecen? | Lesaffre, cap. 16, p. 430 | - |
+| 8.3 | **Análisis de imágenes** Ⓜ️ | ¿Cómo limpio una imagen con ruido? | Lesaffre, 16.3, p. 444 | - |
+| 8.4 | **Supervivencia con medidas repetidas** Ⓜ️ | ¿La evolución del paciente anuncia el evento? | Lesaffre, 15.4, p. 424 | - |
 
 
 <!-- /temas -->
@@ -330,20 +341,20 @@ Piden varios de los temas de arriba.
 
 ### Para qué usar cada capítulo de cada libro
 
-Sirve al revés: si abres un libro, aquí ves en qué bloque del mapa entra cada capítulo. El 7 es «Más lejos del curso». En Casella solo se usan las secciones bayesianas.
+Sirve al revés: si abres un libro, aquí ves en qué bloque del mapa entra cada capítulo. El 7 es machine learning y el 8, «Más lejos del curso». En Casella solo se usan las secciones bayesianas.
 
 <!-- libros -->
 
 | Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |
 |---|---|---|
 | Kruschke | 1, 2, 3, 4, 5, 6, 15 | 7 → 6 · 8 → 6 · 9 → 3 · 10 → 4 · 11 → 1, 4 · 12 → 4 · 13 → 4 · 14 → 6 · 16 → 4, 5 · 17 → 5 · 18 → 5 · 19 → 3 · 20 → 3, 4 · 21 → 5 · 22 → 5 · 23 → 5 · 24 → 5 · 25 → 2 |
-| Gelman | 1, 2, 3, 10, 14 | 2 → 2 · 3 → 5 · 4 → 6 · 5 → 1, 3 · 6 → 5 · 7 → 5 · 8 → 2, 4, 5 · 9 → 4 · 10 → 6 · 11 → 6 · 12 → 6 · 13 → 6 · 14 → 5 · 15 → 4, 5 · 16 → 5 · 17 → 5 · 18 → 3 · 19 → 5 · 20 → 5 · 21 → 5 · 22 → 2 · 23 → 2 |
+| Gelman | 1, 2, 3, 10, 14 | 2 → 2 · 3 → 5 · 4 → 6 · 5 → 1, 3 · 6 → 5 · 7 → 5 · 8 → 1, 2, 4, 5 · 9 → 4 · 10 → 6 · 11 → 6 · 12 → 6 · 13 → 6 · 14 → 5 · 15 → 4, 5 · 16 → 5 · 17 → 5 · 18 → 3 · 19 → 5 · 20 → 5 · 21 → 5 · 22 → 7 · 23 → 7 |
 | Lee | 1, 2, 3, 4, 5, 6 | 3 → 2 · 6 → 3 · 7 → 1, 3 · 8 → 3 · 9 → 6 · 10 → 6 |
-| Christensen | 1, 2, 3, 4, 5, 6, 7, 9 | 4 → 4 · 5 → 4 · 8 → 5 · 9 → 3, 5 · 10 → 3, 5 · 11 → 5 · 12 → 2 · 13 → 5 · 14 → 1 · 15 → 2, 5 |
-| Lesaffre | 1, 2, 3, 4, 5, 17 | 3 → 1, 6 · 5 → 2 · 6 → 6 · 7 → 6 · 8 → 6 · 9 → 3, 5 · 10 → 5 · 11 → 4, 5 · 12 → 5 · 13 → 1, 5 · 14 → 2 · 15 → 3, 5, 7 · 16 → 7 |
+| Christensen | 1, 2, 3, 4, 5, 6, 7, 9 | 4 → 4 · 5 → 4 · 8 → 5 · 9 → 3, 5 · 10 → 3, 5 · 11 → 5 · 12 → 2 · 13 → 5 · 14 → 1 · 15 → 5, 7 |
+| Lesaffre | 1, 2, 3, 4, 5, 17 | 3 → 1, 6 · 5 → 2 · 6 → 6 · 7 → 6 · 8 → 6 · 9 → 3, 5 · 10 → 5 · 11 → 4, 5 · 12 → 5 · 13 → 1, 5 · 14 → 2 · 15 → 3, 5, 8 · 16 → 8 |
 | Ntzoufras | 1, 5 | 2 → 6 · 3 → 6 · 4 → 6 · 5 → 3 · 6 → 3, 5 · 7 → 5 · 8 → 5 · 9 → 3, 4, 5 · 10 → 5 · 11 → 4, 5, 6 |
 | Lynch | 1, 2, 3, 7, 11 | 4 → 6 · 5 → 6 · 6 → 6 · 7 → 3 · 8 → 5 · 9 → 5 · 10 → 5 |
-| Barber | 1, 8 | 2 → 1 · 3 → 1, 5 · 4 → 1 · 5 → 1 · 6 → 1 · 7 → 4, 5 · 9 → 1 · 10 → 1 · 11 → 6 · 12 → 4 · 13 → 5 · 14 → 5 · 15 → 3, 5 · 16 → 5 · 17 → 5 · 18 → 5 · 19 → 5 · 20 → 2, 3 · 21 → 3 · 22 → 5 · 23 → 5 · 24 → 5 · 25 → 5 · 26 → 7 · 27 → 6 · 28 → 6 |
+| Barber | 1, 8 | 2 → 1 · 3 → 1, 5 · 4 → 1 · 5 → 1 · 6 → 1 · 7 → 4, 7 · 9 → 1 · 10 → 7 · 11 → 6 · 12 → 4 · 13 → 7 · 14 → 7 · 15 → 7 · 16 → 7 · 17 → 7 · 18 → 7 · 19 → 5 · 20 → 7 · 21 → 7 · 22 → 5 · 23 → 5 · 24 → 5 · 25 → 5 · 26 → 8 · 27 → 6 · 28 → 6 |
 | Berger | 1, 4 | 1 → 1 · 2 → 4 · 3 → 2 · 4 → 2, 3, 4 · 5 → 4 · 6 → 4 · 7 → 4 · 8 → 4 |
 | Correa | 1, 2, 3, 4, 6, 7, 8, 12 | 5 → 2 · 9 → 6 · 10 → 6 · 11 → 5 · 13 → 5 |
 | Migon | 1, 2, 4, 6, 7 | 2 → 1 · 3 → 2 · 4 → 3 · 5 → 6 · 8 → 5 |
@@ -358,8 +369,8 @@ El más reciente es de 2020 y la mayoría tiene más de diez años. Para estos t
 - **PSIS-LOO**, la forma actual de comparar modelos por su predicción. Gelman llega hasta WAIC y validación cruzada (cap. 7).
 - **Calibración basada en simulación**, para comprobar que el programa simula bien.
 - **`brms` y `rstanarm`**, que ajustan estos modelos en R con una fórmula parecida a la de `lm`.
-- **Experimentos que se adaptan mientras corren** (*bandits*). Kruschke solo trata cuándo parar (cap. 13). Es lo que más falta hace para pruebas A/B.
-- **Redes neuronales y *deep learning*.** Solo hay menciones sueltas, sobre todo en Barber.
+- **Experimentos que se adaptan mientras corren** (*bandits*). Kruschke solo trata cuándo parar (cap. 13). Es lo que más falta hace para pruebas A/B; hay papers en [Bayes e inteligencia artificial](bayes-e-ia.md).
+- **Redes neuronales y *deep learning*.** Solo hay menciones sueltas, sobre todo en Barber. Los papers están en [Bayes e inteligencia artificial](bayes-e-ia.md).
 - **Árboles y bosques aleatorios.** Ningún libro les dedica un capítulo.
 
 Se comprobó buscando esos términos en el texto de diez libros; Berger y Casella están escaneados y se revisaron por su índice y su fecha.

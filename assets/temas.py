@@ -12,22 +12,22 @@ CURSO = {'K': [1, 2, 3, 4, 5, 6, 15], 'G': [1, 2, 3, 10, 14], 'L': [1, 2, 3, 4, 
          'N': [1, 5], 'Y': [1, 2, 3, 7, 11], 'B': [1, 8], 'J': [1, 4], 'R': [1, 2, 3, 4, 6, 7, 8, 12], 'M': [1, 2, 4, 6, 7]}
 
 # (color, capítulo del curso, qué se vio ahí, ramas); rama: (nombre, al terminar puedes, proyecto o vacío, temas).
-# El séptimo bloque no es un capítulo: reúne lo que pide varios de los anteriores.
+# Los dos últimos bloques no son capítulos: machine learning, y lo que pide varios de los anteriores.
 CAPITULOS = [
  ('#fb923c', '1. Introducción', 'teorema de Bayes y predictiva', [
   ('Fundamentos', 'justificar por qué el método funciona y cuándo dejar de tomar datos',
    '', [
    ('Intercambiabilidad', 'Intercam-|biabilidad', '¿Por qué puedo tratar los datos como iid dado θ?', [('S', '3.5', 58), ('M', '2.4', 37), ('G', '5.2', 104)], 0, 0),
    ('Principio de verosimilitud y reglas de parada', 'Reglas de|parada', '¿Importa por qué dejé de tomar datos?', [('L', '7.1', None), ('J', '1.6', 27), ('K', 'cap. 11', 297)], 4, 0)]),
-  ('Clasificar y diagnosticar', 'decir qué tan buena es una prueba y a qué grupo pertenece un caso',
+  ('Diagnosticar', 'decir qué tan buena es una prueba',
    'estimar la sensibilidad de una prueba sin una referencia perfecta y ver cuánto cambia con la prevalencia', [
-   ('Pruebas diagnósticas', 'Pruebas|diagnósticas', '¿Qué tan buena es una prueba?', [('C', 'cap. 14', 365), ('S', '13.2', 382)], 0, 0),
-   ('Naive Bayes', 'Naive|Bayes', '¿Cómo clasifico con el teorema del capítulo 1?', [('B', 'cap. 10', 241)], 0, 0)]),
+   ('Pruebas diagnósticas', 'Pruebas|diagnósticas', '¿Qué tan buena es una prueba?', [('C', 'cap. 14', 365), ('S', '13.2', 382)], 0, 0)]),
   ('Muchas variables conectadas', 'razonar con muchas variables a la vez',
-   'construir una red bayesiana de cinco variables y un filtro de correo no deseado con Naive Bayes', [
+   'construir una red bayesiana de cinco variables y usarla para responder preguntas', [
    ('Redes bayesianas', 'Redes|bayesianas', '¿Cómo aplico Bayes con diez variables conectadas?', [('B', 'cap. 3', 37), ('B', 'cap. 2', 29)], 0, 0),
    ('Calcular en una red', 'Calcular en|una red', '¿Cómo se hace la cuenta sin sumar todo?', [('B', 'cap. 5', 83), ('B', 'cap. 4', 65), ('B', 'cap. 6', 107)], 0, 0),
-   ('Aprender la red de los datos', 'Aprender|la red', '¿Quién está conectado con quién?', [('B', 'cap. 9', 203)], 0, 0)])]),
+   ('Aprender la red de los datos', 'Aprender|la red', '¿Quién está conectado con quién?', [('B', 'cap. 9', 203)], 0, 0),
+   ('Causas con una red', 'Causas|con una red', '¿Qué pasa si intervengo, en vez de solo mirar?', [('B', '3.4', 53), ('G', '8.6', 220)], 0, 0)])]),
  ('#facc15', '2. Un parámetro', 'conjugadas, Jeffreys y mixturas de prioris', [
   ('Elegir la priori', 'defender una priori ante alguien que no está de acuerdo',
    'preguntar a tres personas lo que creen de una proporción, convertirlo en tres betas y ver cuántos datos hacen falta para que coincidan', [
@@ -37,11 +37,7 @@ CAPITULOS = [
   ('Tiempos y censura', 'analizar tiempos aunque algunos casos no hayan terminado',
    '', [
    ('Censura y truncamiento', 'Censura y|truncamiento', '¿Y si solo sé que el valor es mayor que un límite?', [('G', '8.7', 224), ('K', '25.4', 732)], 2, 0),
-   ('Supervivencia', 'Super-|vivencia', '¿Cuánto tarda en ocurrir algo, si algunos casos no terminaron?', [('C', 'cap. 12', 301), ('S', 'cap. 14', 390)], 0, 0)]),
-  ('Grupos ocultos', 'encontrar grupos que nadie anotó',
-   'buscar cuántos grupos hay en una base de clientes simulada', [
-   ('Mezclas', 'Mezclas', '¿Hay subgrupos que nadie registró?', [('G', 'cap. 22', 519), ('B', 'cap. 20', 417)], 0, 1),
-   ('Procesos de Dirichlet', 'Procesos de|Dirichlet', '¿Y si no sé cuántos grupos hay?', [('C', 'cap. 15', 385), ('G', 'cap. 23', 545)], 0, 1)])]),
+   ('Supervivencia', 'Super-|vivencia', '¿Cuánto tarda en ocurrir algo, si algunos casos no terminaron?', [('C', 'cap. 12', 301), ('S', 'cap. 14', 390)], 0, 0)])]),
  ('#4ade80', '3. Varios parámetros', 'normal con media y varianza, multinomial', [
   ('Varios grupos a la vez', 'comparar muchos grupos aunque algunos tengan pocos datos',
    'estimar la tasa de cada distrito o tienda con un modelo jerárquico y ver cuáles se mueven más hacia el promedio', [
@@ -50,11 +46,9 @@ CAPITULOS = [
    ('Bayes empírico', 'Bayes|empírico', '¿Puedo sacar la priori de los mismos datos?', [('M', '4.4', 119), ('J', '4.5', 167), ('S', '9.3', 238), ('L', '7.8', None)], 0, 0),
    ('El modelo jerárquico', 'Modelo|jerárquico', '¿Cómo aprenden unos grupos de otros?', [('K', 'cap. 9', 221), ('G', 'cap. 5', 101), ('L', 'cap. 8', None), ('S', 'cap. 9', 227), ('N', 'cap. 9', 305), ('J', '4.6', 180)], 6, 1),
    ('Metaanálisis', 'Meta-|análisis', '¿Cómo junto varios estudios del mismo tema?', [('G', '5.6', 124)], 0, 1)]),
-  ('Muchas variables', 'resumir muchas variables y completar los datos que faltan',
+  ('Datos incompletos', 'completar los datos que faltan sin inventar información',
    'borrar a propósito el 20 % de una base, completarla de dos formas y comparar con la verdadera', [
-   ('Factores y componentes', 'Factores y|componentes', '¿Puedo resumir muchas variables en pocas?', [('B', 'cap. 21', 443), ('B', 'cap. 15', 323)], 0, 0),
-   ('Datos faltantes', 'Datos|faltantes', '¿Cómo uso filas incompletas?', [('G', 'cap. 18', 449), ('Y', '7.4', 182), ('S', '15.3', 420), ('C', '10.5', 285)], 0, 1),
-   ('Temas en textos', 'Temas en|textos', '¿De qué hablan miles de documentos?', [('B', '20.6', 433)], 0, 1)])]),
+   ('Datos faltantes', 'Datos|faltantes', '¿Cómo uso filas incompletas?', [('G', 'cap. 18', 449), ('Y', '7.4', 182), ('S', '15.3', 420), ('C', '10.5', 285)], 0, 1)])]),
  ('#f87171', '4. Inferencia', 'decisión, estimación, intervalos e hipótesis', [
   ('Decidir mejor', 'elegir la mejor acción y saber cuánto vale medir más',
    '', [
@@ -116,14 +110,7 @@ CAPITULOS = [
    ('Estacionalidad', 'Estaciona-|lidad', '¿Qué se repite cada semana o cada año?', [('G', '21.2', 505)], 0, 0),
    ('Volatilidad (ARCH y GARCH)', 'Volatilidad|(GARCH)', '¿Y si lo que cambia es la variación?', [('B', '24.2', 502)], 0, 1),
    ('Estados ocultos', 'Estados|ocultos', '¿En qué estado está el sistema, si no lo veo?', [('B', 'cap. 23', 469)], 0, 0),
-   ('Cambios de régimen', 'Cambios de|régimen', '¿Cuándo cambió el comportamiento?', [('B', 'cap. 25', 521)], 0, 0)]),
-  ('Machine learning', 'clasificar y recomendar sabiendo cuánta duda queda',
-   'entrenar tres clasificadores con los mismos datos y comparar no solo cuántos aciertan, sino si sus probabilidades son creíbles', [
-   ('Clasificación bayesiana', 'Clasificación|bayesiana', '¿Qué gana un clasificador si conoce su incertidumbre?', [('B', 'cap. 18', 381), ('B', 'cap. 13', 303), ('B', 'cap. 14', 317), ('B', 'cap. 16', 351), ('B', 'cap. 17', 359)], 0, 0),
-   ('Vecinos más cercanos', 'Vecinos|cercanos', '¿A qué se parece este caso nuevo?', [('B', 'cap. 14', 317)], 0, 0),
-   ('Vectores de soporte y de relevancia', 'SVM|y RVM', '¿Cómo separo dos grupos con una frontera curva?', [('B', '17.5', 373), ('B', '18.1', 388)], 0, 0),
-   ('Sistemas de recomendación', 'Recomen-|daciones', '¿Qué le gustaría a esta persona, si vio pocas cosas?', [('B', '15.5', 335)], 0, 0),
-   ('Aprendizaje por refuerzo', 'Aprendizaje|por refuerzo', '¿Cómo aprende un programa por prueba y error?', [('B', '7.9', 154), ('B', '7.5', 143)], 0, 0)])]),
+   ('Cambios de régimen', 'Cambios de|régimen', '¿Cuándo cambió el comportamiento?', [('B', 'cap. 25', 521)], 0, 0)])]),
  ('#22d3ee', '6. Simulación', 'Monte Carlo y muestreo de rechazo', [
   ('Simular cualquier posterior', 'obtener la posterior de casi cualquier modelo y saber si la simulación es de fiar',
    'programar Metropolis en R para un problema de la práctica, repetirlo en JAGS y comparar con la respuesta exacta', [
@@ -138,6 +125,23 @@ CAPITULOS = [
    ('Teoría con muestras grandes', 'Muestras|grandes', '¿Cuándo la posterior se parece a una normal?', [('G', 'cap. 4', 83), ('S', '3.6', 60), ('M', '5.3', 176)], 6, 0),
    ('EM y aumento de datos', 'EM y aumento|de datos', '¿Ayuda inventar una variable que no se ve?', [('L', '9.2', None), ('G', '13.4', 320), ('B', 'cap. 11', 253), ('S', '7.5', 195), ('A', '7.2.4', 326)], 6, 0),
    ('Inferencia aproximada: variacional y ABC', 'Variacional|y ABC', '¿Qué hago si simular tarda demasiado o no puedo escribir la verosimilitud?', [('L', 'cap. 10', None), ('G', 'cap. 13', 311), ('B', 'cap. 28', 585), ('M', 'cap. 5', 163)], 0, 0)])]),
+ ('#f472b6', 'Machine learning', 'continúa los capítulos 1, 2, 3 y 5', [
+  ('Supervisado: hay una respuesta conocida', 'clasificar y predecir sabiendo cuánta duda queda',
+   'entrenar un filtro de correo no deseado con Naive Bayes, compararlo con otros dos clasificadores y ver si sus probabilidades son creíbles', [
+   ('Naive Bayes', 'Naive|Bayes', '¿Cómo clasifico con el teorema del capítulo 1?', [('B', 'cap. 10', 241)], 0, 0),
+   ('Clasificación bayesiana', 'Clasificación|bayesiana', '¿Qué gana un clasificador si conoce su incertidumbre?', [('B', 'cap. 18', 381), ('B', 'cap. 13', 303), ('B', 'cap. 14', 317), ('B', 'cap. 16', 351), ('B', 'cap. 17', 359)], 0, 0),
+   ('Vecinos más cercanos', 'Vecinos|cercanos', '¿A qué se parece este caso nuevo?', [('B', 'cap. 14', 317)], 0, 0),
+   ('Vectores de soporte y de relevancia', 'SVM|y RVM', '¿Cómo separo dos grupos con una frontera curva?', [('B', '17.5', 373), ('B', '18.1', 388)], 0, 0)]),
+  ('No supervisado: nadie dio la respuesta', 'encontrar grupos y resumir variables que nadie etiquetó',
+   'buscar cuántos grupos hay en una base de clientes simulada', [
+   ('Factores y componentes', 'Factores y|componentes', '¿Puedo resumir muchas variables en pocas?', [('B', 'cap. 21', 443), ('B', 'cap. 15', 323)], 0, 0),
+   ('Mezclas', 'Mezclas', '¿Hay subgrupos que nadie registró?', [('G', 'cap. 22', 519), ('B', 'cap. 20', 417)], 0, 1),
+   ('Procesos de Dirichlet', 'Procesos de|Dirichlet', '¿Y si no sé cuántos grupos hay?', [('C', 'cap. 15', 385), ('G', 'cap. 23', 545)], 0, 1),
+   ('Temas en textos', 'Temas en|textos', '¿De qué hablan miles de documentos?', [('B', '20.6', 433)], 0, 1)]),
+  ('Recomendar y aprender actuando', 'elegir la siguiente acción mientras todavía aprendes',
+   '', [
+   ('Sistemas de recomendación', 'Recomen-|daciones', '¿Qué le gustaría a esta persona, si vio pocas cosas?', [('B', '15.5', 335)], 0, 0),
+   ('Aprendizaje por refuerzo', 'Aprendizaje|por refuerzo', '¿Cómo aprende un programa por prueba y error?', [('B', '7.9', 154), ('B', '7.5', 143)], 0, 0)])]),
  ('#a3acb7', 'Más lejos del curso', 'piden varios de los temas de arriba', [
   ('Especializados', 'leer modelos de mapas, imágenes, pacientes y secuencias',
    '', [
