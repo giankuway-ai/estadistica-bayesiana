@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2286" font-family="system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2376" font-family="system-ui,sans-serif">
 <title>Libros para cada rama y lo que puedes hacer al terminarla</title>
 <style></style>
-<rect width="440" height="2286" rx="14" fill="#0d1117"/>
+<rect width="440" height="2376" rx="14" fill="#0d1117"/>
 <text x="20" y="38" fill="#e6edf3" font-size="22" text-anchor="start" font-weight="700">¿Qué libro uso para cada rama?</text>
 <text x="20" y="64" fill="#a3acb7" font-size="15" text-anchor="start">Primero, el libro que abre más temas.</text>
 <rect x="8" y="92" width="424" height="293" rx="14" fill="#161b22" stroke="#fb923c" stroke-opacity=".45"/>
@@ -40,60 +40,64 @@
 <text x="22" y="874" fill="#a3acb7" font-size="14" text-anchor="start">Resumir muchas variables y completar los datos que</text>
 <text x="22" y="893" fill="#a3acb7" font-size="14" text-anchor="start">faltan</text>
 <text x="22" y="912" fill="#4ade80" font-size="14" text-anchor="start">Barber, Gelman, Christensen, Lesaffre y 1 más</text>
-<rect x="8" y="948" width="424" height="255" rx="14" fill="#161b22" stroke="#f87171" stroke-opacity=".45"/>
+<rect x="8" y="948" width="424" height="274" rx="14" fill="#161b22" stroke="#f87171" stroke-opacity=".45"/>
 <text x="22" y="974" fill="#f87171" font-size="18" text-anchor="start" font-weight="700">4. Inferencia</text>
 <text x="22" y="1002" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Decidir mejor</text>
 <text x="22" y="1022" fill="#a3acb7" font-size="14" text-anchor="start">Elegir la mejor acción y saber cuánto vale medir más</text>
 <text x="22" y="1041" fill="#f87171" font-size="14" text-anchor="start">Berger, Gelman, Barber</text>
-<text x="22" y="1073" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Planear el estudio</text>
-<text x="22" y="1093" fill="#a3acb7" font-size="14" text-anchor="start">Decir cuántos datos pedir y cuándo parar</text>
-<text x="22" y="1112" fill="#f87171" font-size="14" text-anchor="start">Kruschke, Gelman, Berger, Christensen</text>
-<text x="22" y="1144" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Hipótesis y modelos</text>
-<text x="22" y="1164" fill="#a3acb7" font-size="14" text-anchor="start">Comparar explicaciones sin depender de un valor p</text>
-<text x="22" y="1183" fill="#f87171" font-size="14" text-anchor="start">Kruschke, Barber, Christensen, Lesaffre y 1 más</text>
-<rect x="8" y="1219" width="424" height="563" rx="14" fill="#161b22" stroke="#c084fc" stroke-opacity=".45"/>
-<text x="22" y="1245" fill="#c084fc" font-size="18" text-anchor="start" font-weight="700">5. Regresión</text>
-<text x="22" y="1273" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Otro tipo de respuesta</text>
-<text x="22" y="1293" fill="#a3acb7" font-size="14" text-anchor="start">Modelar una respuesta sí/no, un conteo, un orden o</text>
-<text x="22" y="1312" fill="#a3acb7" font-size="14" text-anchor="start">una categoría</text>
-<text x="22" y="1331" fill="#c084fc" font-size="14" text-anchor="start">Kruschke, Gelman, Christensen, Lynch y 4 más</text>
-<text x="22" y="1363" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Revisar y elegir el modelo</text>
-<text x="22" y="1383" fill="#a3acb7" font-size="14" text-anchor="start">Decir si un modelo sirve y por qué lo prefieres a</text>
-<text x="22" y="1402" fill="#a3acb7" font-size="14" text-anchor="start">otro</text>
-<text x="22" y="1421" fill="#c084fc" font-size="14" text-anchor="start">Gelman, Kruschke, Lesaffre, Ntzoufras y 1 más</text>
-<text x="22" y="1453" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Curvas</text>
-<text x="22" y="1473" fill="#a3acb7" font-size="14" text-anchor="start">Ajustar formas que no son una recta</text>
-<text x="22" y="1492" fill="#c084fc" font-size="14" text-anchor="start">Gelman, Christensen, Barber</text>
-<text x="22" y="1524" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Datos con grupos</text>
-<text x="22" y="1544" fill="#a3acb7" font-size="14" text-anchor="start">Darle una recta a cada grupo sin perder lo que</text>
-<text x="22" y="1563" fill="#a3acb7" font-size="14" text-anchor="start">comparten</text>
-<text x="22" y="1582" fill="#c084fc" font-size="14" text-anchor="start">Gelman, Lesaffre, Barber, Kruschke y 4 más</text>
-<text x="22" y="1614" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">En el tiempo</text>
-<text x="22" y="1634" fill="#a3acb7" font-size="14" text-anchor="start">Seguir algo que cambia y pronosticarlo con su</text>
-<text x="22" y="1653" fill="#a3acb7" font-size="14" text-anchor="start">incertidumbre</text>
-<text x="22" y="1672" fill="#c084fc" font-size="14" text-anchor="start">Barber, Migon</text>
-<text x="22" y="1704" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Datos difíciles y causas</text>
-<text x="22" y="1724" fill="#a3acb7" font-size="14" text-anchor="start">Usar mediciones imperfectas y decir qué no se puede</text>
-<text x="22" y="1743" fill="#a3acb7" font-size="14" text-anchor="start">concluir</text>
-<text x="22" y="1762" fill="#c084fc" font-size="14" text-anchor="start">Christensen, Gelman, Lesaffre, Barber</text>
-<rect x="8" y="1798" width="424" height="222" rx="14" fill="#161b22" stroke="#22d3ee" stroke-opacity=".45"/>
-<text x="22" y="1824" fill="#22d3ee" font-size="18" text-anchor="start" font-weight="700">6. Simulación</text>
-<text x="22" y="1852" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Simular cualquier posterior</text>
-<text x="22" y="1872" fill="#a3acb7" font-size="14" text-anchor="start">Obtener la posterior de casi cualquier modelo y</text>
-<text x="22" y="1891" fill="#a3acb7" font-size="14" text-anchor="start">saber si la simulación es de fiar</text>
-<text x="22" y="1910" fill="#22d3ee" font-size="14" text-anchor="start">Kruschke, Lesaffre, Gelman, Lee y 5 más</text>
-<text x="22" y="1942" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Aproximar sin simular tanto</text>
-<text x="22" y="1962" fill="#a3acb7" font-size="14" text-anchor="start">Obtener una respuesta rápida cuando simular tarda</text>
-<text x="22" y="1981" fill="#a3acb7" font-size="14" text-anchor="start">demasiado</text>
-<text x="22" y="2000" fill="#22d3ee" font-size="14" text-anchor="start">Lee, Gelman, Barber, Lesaffre y 2 más</text>
-<rect x="8" y="2036" width="424" height="132" rx="14" fill="#161b22" stroke="#a3acb7" stroke-opacity=".45"/>
-<text x="22" y="2062" fill="#a3acb7" font-size="18" text-anchor="start" font-weight="700">Más lejos del curso</text>
-<text x="22" y="2090" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Especializados</text>
-<text x="22" y="2110" fill="#a3acb7" font-size="14" text-anchor="start">Leer modelos de mapas, imágenes, pacientes y</text>
-<text x="22" y="2129" fill="#a3acb7" font-size="14" text-anchor="start">secuencias</text>
-<text x="22" y="2148" fill="#a3acb7" font-size="14" text-anchor="start">Barber, Lesaffre</text>
-<text x="20" y="2202" fill="#e6edf3" font-size="16" text-anchor="start" font-weight="700">En cuántos temas ayuda cada libro</text>
-<text x="20" y="2226" fill="#a3acb7" font-size="14.5" text-anchor="start">Gelman 32 · Lesaffre 25 · Barber 23 · Kruschke 20</text>
-<text x="20" y="2246" fill="#a3acb7" font-size="14.5" text-anchor="start">Christensen 15 · Ntzoufras 12 · Lee 11 · Berger 10</text>
-<text x="20" y="2266" fill="#a3acb7" font-size="14.5" text-anchor="start">Migon 9 · Lynch 7 · Correa 5 · Casella 1</text>
+<text x="22" y="1073" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Hipótesis y modelos</text>
+<text x="22" y="1093" fill="#a3acb7" font-size="14" text-anchor="start">Comparar explicaciones sin depender de un valor p</text>
+<text x="22" y="1112" fill="#f87171" font-size="14" text-anchor="start">Kruschke, Barber, Christensen, Lesaffre y 1 más</text>
+<text x="22" y="1144" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Diseño de experimentos y pruebas A/B</text>
+<text x="22" y="1164" fill="#a3acb7" font-size="14" text-anchor="start">Diseñar un experimento, decir cuántos datos pedir y</text>
+<text x="22" y="1183" fill="#a3acb7" font-size="14" text-anchor="start">cuándo parar</text>
+<text x="22" y="1202" fill="#f87171" font-size="14" text-anchor="start">Kruschke, Gelman, Ntzoufras, Berger y 1 más</text>
+<rect x="8" y="1238" width="424" height="634" rx="14" fill="#161b22" stroke="#c084fc" stroke-opacity=".45"/>
+<text x="22" y="1264" fill="#c084fc" font-size="18" text-anchor="start" font-weight="700">5. Regresión</text>
+<text x="22" y="1292" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Otro tipo de respuesta</text>
+<text x="22" y="1312" fill="#a3acb7" font-size="14" text-anchor="start">Modelar una respuesta sí/no, un conteo, un orden o</text>
+<text x="22" y="1331" fill="#a3acb7" font-size="14" text-anchor="start">una categoría</text>
+<text x="22" y="1350" fill="#c084fc" font-size="14" text-anchor="start">Kruschke, Gelman, Christensen, Lynch y 3 más</text>
+<text x="22" y="1382" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Datos difíciles y causas</text>
+<text x="22" y="1402" fill="#a3acb7" font-size="14" text-anchor="start">Usar mediciones imperfectas y decir qué no se puede</text>
+<text x="22" y="1421" fill="#a3acb7" font-size="14" text-anchor="start">concluir</text>
+<text x="22" y="1440" fill="#c084fc" font-size="14" text-anchor="start">Christensen, Gelman, Lesaffre, Barber</text>
+<text x="22" y="1472" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Revisar y elegir el modelo</text>
+<text x="22" y="1492" fill="#a3acb7" font-size="14" text-anchor="start">Decir si un modelo sirve y por qué lo prefieres a</text>
+<text x="22" y="1511" fill="#a3acb7" font-size="14" text-anchor="start">otro</text>
+<text x="22" y="1530" fill="#c084fc" font-size="14" text-anchor="start">Gelman, Kruschke, Lesaffre, Ntzoufras y 1 más</text>
+<text x="22" y="1562" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Curvas</text>
+<text x="22" y="1582" fill="#a3acb7" font-size="14" text-anchor="start">Ajustar formas que no son una recta</text>
+<text x="22" y="1601" fill="#c084fc" font-size="14" text-anchor="start">Gelman, Christensen, Barber</text>
+<text x="22" y="1633" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Datos con grupos</text>
+<text x="22" y="1653" fill="#a3acb7" font-size="14" text-anchor="start">Darle una recta a cada grupo sin perder lo que</text>
+<text x="22" y="1672" fill="#a3acb7" font-size="14" text-anchor="start">comparten</text>
+<text x="22" y="1691" fill="#c084fc" font-size="14" text-anchor="start">Gelman, Lesaffre, Barber, Kruschke y 4 más</text>
+<text x="22" y="1723" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Series de tiempo</text>
+<text x="22" y="1743" fill="#a3acb7" font-size="14" text-anchor="start">Seguir algo que cambia y pronosticarlo con su</text>
+<text x="22" y="1762" fill="#a3acb7" font-size="14" text-anchor="start">incertidumbre</text>
+<text x="22" y="1781" fill="#c084fc" font-size="14" text-anchor="start">Barber, Gelman, Migon</text>
+<text x="22" y="1813" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Machine learning</text>
+<text x="22" y="1833" fill="#a3acb7" font-size="14" text-anchor="start">Clasificar y recomendar sabiendo cuánta duda queda</text>
+<text x="22" y="1852" fill="#c084fc" font-size="14" text-anchor="start">Barber</text>
+<rect x="8" y="1888" width="424" height="222" rx="14" fill="#161b22" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="22" y="1914" fill="#22d3ee" font-size="18" text-anchor="start" font-weight="700">6. Simulación</text>
+<text x="22" y="1942" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Simular cualquier posterior</text>
+<text x="22" y="1962" fill="#a3acb7" font-size="14" text-anchor="start">Obtener la posterior de casi cualquier modelo y</text>
+<text x="22" y="1981" fill="#a3acb7" font-size="14" text-anchor="start">saber si la simulación es de fiar</text>
+<text x="22" y="2000" fill="#22d3ee" font-size="14" text-anchor="start">Kruschke, Lesaffre, Gelman, Lee y 5 más</text>
+<text x="22" y="2032" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Aproximar sin simular tanto</text>
+<text x="22" y="2052" fill="#a3acb7" font-size="14" text-anchor="start">Obtener una respuesta rápida cuando simular tarda</text>
+<text x="22" y="2071" fill="#a3acb7" font-size="14" text-anchor="start">demasiado</text>
+<text x="22" y="2090" fill="#22d3ee" font-size="14" text-anchor="start">Lee, Gelman, Barber, Lesaffre y 2 más</text>
+<rect x="8" y="2126" width="424" height="132" rx="14" fill="#161b22" stroke="#a3acb7" stroke-opacity=".45"/>
+<text x="22" y="2152" fill="#a3acb7" font-size="18" text-anchor="start" font-weight="700">Más lejos del curso</text>
+<text x="22" y="2180" fill="#e6edf3" font-size="15.5" text-anchor="start" font-weight="700">Especializados</text>
+<text x="22" y="2200" fill="#a3acb7" font-size="14" text-anchor="start">Leer modelos de mapas, imágenes, pacientes y</text>
+<text x="22" y="2219" fill="#a3acb7" font-size="14" text-anchor="start">secuencias</text>
+<text x="22" y="2238" fill="#a3acb7" font-size="14" text-anchor="start">Lesaffre, Barber</text>
+<text x="20" y="2292" fill="#e6edf3" font-size="16" text-anchor="start" font-weight="700">En cuántos temas ayuda cada libro</text>
+<text x="20" y="2316" fill="#a3acb7" font-size="14.5" text-anchor="start">Gelman 36 · Barber 28 · Lesaffre 25 · Kruschke 23</text>
+<text x="20" y="2336" fill="#a3acb7" font-size="14.5" text-anchor="start">Christensen 15 · Ntzoufras 13 · Lee 11 · Berger 10</text>
+<text x="20" y="2356" fill="#a3acb7" font-size="14.5" text-anchor="start">Migon 9 · Lynch 7 · Correa 5 · Casella 1</text>
 </svg>

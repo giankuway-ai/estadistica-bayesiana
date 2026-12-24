@@ -114,7 +114,7 @@
 <text x="70.0" y="2189" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
 <rect x="68" y="2197" width="346" height="52" rx="9" fill="#f87171"/>
 <text x="82.0" y="2219" fill="#0d1117" font-size="16.5" font-weight="700">Mapa de lo que sigue</text>
-<text x="82.0" y="2239" fill="#0d1117" font-size="14.5">71 temas, ordenados por capítulo del curso</text>
+<text x="82.0" y="2239" fill="#0d1117" font-size="14.5">82 temas, ordenados por capítulo del curso</text>
 <rect x="12" y="2287" width="416" height="394" rx="14" fill="#161b22" stroke="#e6edf3" stroke-width="2.4"/>
 <text x="220.0" y="2315" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="middle">Este repositorio, hoy</text>
 <rect x="22" y="2329" width="396" height="62" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.8"/>
@@ -141,7 +141,7 @@
 <text x="46.0" y="2650" fill="#f87171" font-size="30" font-weight="700" text-anchor="middle">1</text>
 <text x="72.0" y="2634" fill="#e6edf3" font-size="16" font-weight="700">mapa de lo que sigue</text>
 <text text-anchor="end" x="408.0" y="2634" fill="#f87171" font-size="13" font-weight="700">Para explorar</text>
-<text x="72.0" y="2656" fill="#a3acb7" font-size="13.5">71 temas por capítulo, con libro y página</text>
+<text x="72.0" y="2656" fill="#a3acb7" font-size="13.5">82 temas por capítulo, con libro y página</text>
 <text x="56.0" y="2715" fill="#f472b6" font-size="15.5" font-weight="700">Lo que viene después, sin hacer</text>
 <rect x="56" y="2729" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
 <text x="70.0" y="2755" fill="#e6edf3" font-size="17" font-weight="700">Videos</text>

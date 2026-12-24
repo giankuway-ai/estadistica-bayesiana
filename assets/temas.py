@@ -62,25 +62,34 @@ CAPITULOS = [
    ('Decisiones en cadena', 'Decisiones|en cadena', '¿Qué hago hoy si mañana vuelvo a decidir?', [('G', '9.3', 245), ('B', '7.5', 143)], 0, 0),
    ('Decidir en grupo', 'Decidir|en grupo', '¿Cómo junto opiniones de varios expertos?', [('J', '4.11', 271)], 0, 0),
    ('Minimax y admisibilidad', 'Minimax y|admisibilidad', '¿Qué reglas de decisión nunca conviene usar?', [('J', 'cap. 5', 308), ('J', '4.8', 253), ('J', 'cap. 6', 388), ('J', 'cap. 8', 521)], 0, 0)]),
-  ('Planear el estudio', 'decir cuántos datos pedir y cuándo parar',
-   'simular una prueba A/B que se detiene por precisión y medir cuántas veces se equivoca', [
-   ('Tamaño de muestra', 'Tamaño de|muestra', '¿Cuántos datos necesito para la precisión que quiero?', [('K', 'cap. 13', 359), ('C', '5.4', 136), ('J', '7.2', 435)], 0, 0),
-   ('Pruebas secuenciales', 'Pruebas|secuenciales', '¿Puedo ir mirando los datos y parar antes?', [('K', '13.3', 383), ('J', 'cap. 7', 432)], 0, 0),
-   ('Cómo se recogieron los datos', 'Encuestas y|experimentos', '¿Qué cambia si es una encuesta o un experimento?', [('G', 'cap. 8', 197)], 0, 0)]),
   ('Hipótesis y modelos', 'comparar explicaciones sin depender de un valor p',
    '', [
    ('Hipótesis sin valor p', 'Hipótesis|sin valor p', '¿La diferencia es tan chica que da igual?', [('K', 'cap. 12', 335), ('K', 'cap. 11', 297)], 0, 0),
    ('Factor de Bayes a fondo', 'Factor de Bayes|a fondo', '¿Por qué depende tanto de la priori, y cómo se calcula?', [('K', 'cap. 10', 265), ('N', 'cap. 11', 389), ('C', '4.8', 74), ('B', 'cap. 12', 279)], 4, 0),
-   ('Promediar modelos', 'Promediar|modelos', '¿Y si no elijo uno, sino que los combino?', [('K', '10.4', 289), ('S', '11.11', 357)], 0, 0)])]),
+   ('Promediar modelos', 'Promediar|modelos', '¿Y si no elijo uno, sino que los combino?', [('K', '10.4', 289), ('S', '11.11', 357)], 0, 0)]),
+  ('Diseño de experimentos y pruebas A/B', 'diseñar un experimento, decir cuántos datos pedir y cuándo parar',
+   'simular una prueba A/B que se detiene por precisión y medir cuántas veces se equivoca', [
+   ('Cómo se recogieron los datos', 'Encuestas y|experimentos', '¿Qué cambia si es una encuesta o un experimento?', [('G', 'cap. 8', 197)], 0, 0),
+   ('Experimento al azar y prueba A/B', 'Prueba A/B|al azar', '¿La versión B es mejor que la A, y por cuánto?', [('K', '16.3', 468), ('G', '8.4', 214)], 0, 0),
+   ('Tamaño de muestra', 'Tamaño de|muestra', '¿Cuántos datos necesito para la precisión que quiero?', [('K', 'cap. 13', 359), ('C', '5.4', 136), ('J', '7.2', 435)], 0, 0),
+   ('Pruebas secuenciales', 'Pruebas|secuenciales', '¿Puedo ir mirando los datos y parar antes?', [('K', '13.3', 383), ('J', 'cap. 7', 432)], 0, 0),
+   ('Bloques y cuadrado latino', 'Bloques y|cuadr. latino', '¿Cómo quito la variación que no me interesa?', [('G', '8.4', 216)], 0, 0),
+   ('Diseños factoriales', 'Diseños|factoriales', '¿El efecto de un factor depende del otro?', [('K', 'cap. 20', 583)], 0, 1),
+   ('Parcelas divididas', 'Parcelas|divididas', '¿Y si un factor solo se puede cambiar en grupos grandes?', [('K', '20.5.2', 610), ('G', '15.7', 398)], 0, 1),
+   ('Diseño cruzado', 'Diseño|cruzado', '¿Y si cada persona prueba los dos tratamientos?', [('N', '9.3.1', 321)], 0, 1)])]),
  ('#c084fc', '5. Regresión', 'regresión lineal y validación del modelo', [
   ('Otro tipo de respuesta', 'modelar una respuesta sí/no, un conteo, un orden o una categoría',
    'predecir una respuesta sí/no con datos públicos y explicar cada coeficiente en probabilidades', [
    ('Varias respuestas a la vez', 'Varias|respuestas', '¿Y si predigo dos cosas que están relacionadas?', [('Y', 'cap. 10', 271), ('C', '10.3', 278), ('G', '3.6', 72)], 0, 0),
    ('Dosis y respuesta', 'Dosis y|respuesta', '¿Qué dosis afecta a la mitad?', [('G', '3.7', 74), ('S', 'cap. 12', 365), ('N', '6.3', 203)], 6, 0),
-   ('Clasificación bayesiana', 'Clasificación|bayesiana', '¿Qué gana un clasificador si conoce su incertidumbre?', [('B', 'cap. 18', 381), ('B', 'cap. 13', 303), ('B', 'cap. 14', 317), ('B', 'cap. 16', 351), ('B', 'cap. 17', 359)], 0, 0),
    ('Logística y probit', 'Logística|y probit', '¿Y si la respuesta es sí o no?', [('K', 'cap. 21', 621), ('C', 'cap. 8', 181), ('G', 'cap. 16', 405), ('Y', 'cap. 8', 193), ('R', 'cap. 13', 183)], 6, 1),
    ('Poisson y conteos con demasiada variación', 'Poisson y|conteos', '¿Y si cuento eventos y varían más de lo esperado?', [('C', 'cap. 11', 287), ('K', 'cap. 24', 703), ('N', 'cap. 7', 229), ('N', 'cap. 8', 275)], 3, 1),
    ('Categorías y órdenes', 'Categorías|y órdenes', '¿Y si la respuesta es una categoría o una escala de satisfacción?', [('K', 'cap. 23', 671), ('K', 'cap. 22', 649), ('Y', '8.2', 217), ('G', '16.6', 423)], 0, 1)]),
+  ('Datos difíciles y causas', 'usar mediciones imperfectas y decir qué no se puede concluir',
+   '', [
+   ('Estudios observacionales y causas', 'Causalidad', '¿Cuándo puedo decir que algo causa otra cosa?', [('G', '8.6', 220), ('G', '14.3', 358), ('B', '3.4', 53)], 0, 0),
+   ('Error de medición', 'Error de|medición', '¿Y si la variable X también se midió mal?', [('S', 'cap. 13', 375)], 5, 1),
+   ('Regresión de supervivencia', 'Regresión de|supervivencia', '¿Qué acelera o retrasa el evento?', [('C', 'cap. 13', 325)], 0, 1)]),
   ('Revisar y elegir el modelo', 'decir si un modelo sirve y por qué lo prefieres a otro',
    'ajustar tres regresiones a los mismos datos, revisar qué falla en cada una y elegir con dos criterios distintos', [
    ('Revisión predictiva', 'Revisión|predictiva', '¿El modelo produce datos como los reales?', [('G', 'cap. 6', 141), ('N', 'cap. 10', 341), ('S', '10.3', 288), ('R', 'cap. 11', 151)], 0, 0),
@@ -99,16 +108,22 @@ CAPITULOS = [
    ('Regresión jerárquica', 'Regresión|jerárquica', '¿Y si cada grupo tiene su propia recta?', [('K', '17.3', 490), ('G', 'cap. 15', 381), ('Y', 'cap. 9', 231), ('M', 'cap. 8', 281), ('S', '9.5', 244)], 0, 1),
    ('Logística y Poisson con grupos', 'Logística|con grupos', '¿Y si además la respuesta es sí/no o un conteo?', [('G', '16.4', 420), ('N', '9.3', 320), ('C', '8.5', 213)], 0, 1),
    ('Medidas repetidas', 'Medidas|repetidas', '¿Cómo analizo a las mismas personas en varias fechas?', [('S', 'cap. 15', 407), ('C', 'cap. 10', 263)], 0, 1)]),
-  ('En el tiempo', 'seguir algo que cambia y pronosticarlo con su incertidumbre',
+  ('Series de tiempo', 'seguir algo que cambia y pronosticarlo con su incertidumbre',
    'pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta', [
    ('Modelos autorregresivos', 'Autorre-|gresivos', '¿El valor de hoy depende del de ayer?', [('B', '24.2', 499)], 0, 0),
    ('Modelos lineales dinámicos', 'Lineales|dinámicos', '¿Y si los coeficientes cambian con el tiempo?', [('M', '8.5', 302), ('B', 'cap. 24', 497)], 0, 0),
-   ('Filtro de Kalman', 'Filtro de|Kalman', '¿Cómo actualizo una posición con cada medida nueva?', [('B', '24.4', 504)], 0, 0)]),
-  ('Datos difíciles y causas', 'usar mediciones imperfectas y decir qué no se puede concluir',
-   '', [
-   ('Estudios observacionales y causas', 'Causalidad', '¿Cuándo puedo decir que algo causa otra cosa?', [('G', '8.6', 220), ('G', '14.3', 358), ('B', '3.4', 53)], 0, 0),
-   ('Error de medición', 'Error de|medición', '¿Y si la variable X también se midió mal?', [('S', 'cap. 13', 375)], 5, 1),
-   ('Regresión de supervivencia', 'Regresión de|supervivencia', '¿Qué acelera o retrasa el evento?', [('C', 'cap. 13', 325)], 0, 1)])]),
+   ('Filtro de Kalman', 'Filtro de|Kalman', '¿Cómo actualizo una posición con cada medida nueva?', [('B', '24.4', 504)], 0, 0),
+   ('Estacionalidad', 'Estaciona-|lidad', '¿Qué se repite cada semana o cada año?', [('G', '21.2', 505)], 0, 0),
+   ('Volatilidad (ARCH y GARCH)', 'Volatilidad|(GARCH)', '¿Y si lo que cambia es la variación?', [('B', '24.2', 502)], 0, 1),
+   ('Estados ocultos', 'Estados|ocultos', '¿En qué estado está el sistema, si no lo veo?', [('B', 'cap. 23', 469)], 0, 0),
+   ('Cambios de régimen', 'Cambios de|régimen', '¿Cuándo cambió el comportamiento?', [('B', 'cap. 25', 521)], 0, 0)]),
+  ('Machine learning', 'clasificar y recomendar sabiendo cuánta duda queda',
+   'entrenar tres clasificadores con los mismos datos y comparar no solo cuántos aciertan, sino si sus probabilidades son creíbles', [
+   ('Clasificación bayesiana', 'Clasificación|bayesiana', '¿Qué gana un clasificador si conoce su incertidumbre?', [('B', 'cap. 18', 381), ('B', 'cap. 13', 303), ('B', 'cap. 14', 317), ('B', 'cap. 16', 351), ('B', 'cap. 17', 359)], 0, 0),
+   ('Vecinos más cercanos', 'Vecinos|cercanos', '¿A qué se parece este caso nuevo?', [('B', 'cap. 14', 317)], 0, 0),
+   ('Vectores de soporte y de relevancia', 'SVM|y RVM', '¿Cómo separo dos grupos con una frontera curva?', [('B', '17.5', 373), ('B', '18.1', 388)], 0, 0),
+   ('Sistemas de recomendación', 'Recomen-|daciones', '¿Qué le gustaría a esta persona, si vio pocas cosas?', [('B', '15.5', 335)], 0, 0),
+   ('Aprendizaje por refuerzo', 'Aprendizaje|por refuerzo', '¿Cómo aprende un programa por prueba y error?', [('B', '7.9', 154), ('B', '7.5', 143)], 0, 0)])]),
  ('#22d3ee', '6. Simulación', 'Monte Carlo y muestreo de rechazo', [
   ('Simular cualquier posterior', 'obtener la posterior de casi cualquier modelo y saber si la simulación es de fiar',
    'programar Metropolis en R para un problema de la práctica, repetirlo en JAGS y comparar con la respuesta exacta', [
@@ -126,8 +141,6 @@ CAPITULOS = [
  ('#a3acb7', 'Más lejos del curso', 'piden varios de los temas de arriba', [
   ('Especializados', 'leer modelos de mapas, imágenes, pacientes y secuencias',
    '', [
-   ('Estados ocultos', 'Estados|ocultos', '¿En qué estado está el sistema, si no lo veo?', [('B', 'cap. 23', 469)], 0, 0),
-   ('Cambios de régimen', 'Cambios de|régimen', '¿Cuándo cambió el comportamiento?', [('B', 'cap. 25', 521)], 0, 0),
    ('Redes de neuronas', 'Redes de|neuronas', '¿Cómo aprende secuencias una red?', [('B', 'cap. 26', 539)], 0, 0),
    ('Mapas de enfermedades', 'Mapas de|enfermedades', '¿Los distritos vecinos se parecen?', [('S', 'cap. 16', 430)], 0, 1),
    ('Análisis de imágenes', 'Análisis de|imágenes', '¿Cómo limpio una imagen con ruido?', [('S', '16.3', 444)], 0, 1),

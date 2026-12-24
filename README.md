@@ -81,7 +81,7 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 <a href="material/00-curso/mas-alla-del-silabo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa de 71 temas ordenados por los seis capítulos del curso, con una M en los que suelen necesitar MCMC. Un último bloque reúne los más lejanos">
+<img src="assets/mapa.svg" width="100%" alt="Mapa de 82 temas ordenados por los seis capítulos del curso, con una M en los que suelen necesitar MCMC. Un último bloque reúne los más lejanos">
 </picture>
 </a>
 </p>
@@ -100,7 +100,7 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 
 </details>
 
-Se recorrieron todos los capítulos de 12 libros y salieron **71 temas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver los temas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
+Se recorrieron todos los capítulos de 12 libros y salieron **82 temas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver los temas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
 
 ## Más material
 
@@ -138,7 +138,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 <img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas, con seis etapas numeradas, del 11 al 24 de diciembre de 2026: leer las fotos, revisar los apuntes, resolver la práctica, armar los capítulos, ampliar con libros y animaciones, y mapear lo que sigue. Cada una con lo que entra, el proceso y lo que sale. En el repositorio ya hay 7 animaciones, 6 apuntes revisados, 6 HTML de capítulo, 6 HTML de libros y un mapa. Al final, próximos pasos">
 </picture>
 
-**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el mapa de 71 temas](material/00-curso/mas-alla-del-silabo.md) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
+**Lo que ya puedes abrir:** [los 6 capítulos y sus apuntes](#capítulos) · [los 6 HTML de ejercicios de libros](#material-extra) · [el mapa de 82 temas](material/00-curso/mas-alla-del-silabo.md) · [todas las descargas](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material)
 
 <details>
 <summary><b>Las entradas: ocho fuentes y qué aportó cada una</b></summary>
@@ -169,7 +169,7 @@ Las fotos originales y los libros no están en el repositorio.
 | 4. Armar<br>13 y 14 dic; los libros, el 23 | apuntes, práctica y ejercicios | **Armar y comprobar:** unir todo, dibujar diagramas, generar el HTML y probarlo en computadora, celular y sin internet | Python; [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py), [`comprobar.py`](scripts/comprobar.py), [`compartir.py`](scripts/compartir.py) | [12 archivos HTML](https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material): 6 capítulos completos y 6 de libros |
 | 5. Ampliar<br>23 dic | Gelman y Lee | **Adaptar:** reescribir en español, recalcular en R y citar la página | Claude y R; [`armar_libros.py`](scripts/armar_libros.py) | 182 [ejercicios de libros](#material-extra) |
 | 5. Ampliar<br>23 dic | diapositivas | **Animar:** dibujar ejemplos con las cifras del curso | Python; [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) | 7 animaciones |
-| 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 71 temas](material/00-curso/mas-alla-del-silabo.md) |
+| 6. Mapear<br>23 y 24 dic | 12 libros y sílabo | **Mapear:** ubicar cada capítulo de los libros en el curso o en un tema | Claude y Python; [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) | [mapa de 82 temas](material/00-curso/mas-alla-del-silabo.md) |
 
 Las etapas 2 a 4 se repitieron capítulo por capítulo. Las fechas salen del historial de cambios.
 
