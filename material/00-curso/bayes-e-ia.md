@@ -9,9 +9,10 @@ La pregunta de fondo es la del curso: **¿cuánta duda queda después de ver los
 <img src="../../assets/bayes-ia.svg" width="100%" alt="Línea de tiempo de 1982 a 2026 con cinco líneas: redes neuronales bayesianas, generar datos y calcular posteriores, modelos de lenguaje, decidir y actuar, y avances de la propia estadística bayesiana. Un rombo marca los papers que mejoran la estadística bayesiana. En punteado, lo que los autores creen o proponen">
 </picture>
 
-**Cómo leerlo:** cada fila es una línea de trabajo y avanza de izquierda a derecha. Los papers van en dos direcciones:
+**Cómo leerlo:** cada fila es una línea de trabajo y avanza de izquierda a derecha. Los papers se marcan así:
 
 - **Con ◆: mejoran la propia estadística bayesiana**, es decir, cómo se calcula, se revisa o se entiende una posterior.
+- **Con ◇: de apoyo.** No son métodos bayesianos, pero miden la duda y sirven para comparar.
 - **Sin marca: usan estadística bayesiana que ya existía** para mejorar la IA o la robótica.
 
 Casi todos los ◆ cambian el **cálculo** (capítulo 6). La regla de Bayes, las prioris y la interpretación de la posterior que ves en el curso siguen igual; solo unos pocos discuten los fundamentos (sección 5).
@@ -27,7 +28,7 @@ En el curso pones una priori sobre $\theta$. Aquí $\theta$ son los pesos de la 
 | 1992 | MacKay, [*A Practical Bayesian Framework for Backpropagation Networks*](https://doi.org/10.1162/neco.1992.4.3.448) | puso una priori sobre los pesos | caps. 2 y 5 |
 | 2015 | Blundell y otros, [arXiv 1505.05424](https://arxiv.org/abs/1505.05424) | aproxima la posterior de los pesos mientras entrena | cap. 6 |
 | 2015 | Gal y Ghahramani, [arXiv 1506.02142](https://arxiv.org/abs/1506.02142) | muestra que *dropout* se puede leer como una aproximación bayesiana | cap. 6 |
-| 2016 | Lakshminarayanan y otros, [arXiv 1612.01474](https://arxiv.org/abs/1612.01474) | entrena varias redes y usa su desacuerdo como medida de duda | cap. 1, predictiva |
+| 2016 | ◇ Lakshminarayanan y otros, [arXiv 1612.01474](https://arxiv.org/abs/1612.01474) | entrena varias redes y usa su desacuerdo como medida de duda | cap. 1, predictiva |
 | 2017 | Lee y otros, [arXiv 1711.00165](https://arxiv.org/abs/1711.00165) | una red de ancho infinito equivale a un proceso gaussiano | cap. 5 |
 | 2020 | Wenzel y otros, [arXiv 2002.02405](https://arxiv.org/abs/2002.02405) | **crítica:** la posterior de estas redes puede predecir peor que una estimación puntual | cap. 4 |
 | 2021 | ◆ Izmailov y otros, [arXiv 2104.14421](https://arxiv.org/abs/2104.14421) | calcula la posterior con HMC: buena parte de esa crítica se debía al aumento de datos, pero estas redes fallan cuando cambian los datos | cap. 6 |
@@ -55,7 +56,7 @@ En vez de correr MCMC para cada base de datos, se entrena una red una sola vez p
 |---|---|---|
 | 2021 | Xie y otros, [arXiv 2111.02080](https://arxiv.org/abs/2111.02080) | **sí, en cierto modo:** aprender de los ejemplos del mensaje se puede explicar como inferencia bayesiana implícita |
 | 2024 | Falck y otros, [arXiv 2406.00793](https://arxiv.org/abs/2406.00793) | **no:** ponen a prueba esa idea en tres experimentos y la rechazan |
-| 2024 | Farquhar y otros, [*Nature*](https://doi.org/10.1038/s41586-024-07421-0) | detecta invenciones midiendo la duda sobre el *significado* de las respuestas |
+| 2024 | ◇ Farquhar y otros, [*Nature*](https://doi.org/10.1038/s41586-024-07421-0) | detecta invenciones midiendo la duda sobre el *significado* de las respuestas |
 | 2026 | Qiu y otros, [*Nature Communications*](https://doi.org/10.1038/s41467-025-67998-6) | quedan lejos de la regla de Bayes, pero mejoran mucho si se les enseña a imitar un modelo bayesiano |
 | 2026 | Zou y un coautor, [arXiv 2611.27075](https://arxiv.org/abs/2611.27075) (preprint) | ¿sirven para elegir la priori? En cuatro pruebas: ayudaron claramente en una, poco en dos y empeoraron una |
 

@@ -56,7 +56,7 @@ CAPITULOS = [
    ('Utilidad y valor de la información', 'Utilidad e|información', '¿Vale la pena medir más antes de decidir?', [('G', 'cap. 9', 237), ('J', 'cap. 2', 46), ('B', 'cap. 7', 131)], 4, 0),
    ('Decisiones en cadena', 'Decisiones|en cadena', '¿Qué hago hoy si mañana vuelvo a decidir?', [('G', '9.3', 245), ('B', '7.5', 143)], 0, 0),
    ('Decidir en grupo', 'Decidir|en grupo', '¿Cómo junto opiniones de varios expertos?', [('J', '4.11', 271)], 0, 0),
-   ('Minimax y admisibilidad', 'Minimax y|admisibilidad', '¿Qué reglas de decisión nunca conviene usar?', [('J', 'cap. 5', 308), ('J', '4.8', 253), ('J', 'cap. 6', 388), ('J', 'cap. 8', 521)], 0, 0)]),
+   ('Minimax y admisibilidad', 'Minimax y|admisibilidad', '¿Qué reglas nunca conviene usar, y por qué las bayesianas suelen salvarse?', [('J', 'cap. 5', 308), ('J', '4.8', 253), ('J', 'cap. 6', 388), ('J', 'cap. 8', 521)], 0, 0)]),
   ('Hipótesis y modelos', 'comparar explicaciones sin depender de un valor p',
    '', [
    ('Hipótesis sin valor p', 'Hipótesis|sin valor p', '¿La diferencia es tan chica que da igual?', [('K', 'cap. 12', 335), ('K', 'cap. 11', 297)], 0, 0),
@@ -75,9 +75,9 @@ CAPITULOS = [
    'ajustar tres regresiones a los mismos datos, revisar qué falla en cada una y elegir con dos criterios distintos', [
    ('Revisión predictiva', 'Revisión|predictiva', '¿El modelo produce datos como los reales?', [('G', 'cap. 6', 141), ('N', 'cap. 10', 341), ('S', '10.3', 288), ('R', 'cap. 11', 151)], 0, 0),
    ('DIC, WAIC y validación cruzada', 'WAIC y valid.|cruzada', '¿Cuál modelo predice mejor?', [('G', 'cap. 7', 165), ('S', 'cap. 10', 267), ('N', '11.11', 424)], 0, 0),
-   ('Regresión robusta', 'Regresión|robusta', '¿Cómo evito que un dato raro mueva la recta?', [('K', 'cap. 17', 477), ('K', 'cap. 16', 449), ('G', 'cap. 17', 435)], 0, 1),
-   ('Regularizar', 'Lasso|y ridge', '¿Cómo evito que muchos coeficientes se disparen?', [('G', '14.6', 367), ('S', '11.8', 345), ('K', '18.3', 530)], 5, 1),
-   ('Selección de variables', 'Selección de|variables', '¿Qué variables dejo en el modelo?', [('K', '18.4', 536), ('S', 'cap. 11', 319), ('N', '11.5', 405)], 0, 1),
+   ('Regresión robusta', 'Regresión|robusta', '¿Qué distribución evita que un dato raro mueva la recta?', [('K', 'cap. 17', 477), ('K', 'cap. 16', 449), ('G', 'cap. 17', 435)], 0, 1),
+   ('Regularizar', 'Lasso|y ridge', '¿Qué priori evita que muchos coeficientes se disparen?', [('G', '14.6', 367), ('S', '11.8', 345), ('K', '18.3', 530)], 5, 1),
+   ('Selección de variables', 'Selección de|variables', '¿Qué probabilidad tiene cada variable de estar en el modelo?', [('K', '18.4', 536), ('S', 'cap. 11', 319), ('N', '11.5', 405)], 0, 1),
    ('Calibración', 'Calibración', 'Si digo 80 %, ¿acierto 8 de cada 10 veces?', [('P', 'Dawid (1982)', 'https://doi.org/10.1080/01621459.1982.10477856'), ('P', 'Guo (2017)', 'https://arxiv.org/abs/1706.04599')], 'machine-learning-bayesiano.md#2-le-creo-al-modelo', 0)]),
   ('Datos difíciles y causas', 'usar mediciones imperfectas y decir qué no se puede concluir',
    '', [
@@ -109,43 +109,43 @@ CAPITULOS = [
    'entrenar un filtro de correo no deseado con Naive Bayes, compararlo con otros dos clasificadores y ver si sus probabilidades son creíbles', [
    ('Naive Bayes', 'Naive|Bayes', '¿Cómo clasifico con el teorema del capítulo 1?', [('B', 'cap. 10', 241)], 'machine-learning-bayesiano.md#1-clasificar-correo-no-deseado', 0),
    ('Clasificación bayesiana', 'Clasificación|bayesiana', '¿Qué gana un clasificador si conoce su incertidumbre?', [('B', 'cap. 18', 381), ('B', 'cap. 13', 303), ('B', 'cap. 14', 317), ('B', 'cap. 16', 351), ('B', 'cap. 17', 359)], 'machine-learning-bayesiano.md#2-le-creo-al-modelo', 0),
-   ('Vecinos más cercanos', 'Vecinos|cercanos', '¿A qué se parece este caso nuevo?', [('B', 'cap. 14', 317)], 0, 0),
-   ('Vectores de soporte y de relevancia', 'SVM|y RVM', '¿Cómo separo dos grupos con una frontera curva?', [('B', '17.5', 373), ('B', '18.1', 388)], 0, 0),
+   ('Vecinos más cercanos', 'Vecinos|cercanos', '¿A qué se parece este caso nuevo? La versión con priori: 9.9', [('B', 'cap. 14', 317)], 0, 0),
+   ('Vectores de soporte y de relevancia', 'SVM|y RVM', '¿Qué gana la RVM, que pone una priori, frente a la SVM, que es clásica?', [('B', '18.1', 388), ('B', '17.5', 373)], 0, 0),
    ('Clasificar con procesos gaussianos', 'Clasificar|con curvas', '¿Y si no sé qué forma tiene la frontera?', [('B', '19.5', 410)], 0, 0),
-   ('Mezcla de expertos', 'Mezcla de|expertos', '¿Y si cada zona de los datos pide su propio modelo?', [('B', '20.4', 430)], 0, 0),
-   ('Discriminante de Fisher', 'Discriminante|de Fisher', '¿Qué combinación de variables separa mejor los grupos?', [('B', '16.2', 351)], 0, 0),
+   ('Mezcla de expertos', 'Mezcla de|expertos', '¿Qué modelo conviene en cada zona, y con qué probabilidad?', [('B', '20.4', 430)], 0, 0),
+   ('Discriminante de Fisher', 'Discriminante|de Fisher', '¿Qué combinación separa mejor los grupos? La versión con priori: 7.2', [('B', '16.2', 351)], 0, 0),
    ('Aprender con pocas etiquetas', 'Pocas|etiquetas', '¿Y si casi nadie etiquetó los datos?', [('B', '13.1', 306), ('B', '20.3', 430)], 0, 0)]),
   ('No supervisado: nadie dio la respuesta', 'encontrar grupos y resumir variables que nadie etiquetó',
    'buscar cuántos grupos hay en una base de clientes simulada', [
-   ('Factores y componentes', 'Factores y|componentes', '¿Puedo resumir muchas variables en pocas?', [('B', 'cap. 21', 443), ('B', 'cap. 15', 323)], 0, 0),
+   ('Factores y componentes', 'Factores y|componentes', '¿Puedo resumir muchas variables en pocas, si las pocas tienen priori?', [('B', 'cap. 21', 443), ('B', 'cap. 15', 323)], 0, 0),
    ('Mezclas', 'Mezclas', '¿Hay subgrupos que nadie registró?', [('G', 'cap. 22', 519), ('B', 'cap. 20', 417)], 'machine-learning-bayesiano.md#3-grupos-que-nadie-registró', 1),
    ('Temas en textos', 'Temas en|textos', '¿De qué hablan miles de documentos?', [('B', '20.6', 433)], 0, 1),
-   ('Detectar casos raros', 'Casos|raros', '¿Este caso se parece a los que ya vi?', [('B', '13.1', 305)], 0, 0),
-   ('Separar señales mezcladas', 'Señales|mezcladas', '¿Cómo separo dos voces grabadas juntas?', [('B', '21.6', 454)], 0, 0),
-   ('Descomponer tablas', 'Descomponer|tablas', '¿Qué patrones forman una tabla de conteos?', [('B', '15.6', 336)], 0, 0),
+   ('Detectar casos raros', 'Casos|raros', '¿Qué tan probable es este caso según la predictiva?', [('B', '13.1', 305)], 0, 0),
+   ('Separar señales mezcladas', 'Señales|mezcladas', '¿Qué priori sobre las señales permite separarlas?', [('B', '21.6', 454)], 0, 0),
+   ('Descomponer tablas', 'Descomponer|tablas', '¿Qué patrones forman una tabla de conteos? La versión con priori: 7.11', [('B', '15.6', 336)], 0, 0),
    ('Comunidades en una red', 'Comunidades|en una red', '¿Qué grupos de personas se conectan más entre sí?', [('B', '20.6', 434)], 0, 0)]),
   ('Recomendar y aprender actuando', 'elegir la siguiente acción mientras todavía aprendes',
    '', [
-   ('Sistemas de recomendación', 'Recomen-|daciones', '¿Qué le gustaría a esta persona, si vio pocas cosas?', [('B', '15.5', 335)], 0, 0),
-   ('Aprendizaje por refuerzo', 'Aprendizaje|por refuerzo', '¿Cómo aprende un programa por prueba y error?', [('B', '7.9', 154), ('B', '7.5', 143)], 'machine-learning-bayesiano.md#4-aprender-mientras-vendes', 0),
-   ('Aprender en línea', 'Aprender|en línea', '¿Cómo actualizo el modelo con cada dato que llega?', [('B', '13.1', 305)], 0, 0),
-   ('Aprendizaje activo', 'Aprendizaje|activo', '¿Qué dato me conviene pedir ahora?', [('B', '13.1', 305)], 0, 0)])]),
+   ('Sistemas de recomendación', 'Recomen-|daciones', '¿Qué le gustaría a esta persona, si vio pocas cosas? Con priori, los factores: 7.9', [('B', '15.5', 335)], 0, 0),
+   ('Aprendizaje por refuerzo', 'Aprendizaje|por refuerzo', '¿Cómo decido mientras la posterior todavía cambia?', [('B', '7.9', 154), ('B', '7.5', 143)], 'machine-learning-bayesiano.md#4-aprender-mientras-vendes', 0),
+   ('Aprender en línea', 'Aprender|en línea', '¿Puede la posterior de hoy ser la priori de mañana?', [('B', '13.1', 305)], 0, 0),
+   ('Aprendizaje activo', 'Aprendizaje|activo', '¿Qué dato reduce más la duda de mi posterior?', [('B', '13.1', 305)], 0, 0)])]),
  ('#a3e635', 'Diseños experimentales', 'continúa el capítulo 4: diseñar es decidir', [
   ('Diseñar el experimento', 'diseñar un experimento y decir cuántos datos pedir',
    'planear un ensayo con bloques, simularlo y ver cuántas veces elige bien', [
-   ('Cómo se recogieron los datos', 'Encuestas y|experimentos', '¿Qué cambia si es una encuesta o un experimento?', [('G', 'cap. 8', 197)], 0, 0),
-   ('Tamaño de muestra', 'Tamaño de|muestra', '¿Cuántos datos necesito para la precisión que quiero?', [('K', 'cap. 13', 359), ('C', '5.4', 136), ('J', '7.2', 435)], 'diseno-de-experimentos.md#1-cuántos-datos-pido', 0),
-   ('Bloques y cuadrado latino', 'Bloques y|cuadr. latino', '¿Cómo quito la variación que no me interesa?', [('G', '8.4', 216)], 'diseno-de-experimentos.md#2-las-parcelas-no-son-iguales', 0),
-   ('Diseños factoriales', 'Diseños|factoriales', '¿El efecto de un factor depende del otro?', [('K', 'cap. 20', 583)], 'diseno-de-experimentos.md#3-dos-factores-a-la-vez', 1),
-   ('Parcelas divididas', 'Parcelas|divididas', '¿Y si un factor solo se puede cambiar en grupos grandes?', [('K', '20.5.2', 610), ('G', '15.7', 398)], 0, 1),
-   ('Diseño cruzado', 'Diseño|cruzado', '¿Y si cada persona prueba los dos tratamientos?', [('N', '9.3.1', 321)], 0, 1),
+   ('Cómo se recogieron los datos', 'Encuestas y|experimentos', '¿Cuándo debe entrar en el modelo la forma de recoger los datos?', [('G', 'cap. 8', 197)], 0, 0),
+   ('Tamaño de muestra', 'Tamaño de|muestra', '¿Cuántos datos necesito para que la posterior sea tan precisa como quiero?', [('K', 'cap. 13', 359), ('C', '5.4', 136), ('J', '7.2', 435)], 'diseno-de-experimentos.md#1-cuántos-datos-pido', 0),
+   ('Bloques y cuadrado latino', 'Bloques y|cuadr. latino', '¿Cómo separo la variación del terreno dentro de la posterior?', [('G', '8.4', 216)], 'diseno-de-experimentos.md#2-las-parcelas-no-son-iguales', 0),
+   ('Diseños factoriales', 'Diseños|factoriales', '¿Qué probabilidad hay de que el efecto de un factor dependa del otro?', [('K', 'cap. 20', 583)], 'diseno-de-experimentos.md#3-dos-factores-a-la-vez', 1),
+   ('Parcelas divididas', 'Parcelas|divididas', '¿Cómo pongo en el modelo un error para cada tamaño de parcela?', [('K', '20.5.2', 610), ('G', '15.7', 398)], 0, 1),
+   ('Diseño cruzado', 'Diseño|cruzado', '¿Y si cada persona prueba los dos tratamientos y tiene su propio efecto?', [('N', '9.3.1', 321)], 0, 1),
    ('Elegir la siguiente medición', 'Elegir qué|medir después', '¿Dónde mido ahora para aprender más?', [('P', 'Lindley (1956)', 'https://doi.org/10.1214/aoms/1177728069'), ('P', 'Rainforth (2024)', 'https://doi.org/10.1214/23-sts915')], 'diseno-de-experimentos.md#4-medir-de-a-pocos-y-elegir-la-siguiente', 0)]),
   ('Pruebas A/B, y qué hacer si algo falla', 'comparar dos versiones, decidir cuándo parar y reconocer una prueba rota',
    'simular una prueba A/B que se detiene por precisión y medir cuántas veces se equivoca', [
    ('Experimento al azar y prueba A/B', 'Prueba A/B|al azar', '¿La versión B es mejor que la A, y por cuánto?', [('K', '16.3', 468), ('G', '8.4', 214)], 'bayes-experimentos-no-parametrica.md#ejemplo-b-es-mejor-que-a', 0),
    ('Pruebas secuenciales', 'Pruebas|secuenciales', '¿Puedo ir mirando los datos y parar antes?', [('K', '13.3', 383), ('J', 'cap. 7', 432)], 'bayes-experimentos-no-parametrica.md#puedo-mirar-antes-de-terminar', 0),
    ('Pocos datos: usar pruebas pasadas', 'Pocos datos y|pruebas pasadas', '¿Le creo a una mejora enorme con poca gente?', [('P', 'Mudd (2026)', 'https://arxiv.org/abs/2603.12867')], 'ab-cuando-algo-falla.md#2-pocos-datos-y-un-resultado-dudoso', 0),
-   ('Reparto roto', 'Reparto|roto', '¿Los grupos quedaron como los planeé?', [('P', 'Fabijan (2019)', 'https://doi.org/10.1145/3292500.3330722')], 'ab-cuando-algo-falla.md#1-se-rompió-el-reparto', 0),
+   ('Reparto roto', 'Reparto|roto', '¿Qué probabilidad hay de que el reparto esté roto?', [('P', 'Fabijan (2019)', 'https://doi.org/10.1145/3292500.3330722')], 'ab-cuando-algo-falla.md#1-se-rompió-el-reparto', 0),
    ('Grupos que se afectan', 'Grupos que|se afectan', '¿Y si un grupo influye en el otro, o no usan lo asignado?', [('P', 'Ohnishi (2024)', 'https://doi.org/10.1214/22-ba1347')], 0, 1),
    ('Lanzar sin grupo de control', 'Lanzar sin|control', '¿Qué habría pasado sin el cambio?', [('P', 'Brodersen (2015)', 'https://doi.org/10.1214/14-aoas788')], 'ab-cuando-algo-falla.md#3-lanzaste-a-todos-sin-grupo-de-control', 1)])]),
  ('#2dd4bf', 'No paramétrica', 'continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica', [
@@ -162,28 +162,32 @@ CAPITULOS = [
    '', [
    ('Procesos de Dirichlet', 'Procesos de|Dirichlet', '¿Y si no sé cuántos grupos hay?', [('C', 'cap. 15', 385), ('G', 'cap. 23', 545)], 0, 1),
    ('Procesos gaussianos', 'Procesos|gaussianos', '¿Puedo poner una priori sobre una función entera?', [('B', 'cap. 19', 399), ('G', 'cap. 21', 501)], 0, 0),
-   ('Splines', 'Splines', '¿Y si la relación no es una recta?', [('G', 'cap. 20', 487), ('C', '15.2', 402)], 0, 0),
+   ('Splines', 'Splines', '¿Qué priori hace que una curva sea suave?', [('G', 'cap. 20', 487), ('C', '15.2', 402)], 0, 0),
    ('Sumar árboles (BART)', 'Sumar árboles|(BART)', '¿Y si la relación tiene saltos y combinaciones raras?', [('P', 'Chipman (2010)', 'https://arxiv.org/abs/0806.3286')], 0, 1)])]),
  ('#818cf8', 'Series de tiempo', 'continúa los capítulos 5 y 6', [
   ('Modelar y pronosticar', 'seguir algo que cambia y pronosticarlo con su incertidumbre',
    'pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta', [
-   ('Modelos autorregresivos', 'Autorre-|gresivos', '¿El valor de hoy depende del de ayer?', [('B', '24.2', 499)], 0, 0),
+   ('Modelos autorregresivos', 'Autorre-|gresivos', '¿Cuánto depende el valor de hoy del de ayer? Con priori: regresión, capítulo 5', [('B', '24.2', 499)], 0, 0),
    ('Modelos lineales dinámicos', 'Lineales|dinámicos', '¿Y si los coeficientes cambian con el tiempo?', [('M', '8.5', 302), ('B', 'cap. 24', 497)], 0, 0),
-   ('Filtro de Kalman', 'Filtro de|Kalman', '¿Cómo actualizo una posición con cada medida nueva?', [('B', '24.4', 504)], 0, 0),
-   ('Estacionalidad', 'Estaciona-|lidad', '¿Qué se repite cada semana o cada año?', [('G', '21.2', 505)], 0, 0),
+   ('Filtro de Kalman', 'Filtro de|Kalman', '¿Cómo actualizo la posterior de una posición con cada medida?', [('B', '24.4', 504)], 0, 0),
+   ('Estacionalidad', 'Estaciona-|lidad', '¿Qué priori describe lo que se repite cada semana o cada año?', [('G', '21.2', 505)], 0, 0),
    ('Volatilidad (ARCH y GARCH)', 'Volatilidad|(GARCH)', '¿Y si lo que cambia es la variación?', [('B', '24.2', 502)], 0, 1),
-   ('Backtesting', 'Probar con|el pasado', '¿Mi pronóstico habría funcionado antes?', [('P', 'Bürkner (2020)', 'https://doi.org/10.1080/00949655.2020.1783262'), ('P', 'Li (2011)', 'https://doi.org/10.1145/1935826.1935878')], 'ab-cuando-algo-falla.md#4-backtesting-probar-con-el-pasado', 0)]),
+   ('Backtesting', 'Probar con|el pasado', '¿Mi predictiva habría acertado antes?', [('P', 'Bürkner (2020)', 'https://doi.org/10.1080/00949655.2020.1783262'), ('P', 'Li (2011)', 'https://doi.org/10.1145/1935826.1935878')], 'ab-cuando-algo-falla.md#4-backtesting-probar-con-el-pasado', 0)]),
   ('Detectar cambios', 'reconocer cuándo una serie cambió de comportamiento',
    '', [
-   ('Estados ocultos', 'Estados|ocultos', '¿En qué estado está el sistema, si no lo veo?', [('B', 'cap. 23', 469)], 0, 0),
-   ('Cambios de régimen', 'Cambios de|régimen', '¿Cuándo cambió el comportamiento?', [('B', 'cap. 25', 521)], 0, 0)])]),
+   ('Estados ocultos', 'Estados|ocultos', '¿Qué probabilidad tiene cada estado, si no lo veo?', [('B', 'cap. 23', 469)], 0, 0),
+   ('Cambios de régimen', 'Cambios de|régimen', '¿Qué probabilidad hay de que el comportamiento haya cambiado?', [('B', 'cap. 25', 521)], 0, 0)])]),
  ('#a3acb7', 'Más lejos del curso', 'piden varios de los temas de arriba', [
   ('Especializados', 'leer modelos de mapas, imágenes, pacientes y secuencias',
    '', [
    ('Redes de neuronas', 'Redes de|neuronas', '¿Cómo aprende secuencias una red?', [('B', 'cap. 26', 539)], 'machine-learning-bayesiano.md#6-una-red-neuronal-que-duda', 0),
-   ('Mapas de enfermedades', 'Mapas de|enfermedades', '¿Los distritos vecinos se parecen?', [('S', 'cap. 16', 430)], 0, 1),
-   ('Análisis de imágenes', 'Análisis de|imágenes', '¿Cómo limpio una imagen con ruido?', [('S', '16.3', 444)], 0, 1),
+   ('Mapas de enfermedades', 'Mapas de|enfermedades', '¿Cómo digo en la priori que los distritos vecinos se parecen?', [('S', 'cap. 16', 430)], 0, 1),
+   ('Análisis de imágenes', 'Análisis de|imágenes', '¿Qué priori ayuda a limpiar una imagen con ruido?', [('S', '16.3', 444)], 0, 1),
    ('Supervivencia con medidas repetidas', 'Modelos|conjuntos', '¿La evolución del paciente anuncia el evento?', [('S', '15.4', 424)], 0, 1)])])]
+
+
+# el libro los presenta sin priori: están para comparar
+CLASICOS = {'Vecinos más cercanos', 'Discriminante de Fisher', 'Descomponer tablas', 'Sistemas de recomendación', 'Modelos autorregresivos', 'Redes de neuronas'}
 
 
 def cita(r, corto=False):

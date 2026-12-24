@@ -25,6 +25,7 @@ Hay tres mapas, y cada uno responde una pregunta:
 
 - **M blanca:** el tema suele necesitar MCMC, es decir, simular la posterior cuando no tiene fórmula conocida. Son 34 de los 108; algunos tienen casos sencillos que se resuelven sin MCMC.
 - **Círculo naranja relleno:** ya tiene ejercicios en este repositorio.
+- **⚪ y círculo punteado:** el libro lo presenta sin priori. Son 6 métodos clásicos, para comparar; la pregunta de cada uno dice dónde está la versión con priori, si está en el mapa.
 - **Machine learning:** tiene su propio bloque, porque continúa varios capítulos. Separa lo supervisado (hay una respuesta conocida) de lo no supervisado (nadie la dio). Hay [seis casos resueltos en R](machine-learning-bayesiano.md).
 - **Diseños experimentales:** incluye las pruebas A/B. Hay [cuatro casos de diseño](diseno-de-experimentos.md) y [cuatro de pruebas que fallan](ab-cuando-algo-falla.md).
 - **No paramétrica:** la versión bayesiana de las pruebas de ese curso, y las prioris sobre una distribución o una curva entera. Hay [papers y un ejemplo](bayes-experimentos-no-parametrica.md#3-no-paramétrica-y-bayes).
@@ -66,7 +67,7 @@ Nadie necesita los 108. **MCMC (6.2)** es la puerta: otros 33 temas suelen neces
 
 ## Los 108 temas
 
-🟠 ya tiene ejercicios · Ⓜ️ suele necesitar MCMC
+🟠 ya tiene ejercicios · Ⓜ️ suele necesitar MCMC · ⚪ clásico, para comparar
 
 <!-- temas -->
 
@@ -156,7 +157,7 @@ En el curso: decisión, estimación, intervalos e hipótesis.
 | 4.1 | 🟠 **Utilidad y valor de la información** | ¿Vale la pena medir más antes de decidir? | Gelman, cap. 9, p. 237 | Berger, cap. 2, p. 46 · Barber, cap. 7, p. 131 |
 | 4.2 | **Decisiones en cadena** | ¿Qué hago hoy si mañana vuelvo a decidir? | Gelman, 9.3, p. 245 | Barber, 7.5, p. 143 |
 | 4.3 | **Decidir en grupo** | ¿Cómo junto opiniones de varios expertos? | Berger, 4.11, p. 271 | - |
-| 4.4 | **Minimax y admisibilidad** | ¿Qué reglas de decisión nunca conviene usar? | Berger, cap. 5, p. 308 | Berger, 4.8, p. 253 · Berger, cap. 6, p. 388 · Berger, cap. 8, p. 521 |
+| 4.4 | **Minimax y admisibilidad** | ¿Qué reglas nunca conviene usar, y por qué las bayesianas suelen salvarse? | Berger, cap. 5, p. 308 | Berger, 4.8, p. 253 · Berger, cap. 6, p. 388 · Berger, cap. 8, p. 521 |
 
 **Hipótesis y modelos.** Al terminar puedes comparar explicaciones sin depender de un valor p.
 
@@ -189,9 +190,9 @@ En el curso: regresión lineal y validación del modelo.
 |---|---|---|---|---|
 | 5.7 | **Revisión predictiva** | ¿El modelo produce datos como los reales? | Gelman, cap. 6, p. 141 | Ntzoufras, cap. 10, p. 341 · Lesaffre, 10.3, p. 288 · Correa, cap. 11, p. 151 |
 | 5.8 | **DIC, WAIC y validación cruzada** | ¿Cuál modelo predice mejor? | Gelman, cap. 7, p. 165 | Lesaffre, cap. 10, p. 267 · Ntzoufras, 11.11, p. 424 |
-| 5.9 | **Regresión robusta** Ⓜ️ | ¿Cómo evito que un dato raro mueva la recta? | Kruschke, cap. 17, p. 477 | Kruschke, cap. 16, p. 449 · Gelman, cap. 17, p. 435 |
-| 5.10 | 🟠 **Regularizar** Ⓜ️ | ¿Cómo evito que muchos coeficientes se disparen? | Gelman, 14.6, p. 367 | Lesaffre, 11.8, p. 345 · Kruschke, 18.3, p. 530 |
-| 5.11 | **Selección de variables** Ⓜ️ | ¿Qué variables dejo en el modelo? | Kruschke, 18.4, p. 536 | Lesaffre, cap. 11, p. 319 · Ntzoufras, 11.5, p. 405 |
+| 5.9 | **Regresión robusta** Ⓜ️ | ¿Qué distribución evita que un dato raro mueva la recta? | Kruschke, cap. 17, p. 477 | Kruschke, cap. 16, p. 449 · Gelman, cap. 17, p. 435 |
+| 5.10 | 🟠 **Regularizar** Ⓜ️ | ¿Qué priori evita que muchos coeficientes se disparen? | Gelman, 14.6, p. 367 | Lesaffre, 11.8, p. 345 · Kruschke, 18.3, p. 530 |
+| 5.11 | **Selección de variables** Ⓜ️ | ¿Qué probabilidad tiene cada variable de estar en el modelo? | Kruschke, 18.4, p. 536 | Lesaffre, cap. 11, p. 319 · Ntzoufras, 11.5, p. 405 |
 | 5.12 | 🟠 **Calibración** | Si digo 80 %, ¿acierto 8 de cada 10 veces? | [Dawid (1982)](https://doi.org/10.1080/01621459.1982.10477856) | [Guo (2017)](https://arxiv.org/abs/1706.04599) · [caso en R](machine-learning-bayesiano.md#2-le-creo-al-modelo) |
 
 *Proyecto para cerrar:* ajustar tres regresiones a los mismos datos, revisar qué falla en cada una y elegir con dos criterios distintos.
@@ -248,11 +249,11 @@ Continúa los capítulos 1, 2, 3 y 5.
 |---|---|---|---|---|
 | 7.1 | 🟠 **Naive Bayes** | ¿Cómo clasifico con el teorema del capítulo 1? | Barber, cap. 10, p. 241 | [caso en R](machine-learning-bayesiano.md#1-clasificar-correo-no-deseado) |
 | 7.2 | 🟠 **Clasificación bayesiana** | ¿Qué gana un clasificador si conoce su incertidumbre? | Barber, cap. 18, p. 381 | Barber, cap. 13, p. 303 · Barber, cap. 14, p. 317 · Barber, cap. 16, p. 351 · Barber, cap. 17, p. 359 · [caso en R](machine-learning-bayesiano.md#2-le-creo-al-modelo) |
-| 7.3 | **Vecinos más cercanos** | ¿A qué se parece este caso nuevo? | Barber, cap. 14, p. 317 | - |
-| 7.4 | **Vectores de soporte y de relevancia** | ¿Cómo separo dos grupos con una frontera curva? | Barber, 17.5, p. 373 | Barber, 18.1, p. 388 |
+| 7.3 | **Vecinos más cercanos** ⚪ | ¿A qué se parece este caso nuevo? La versión con priori: 9.9 | Barber, cap. 14, p. 317 | - |
+| 7.4 | **Vectores de soporte y de relevancia** | ¿Qué gana la RVM, que pone una priori, frente a la SVM, que es clásica? | Barber, 18.1, p. 388 | Barber, 17.5, p. 373 |
 | 7.5 | **Clasificar con procesos gaussianos** | ¿Y si no sé qué forma tiene la frontera? | Barber, 19.5, p. 410 | - |
-| 7.6 | **Mezcla de expertos** | ¿Y si cada zona de los datos pide su propio modelo? | Barber, 20.4, p. 430 | - |
-| 7.7 | **Discriminante de Fisher** | ¿Qué combinación de variables separa mejor los grupos? | Barber, 16.2, p. 351 | - |
+| 7.6 | **Mezcla de expertos** | ¿Qué modelo conviene en cada zona, y con qué probabilidad? | Barber, 20.4, p. 430 | - |
+| 7.7 | **Discriminante de Fisher** ⚪ | ¿Qué combinación separa mejor los grupos? La versión con priori: 7.2 | Barber, 16.2, p. 351 | - |
 | 7.8 | **Aprender con pocas etiquetas** | ¿Y si casi nadie etiquetó los datos? | Barber, 13.1, p. 306 | Barber, 20.3, p. 430 |
 
 *Proyecto para cerrar:* entrenar un filtro de correo no deseado con Naive Bayes, compararlo con otros dos clasificadores y ver si sus probabilidades son creíbles.
@@ -261,12 +262,12 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 7.9 | **Factores y componentes** | ¿Puedo resumir muchas variables en pocas? | Barber, cap. 21, p. 443 | Barber, cap. 15, p. 323 |
+| 7.9 | **Factores y componentes** | ¿Puedo resumir muchas variables en pocas, si las pocas tienen priori? | Barber, cap. 21, p. 443 | Barber, cap. 15, p. 323 |
 | 7.10 | 🟠 **Mezclas** Ⓜ️ | ¿Hay subgrupos que nadie registró? | Gelman, cap. 22, p. 519 | Barber, cap. 20, p. 417 · [caso en R](machine-learning-bayesiano.md#3-grupos-que-nadie-registró) |
 | 7.11 | **Temas en textos** Ⓜ️ | ¿De qué hablan miles de documentos? | Barber, 20.6, p. 433 | - |
-| 7.12 | **Detectar casos raros** | ¿Este caso se parece a los que ya vi? | Barber, 13.1, p. 305 | - |
-| 7.13 | **Separar señales mezcladas** | ¿Cómo separo dos voces grabadas juntas? | Barber, 21.6, p. 454 | - |
-| 7.14 | **Descomponer tablas** | ¿Qué patrones forman una tabla de conteos? | Barber, 15.6, p. 336 | - |
+| 7.12 | **Detectar casos raros** | ¿Qué tan probable es este caso según la predictiva? | Barber, 13.1, p. 305 | - |
+| 7.13 | **Separar señales mezcladas** | ¿Qué priori sobre las señales permite separarlas? | Barber, 21.6, p. 454 | - |
+| 7.14 | **Descomponer tablas** ⚪ | ¿Qué patrones forman una tabla de conteos? La versión con priori: 7.11 | Barber, 15.6, p. 336 | - |
 | 7.15 | **Comunidades en una red** | ¿Qué grupos de personas se conectan más entre sí? | Barber, 20.6, p. 434 | - |
 
 *Proyecto para cerrar:* buscar cuántos grupos hay en una base de clientes simulada.
@@ -275,10 +276,10 @@ Continúa los capítulos 1, 2, 3 y 5.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 7.16 | **Sistemas de recomendación** | ¿Qué le gustaría a esta persona, si vio pocas cosas? | Barber, 15.5, p. 335 | - |
-| 7.17 | 🟠 **Aprendizaje por refuerzo** | ¿Cómo aprende un programa por prueba y error? | Barber, 7.9, p. 154 | Barber, 7.5, p. 143 · [caso en R](machine-learning-bayesiano.md#4-aprender-mientras-vendes) |
-| 7.18 | **Aprender en línea** | ¿Cómo actualizo el modelo con cada dato que llega? | Barber, 13.1, p. 305 | - |
-| 7.19 | **Aprendizaje activo** | ¿Qué dato me conviene pedir ahora? | Barber, 13.1, p. 305 | - |
+| 7.16 | **Sistemas de recomendación** ⚪ | ¿Qué le gustaría a esta persona, si vio pocas cosas? Con priori, los factores: 7.9 | Barber, 15.5, p. 335 | - |
+| 7.17 | 🟠 **Aprendizaje por refuerzo** | ¿Cómo decido mientras la posterior todavía cambia? | Barber, 7.9, p. 154 | Barber, 7.5, p. 143 · [caso en R](machine-learning-bayesiano.md#4-aprender-mientras-vendes) |
+| 7.18 | **Aprender en línea** | ¿Puede la posterior de hoy ser la priori de mañana? | Barber, 13.1, p. 305 | - |
+| 7.19 | **Aprendizaje activo** | ¿Qué dato reduce más la duda de mi posterior? | Barber, 13.1, p. 305 | - |
 
 ### Diseños experimentales
 
@@ -288,12 +289,12 @@ Continúa el capítulo 4: diseñar es decidir.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 8.1 | **Cómo se recogieron los datos** | ¿Qué cambia si es una encuesta o un experimento? | Gelman, cap. 8, p. 197 | - |
-| 8.2 | 🟠 **Tamaño de muestra** | ¿Cuántos datos necesito para la precisión que quiero? | Kruschke, cap. 13, p. 359 | Christensen, 5.4, p. 136 · Berger, 7.2, p. 435 · [caso en R](diseno-de-experimentos.md#1-cuántos-datos-pido) |
-| 8.3 | 🟠 **Bloques y cuadrado latino** | ¿Cómo quito la variación que no me interesa? | Gelman, 8.4, p. 216 | [caso en R](diseno-de-experimentos.md#2-las-parcelas-no-son-iguales) |
-| 8.4 | 🟠 **Diseños factoriales** Ⓜ️ | ¿El efecto de un factor depende del otro? | Kruschke, cap. 20, p. 583 | [caso en R](diseno-de-experimentos.md#3-dos-factores-a-la-vez) |
-| 8.5 | **Parcelas divididas** Ⓜ️ | ¿Y si un factor solo se puede cambiar en grupos grandes? | Kruschke, 20.5.2, p. 610 | Gelman, 15.7, p. 398 |
-| 8.6 | **Diseño cruzado** Ⓜ️ | ¿Y si cada persona prueba los dos tratamientos? | Ntzoufras, 9.3.1, p. 321 | - |
+| 8.1 | **Cómo se recogieron los datos** | ¿Cuándo debe entrar en el modelo la forma de recoger los datos? | Gelman, cap. 8, p. 197 | - |
+| 8.2 | 🟠 **Tamaño de muestra** | ¿Cuántos datos necesito para que la posterior sea tan precisa como quiero? | Kruschke, cap. 13, p. 359 | Christensen, 5.4, p. 136 · Berger, 7.2, p. 435 · [caso en R](diseno-de-experimentos.md#1-cuántos-datos-pido) |
+| 8.3 | 🟠 **Bloques y cuadrado latino** | ¿Cómo separo la variación del terreno dentro de la posterior? | Gelman, 8.4, p. 216 | [caso en R](diseno-de-experimentos.md#2-las-parcelas-no-son-iguales) |
+| 8.4 | 🟠 **Diseños factoriales** Ⓜ️ | ¿Qué probabilidad hay de que el efecto de un factor dependa del otro? | Kruschke, cap. 20, p. 583 | [caso en R](diseno-de-experimentos.md#3-dos-factores-a-la-vez) |
+| 8.5 | **Parcelas divididas** Ⓜ️ | ¿Cómo pongo en el modelo un error para cada tamaño de parcela? | Kruschke, 20.5.2, p. 610 | Gelman, 15.7, p. 398 |
+| 8.6 | **Diseño cruzado** Ⓜ️ | ¿Y si cada persona prueba los dos tratamientos y tiene su propio efecto? | Ntzoufras, 9.3.1, p. 321 | - |
 | 8.7 | 🟠 **Elegir la siguiente medición** | ¿Dónde mido ahora para aprender más? | [Lindley (1956)](https://doi.org/10.1214/aoms/1177728069) | [Rainforth (2024)](https://doi.org/10.1214/23-sts915) · [caso en R](diseno-de-experimentos.md#4-medir-de-a-pocos-y-elegir-la-siguiente) |
 
 *Proyecto para cerrar:* planear un ensayo con bloques, simularlo y ver cuántas veces elige bien.
@@ -305,7 +306,7 @@ Continúa el capítulo 4: diseñar es decidir.
 | 8.8 | 🟠 **Experimento al azar y prueba A/B** | ¿La versión B es mejor que la A, y por cuánto? | Kruschke, 16.3, p. 468 | Gelman, 8.4, p. 214 · [caso en R](bayes-experimentos-no-parametrica.md#ejemplo-b-es-mejor-que-a) |
 | 8.9 | 🟠 **Pruebas secuenciales** | ¿Puedo ir mirando los datos y parar antes? | Kruschke, 13.3, p. 383 | Berger, cap. 7, p. 432 · [caso en R](bayes-experimentos-no-parametrica.md#puedo-mirar-antes-de-terminar) |
 | 8.10 | 🟠 **Pocos datos: usar pruebas pasadas** | ¿Le creo a una mejora enorme con poca gente? | [Mudd (2026)](https://arxiv.org/abs/2603.12867) | [caso en R](ab-cuando-algo-falla.md#2-pocos-datos-y-un-resultado-dudoso) |
-| 8.11 | 🟠 **Reparto roto** | ¿Los grupos quedaron como los planeé? | [Fabijan (2019)](https://doi.org/10.1145/3292500.3330722) | [caso en R](ab-cuando-algo-falla.md#1-se-rompió-el-reparto) |
+| 8.11 | 🟠 **Reparto roto** | ¿Qué probabilidad hay de que el reparto esté roto? | [Fabijan (2019)](https://doi.org/10.1145/3292500.3330722) | [caso en R](ab-cuando-algo-falla.md#1-se-rompió-el-reparto) |
 | 8.12 | **Grupos que se afectan** Ⓜ️ | ¿Y si un grupo influye en el otro, o no usan lo asignado? | [Ohnishi (2024)](https://doi.org/10.1214/22-ba1347) | - |
 | 8.13 | 🟠 **Lanzar sin grupo de control** Ⓜ️ | ¿Qué habría pasado sin el cambio? | [Brodersen (2015)](https://doi.org/10.1214/14-aoas788) | [caso en R](ab-cuando-algo-falla.md#3-lanzaste-a-todos-sin-grupo-de-control) |
 
@@ -335,7 +336,7 @@ Continúa los capítulos 2, 4 y 5, y el curso de No Paramétrica.
 |---|---|---|---|---|
 | 9.8 | **Procesos de Dirichlet** Ⓜ️ | ¿Y si no sé cuántos grupos hay? | Christensen, cap. 15, p. 385 | Gelman, cap. 23, p. 545 |
 | 9.9 | **Procesos gaussianos** | ¿Puedo poner una priori sobre una función entera? | Barber, cap. 19, p. 399 | Gelman, cap. 21, p. 501 |
-| 9.10 | **Splines** | ¿Y si la relación no es una recta? | Gelman, cap. 20, p. 487 | Christensen, 15.2, p. 402 |
+| 9.10 | **Splines** | ¿Qué priori hace que una curva sea suave? | Gelman, cap. 20, p. 487 | Christensen, 15.2, p. 402 |
 | 9.11 | **Sumar árboles (BART)** Ⓜ️ | ¿Y si la relación tiene saltos y combinaciones raras? | [Chipman (2010)](https://arxiv.org/abs/0806.3286) | - |
 
 ### Series de tiempo
@@ -346,12 +347,12 @@ Continúa los capítulos 5 y 6.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 10.1 | **Modelos autorregresivos** | ¿El valor de hoy depende del de ayer? | Barber, 24.2, p. 499 | - |
+| 10.1 | **Modelos autorregresivos** ⚪ | ¿Cuánto depende el valor de hoy del de ayer? Con priori: regresión, capítulo 5 | Barber, 24.2, p. 499 | - |
 | 10.2 | **Modelos lineales dinámicos** | ¿Y si los coeficientes cambian con el tiempo? | Migon, 8.5, p. 302 | Barber, cap. 24, p. 497 |
-| 10.3 | **Filtro de Kalman** | ¿Cómo actualizo una posición con cada medida nueva? | Barber, 24.4, p. 504 | - |
-| 10.4 | **Estacionalidad** | ¿Qué se repite cada semana o cada año? | Gelman, 21.2, p. 505 | - |
+| 10.3 | **Filtro de Kalman** | ¿Cómo actualizo la posterior de una posición con cada medida? | Barber, 24.4, p. 504 | - |
+| 10.4 | **Estacionalidad** | ¿Qué priori describe lo que se repite cada semana o cada año? | Gelman, 21.2, p. 505 | - |
 | 10.5 | **Volatilidad (ARCH y GARCH)** Ⓜ️ | ¿Y si lo que cambia es la variación? | Barber, 24.2, p. 502 | - |
-| 10.6 | 🟠 **Backtesting** | ¿Mi pronóstico habría funcionado antes? | [Bürkner (2020)](https://doi.org/10.1080/00949655.2020.1783262) | [Li (2011)](https://doi.org/10.1145/1935826.1935878) · [caso en R](ab-cuando-algo-falla.md#4-backtesting-probar-con-el-pasado) |
+| 10.6 | 🟠 **Backtesting** | ¿Mi predictiva habría acertado antes? | [Bürkner (2020)](https://doi.org/10.1080/00949655.2020.1783262) | [Li (2011)](https://doi.org/10.1145/1935826.1935878) · [caso en R](ab-cuando-algo-falla.md#4-backtesting-probar-con-el-pasado) |
 
 *Proyecto para cerrar:* pronosticar una serie mensual pública y comprobar cuántas veces el intervalo acierta.
 
@@ -359,8 +360,8 @@ Continúa los capítulos 5 y 6.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 10.7 | **Estados ocultos** | ¿En qué estado está el sistema, si no lo veo? | Barber, cap. 23, p. 469 | - |
-| 10.8 | **Cambios de régimen** | ¿Cuándo cambió el comportamiento? | Barber, cap. 25, p. 521 | - |
+| 10.7 | **Estados ocultos** | ¿Qué probabilidad tiene cada estado, si no lo veo? | Barber, cap. 23, p. 469 | - |
+| 10.8 | **Cambios de régimen** | ¿Qué probabilidad hay de que el comportamiento haya cambiado? | Barber, cap. 25, p. 521 | - |
 
 ### Más lejos del curso
 
@@ -370,9 +371,9 @@ Piden varios de los temas de arriba.
 
 | | Tema | Qué responde | Empieza por | Además |
 |---|---|---|---|---|
-| 11.1 | 🟠 **Redes de neuronas** | ¿Cómo aprende secuencias una red? | Barber, cap. 26, p. 539 | [caso en R](machine-learning-bayesiano.md#6-una-red-neuronal-que-duda) |
-| 11.2 | **Mapas de enfermedades** Ⓜ️ | ¿Los distritos vecinos se parecen? | Lesaffre, cap. 16, p. 430 | - |
-| 11.3 | **Análisis de imágenes** Ⓜ️ | ¿Cómo limpio una imagen con ruido? | Lesaffre, 16.3, p. 444 | - |
+| 11.1 | 🟠 **Redes de neuronas** ⚪ | ¿Cómo aprende secuencias una red? | Barber, cap. 26, p. 539 | [caso en R](machine-learning-bayesiano.md#6-una-red-neuronal-que-duda) |
+| 11.2 | **Mapas de enfermedades** Ⓜ️ | ¿Cómo digo en la priori que los distritos vecinos se parecen? | Lesaffre, cap. 16, p. 430 | - |
+| 11.3 | **Análisis de imágenes** Ⓜ️ | ¿Qué priori ayuda a limpiar una imagen con ruido? | Lesaffre, 16.3, p. 444 | - |
 | 11.4 | **Supervivencia con medidas repetidas** Ⓜ️ | ¿La evolución del paciente anuncia el evento? | Lesaffre, 15.4, p. 424 | - |
 
 

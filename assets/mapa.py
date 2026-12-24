@@ -6,7 +6,7 @@ import re
 from collections import Counter
 from textwrap import wrap
 from pathlib import Path
-from temas import CAPITULOS, TOTAL, LIBROS, CURSO, cita, capitulo, ramas, sin_ubicar
+from temas import CLASICOS, CAPITULOS, TOTAL, LIBROS, CURSO, cita, capitulo, ramas, sin_ubicar
 
 N, TXT, GRIS, FONDO, CAJA = '#fb923c', '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
 AQUI = Path(__file__).parent
@@ -23,14 +23,15 @@ def eme(x, y):
     return f'<circle cx="{x}" cy="{y}" r="8" fill="{TXT}" stroke="{CAJA}" stroke-width="2"/>' + t(x, y + 4, 'M', FONDO, 11, True, 'middle')
 
 
-def estacion(x, y, n, col, hecho, mcmc):
-    return (f'<circle cx="{x}" cy="{y}" r="12" fill="{N if hecho else FONDO}" stroke="{N if hecho else col}" stroke-width="2.5"/>'
+def estacion(x, y, n, col, hecho, mcmc, clasico=False):
+    return (f'<circle cx="{x}" cy="{y}" r="12" fill="{N if hecho else FONDO}" stroke="{N if hecho else col}" stroke-width="2.5"{" stroke-dasharray=\"4 3.5\"" if clasico else ""}/>'
             + t(x, y + 4.5, n, FONDO if hecho else TXT, 12.5, True, 'middle') + (eme(x + 17, y - 12) if mcmc else ''))
 
 
-def leyenda(x, y, dx, dy):
+def leyenda(x, y, dx, dy, ex, ey):
     return (f'<circle cx="{x+8}" cy="{y-5}" r="8" fill="{N}"/>' + t(x + 24, y, 'ya tiene ejercicios en la repo', GRIS, 14)
-            + eme(x + dx + 8, y + dy - 5) + t(x + dx + 24, y + dy, 'suele necesitar MCMC', GRIS, 14))
+            + eme(x + dx + 8, y + dy - 5) + t(x + dx + 24, y + dy, 'suele necesitar MCMC', GRIS, 14)
+            + f'<circle cx="{x+ex+8}" cy="{y+ey-5}" r="8" fill="{FONDO}" stroke="{GRIS}" stroke-width="2" stroke-dasharray="3.5 2.8"/>' + t(x + ex + 24, y + ey, 'clásico, para comparar', GRIS, 14))
 
 
 def visto(k, vio):
@@ -75,7 +76,7 @@ TITULO = f'{TOTAL} temas más allá del sílabo, por capítulo del curso y por �
 
 def temas_escritorio():
     w, x0, y, d = 1000, 28, 116, 0
-    s = [t(x0, 42, '¿Hasta dónde se puede llegar?', TXT, 24, True), t(x0, 70, f'{TOTAL} temas, por capítulo del curso y por área.', GRIS, 15), leyenda(500, 70, 250, 0)]
+    s = [t(x0, 42, '¿Hasta dónde se puede llegar?', TXT, 24, True), t(x0, 70, f'{TOTAL} temas, por capítulo del curso y por área.', GRIS, 15), leyenda(352, 70, 230, 0, 418, 0)]
     css, mov = '.tren{opacity:0}', ''
     for k, (col, nom, vio, rs) in enumerate(CAPITULOS, 1):
         fs, n = filas(rs), 0
@@ -89,9 +90,9 @@ def temas_escritorio():
                 css += f'@keyframes r{d}{{0%{{opacity:0;transform:none}}8%,80%{{opacity:1}}80%{{transform:translateX({largo}px)}}88%,100%{{opacity:0;transform:translateX({largo}px)}}}}'
                 mov += f'.r{d}{{animation:r{d} {2+len(temas)*.9:.1f}s ease-in-out {d*.3:.1f}s infinite}}'
                 d += 1
-                for i, (_, rotulo, _, _, hecho, mcmc) in enumerate(temas):
+                for i, (nombre, rotulo, _, _, hecho, mcmc) in enumerate(temas):
                     n, x = n + 1, a + PASO * i
-                    s.append(estacion(x, yl, n, col, hecho, mcmc))
+                    s.append(estacion(x, yl, n, col, hecho, mcmc, nombre in CLASICOS))
                     s += [t(x, yl + 29 + 16 * q, l, TXT, 13, a='middle') for q, l in enumerate(rotulo.split('|'))]
                 c += len(temas)
             y += 98
@@ -100,8 +101,8 @@ def temas_escritorio():
 
 
 def temas_celular():
-    w, x0, y = 440, 20, 134
-    s = [t(x0, 38, '¿Hasta dónde se puede llegar?', TXT, 23, True), t(x0, 62, f'{TOTAL} temas, por capítulo y por área', GRIS, 15), leyenda(x0, 88, 0, 24)]
+    w, x0, y = 440, 20, 158
+    s = [t(x0, 38, '¿Hasta dónde se puede llegar?', TXT, 23, True), t(x0, 62, f'{TOTAL} temas, por capítulo y por área', GRIS, 15), leyenda(x0, 88, 0, 24, 0, 48)]
     for k, (col, nom, vio, rs) in enumerate(CAPITULOS, 1):
         i0, y0, n, c = len(s), y, 0, []
         c.append(t(x0 + 2, y + 26, nom, col, 18, True))
@@ -116,11 +117,11 @@ def temas_celular():
             for xs, m in ((x0 + 14, medio), (x0 + 214, len(temas) - medio)):
                 if m > 1:
                     c.append(f'<path d="M{xs},{y}V{y+(m-1)*46}" stroke="{col}" stroke-width="4" opacity=".7"/>')
-            for i, (_, rotulo, _, _, hecho, mcmc) in enumerate(temas):
+            for i, (nombre, rotulo, _, _, hecho, mcmc) in enumerate(temas):
                 n += 1
                 xs, ys = x0 + 14 + 200 * (i // medio), y + 46 * (i % medio)
                 ls = rotulo.split('|')
-                c.append(estacion(xs, ys, n, col, hecho, mcmc))
+                c.append(estacion(xs, ys, n, col, hecho, mcmc, nombre in CLASICOS))
                 c += [t(xs + 27, ys + (5 if len(ls) == 1 else -3 + 17 * q), l, TXT, 14.5) for q, l in enumerate(ls)]
             y += (medio - 1) * 46 + 32
         s += [bloque(8, y0, w - 16, y - y0, col)] + c
@@ -176,7 +177,7 @@ def tablas():
             s += f'**{g}.** Al terminar puedes {meta}.\n\n| | Tema | Qué responde | Empieza por | Además |\n|---|---|---|---|---|\n'
             for tema, _, pregunta, refs, hecho, mcmc in temas:
                 n += 1
-                s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
+                s += f'| {k}.{n} | {"🟠 " if hecho else ""}**{tema}**{" Ⓜ️" if mcmc else ""}{" ⚪" if tema in CLASICOS else ""} | {pregunta} | {cita(refs[0])} | {" · ".join([*map(cita, refs[1:])] + ([f"[caso en R]({hecho})"] if isinstance(hecho, str) else [])) or "-"} |\n'
             s += '\n' + (f'*Proyecto para cerrar:* {proyecto}.\n\n' if proyecto else '')
     lib = '| Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo del libro → bloque del mapa |\n|---|---|---|\n'
     for l, (n, _) in LIBROS.items():

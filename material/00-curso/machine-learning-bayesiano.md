@@ -10,13 +10,13 @@ Un modelo de machine learning común entrega una respuesta. Uno bayesiano entreg
 | Caso | Tipo | Del curso | Para estudiarlo |
 |---|---|---|---|
 | [1. Correo no deseado](#1-clasificar-correo-no-deseado) | supervisado | caps. 1 y 2 | tema 7.1 del [mapa](mas-alla-del-silabo.md) |
-| [2. ¿Le creo al modelo?](#2-le-creo-al-modelo) | supervisado | caps. 5 y 6 | tema 7.2 · Guo y otros (2017), [arXiv 1706.04599](https://arxiv.org/abs/1706.04599) |
+| [2. ¿Le creo al modelo?](#2-le-creo-al-modelo) | supervisado | caps. 5 y 6 | tema 7.2 · ◇ Guo y otros (2017), [arXiv 1706.04599](https://arxiv.org/abs/1706.04599) |
 | [3. Grupos de clientes](#3-grupos-que-nadie-registró) | no supervisado | caps. 2 y 6 | temas 7.10 y 9.8 · Miller y Harrison (2013), [arXiv 1301.2708](https://arxiv.org/abs/1301.2708) |
 | [4. Aprender mientras vendes](#4-aprender-mientras-vendes) | aprender actuando | cap. 2 | tema 7.17 · Russo y otros (2017), [arXiv 1707.02038](https://arxiv.org/abs/1707.02038) |
 | [5. Ajustar un modelo caro](#5-ajustar-un-modelo-caro) | optimización | cap. 4 | tema 9.9 · Snoek y otros (2012), [arXiv 1206.2944](https://arxiv.org/abs/1206.2944) |
 | [6. Red neuronal](#6-una-red-neuronal-que-duda) | supervisado | caps. 5 y 6 | tema 11.1 · Izmailov y otros (2021), [arXiv 2104.14421](https://arxiv.org/abs/2104.14421) |
 
-El mapa tiene **19 temas** de machine learning, del 7.1 al 7.19. Los papers sobre IA están en [Bayes e inteligencia artificial](bayes-e-ia.md). Todos los datos de los ejemplos son inventados.
+El mapa tiene **19 temas** de machine learning, del 7.1 al 7.19. Los papers sobre IA están en [Bayes e inteligencia artificial](bayes-e-ia.md). Con **◇** va un paper de apoyo, que no propone un método bayesiano. Todos los datos de los ejemplos son inventados.
 
 ## 1. Clasificar correo no deseado
 

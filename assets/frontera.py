@@ -9,7 +9,7 @@ EPOCAS = ['Los inicios', '2016 a 2020', '2021 a 2024', '2025 y 2026', 'Lo que cr
 LINEAS = [
     ('#c084fc', 'Redes neuronales bayesianas', 'los pesos de la red tienen priori y posterior', [
         [(1992, 'MacKay', 'Una red con priori', 'sobre sus pesos'), (2015, 'Blundell; Gal', 'Aproximar la posterior', 'al entrenar la red')],
-        [(2016, 'Lakshminarayanan', 'Varias redes juntas', 'para medir la duda'), (2020, 'Wenzel', 'Crítica: esa posterior', 'predice peor')],
+        [(2016, 'Lakshminarayanan ◇', 'Varias redes juntas', 'para medir la duda'), (2020, 'Wenzel', 'Crítica: esa posterior', 'predice peor')],
         [(2021, 'Izmailov ◆', 'La comprueban con HMC:', 'funciona, con límites'), (2024, 'Papamarkou', 'La IA a gran escala', 'necesita a Bayes')],
         [(2026, 'Sommer', 'Muestrear ya cuesta lo', 'mismo que optimizar')],
         [(2026, 'Sommer', 'Muestrear reemplazará', 'a optimizar')]]),
@@ -44,7 +44,7 @@ METODOS = [
         [(1956, 'Lindley', 'Elegir el experimento que', 'más información da'), (1995, 'Chaloner', 'Repaso: diseñar un', 'experimento es decidir')],
         [],
         [(2021, 'Foster', 'Una red elige la siguiente', 'medición al instante'), (2024, 'Rainforth', 'Repaso del diseño', 'bayesiano moderno')],
-        [(2026, 'Kerrigan', 'TestBED: programa libre', 'para diseñar y comparar'), (2026, 'Branchini', 'Avisar si el proceso', 'cambió a mitad de camino')]]),
+        [(2026, 'Kerrigan', 'TestBED: programa libre', 'para diseñar y comparar'), (2026, 'Branchini ◇', 'Avisar si el proceso', 'cambió a mitad de camino')]]),
     ('#fb923c', 'Pruebas A/B', '¿B es mejor que A, y cuándo paro?', [
         [(2010, 'Scott', 'Bandits: enviar más gente', 'a la versión que gana')],
         [(2016, 'Deng', 'Se puede mirar antes, con', 'una buena regla'), (2017, 'De Heide', 'Cuidado: con prioris por', 'defecto puede fallar'), (2020, 'Azevedo', '¿Pocas pruebas grandes', 'o muchas chicas?')],
@@ -65,7 +65,8 @@ def t(x, y, s, c=TXT, f=13.5, b=False, a='start'):
 
 def ficha(x, y, w, col, p, futuro):
     r = f'fill="{FONDO}" stroke="{col}" stroke-width="1.6"' + (' stroke-dasharray="6 5"' if futuro else '')
-    return f'<rect x="{x}" y="{y}" width="{w}" height="72" rx="10" {r}/>' + t(x + 12, y + 22, f"{p[1].removesuffix(' ◆')}, {p[0]}", col, 14, True) + (t(x + w - 12, y + 22, '◆', TXT, 14, a='end') if '◆' in p[1] else '') + t(x + 12, y + 43, p[2]) + t(x + 12, y + 60, p[3])
+    apoyo = t(x + w - 12, y + 60, '◇', TXT, 15, a='end') if p[1].endswith('◇') else ''
+    return f'<rect x="{x}" y="{y}" width="{w}" height="72" rx="10" {r}/>' + t(x + 12, y + 22, f"{p[1].rstrip(' ◆◇')}, {p[0]}", col, 14, True) + (t(x + w - 12, y + 22, '◆', TXT, 14, a='end') if '◆' in p[1] else '') + t(x + 12, y + 43, p[2]) + t(x + 12, y + 60, p[3]) + apoyo
 
 
 def guarda(archivo, titulo, w, h, s, css=''):
@@ -106,8 +107,8 @@ def celular(base, titulo, nota, lineas):
 
 
 for base, titulo, nota, epocas, lineas in (
-    ('bayes-ia', 'Bayes e inteligencia artificial', ['◆ mejora la propia estadística bayesiana.', 'En punteado, lo que sus autores creen', 'o proponen, no un resultado.'], EPOCAS, LINEAS),
-    ('bayes-metodos', 'Experimentos, A/B y no paramétrica', ['Los mismos problemas que ya conoces,', 'resueltos con una posterior.'], ['Hasta 2015'] + EPOCAS[1:4], METODOS)):
+    ('bayes-ia', 'Bayes e inteligencia artificial', ['◆ mejora la propia estadística bayesiana.', 'En punteado, lo que sus autores creen', 'o proponen. Con ◇, no es un método bayesiano.'], EPOCAS, LINEAS),
+    ('bayes-metodos', 'Experimentos, A/B y no paramétrica', ['Los mismos problemas que ya conoces,', 'resueltos con una posterior.', 'Con ◇, no es un método bayesiano.'], ['Hasta 2015'] + EPOCAS[1:4], METODOS)):
     escritorio(base, titulo, nota, epocas, lineas)
     celular(base, titulo, nota, lineas)
 
@@ -118,7 +119,7 @@ GRUPOS = [
     ('Bayes le sirve a la IA', 'medir la duda, y decidir con ella', ['Redes neuronales bayesianas', 'Modelos de lenguaje', 'Decidir y actuar']),
     ('La estadística bayesiana mejora', 'cálculo más rápido y mejores revisiones', ['Generar datos y calcular posteriores', 'Avances de la propia estadística bayesiana']),
     ('Bayes para experimentar y comparar', 'diseñar, probar y no suponer de más', ['Diseñar experimentos', 'Pruebas A/B', 'No paramétrica y Bayes'])]
-TITULO, NOTA = 'Bayes hoy, en papers', 'En punteado, lo que sus autores creen o proponen.'
+TITULO, NOTA = 'Bayes hoy, en papers', 'En punteado, lo que sus autores creen o proponen. Con ◇, no es un método bayesiano.'
 
 
 def fichas(n):
@@ -127,7 +128,7 @@ def fichas(n):
 
 def junto_escritorio():
     w, x0, cw, g, y = 1120, 28, 206, 8.5, 104
-    s = [t(x0, 42, TITULO, TXT, 26, True), t(x0, 70, f'Tres grupos, de lo más antiguo a lo más nuevo. {NOTA}', GRIS, 15)]
+    s = [t(x0, 42, TITULO, TXT, 26, True), t(x0, 70, f'Tres grupos. {NOTA}', GRIS, 15)]
     for nom, que, lineas in GRUPOS:
         s += [t(x0 - 12, y + 14, nom, TXT, 20, True), t(w - x0 + 12, y + 14, que, GRIS, 15, a='end')]
         s += [t(x0 + k * (cw + g) + cw / 2, y + 42, e, GRIS, 14.5, True, 'middle') for k, e in enumerate(['Hasta 2015'] + EPOCAS[1:]) if k < 4 or any(len(fichas(n)) > 4 for n in lineas)]
@@ -144,7 +145,7 @@ def junto_escritorio():
 
 def junto_celular():
     w, x0, y = 440, 20, 108
-    s = [t(x0, 40, TITULO, TXT, 23, True), t(x0, 66, 'Tres grupos. En punteado, lo que sus', GRIS, 15), t(x0, 87, 'autores creen o proponen.', GRIS, 15)]
+    s = [t(x0, 40, TITULO, TXT, 23, True), t(x0, 66, 'Tres grupos. En punteado, lo que sus', GRIS, 15), t(x0, 87, 'autores creen. Con ◇, no es método bayesiano.', GRIS, 15)]
     for nom, que, lineas in GRUPOS:
         s += [t(12, y + 20, nom, TXT, 19, True), t(12, y + 42, que, GRIS, 14.5)]
         y += 56
@@ -155,7 +156,7 @@ def junto_celular():
             for j, (p, f) in enumerate(ps):
                 yy = y + 36 + 55 * j
                 s += [f'<rect x="{x0-4}" y="{yy}" width="{w-2*x0+8}" height="49" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.4"' + (' stroke-dasharray="6 5"' if f else '') + '/>',
-                      t(x0 + 6, yy + 21, p[1].removesuffix(' ◆').replace('; ', ' y '), col, 14, True), t(x0 + 6, yy + 39, p[0], GRIS, 14), t(x0 + 158, yy + 21, p[2], TXT, 14.5), t(x0 + 158, yy + 39, p[3], TXT, 14.5)]
+                      t(x0 + 6, yy + 21, p[1].rstrip(' ◆◇').replace('; ', ' y '), col, 14, True), t(x0 + 6, yy + 39, f'{p[0]} ◇' if p[1].endswith('◇') else p[0], GRIS, 14), t(x0 + 158, yy + 21, p[2], TXT, 14.5), t(x0 + 158, yy + 39, p[3], TXT, 14.5)]
             y += h + 12
         y += 18
     guarda('papers-celular.svg', TITULO, w, y - 12, s)
