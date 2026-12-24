@@ -3,17 +3,21 @@ from pathlib import Path
 
 N, C, V, M = '#fb923c', '#22d3ee', '#4ade80', '#c084fc'     # fuentes, lectura, contenido, publicación
 TXT, GRIS, EJE, FONDO, CAJA = '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
-DUR = 14
+DUR = 18
+FASES = ['Leer', 'Explicar', 'Mostrar', 'Compartir y seguir']
 PASOS = [
     (N, 'Reunir', '348 fotos de clase', 'y el material del profesor'),
-    (C, 'Filtrar', 'Más contraste, sin repetidas:', 'quedan 215 fotos'),
-    (C, 'Transcribir', 'Gemini pasa cada foto', 'a texto y LaTeX'),
+    (N, 'Filtrar', 'Más contraste, sin repetidas:', 'quedan 215 fotos'),
+    (N, 'Transcribir', 'Gemini pasa cada foto', 'a texto y LaTeX'),
     (C, 'Ordenar', 'Cada foto a su lugar', 'en los 6 capítulos'),
-    (V, 'Revisar apuntes', 'Teoría y ejemplos, con las', 'cifras recalculadas en R'),
-    (V, 'Resolver', 'Práctica paso a paso, con', 'las etapas del profesor'),
-    (M, 'Armar la página', 'Colores, diagramas y el', 'modo «Resolverla yo»'),
+    (C, 'Revisar apuntes', 'Teoría y ejemplos, con las', 'cifras recalculadas en R'),
+    (C, 'Resolver', '135 preguntas, con las', 'etapas del profesor'),
+    (V, 'Sumar libros', '182 ejercicios más, citados', 'con libro y página'),
+    (V, 'Armar la página', 'Colores, diagramas y el', 'modo «Resolverla yo»'),
+    (V, 'Animar', 'Un ejemplo en movimiento', 'por cada capítulo'),
     (M, 'Comprobar', 'Fórmulas, botones y vista', 'en celular, en el navegador'),
-    (M, 'Publicar', 'GitHub y un archivo HTML', 'por capítulo'),
+    (M, 'Publicar', 'GitHub y 12 archivos HTML', 'que abren sin internet'),
+    (M, 'Trazar el mapa', '71 temas en 11 rutas,', 'sacados de 12 libros'),
 ]
 
 # icono animado de cada paso, en 36 x 30; {c} es el color. Sin animación queda dibujado completo
@@ -32,13 +36,22 @@ ICONOS = [
     '<path d="M2,27H34"/><path class="raya a" pathLength="1" d="M2,26C12,26 12,4 18,4S24,26 34,26"/>',
     # escalera, un paso a la vez
     '<path class="sube a" d="M2,28V22H11V28Z" fill="{c}"/><path class="sube b" d="M13,28V14H22V28Z" fill="{c}"/><path class="sube d" d="M24,28V5H33V28Z" fill="{c}"/>',
+    # libros que entran al estante
+    '<path d="M2,28H34"/><rect class="cae a" x="4" y="6" width="7" height="22" rx="1"/><rect class="cae b" x="13" y="2" width="7" height="26" rx="1"/>'
+    '<path class="cae d" d="M23,8l7,-2l5,20l-7,2z"/>',
     # página que se llena
     '<rect x="2" y="1" width="32" height="27" rx="3"/><path d="M2,8H34"/><path class="raya a" pathLength="1" d="M7,14H29"/>'
     '<path class="raya b" pathLength="1" d="M7,19H22"/><path class="raya d" pathLength="1" d="M7,24H27"/>',
+    # punto que recorre una curva
+    '<path d="M2,27H34"/><path d="M2,25C12,25 12,5 18,5S24,25 34,25" opacity=".45"/><path class="raya a" pathLength="1" d="M2,25C12,25 12,5 18,5S24,25 34,25"/>'
+    '<path d="M14,13V21L21,17Z" fill="{c}"/>',
     # celular con visto bueno
     '<rect x="9" y="0" width="18" height="29" rx="3"/><path class="raya a" pathLength="1" stroke-width="2.6" d="M13,15l4,4l7,-9"/>',
     # flecha que sube
     '<path d="M4,20V28H32V20"/><path class="vuela" d="M18,21V3M11,10L18,3L25,10"/>',
+    # rutas que salen de un punto
+    '<path class="raya a" pathLength="1" d="M5,15H14L22,5H31"/><path class="raya b" pathLength="1" d="M5,15H31"/><path class="raya d" pathLength="1" d="M5,15H14L22,25H31"/>'
+    '<circle cx="5" cy="15" r="3.5" fill="{c}"/><circle cx="31" cy="5" r="2.5" fill="{c}"/><circle cx="31" cy="15" r="2.5" fill="{c}"/><circle cx="31" cy="25" r="2.5" fill="{c}"/>',
 ]
 MINI = {
     'cae': '0%,8%{opacity:0;transform:translateY(-8px)}22%,92%{opacity:1;transform:none}100%{opacity:0}',
@@ -60,7 +73,7 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
         xy.append((x0 + c * (cw + gx), y0 + f * (ch + gy)))
     for i, (col, titulo, a, b) in enumerate(PASOS):
         x, y = xy[i]
-        t = 3 + 8 * i
+        t = 2 + 7 * i
         css.append(f'@keyframes p{i}{{0%,{t}%{{opacity:0}}{t+3}%,96%{{opacity:1}}99%,100%{{opacity:0}}}}')
         cajas.append(
             f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{CAJA}" stroke="{EJE}"/>'
@@ -85,6 +98,11 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
                 d = f'M{cx},{py+ch+5}V{fin}M{cx-5},{fin-6}L{cx},{fin}L{cx+5},{fin-6}'
             linea = f'<path d="{d}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke="'
             flechas.append(f'{linea}{EJE}"/><g class="p{i}">{linea}{col}"/></g>')
+    fases = []
+    for k, nombre in enumerate(FASES):
+        x, y = min(xy[3*k:3*k+3])[0], min(b for _, b in xy[3*k:3*k+3]) - 14
+        lado = cols > 1 and k and k % 2 == 0
+        fases.append(f'<text x="{w - x0 if lado else x}" y="{y}" fill="{PASOS[3*k][0]}" font-size="17" font-weight="700"{" text-anchor=\"end\"" if lado else ""}>{k+1}. {nombre}</text>')
     usos = ''.join(f'.p{i}{{animation:p{i} {DUR}s linear infinite}}' for i in range(len(PASOS)))
     css += [f'@keyframes {n}{{{k}}}' for n, k in MINI.items()]
     usos += ''.join(f'.{n}{{animation:{n} {2.4 if n == "vuela" else 4.2}s ease-in-out infinite}}' for n in MINI)
@@ -92,12 +110,12 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
     fijo = '.raya{stroke-dasharray:1}.sube{transform-box:fill-box;transform-origin:bottom;fill-opacity:.35}.cae{fill:#161b22}'
     Path(__file__).with_name(archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
-        f'<title>Cómo se construyó este repositorio, en nueve pasos</title>\n'
+        f'<title>Cómo se construyó este repositorio, en doce pasos</title>\n'
         f'<style>{fijo}{"".join(css)}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n'
-        f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">De las fotos de clase a este repositorio</text>\n'
-        + '\n'.join(flechas + cajas) + '\n</svg>\n', encoding='utf-8')
+        f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">De 348 fotos a este repositorio</text>\n'
+        + '\n'.join(fases + flechas + cajas) + '\n</svg>\n', encoding='utf-8')
 
 
-genera('proceso.svg', 900, 3, 256, 108, 30, 34, 36, 66)
-genera('proceso-celular.svg', 440, 1, 392, 104, 0, 26, 24, 66)
+genera('proceso.svg', 900, 3, 256, 108, 30, 52, 36, 98)
+genera('proceso-celular.svg', 440, 1, 392, 104, 0, 34, 24, 98)

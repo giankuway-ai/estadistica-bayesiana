@@ -1,132 +1,107 @@
-"""Genera mapa.svg y mapa-celular.svg: qué hay más allá del sílabo y con qué libro. Uso: python3 assets/mapa.py"""
+"""Genera mapa.svg, mapa-celular.svg y las tablas de mas-alla-del-silabo.md a partir de temas.py. Uso: python3 assets/mapa.py"""
+import re
 from pathlib import Path
+from temas import RUTAS, TOTAL, LIBROS, CURSO, cita, capitulo, sin_ubicar
 
-N, C, V, M = '#fb923c', '#22d3ee', '#4ade80', '#c084fc'     # curso, nivel 1, nivel 2, nivel 3
-TXT, GRIS, EJE, FONDO, CAJA = '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
-DUR = 12
-CAPS = ['1. Introducción', '2. Un parámetro', '3. Varios', '4. Inferencia', '5. Regresión', '6. Simulación']
-# título, dos líneas, libro para empezar, de dónde viene, ¿empezado en el material extra?
-NIVELES = [
-    (C, 'Nivel 1 · Se abre desde el curso', [
-        ('Decisión avanzada', '¿Cuántos datos necesito?', '¿Vale la pena medir más?', 'Gelman, cap. 9', 'cap. 4', 1),
-        ('Revisar y comparar', '¿El modelo se parece a los', 'datos? ¿Cuál predice mejor?', 'Gelman, caps. 6 y 7', 'caps. 4 y 5', 0),
-        ('MCMC', 'Simular de casi cualquier', 'posterior: Gibbs, Metropolis', 'Kruschke, cap. 7', 'cap. 6', 1),
-        ('JAGS y Stan', 'Escribir el modelo y que el', 'programa haga la simulación', 'Kruschke, caps. 8 y 14', 'MCMC', 0)]),
-    (V, 'Nivel 2 · Los modelos que más se usan', [
-        ('Regresión avanzada', 'Datos atípicos y elegir', 'variables', 'Kruschke, caps. 17 y 18', 'cap. 5 y comparar modelos', 1),
-        ('Logística y Poisson', 'Respuesta sí/no, conteos', 'o categorías', 'Kruschke, caps. 21 a 24', 'cap. 5 y MCMC', 1),
-        ('Datos faltantes', 'Completar lo que falta sin', 'fingir que se conoce', 'Gelman, cap. 18', 'cap. 3 y MCMC', 0),
-        ('Jerárquicos', 'Grupos que aprenden unos', 'de otros', 'Kruschke, cap. 9', 'cap. 3, MCMC y JAGS', 1)]),
-    (M, 'Nivel 3 · Ramas: elige según tu interés', [
-        ('Curvas flexibles', 'Procesos gaussianos,', 'splines y Dirichlet', 'Christensen, cap. 15', 'regresión avanzada', 0),
-        ('Supervivencia', '¿Cuánto tarda en ocurrir', 'algo? Datos censurados', 'Christensen, caps. 12 y 13', 'logística y Poisson', 0),
-        ('Mezclas', 'Grupos ocultos en los', 'datos', 'Gelman, cap. 22', 'MCMC', 0),
-        ('En tiempo y espacio', 'Medidas repetidas y', 'mapas de enfermedades', 'Lesaffre, caps. 15 y 16', 'jerárquicos', 0),
-        ('Redes bayesianas', 'Muchas variables conectadas;', 'aprendizaje automático', 'Barber, caps. 3 y 10', 'cap. 1; luego, regresión', 0),
-        ('Pruebas diagnósticas', 'Sensibilidad, especificidad', 'y prevalencia', 'Christensen, cap. 14', 'caps. 1 y 2; luego, MCMC', 0),
-        ('Series de tiempo', 'Estados que cambian y no', 'se observan', 'Barber, caps. 23 y 24', 'cap. 3; mezclas ayuda', 0),
-        ('Modelos muy grandes', 'Aproximar cuando simular', 'es muy lento', 'Lee, cap. 10', 'cap. 6 y MCMC', 0)]),
-]
+N, TXT, GRIS, EJE, FONDO, CAJA = '#fb923c', '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
+AQUI = Path(__file__).parent
+DOC = AQUI.parent / 'material/00-curso/mas-alla-del-silabo.md'
+assert not sin_ubicar(), sin_ubicar()
 
 
-def caja(x, y, w, h, col, t, celular):
-    titulo, a, b, libro, viene, hecho = t
-    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="11" fill="{CAJA}" stroke="{col}" stroke-opacity=".55" stroke-width="1.5"/>'
-         f'<text x="{x+13}" y="{y+26}" fill="{TXT}" font-size="{18 if celular else 16.5}" font-weight="700">{titulo}</text>')
-    if hecho:
-        s += f'<circle cx="{x+w-16}" cy="{y+20}" r="5.5" fill="{N}"/>'
-    if celular:
-        l = [(f'{a} {b}', GRIS, 14.5), (f'Libro: {libro}', col, 15), (f'Antes: {viene}', GRIS, 14)]
-    else:
-        l = [(a, GRIS, 13.5), (b, GRIS, 13.5), (libro, col, 14)]
-    yy = y + 26
-    for i, (txt, c, f) in enumerate(l):
-        yy += 21 if celular or i < 2 else 25
-        s += f'<text x="{x+13}" y="{yy}" fill="{c}" font-size="{f}"{" font-weight=\"600\"" if c == col else ""}>{txt}</text>'
-    return s
+def t(x, y, s, c=TXT, f=13, extra=''):
+    return f'<text x="{x}" y="{y}" fill="{c}" font-size="{f}" {extra}>{s}</text>'
 
 
-def flecha(d, x, y, col, lado=0):
-    punta = f'M{x-6},{y-5}L{x},{y}L{x-6},{y+5}' if lado else f'M{x-5},{y-6}L{x},{y}L{x+5},{y-6}'
-    return f'<path d="{d}{punta}" fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round"/>'
+def estacion(x, y, i, col, hecho):
+    return (f'<circle cx="{x}" cy="{y}" r="11.5" fill="{N if hecho else FONDO}" stroke="{N if hecho else col}" stroke-width="2.5"/>'
+            + t(x, y + 4.5, i, FONDO if hecho else TXT, 13, 'font-weight="700" text-anchor="middle"'))
 
 
-def guarda(archivo, w, h, x0, capas):
-    """capas: una lista de SVG por nivel; se encienden en orden."""
-    css = usos = ''
-    for i in range(1, len(capas)):
-        t = 4 + 17 * (i - 1)
-        css += f'@keyframes n{i}{{0%,{t}%{{opacity:.22}}{t+7}%,95%{{opacity:1}}100%{{opacity:.22}}}}'
-        usos += f'.n{i}{{animation:n{i} {DUR}s ease-in-out infinite}}'
-    Path(__file__).with_name(archivo).write_text(
+def leyenda(x, y, vertical=False):
+    dx, dy = (0, 24) if vertical else (250, 0)
+    return (f'<circle cx="{x+8}" cy="{y-5}" r="8" fill="{N}"/>' + t(x + 24, y, 'ya tiene ejercicios en la repo', GRIS, 14)
+            + f'<rect x="{x+dx+5}" y="{y+dy-15}" width="6" height="19" rx="3" fill="{TXT}"/>' + t(x + dx + 24, y + dy, 'desde aquí necesitas MCMC', GRIS, 14))
+
+
+def guarda(archivo, w, h, css, cuerpo):
+    (AQUI / archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
-        f'<title>Del curso a los modelos avanzados: dieciséis temas en tres niveles y el libro para empezar cada uno</title>\n'
-        f'<style>{css}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
-        f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n'
-        f'<text x="{x0}" y="40" fill="{TXT}" font-size="22" font-weight="700">¿Hasta dónde se puede llegar?</text>\n'
-        + '\n'.join(f'<g class="n{i}">{"".join(c)}</g>' for i, c in enumerate(capas)) + '\n</svg>\n', encoding='utf-8')
-
-
-def rotulo(x, y, txt, col):
-    return f'<text x="{x}" y="{y}" fill="{col}" font-size="15.5" font-weight="700">{txt}</text>'
-
-
-def leyenda(x, y):
-    return f'<circle cx="{x+6}" cy="{y-5}" r="5.5" fill="{N}"/><text x="{x+18}" y="{y}" fill="{GRIS}" font-size="14">con ejercicios en el material extra</text>'
+        f'<title>Mapa de {TOTAL} temas en {len(RUTAS)} rutas que salen de los capítulos del curso</title>\n<style>{css}</style>\n'
+        f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n{cuerpo}\n</svg>\n', encoding='utf-8')
 
 
 def escritorio():
-    w, x0, cw, ch, g = 960, 28, 208, 104, 24
-    col = lambda i: x0 + i * (cw + g)
-    baja = lambda i: col(i) + (18 if i == 0 else cw - 40)      # la primera columna deja libre el rótulo
-    capas = [[rotulo(x0, 72, 'El curso', N), leyenda(w - 280, 40)], [], [], []]
-    k = (w - 2 * x0 - 5 * 10) / 6
-    for i, c in enumerate(CAPS):
-        x = x0 + i * (k + 10)
-        capas[0].append(f'<rect x="{x:.1f}" y="82" width="{k:.1f}" height="38" rx="9" fill="{N}" fill-opacity=".12" stroke="{N}" stroke-width="1.5"/>'
-                        f'<text x="{x+k/2:.1f}" y="106" fill="{TXT}" font-size="14.5" font-weight="600" text-anchor="middle">{c}</text>')
-    y1, y2, y3 = 202, 382, 562
-    for n, y in ((0, y1), (1, y2), (2, y3)):
-        c, titulo, temas = NIVELES[n]
-        capas[n + 1].append(rotulo(x0 + 34, y - 14, titulo, c))
-        for i, t in enumerate(temas):
-            capas[n + 1].append(caja(col(i % 4), y + (i // 4) * (ch + 16), cw, ch, c, t, False))
-    # curso -> nivel 1
-    for de, a in ((3, 0), (4, 1), (5, 2)):
-        x = x0 + de * (k + 10) + k / 2
-        fin = baja(a)
-        capas[1].append(flecha(f'M{x:.1f},124C{x:.1f},160 {fin},150 {fin},{y1-5}', fin, y1 - 5, C))
-    capas[1].append(flecha(f'M{col(2)+cw+4},{y1+ch/2}H{col(3)-5}', col(3) - 5, y1 + ch / 2, C, 1))
-    # nivel 1 -> nivel 2
-    b = y1 + ch
-    for de, a in ((1, 0), (2, 1), (2, 2), (3, 3)):
-        x, fin = col(de) + cw / 2 + (a - de) * 20 + 30, baja(a)
-        capas[2].append(flecha(f'M{x},{b+4}C{x},{b+44} {fin},{b+30} {fin},{y2-5}', fin, y2 - 5, V))
-    # nivel 2 -> nivel 3
-    b = y2 + ch
-    for i in range(4):
-        x = baja(i)
-        capas[3].append(flecha(f'M{x},{b+4}V{y3-5}', x, y3 - 5, M))
-    guarda('mapa.svg', w, y3 + 2 * ch + 16 + 24, x0, capas)
+    w, x0, x1, paso, alto, y0 = 1000, 28, 184, 124, 108, 104
+    s = [t(x0, 42, '¿Hasta dónde se puede llegar?', TXT, 24, 'font-weight="700"'),
+         t(x0, 68, f'{TOTAL} temas en {len(RUTAS)} rutas. Cada una sale de un capítulo del curso.', GRIS, 15), leyenda(500, 68)]
+    css = '.tren{opacity:0}'
+    mov = ''
+    for k, (col, nombre, sale, mcmc, _, _, temas) in enumerate(RUTAS):
+        y = y0 + k * alto
+        yl, fin = y + 46, x1 + (len(temas) - 1) * paso
+        s.append(f'<path d="M{x0},{y-2}H{w-x0}" stroke="{EJE}" stroke-width="1"/>' + t(x0, y + 20, nombre, col, 16.5, 'font-weight="700"')
+                 + f'<path d="M{x0+90},{yl}H{fin}" stroke="{col}" stroke-width="5" stroke-linecap="round" opacity=".75"/>'
+                 f'<rect x="{x0}" y="{yl-14}" width="92" height="28" rx="8" fill="{CAJA}" stroke="{N}" stroke-width="1.5"/>'
+                 + t(x0 + 46, yl + 5, sale, TXT, 13.5, 'font-weight="600" text-anchor="middle"')
+                 + f'<circle class="tren t{k}" cx="{x0+100}" cy="{yl}" r="5" fill="#fff"/>')
+        for i, (_, rotulo, _, _, hecho) in enumerate(temas, 1):
+            x = x1 + (i - 1) * paso
+            if i == mcmc:
+                s.append(f'<rect x="{x-paso/2+3}" y="{yl-13}" width="6" height="26" rx="3" fill="{TXT}"/>')
+            s.append(estacion(x, yl, i, col, hecho))
+            for j, l in enumerate(rotulo.split('|')):
+                s.append(t(x, yl + 29 + 16 * j, l, TXT, 13.5, 'text-anchor="middle"'))
+        css += f'@keyframes t{k}{{0%{{opacity:0;transform:none}}6%{{opacity:1}}80%{{opacity:1;transform:translateX({fin-x0-100}px)}}88%,100%{{opacity:0;transform:translateX({fin-x0-100}px)}}}}'
+        mov += f'.t{k}{{animation:t{k} {len(temas)*1.3:.1f}s ease-in-out {k*.5:.1f}s infinite}}'
+    guarda('mapa.svg', w, y0 + len(RUTAS) * alto + 6, css + f'@media (prefers-reduced-motion:no-preference){{{mov}}}', '\n'.join(s))
 
 
 def celular():
-    w, x0, cw, ch = 440, 20, 400, 102
-    capas = [[leyenda(x0, 66), rotulo(x0, 100, 'El curso', N)]]
-    for i, c in enumerate(CAPS):
-        x, y = x0 + (i % 2) * 204, 112 + (i // 2) * 44
-        capas[0].append(f'<rect x="{x}" y="{y}" width="196" height="36" rx="9" fill="{N}" fill-opacity=".12" stroke="{N}" stroke-width="1.5"/>'
-                        f'<text x="{x+98}" y="{y+23.5}" fill="{TXT}" font-size="15" font-weight="600" text-anchor="middle">{c}</text>')
-    y = 250
-    for c, titulo, temas in NIVELES:
-        capa = [flecha(f'M{w/2},{y}V{y+24}', w / 2, y + 24, c), rotulo(x0, y + 50, titulo, c)]
-        y += 64
-        for t in temas:
-            capa.append(caja(x0, y, cw, ch, c, t, True))
-            y += ch + 12
-        capas.append(capa)
-    guarda('mapa-celular.svg', w, y + 12, x0, capas)
+    w, x0, y = 440, 20, 130
+    s = [t(x0, 38, '¿Hasta dónde se puede llegar?', TXT, 23, 'font-weight="700"'), t(x0, 62, f'{TOTAL} temas en {len(RUTAS)} rutas', GRIS, 15), leyenda(x0, 88, True)]
+    for col, nombre, sale, mcmc, _, _, temas in RUTAS:
+        s.append(f'<path d="M{x0},{y}H{w-x0}" stroke="{EJE}"/>' + t(x0, y + 26, nombre, col, 17, 'font-weight="700"') + t(x0, y + 46, f'Sale de: {sale}', GRIS, 14))
+        y += 72
+        medio = -(-len(temas) // 2)
+        for c, xs, n in ((0, x0 + 13, medio), (1, x0 + 215, len(temas) - medio)):
+            s.append(f'<path d="M{xs},{y}V{y+(n-1)*44}" stroke="{col}" stroke-width="4" opacity=".75"/>')
+        for i, (_, rotulo, _, _, hecho) in enumerate(temas, 1):
+            c, f = divmod(i - 1, medio)
+            xs, ys = x0 + 13 + 202 * c, y + 44 * f
+            if i == mcmc:
+                s.append(f'<rect x="{xs-13}" y="{ys-25}" width="26" height="6" rx="3" fill="{TXT}"/>')
+            s.append(estacion(xs, ys, i, col, hecho))
+            ls = rotulo.split('|')
+            s += [t(xs + 21, ys + (5 if len(ls) == 1 else -3 + 17 * j), l, TXT, 14.5) for j, l in enumerate(ls)]
+        y += (medio - 1) * 44 + 34
+    guarda('mapa-celular.svg', w, y + 4, '', '\n'.join(s))
+
+
+def tablas():
+    s = ''
+    for k, (_, nombre, sale, mcmc, meta, proyecto, temas) in enumerate(RUTAS, 1):
+        s += f'### Ruta {k}. {nombre}\n\nSale de: {sale}. {f"Desde el tema {mcmc} hace falta MCMC (ruta 3). " if mcmc and k != 3 else ""}Al terminar puedes {meta}.\n\n'
+        s += '| | Tema | Qué responde | Empieza por | Además |\n|---|---|---|---|---|\n'
+        for i, (tema, _, pregunta, refs, hecho) in enumerate(temas, 1):
+            s += f'| {i} | {"🟠 " if hecho else ""}**{tema}** | {pregunta} | {cita(refs[0])} | {" · ".join(map(cita, refs[1:])) or "-"} |\n'
+        s += f'\n**Proyecto para cerrar:** {proyecto}.\n\n'
+    lib = '| Libro | Lo que ya cubre el curso, o es introducción | Lo que abre: capítulo → ruta |\n|---|---|---|\n'
+    for l, (n, total) in LIBROS.items():
+        d = {}
+        for k, r in enumerate(RUTAS, 1):
+            for tema in r[6]:
+                for b, donde, _ in tema[3]:
+                    if b == l and capitulo(donde):
+                        d.setdefault(capitulo(donde), set()).add(k)
+        lib += f'| {n} | {", ".join(map(str, CURSO.get(l, []))) or "-"} | ' + ' · '.join(f'{c} → {", ".join(map(str, sorted(v)))}' for c, v in sorted(d.items())) + ' |\n'
+    doc = DOC.read_text(encoding='utf-8')
+    for marca, txt in (('rutas', s), ('libros', lib)):
+        doc, n = re.subn(rf'(<!-- {marca} -->\n).*?(<!-- /{marca} -->)', lambda m: m[1] + '\n' + txt + '\n' + m[2], doc, flags=re.S)
+        assert n == 1, marca
+    DOC.write_text(doc, encoding='utf-8')
 
 
 escritorio()
 celular()
+tablas()

@@ -79,10 +79,10 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 
 <a href="material/00-curso/mas-alla-del-silabo.md"><picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa: del curso salen decisión avanzada, revisar modelos, MCMC y JAGS; luego regresión avanzada, logística, datos faltantes y jerárquicos; al final, ocho ramas">
+<img src="assets/mapa.svg" width="100%" alt="Mapa de 11 rutas: prioris, decidir, simular, elegir modelos, regresión, jerárquicos, datos imperfectos, salud, curvas y grupos ocultos, redes y series de tiempo">
 </picture></a>
 
-16 temas que siguen al curso y el libro para empezar cada uno. **[Ver el mapa con páginas, requisitos y los 12 libros](material/00-curso/mas-alla-del-silabo.md)**.
+Se recorrieron todos los capítulos de 12 libros y salieron **71 temas en 11 rutas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver las rutas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
 
 ## Más material
 
@@ -117,7 +117,7 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Nueve pasos: reunir, filtrar, transcribir, ordenar, revisar apuntes, resolver, armar la página, comprobar y publicar">
+<img src="assets/proceso.svg" width="100%" alt="Doce pasos en cuatro fases: leer las fotos, explicar y resolver, mostrar en una página y compartir">
 </picture>
 
 <details>
@@ -131,8 +131,13 @@ Generales: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](materi
 | 4. Ordenar | un archivo de apuntes por capítulo; diapositivas a texto | [`armar_apuntes.py`](scripts/armar_apuntes.py), [`convertir_teoria.py`](scripts/convertir_teoria.py) |
 | 5. Revisar apuntes | rehacer el álgebra y recalcular las cifras | Claude y R |
 | 6. Resolver | práctica paso a paso, con recordatorios y pistas | Claude y R; [`distribuciones.py`](scripts/distribuciones.py) |
-| 7. Armar la página | unir todo, dibujar diagramas y generar el HTML | [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py) |
-| 8. Comprobar | abrir cada capítulo y completar todos los «Resolverla yo» | [`comprobar.py`](scripts/comprobar.py) |
-| 9. Publicar | un archivo por capítulo, que funciona sin internet | [`compartir.py`](scripts/compartir.py) |
+| 7. Sumar libros | 182 ejercicios de Gelman y Lee, reescritos en español, recalculados en R y citados con página | [`armar_libros.py`](scripts/armar_libros.py) |
+| 8. Armar la página | unir todo, dibujar diagramas y generar el HTML | [`diagramas.py`](scripts/diagramas.py), [`armar_super.py`](scripts/armar_super.py), [`ver_apuntes.py`](scripts/ver_apuntes.py) |
+| 9. Animar | la portada y un ejemplo por capítulo, con las cifras del curso | [`banner.py`](assets/banner.py), [`animaciones.py`](assets/animaciones.py) |
+| 10. Comprobar | abrir cada capítulo y completar todos los «Resolverla yo» | [`comprobar.py`](scripts/comprobar.py) |
+| 11. Publicar | dos archivos por capítulo (material y libros), que funcionan sin internet | [`compartir.py`](scripts/compartir.py) |
+| 12. Trazar el mapa | ubicar todos los capítulos de 12 libros en el curso o en una ruta | [`temas.py`](assets/temas.py), [`mapa.py`](assets/mapa.py) |
+
+Este diagrama sale de [`proceso.py`](assets/proceso.py).
 
 </details>

@@ -8,7 +8,7 @@ Material del curso (UNALM) en seis capítulos. Responder en español. Antes de t
 |---|---|
 | Cómo resuelve el profesor y cómo se arma el material | `.claude/skills/material-bayesiana/SKILL.md` y `lecciones.md` |
 | Plan de estudio (pendiente de rediseñar) | `plan-de-estudio.md` |
-| Mapa de temas fuera del sílabo y libros (el SVG sale de `assets/mapa.py`) | `material/00-curso/mas-alla-del-silabo.md` |
+| Mapa de temas fuera del sílabo y libros (las tablas y el SVG salen de `assets/temas.py` con `assets/mapa.py`) | `material/00-curso/mas-alla-del-silabo.md` |
 | Dudas para el profesor | `material/00-curso/pendientes-profesor.md` |
 | Sílabo, trabajo encargado, distribuciones de Gelman | `material/00-curso/` |
 | Índice público y descargas | `README.md` (los HTML van en el Release `material`) |
