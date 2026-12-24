@@ -77,10 +77,14 @@ En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental
 
 ## Más allá del sílabo
 
-<a href="material/00-curso/mas-alla-del-silabo.md"><picture>
+<p align="center">
+<a href="material/00-curso/mas-alla-del-silabo.md">
+<picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
 <img src="assets/mapa.svg" width="100%" alt="Mapa de 11 rutas: prioris, decidir, simular, elegir modelos, regresión, jerárquicos, datos imperfectos, salud, curvas y grupos ocultos, redes y series de tiempo">
-</picture></a>
+</picture>
+</a>
+</p>
 
 Se recorrieron todos los capítulos de 12 libros y salieron **71 temas en 11 rutas**, cada uno con la pregunta que responde y el libro y la página para empezar. **[Ver las rutas, los recorridos según tu interés y los proyectos](material/00-curso/mas-alla-del-silabo.md)**.
 
