@@ -6,10 +6,17 @@ La pregunta de fondo es la del curso: **¿cuánta duda queda después de ver los
 
 <picture>
 <source media="(max-width: 600px)" srcset="../../assets/bayes-ia-celular.svg">
-<img src="../../assets/bayes-ia.svg" width="100%" alt="Línea de tiempo de 1992 a 2026 con cuatro líneas: redes neuronales bayesianas, generar datos y calcular posteriores, modelos de lenguaje, y decidir y actuar. En punteado, lo que los autores creen que viene">
+<img src="../../assets/bayes-ia.svg" width="100%" alt="Línea de tiempo de 1982 a 2026 con cinco líneas: redes neuronales bayesianas, generar datos y calcular posteriores, modelos de lenguaje, decidir y actuar, y avances de la propia estadística bayesiana. Un rombo marca los papers que mejoran la estadística bayesiana. En punteado, lo que los autores creen o proponen">
 </picture>
 
-**Cómo leerlo:** cada fila es una línea de trabajo y avanza de izquierda a derecha. Lo punteado son opiniones o propuestas de sus autores. **Preprint** significa que no encontramos una versión revisada por pares.
+**Cómo leerlo:** cada fila es una línea de trabajo y avanza de izquierda a derecha. Los papers van en dos direcciones:
+
+- **Con ◆: mejoran la propia estadística bayesiana**, es decir, cómo se calcula, se revisa o se entiende una posterior.
+- **Sin marca: usan estadística bayesiana que ya existía** para mejorar la IA o la robótica.
+
+Casi todos los ◆ cambian el **cálculo** (capítulo 6). La regla de Bayes, las prioris y la interpretación de la posterior que ves en el curso siguen igual; solo unos pocos discuten los fundamentos (sección 5).
+
+ Lo punteado son opiniones o propuestas de sus autores. **Preprint** significa que no encontramos una versión revisada por pares.
 
 ## 1. Redes neuronales bayesianas
 
@@ -23,7 +30,7 @@ En el curso pones una priori sobre $\theta$. Aquí $\theta$ son los pesos de la 
 | 2016 | Lakshminarayanan y otros, [arXiv 1612.01474](https://arxiv.org/abs/1612.01474) | entrena varias redes y usa su desacuerdo como medida de duda | cap. 1, predictiva |
 | 2017 | Lee y otros, [arXiv 1711.00165](https://arxiv.org/abs/1711.00165) | una red de ancho infinito equivale a un proceso gaussiano | cap. 5 |
 | 2020 | Wenzel y otros, [arXiv 2002.02405](https://arxiv.org/abs/2002.02405) | **crítica:** la posterior de estas redes puede predecir peor que una estimación puntual | cap. 4 |
-| 2021 | Izmailov y otros, [arXiv 2104.14421](https://arxiv.org/abs/2104.14421) | calcula la posterior con HMC: buena parte de esa crítica se debía al aumento de datos, pero estas redes fallan cuando cambian los datos | cap. 6 |
+| 2021 | ◆ Izmailov y otros, [arXiv 2104.14421](https://arxiv.org/abs/2104.14421) | calcula la posterior con HMC: buena parte de esa crítica se debía al aumento de datos, pero estas redes fallan cuando cambian los datos | cap. 6 |
 | 2024 | Papamarkou y otros, [arXiv 2402.00809](https://arxiv.org/abs/2402.00809) | **postura:** la IA a gran escala necesita métodos bayesianos | |
 | 2026 | Sommer y Rügamer, [arXiv 2605.21765](https://arxiv.org/abs/2605.21765) | **postura:** muestrear la posterior ya cuesta lo mismo que optimizar | cap. 6 |
 
@@ -33,12 +40,12 @@ En vez de correr MCMC para cada base de datos, se entrena una red una sola vez p
 
 | Año | Paper | Qué aportó | Se apoya en |
 |---|---|---|---|
-| 2013 | Kingma y Welling, [arXiv 1312.6114](https://arxiv.org/abs/1312.6114) | el autocodificador variacional: aprende una posterior aproximada para generar datos | cap. 6 |
-| 2019 | Cranmer y otros, [arXiv 1911.01429](https://arxiv.org/abs/1911.01429) | resume cómo inferir cuando solo se tiene un simulador, sin verosimilitud escrita | caps. 1 y 6 |
-| 2020 | Radev y otros, [arXiv 2003.06281](https://arxiv.org/abs/2003.06281) | BayesFlow: se entrena una vez y sirve para muchos conjuntos de datos | cap. 6 |
-| 2021 | Müller y otros, [arXiv 2112.10510](https://arxiv.org/abs/2112.10510) | un *transformer* aprende a imitar la inferencia bayesiana | cap. 1, predictiva |
+| 2013 | ◆ Kingma y Welling, [arXiv 1312.6114](https://arxiv.org/abs/1312.6114) | el autocodificador variacional: aprende una posterior aproximada para generar datos | cap. 6 |
+| 2019 | ◆ Cranmer y otros, [arXiv 1911.01429](https://arxiv.org/abs/1911.01429) | resume cómo inferir cuando solo se tiene un simulador, sin verosimilitud escrita | caps. 1 y 6 |
+| 2020 | ◆ Radev y otros, [arXiv 2003.06281](https://arxiv.org/abs/2003.06281) | BayesFlow: se entrena una vez y sirve para muchos conjuntos de datos | cap. 6 |
+| 2021 | ◆ Müller y otros, [arXiv 2112.10510](https://arxiv.org/abs/2112.10510) | un *transformer* aprende a imitar la inferencia bayesiana | cap. 1, predictiva |
 | 2025 | Hollmann y otros, [*Nature*](https://doi.org/10.1038/s41586-024-08328-6) | TabPFN: predice en tablas pequeñas sin volver a entrenar | cap. 5 |
-| 2026 | Parnell y otros, [arXiv 2611.38583](https://arxiv.org/abs/2611.38583) (preprint) | reemplaza un MCMC de minutos u horas por menos de un segundo, con paquete en R; pierde algo de precisión | cap. 6 |
+| 2026 | ◆ Parnell y otros, [arXiv 2611.38583](https://arxiv.org/abs/2611.38583) (preprint) | reemplaza un MCMC de minutos u horas por menos de un segundo, con paquete en R; pierde algo de precisión | cap. 6 |
 
 ## 3. Modelos de lenguaje
 
@@ -64,6 +71,29 @@ El último es el más cercano al curso: pedirle una priori a un modelo de lengua
 | 2026 | Stenger y otros, [arXiv 2609.09403](https://arxiv.org/abs/2609.09403) (preprint) | revisión de diez años de optimización bayesiana en robots | caps. 4 y 5 |
 | 2026 | Vazhentsev y otros, [arXiv 2611.35777](https://arxiv.org/abs/2611.35777) (preprint) | actualiza, con cada paso, la probabilidad de que un agente de IA termine bien su tarea | cap. 1 |
 
+## 5. Avances de la propia estadística bayesiana
+
+No vienen de la IA: son mejoras del método, y varias ya están en los programas que se usan a diario.
+
+| Año | Paper | Qué aportó | Se apoya en |
+|---|---|---|---|
+| 1982 | Dawid, [*The Well-Calibrated Bayesian*](https://doi.org/10.1080/01621459.1982.10477856) | qué significa estar calibrado: de lo que anuncias con 80 %, debe ocurrir 8 de cada 10 veces | cap. 1, predictiva |
+| 2010 | Chipman y otros, [arXiv 0806.3286](https://arxiv.org/abs/0806.3286) | BART: una regresión que suma muchos árboles pequeños, con priori y posterior | cap. 5 |
+| 2011 | Hoffman y Gelman, [arXiv 1111.4246](https://arxiv.org/abs/1111.4246) | NUTS: un MCMC que se ajusta solo; es el que usa Stan | cap. 6 |
+| 2016 | Bissiri y otros, [*A General Framework for Updating Belief Distributions*](https://doi.org/10.1111/rssb.12158) | actualizar creencias con una función de pérdida en vez de la verosimilitud | cap. 4 |
+| 2017 | Vehtari y otros, [arXiv 1507.04544](https://arxiv.org/abs/1507.04544) | PSIS-LOO: comparar modelos por lo bien que predicen, sin ajustarlos de nuevo | caps. 4 y 5 |
+| 2018 | Talts y otros, [arXiv 1804.06788](https://arxiv.org/abs/1804.06788) (preprint) | comprobar con datos simulados que el programa calcula bien la posterior | cap. 6 |
+| 2020 | Gelman y otros, [arXiv 2011.01808](https://arxiv.org/abs/2011.01808) (preprint) | el flujo de trabajo completo: construir, revisar, comparar y corregir modelos | todos |
+| 2021 | Vehtari y otros, [*Bayesian Analysis*](https://doi.org/10.1214/20-ba1221) | corrige el R-hat clásico, que podía no avisar cuando las cadenas no convergían | cap. 6 |
+| 2023 | Fong y otros, [*Martingale Posterior Distributions*](https://doi.org/10.1093/jrsssb/qkad005) | obtener una posterior a partir de la predictiva, sin escribir una priori | cap. 1, predictiva |
+| 2026 | Riha y otros, [arXiv 2606.22850](https://arxiv.org/abs/2606.22850) (preprint) | si la priori es sensata al predecir, un modelo flexible suele igualar o superar al más simple | caps. 2 y 5 |
+| 2026 | Wang y otros, [arXiv 2609.30622](https://arxiv.org/abs/2609.30622) (preprint) | **advertencia:** los intervalos del método de Fong pueden salir demasiado cortos; propone cómo corregirlos | cap. 4 |
+| 2026 | Vehtari y Bockting, [arXiv 2611.41286](https://arxiv.org/abs/2611.41286) (preprint) | cuándo se puede confiar en el cálculo de la validación cruzada | cap. 6 |
+
+**Dos ideas parecidas que no son lo mismo:** la calibración de Dawid revisa las **predicciones**; la de Talts revisa el **cálculo**. Un modelo puede estar bien calculado y aun así predecir mal.
+
+**Lo que sí toca los fundamentos:** ¿sigue siendo bayesiano actualizar sin verosimilitud? McAlinn y Takanashi (2026, [arXiv 2602.01573](https://arxiv.org/abs/2602.01573), preprint) responden que solo coincide con Bayes cuando la pérdida es, en esencia, la log-verosimilitud con signo negativo. En los demás casos es una regla para decidir, no una creencia.
+
 ## Lo que creen que viene
 
 Son **opiniones de sus autores**, no resultados:
@@ -71,6 +101,7 @@ Son **opiniones de sus autores**, no resultados:
 - **Muestrear reemplazará a optimizar** en redes bayesianas (Sommer y Rügamer, 2026, [arXiv 2605.21765](https://arxiv.org/abs/2605.21765)). Es una postura discutida: Wenzel y otros dudaban en 2020 de que valiera la pena.
 - **Los modelos gigantes se unirán con la inferencia bayesiana**, en lugar de reemplazarla (Papamarkou y otros, 2024, [arXiv 2402.00809](https://arxiv.org/abs/2402.00809)).
 - **Una IA que explique y reconozca su duda sería más segura que una que actúe sola.** Es la propuesta «Scientist AI» de Bengio y otros (2025, [arXiv 2502.15657](https://arxiv.org/abs/2502.15657)).
+- **Pensar mejor la priori, en vez de elegir el modelo más simple** (Riha y otros, 2026, [arXiv 2606.22850](https://arxiv.org/abs/2606.22850)).
 - **En robótica, medir bien la duda debería importar tanto como acertar** (Sansoni y un coautor, 2026, [arXiv 2602.15884](https://arxiv.org/abs/2602.15884)).
 
 ## Dónde se usa

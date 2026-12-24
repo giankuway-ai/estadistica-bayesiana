@@ -107,11 +107,11 @@ Se recorrieron todos los capítulos de 12 libros y salieron **83 temas**, cada u
 <a href="material/00-curso/bayes-e-ia.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/bayes-ia-celular.svg">
-<img src="assets/bayes-ia.svg" width="100%" alt="Línea de tiempo de 1992 a 2026 con cuatro líneas: redes neuronales bayesianas, generar datos y calcular posteriores, modelos de lenguaje, y decidir y actuar. En punteado, lo que los autores creen que viene">
+<img src="assets/bayes-ia.svg" width="100%" alt="Línea de tiempo de 1982 a 2026 con cinco líneas: redes neuronales bayesianas, generar datos y calcular posteriores, modelos de lenguaje, decidir y actuar, y avances de la propia estadística bayesiana. Un rombo marca los papers que mejoran la estadística bayesiana. En punteado, lo que los autores creen o proponen">
 </picture>
 </a>
 
-Lo que los libros no alcanzan a cubrir, **solo con papers** y hasta 2026. Incluye usos en medicina, robótica, agricultura y minería, y el ensayo de la vacuna de Pfizer resuelto con la beta del capítulo 2. **[Ver los papers y las aplicaciones](material/00-curso/bayes-e-ia.md)**.
+Lo que los libros no alcanzan a cubrir, **solo con papers** y hasta 2026: cómo Bayes ayuda a la IA y, con ◆, qué mejora la propia estadística bayesiana. Incluye usos en medicina, robótica, agricultura y minería, y el ensayo de la vacuna de Pfizer resuelto con la beta del capítulo 2. **[Ver los papers y las aplicaciones](material/00-curso/bayes-e-ia.md)**.
 
 ## Más material
 

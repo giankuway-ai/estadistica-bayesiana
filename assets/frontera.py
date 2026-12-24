@@ -10,14 +10,14 @@ LINEAS = [
     ('#c084fc', 'Redes neuronales bayesianas', 'los pesos de la red tienen priori y posterior', [
         [(1992, 'MacKay', 'Una red con priori', 'sobre sus pesos'), (2015, 'Blundell; Gal', 'Aproximar la posterior', 'al entrenar la red')],
         [(2016, 'Lakshminarayanan', 'Varias redes juntas', 'para medir la duda'), (2020, 'Wenzel', 'Crítica: esa posterior', 'predice peor')],
-        [(2021, 'Izmailov', 'La comprueban con HMC:', 'funciona, con límites'), (2024, 'Papamarkou', 'La IA a gran escala', 'necesita a Bayes')],
+        [(2021, 'Izmailov ◆', 'La comprueban con HMC:', 'funciona, con límites'), (2024, 'Papamarkou', 'La IA a gran escala', 'necesita a Bayes')],
         [(2026, 'Sommer', 'Muestrear ya cuesta lo', 'mismo que optimizar')],
         [(2026, 'Sommer', 'Muestrear reemplazará', 'a optimizar')]]),
     ('#22d3ee', 'Generar datos y calcular posteriores', 'una red aprende a hacer la inferencia', [
-        [(2013, 'Kingma', 'Autocodificador', 'variacional (VAE)')],
-        [(2019, 'Cranmer', 'Inferir solo con un', 'simulador'), (2020, 'Radev', 'BayesFlow: entrenar una', 'vez, inferir muchas')],
-        [(2021, 'Müller', 'Un transformer imita', 'la posterior (PFN)')],
-        [(2025, 'Hollmann', 'TabPFN: tablas chicas', 'sin entrenar de nuevo'), (2026, 'Parnell', 'De minutos de MCMC a', 'menos de un segundo')],
+        [(2013, 'Kingma ◆', 'Autocodificador', 'variacional (VAE)')],
+        [(2019, 'Cranmer ◆', 'Inferir solo con un', 'simulador'), (2020, 'Radev ◆', 'BayesFlow: entrenar una', 'vez, inferir muchas')],
+        [(2021, 'Müller ◆', 'Un transformer imita', 'la posterior (PFN)')],
+        [(2025, 'Hollmann', 'TabPFN: tablas chicas', 'sin entrenar de nuevo'), (2026, 'Parnell ◆', 'De minutos de MCMC a', 'menos de un segundo')],
         [(2024, 'Papamarkou', 'Unir modelos gigantes', 'con inferencia bayesiana')]]),
     ('#4ade80', 'Modelos de lenguaje', '¿actualizan sus creencias como dice Bayes?', [
         [],
@@ -31,6 +31,12 @@ LINEAS = [
         [],
         [(2026, 'Stenger', 'Diez años de optimización', 'bayesiana en robots'), (2026, 'Vazhentsev', 'Seguir la duda de un', 'agente paso a paso')],
         [(2026, 'Sansoni', 'Medir bien la duda debería', 'ser la meta, no el récord')]]),
+    ('#facc15', 'Avances de la propia estadística bayesiana', 'calcular, revisar y comparar mejor', [
+        [(1982, 'Dawid ◆', 'Calibración: si dice 80 %,', 'debe acertar 8 de 10'), (2010, 'Chipman ◆', 'BART: sumar árboles', 'con prioris'), (2011, 'Hoffman ◆', 'NUTS: el algoritmo', 'que usa Stan')],
+        [(2017, 'Vehtari ◆', 'PSIS-LOO: comparar', 'modelos al predecir'), (2018, 'Talts ◆', 'Comprobar con datos', 'simulados el cálculo'), (2020, 'Gelman ◆', 'El flujo de trabajo', 'bayesiano completo')],
+        [(2021, 'Vehtari ◆', 'R-hat corregido: ¿las', 'cadenas convergieron?'), (2023, 'Fong ◆', 'Una posterior sin priori,', 'desde la predictiva')],
+        [(2026, 'Vehtari ◆', '¿Cuándo confiar en la', 'validación cruzada?'), (2026, 'Wang ◆', 'Sin priori: intervalos', 'cortos, y un arreglo')],
+        [(2026, 'Riha ◆', 'Prioris bien pensadas, en', 'vez de elegir modelo')]]),
 ]
 
 
@@ -40,18 +46,18 @@ def t(x, y, s, c=TXT, f=13.5, b=False, a='start'):
 
 def ficha(x, y, w, col, p, futuro):
     r = f'fill="{FONDO}" stroke="{col}" stroke-width="1.6"' + (' stroke-dasharray="6 5"' if futuro else '')
-    return f'<rect x="{x}" y="{y}" width="{w}" height="72" rx="10" {r}/>' + t(x + 12, y + 22, f'{p[1]}, {p[0]}', col, 14, True) + t(x + 12, y + 43, p[2]) + t(x + 12, y + 60, p[3])
+    return f'<rect x="{x}" y="{y}" width="{w}" height="72" rx="10" {r}/>' + t(x + 12, y + 22, f"{p[1].removesuffix(' ◆')}, {p[0]}", col, 14, True) + (t(x + w - 12, y + 22, '◆', TXT, 14, a='end') if '◆' in p[1] else '') + t(x + 12, y + 43, p[2]) + t(x + 12, y + 60, p[3])
 
 
 def guarda(archivo, w, h, s, css=''):
     Path(__file__).with_name(archivo).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n<title>Estadística bayesiana e inteligencia artificial, de 1992 a 2026 y hacia adelante, en papers</title>\n<style>{css}</style>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n<title>Estadística bayesiana e inteligencia artificial, de 1982 a 2026 y hacia adelante, en papers</title>\n<style>{css}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n' + '\n'.join(s) + '\n</svg>\n', encoding='utf-8')
 
 
 def escritorio():
     w, x0, cw, g, y = 1120, 28, 206, 8.5, 128
-    s = [t(x0, 42, 'Bayes e inteligencia artificial, en papers', TXT, 24, True), t(x0, 70, 'Cuatro líneas de trabajo. En punteado, lo que sus autores creen o proponen, no un resultado.', GRIS, 15)]
+    s = [t(x0, 42, 'Bayes e inteligencia artificial, en papers', TXT, 24, True), t(x0, 70, '◆ mejora la propia estadística bayesiana. En punteado, lo que sus autores creen o proponen, no un resultado.', GRIS, 15)]
     s += [t(x0 + k * (cw + g) + cw / 2, 106, e, GRIS, 15, True, 'middle') for k, e in enumerate(EPOCAS)]
     css, mov = '.luz{opacity:0}', ''
     for i, (col, nom, que, ep) in enumerate(LINEAS):
@@ -69,7 +75,7 @@ def escritorio():
 
 def celular():
     w, x0, y = 440, 20, 128
-    s = [t(x0, 38, 'Bayes e inteligencia artificial', TXT, 22, True), t(x0, 64, 'Cuatro líneas de trabajo, en papers.', GRIS, 15), t(x0, 86, 'En punteado, lo que sus autores creen', GRIS, 15), t(x0, 106, 'o proponen, no un resultado.', GRIS, 15)]
+    s = [t(x0, 38, 'Bayes e inteligencia artificial', TXT, 22, True), t(x0, 64, '◆ mejora la propia estadística bayesiana.', GRIS, 15), t(x0, 86, 'En punteado, lo que sus autores creen', GRIS, 15), t(x0, 106, 'o proponen, no un resultado.', GRIS, 15)]
     for col, nom, que, ep in LINEAS:
         ps = [(p, k == 4) for k, e in enumerate(ep) for p in e]
         h = 58 + 80 * len(ps)
