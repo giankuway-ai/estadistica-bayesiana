@@ -5,15 +5,16 @@
 <p align="center">Material del curso (UNALM) en seis capítulos: teoría, apuntes revisados y práctica resuelta paso a paso.</p>
 
 <p align="center">
-<a href="#capítulos"><b>Capítulos</b></a> ·
-<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material"><b>Todas las descargas</b></a> ·
-<a href="material/00-curso/silabo.pdf"><b>Sílabo</b></a> ·
-<a href="material/00-curso/distribuciones-gelman.pdf"><b>Distribuciones</b></a>
+<a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/tag/material"><b>⬇️ Descargas</b></a> &nbsp;·&nbsp;
+<a href="#material-extra"><b>📚 Material extra</b></a> &nbsp;·&nbsp;
+<a href="material/00-curso/distribuciones-gelman.pdf"><b>📄 Distribuciones</b></a>
 </p>
 
 ## Capítulos
 
-Cada descarga es un archivo HTML con la teoría, los apuntes, la práctica resuelta y «Resolverla yo». Se abre en el navegador del celular o de la PC y no necesita internet.
+- **Descargar** guarda un HTML con la teoría, los apuntes, la práctica resuelta y «Resolverla yo». Funciona sin internet, en el celular o la PC.
+- **Material extra**: ejercicios de los libros de Gelman y Lee, resueltos y citados con página.
+- **Script**: el código en R del profesor.
 
 <table>
 <tr>
@@ -21,27 +22,31 @@ Cada descarga es un archivo HTML con la teoría, los apuntes, la práctica resue
 <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html"><img src="assets/cap-1.svg" width="100%" alt="Barras: la priori por la verosimilitud da la posterior"></a>
 <h3><a href="material/01-introduccion/README.md">1. Introducción</a></h3>
 <p>Teorema de Bayes, posterior y predictiva · práctica 1</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html"><b>⬇️ Descargar</b></a> · <a href="material/01-introduccion/apuntes-revisados.md">Apuntes</a> · <a href="material/01-introduccion/teoria.pdf">Teoría</a> · <a href="material/01-introduccion/practica.pdf">Práctica</a> · <sub>sin script del profesor</sub> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html">Libros</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-01-introduccion.html"><b>⬇️ Descargar</b></a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html"><b>Material extra</b></a></p>
+<p><sub>Leer: <a href="material/01-introduccion/apuntes-revisados.md">Apuntes</a> · <a href="material/01-introduccion/teoria.pdf">Teoría</a> · <a href="material/01-introduccion/practica.pdf">Práctica</a> · sin script del profesor</sub></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-02-uniparametricos.html"><img src="assets/cap-2.svg" width="100%" alt="La posterior normal se estrecha con cada dato"></a>
-<h3><a href="material/02-uniparametricos/README.md">2. Modelos uniparamétricos</a></h3>
+<h3><a href="material/02-uniparametricos/README.md">2. Modelos unipara&shy;métricos</a></h3>
 <p>Conjugadas, Jeffreys, mixturas · práctica 2 y examen</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-02-uniparametricos.html"><b>⬇️ Descargar</b></a> · <a href="material/02-uniparametricos/apuntes-revisados.md">Apuntes</a> · <a href="material/02-uniparametricos/teoria.pdf">Teoría</a> · <a href="material/02-uniparametricos/practica.pdf">Práctica</a> · <a href="material/02-uniparametricos/codigo.R">Script</a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html">Libros</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-02-uniparametricos.html"><b>⬇️ Descargar</b></a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html"><b>Material extra</b></a></p>
+<p><sub>Leer: <a href="material/02-uniparametricos/apuntes-revisados.md">Apuntes</a> · <a href="material/02-uniparametricos/teoria.pdf">Teoría</a> · <a href="material/02-uniparametricos/practica.pdf">Práctica</a> · <a href="material/02-uniparametricos/codigo.R">Script</a></sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html"><img src="assets/cap-3.svg" width="100%" alt="Puntos simulados de la media y la varianza, con sus marginales"></a>
-<h3><a href="material/03-multiparametricos/README.md">3. Modelos multiparamétricos</a></h3>
+<h3><a href="material/03-multiparametricos/README.md">3. Modelos multipara&shy;métricos</a></h3>
 <p>Normal, multinomial · práctica 3 y examen</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html"><b>⬇️ Descargar</b></a> · <a href="material/03-multiparametricos/apuntes-revisados.md">Apuntes</a> · <a href="material/03-multiparametricos/teoria.pdf">Teoría</a> · <a href="material/03-multiparametricos/practica.pdf">Práctica</a> · <a href="material/03-multiparametricos/codigo.R">Script</a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html">Libros</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-03-multiparametricos.html"><b>⬇️ Descargar</b></a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html"><b>Material extra</b></a></p>
+<p><sub>Leer: <a href="material/03-multiparametricos/apuntes-revisados.md">Apuntes</a> · <a href="material/03-multiparametricos/teoria.pdf">Teoría</a> · <a href="material/03-multiparametricos/practica.pdf">Práctica</a> · <a href="material/03-multiparametricos/codigo.R">Script</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html"><img src="assets/cap-4.svg" width="100%" alt="Una línea baja hasta encerrar el 98 % de la posterior"></a>
 <h3><a href="material/04-inferencia/README.md">4. Inferencia bayesiana</a></h3>
 <p>Decisión, estimación, intervalos, hipótesis · práctica 4</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html"><b>⬇️ Descargar</b></a> · <a href="material/04-inferencia/apuntes-revisados.md">Apuntes</a> · <a href="material/04-inferencia/teoria.pdf">Teoría</a> · <a href="material/04-inferencia/practica.pdf">Práctica</a> · <a href="material/04-inferencia/codigo.R">Script</a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html">Libros</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-04-inferencia.html"><b>⬇️ Descargar</b></a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html"><b>Material extra</b></a></p>
+<p><sub>Leer: <a href="material/04-inferencia/apuntes-revisados.md">Apuntes</a> · <a href="material/04-inferencia/teoria.pdf">Teoría</a> · <a href="material/04-inferencia/practica.pdf">Práctica</a> · <a href="material/04-inferencia/codigo.R">Script</a></sub></p>
 </td>
 </tr>
 <tr>
@@ -49,18 +54,26 @@ Cada descarga es un archivo HTML con la teoría, los apuntes, la práctica resue
 <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html"><img src="assets/cap-5.svg" width="100%" alt="Rectas de la posterior y bandas del promedio y de una observación nueva"></a>
 <h3><a href="material/05-regresion/README.md">5. Regresión bayesiana</a></h3>
 <p>Regresión y datos atípicos · práctica 5</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html"><b>⬇️ Descargar</b></a> · <a href="material/05-regresion/apuntes-revisados.md">Apuntes</a> · <a href="material/05-regresion/teoria.pdf">Teoría</a> · <a href="material/05-regresion/practica.pdf">Práctica</a> · <a href="material/05-regresion/codigo.R">Script</a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html">Libros</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-05-regresion.html"><b>⬇️ Descargar</b></a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html"><b>Material extra</b></a></p>
+<p><sub>Leer: <a href="material/05-regresion/apuntes-revisados.md">Apuntes</a> · <a href="material/05-regresion/teoria.pdf">Teoría</a> · <a href="material/05-regresion/practica.pdf">Práctica</a> · <a href="material/05-regresion/codigo.R">Script</a></sub></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html"><img src="assets/cap-6.svg" width="100%" alt="Puntos aceptados y rechazados bajo la curva propuesta"></a>
-<h3><a href="material/06-computacionales/README.md">6. Métodos computacionales</a></h3>
+<h3><a href="material/06-computacionales/README.md">6. Métodos computa&shy;cionales</a></h3>
 <p>Monte Carlo y rechazo · práctica 6</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html"><b>⬇️ Descargar</b></a> · <a href="material/06-computacionales/apuntes-revisados.md">Apuntes</a> · <a href="material/06-computacionales/teoria.pdf">Teoría</a> · <a href="material/06-computacionales/practica.pdf">Práctica</a> · <a href="material/06-computacionales/codigo.R">Script</a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html">Libros</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-capitulo-06-computacionales.html"><b>⬇️ Descargar</b></a> · <a href="https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html"><b>Material extra</b></a></p>
+<p><sub>Leer: <a href="material/06-computacionales/apuntes-revisados.md">Apuntes</a> · <a href="material/06-computacionales/teoria.pdf">Teoría</a> · <a href="material/06-computacionales/practica.pdf">Práctica</a> · <a href="material/06-computacionales/codigo.R">Script</a></sub></p>
 </td>
 </tr>
 </table>
 
 En las animaciones, cada etapa tiene su color: 🟠 a priori · 🔵 fundamental y datos · 🟢 posterior · 🟣 predictiva.
+
+## Material extra
+
+**¿Quieres ir más allá?** 182 ejercicios de Gelman y otros (2014) y de Lee (2012), resueltos con las etapas del curso y comprobados en R. No es material del profesor: úsalo como complemento.
+
+[1. Introducción](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html) (27) · [2. Uniparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html) (44) · [3. Multiparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html) (30) · [4. Inferencia](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html) (35) · [5. Regresión](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html) (21) · [6. Computacionales](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html) (25)
 
 ## Más material
 

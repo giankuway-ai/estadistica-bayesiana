@@ -16,6 +16,6 @@ Regresión, predicción y datos atípicos.
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
 | Script del profesor (R) | [codigo.R](codigo.R) |
-| Ejercicios de libros, resueltos y citados con página (HTML) | [descargar](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html) |
+| Material extra | [ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html), resueltos y citados con página (HTML) |
 
 [← 4. Inferencia bayesiana](../04-inferencia/README.md) · [Inicio](../../README.md) · [6. Métodos computacionales →](../06-computacionales/README.md)

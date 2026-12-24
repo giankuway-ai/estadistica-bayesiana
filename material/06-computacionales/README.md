@@ -16,6 +16,6 @@ Monte Carlo y muestreo de rechazo.
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
 | Script del profesor (R) | [codigo.R](codigo.R) |
-| Ejercicios de libros, resueltos y citados con página (HTML) | [descargar](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html) |
+| Material extra | [ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html), resueltos y citados con página (HTML) |
 
 [← 5. Regresión bayesiana](../05-regresion/README.md) · [Inicio](../../README.md)

@@ -15,6 +15,6 @@ Teorema de Bayes, posterior y predictiva.
 | Teoría complementaria | [teoria-complemento.md](teoria-complemento.md) |
 | Diapositivas | [teoria.pdf](teoria.pdf) |
 | Práctica dirigida | [practica.pdf](practica.pdf) |
-| Ejercicios de libros, resueltos y citados con página (HTML) | [descargar](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html) |
+| Material extra | [ejercicios de libros](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html), resueltos y citados con página (HTML) |
 
 [Inicio](../../README.md) · [2. Modelos uniparamétricos →](../02-uniparametricos/README.md)
