@@ -47,6 +47,7 @@ A la vista, lo que se lee; en `trabajo/`, los textos de los que sale.
 ```bash
 uv run python scripts/armar_super.py   # une teoría, apuntes y práctica
 uv run python scripts/armar_libros.py  # ejercicios de libros (o solo uno: 02)
+uv run scripts/correr_python.py        # Python de las soluciones: salidas y comparación con R
 uv run python scripts/ver_apuntes.py   # páginas HTML
 uv run scripts/compartir.py            # un archivo por capítulo en compartir/
 uv run --with playwright scripts/comprobar.py

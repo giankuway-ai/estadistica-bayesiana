@@ -187,6 +187,28 @@ mean(sqrt(theta))
 #> [1] 0.4454891
 #> [1] 0.8437871
 ```
+```python
+# cada valor sale del anterior, así que aquí sí hace falta el for
+from math import exp
+import numpy as np
+nucleo = lambda t: t**3*exp(-5*t - t**2/8) if t > 0 else 0   # solo el núcleo, sin k
+def metropolis(nucleo, inicio, N, s, rng):
+    theta = np.empty(N); t = theta[0] = inicio; f = nucleo(t)
+    salto = rng.normal(0, s, N); u = rng.uniform(size=N)
+    for i in range(1, N):
+        q = t + salto[i]; fq = nucleo(q)
+        if u[i] < fq/f: t, f = q, fq
+        theta[i] = t                             # si no se acepta, se repite el actual
+    return theta
+rng = np.random.default_rng(4572)
+theta = metropolis(nucleo, 1, 5000, 0.8, rng)    # inicio 1 y salto 0.8
+print(theta[:8].round(3))
+print((np.diff(theta) != 0).mean().round(3))     # proporción aceptada
+print(np.sqrt(theta).mean().round(4))
+#> [1.    1.    1.    1.    0.811 0.811 0.811 1.198]
+#> 0.439
+#> 0.8421
+```
 + Hay valores repetidos: ahí se rechazó la propuesta
 :::
 
@@ -276,6 +298,30 @@ round(c(chico = Rhat(chico[1001:2000, ]), medio = Rhat(medio[1001:2000, ])), 2)
 #> chico medio
 #>  1.12  1.00
 ```
+```python
+from math import exp
+import numpy as np
+nucleo = lambda t: t**3*exp(-5*t - t**2/8) if t > 0 else 0   # solo el núcleo, sin k
+def metropolis(nucleo, inicio, N, s, rng):
+    theta = np.empty(N); t = theta[0] = inicio; f = nucleo(t)
+    salto = rng.normal(0, s, N); u = rng.uniform(size=N)
+    for i in range(1, N):
+        q = t + salto[i]; fq = nucleo(q)
+        if u[i] < fq/f: t, f = q, fq
+        theta[i] = t                             # si no se acepta, se repite el actual
+    return theta
+def Rhat(C):                                     # una fila por cadena
+    n = C.shape[1]
+    W = C.var(axis=1, ddof=1).mean()
+    B = n*C.mean(axis=1).var(ddof=1)
+    return np.sqrt(((n - 1)/n*W + B/n)/W)
+rng = np.random.default_rng(500)
+for nombre, s in [('chico', 0.05), ('medio', 0.8)]:
+    C = np.array([metropolis(nucleo, a, 2000, s, rng) for a in [0.1, 1, 3, 5]])
+    print(nombre, Rhat(C[:, :200]).round(2), Rhat(C[:, 1000:]).round(2))   # al comienzo, al final
+#> chico 8.26 1.12
+#> medio 1.01 1.0
+```
 
 - **Salto chico:** al comienzo cada cadena sigue cerca de su inicio, y $\hat R$ lo grita. Con más tiempo baja, pero todavía no llega a 1.
 - **Salto medio:** ya coinciden con 200 valores.
@@ -321,6 +367,32 @@ round(sd(medias), 4)
 #>          ESS  EE_profesor EE_corregido
 #>     990.2276       0.0030       0.0067
 #> [1] 0.0072
+```
+```python
+from math import exp
+import numpy as np
+nucleo = lambda t: t**3*exp(-5*t - t**2/8) if t > 0 else 0   # solo el núcleo, sin k
+def metropolis(nucleo, inicio, N, s, rng):
+    theta = np.empty(N); t = theta[0] = inicio; f = nucleo(t)
+    salto = rng.normal(0, s, N); u = rng.uniform(size=N)
+    for i in range(1, N):
+        q = t + salto[i]; fq = nucleo(q)
+        if u[i] < fq/f: t, f = q, fq
+        theta[i] = t                             # si no se acepta, se repite el actual
+    return theta
+def ESS(x):
+    x = x - x.mean(); n = len(x)
+    f = np.fft.rfft(x, 2*n); r = np.fft.irfft(f*f.conj())[:n]; r = r[1:5001]/r[0]   # autocorrelaciones
+    fin = (r < 0.05).argmax()                    # se suma hasta que la correlación casi se acaba
+    return n/(1 + 2*r[:fin].sum())
+rng = np.random.default_rng(4572)
+h = np.sqrt(metropolis(nucleo, 1, 5000, 0.8, rng))
+print('ESS', ESS(h).round(), '| EE_profesor', (h.std(ddof=1)/np.sqrt(5000)).round(4), '| EE_corregido', (h.std(ddof=1)/np.sqrt(ESS(h))).round(4))
+# ¿cuál acierta? repetir 200 veces toda la simulación y ver cuánto se mueve la media
+medias = [np.sqrt(metropolis(nucleo, 1, 5000, 0.8, rng)).mean() for _ in range(200)]
+print(np.std(medias, ddof=1).round(4))
+#> ESS 1005.0 | EE_profesor 0.0029 | EE_corregido 0.0064
+#> 0.0066
 ```
 
 **La prueba decide:** al repetir la simulación 200 veces, la media se mueve 0.0072. El error corregido (0.0067) está cerca. El de valores independientes (0.0030) es menos de la mitad: promete una precisión que no existe.
@@ -429,6 +501,33 @@ round(gibbs, 2)
 #> sigma2 18.72 38.20
 #> nueva  17.36 38.04
 ```
+```python
+import numpy as np
+from scipy import stats
+y = np.array([28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+              36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+              28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+              29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)
+rng = np.random.default_rng(500)
+N = 10000
+mu, sigma2 = np.zeros(N), np.full(N, 100.0)
+for i in range(1, N):
+    mu[i] = rng.normal(y_mean, np.sqrt(sigma2[i - 1]/n))
+    sigma2[i] = ((y - mu[i])**2).sum()/2/rng.gamma(n/2)          # gamma inversa: 1/gamma
+print(np.column_stack([mu, sigma2])[:4].round(2))
+mu, sigma2 = mu[100:], sigma2[100:]                               # se descarta el inicio
+c = [0.025, 0.975]
+for nombre, v in [('mu', mu), ('sigma2', sigma2), ('nueva', rng.normal(mu, np.sqrt(sigma2)))]:
+    print(nombre, np.quantile(v, c).round(2))
+#> [[  0.   100.  ]
+#>  [ 28.62  31.01]
+#>  [ 28.19  18.68]
+#>  [ 27.13  24.47]]
+#> mu [26.47 29.04]
+#> sigma2 [18.79 37.97]
+#> nueva [17.64 38.08]
+```
 + En un solo paso, $\mu$ salta de 0 a 28.96
 :::
 
@@ -444,6 +543,14 @@ round(exacto, 2)
 #> mu     26.48 29.02
 #> sigma2 18.75 37.90
 #> nueva  17.51 37.99
+```
+```python
+print('mu    ', stats.t.ppf(c, n - 1, y_mean, np.sqrt(s2/n)).round(2))
+print('sigma2', stats.invgamma.ppf(c, (n - 1)/2, scale=(n - 1)*s2/2).round(2))
+print('nueva ', stats.t.ppf(c, n - 1, y_mean, np.sqrt((1 + 1/n)*s2)).round(2))
+#> mu     [26.48 29.02]
+#> sigma2 [18.75 37.9 ]
+#> nueva  [17.51 37.99]
 ```
 $$\boxed{\begin{gathered}\mu:\;(26.44,\,29.00)\\\sigma^2:\;(18.72,\,38.20)\\\tilde y:\;(17.36,\,38.04)\end{gathered}}$$
 + Coinciden, salvo el error de simulación
@@ -522,6 +629,35 @@ round(qbeta(c(0.025, 0.5, 0.975), 15, 7), 3)    # exacto
 #> 97.5%      0.859     0.854    0.849
 #> [1] 0.478 0.687 0.854
 ```
+```python
+import numpy as np
+from scipy import stats
+nucleo = lambda t: t**14*(1 - t)**6 if 0 < t < 1 else 0
+def metropolis(nucleo, inicio, N, s, rng):
+    theta = np.empty(N); t = theta[0] = inicio; f = nucleo(t)
+    salto = rng.normal(0, s, N); u = rng.uniform(size=N)
+    for i in range(1, N):
+        q = t + salto[i]; fq = nucleo(q)
+        if u[i] < fq/f: t, f = q, fq
+        theta[i] = t                             # si no se acepta, se repite el actual
+    return theta
+def ESS(x):
+    x = x - x.mean(); n = len(x)
+    f = np.fft.rfft(x, 2*n); r = np.fft.irfft(f*f.conj())[:n]; r = r[1:5001]/r[0]   # autocorrelaciones
+    fin = (r < 0.05).argmax()                    # se suma hasta que la correlación casi se acaba
+    return n/(1 + 2*r[:fin].sum())
+print('salto, acepta, ESS, cor10, pegada10, cuantiles')
+for s in [0.02, 0.2, 2]:
+    x = metropolis(nucleo, 0.01, 50000, s, np.random.default_rng(500))
+    print(s, (np.diff(x) != 0).mean().round(3), ESS(x).round(1), np.corrcoef(x[:-10], x[10:])[0, 1].round(3),
+          (x[:-10] == x[10:]).mean().round(3), np.quantile(x, [0.025, 0.5, 0.975]).round(3))
+print(stats.beta.ppf([0.025, 0.5, 0.975], 15, 7).round(3))    # exacto
+#> salto, acepta, ESS, cor10, pegada10, cuantiles
+#> 0.02 0.936 453.4 0.835 0.0 [0.474 0.682 0.847]
+#> 0.2 0.496 11731.9 -0.008 0.001 [0.477 0.687 0.854]
+#> 2 0.061 1810.1 0.456 0.529 [0.484 0.688 0.858]
+#> [0.478 0.687 0.854]
+```
 :::
 
 :::paso n Paso 3. Qué se ve
@@ -594,6 +730,29 @@ round(r, 3)
 #> a        0.013 0.819   0.168
 #> b        0.000 1.000   0.000
 #> c        0.000 0.000   1.000
+```
+```python
+from math import cos, pi
+import numpy as np
+from scipy.integrate import quad
+nucleo = lambda t: t**2*(1 - t)*(cos(4*pi*t) + 1)**2 if 0 <= t <= 1 else 0
+def metropolis(nucleo, inicio, N, s, rng):
+    theta = np.empty(N); t = theta[0] = inicio; f = nucleo(t)
+    salto = rng.normal(0, s, N); u = rng.uniform(size=N)
+    for i in range(1, N):
+        q = t + salto[i]; fq = nucleo(q)
+        if u[i] < fq/f: t, f = q, fq
+        theta[i] = t                             # si no se acepta, se repite el actual
+    return theta
+zonas = lambda x: np.array([(x < 0.25).mean(), ((x >= 0.25) & (x <= 0.75)).mean(), (x > 0.75).mean()]).round(3)
+area = np.array([quad(nucleo, a, b)[0] for a, b in [(0, 0.25), (0.25, 0.75), (0.75, 1)]])
+print('exacto', (area/area.sum()).round(3))                  # cerca de 0, medio, cerca de 1
+for nombre, inicio, s in [('a', 0.5, 0.2), ('b', 0.5, 0.02), ('c', 0.99, 0.02)]:
+    print(nombre, zonas(metropolis(nucleo, inicio, 50000, s, np.random.default_rng(500))))
+#> exacto [0.015 0.824 0.161]
+#> a [0.016 0.827 0.157]
+#> b [0. 1. 0.]
+#> c [0. 0. 1.]
 ```
 :::
 
@@ -674,6 +833,33 @@ round(rbind(pasos, ESS = e, porcentaje = 100*e/pasos))
 #> ESS          28  112  182 1091  2000  3522
 #> porcentaje   28   22   18   22    20    18
 ```
+```python
+from math import exp
+import numpy as np
+nucleo = lambda t: t**3*exp(-5*t - t**2/8) if t > 0 else 0   # solo el núcleo, sin k
+def metropolis(nucleo, inicio, N, s, rng):
+    theta = np.empty(N); t = theta[0] = inicio; f = nucleo(t)
+    salto = rng.normal(0, s, N); u = rng.uniform(size=N)
+    for i in range(1, N):
+        q = t + salto[i]; fq = nucleo(q)
+        if u[i] < fq/f: t, f = q, fq
+        theta[i] = t                             # si no se acepta, se repite el actual
+    return theta
+def ESS(x):
+    x = x - x.mean(); n = len(x)
+    f = np.fft.rfft(x, 2*n); r = np.fft.irfft(f*f.conj())[:n]; r = r[1:5001]/r[0]   # autocorrelaciones
+    fin = (r < 0.05).argmax()                    # se suma hasta que la correlación casi se acaba
+    return n/(1 + 2*r[:fin].sum())
+theta = metropolis(nucleo, 1, 20000, 0.8, np.random.default_rng(500))
+for m in [100, 500, 1000, 5000, 10000, 20000]:
+    e = ESS(theta[:m]); print(m, e.round(), (100*e/m).round())   # pasos, ESS, porcentaje
+#> 100 24.0 24.0
+#> 500 115.0 23.0
+#> 1000 217.0 22.0
+#> 5000 1001.0 20.0
+#> 10000 2112.0 21.0
+#> 20000 4000.0 20.0
+```
 + Crece casi en proporción a los pasos: cada valor de esta cadena vale cerca de 0.2 de uno independiente
 + Con pocos pasos el porcentaje se mueve más, porque las correlaciones también se estiman con pocos datos
 :::
@@ -753,6 +939,41 @@ round(tabla, 1)
 #> ESS Distancia     7.7  280.1 1200.5
 #> ESS Antiguedad    7.6  132.9 1305.9
 ```
+```python
+import numpy as np
+from scipy import stats
+import pandas as pd
+d = pd.read_csv('../05-regresion/AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy(); nombres = ['Area', 'Distancia', 'Antiguedad']
+X = np.column_stack([np.ones(len(d)), d[nombres]]); n = len(y)
+V0 = np.linalg.inv(X.T @ X); b = V0 @ X.T @ y; s2 = ((y - X @ b)**2).sum()/(n - 4)
+logpost = lambda v: -n*v[4] - ((y - X @ v[:4])**2).sum()/(2*np.exp(2*v[4]))
+def metropolis(inicio, N, L, rng):               # L da la forma y el tamaño del salto
+    sal = np.empty((N, 5)); v = sal[0] = inicio; l = logpost(v)
+    saltos = rng.standard_normal((N, 5)) @ L.T; lu = np.log(rng.uniform(size=N))
+    for i in range(1, N):
+        q = v + saltos[i]; lq = logpost(q)
+        if lu[i] < lq - l: v, l = q, lq
+        sal[i] = v
+    return sal
+def ESS(x):
+    x = x - x.mean(); n = len(x)
+    f = np.fft.rfft(x, 2*n); r = np.fft.irfft(f*f.conj())[:n]; r = r[1:5001]/r[0]   # autocorrelaciones
+    fin = (r < 0.05).argmax()                    # se suma hasta que la correlación casi se acaba
+    fin = fin if r[fin] < 0.05 else len(r)
+    return n/(1 + 2*r[:fin].sum())
+V = np.eye(5)/(2*n)                              # varianza aproximada de log(sigma): 1/(2n)
+V[:4, :4] = s2*V0
+c5 = 2.4/np.sqrt(5)
+saltos = {'igual': 0.5*np.eye(5), 'escala': c5*np.diag(np.sqrt(np.diag(V))), 'forma': c5*np.linalg.cholesky(V)}
+inicio = np.append(b, np.log(np.sqrt(s2)))
+cad = {k: metropolis(inicio, 20000, L, np.random.default_rng(500)) for k, L in saltos.items()}
+for k, m in cad.items():                         # % aceptado y ESS de los cuatro coeficientes
+    print(k, (100*(np.diff(m[:, 0]) != 0).mean()).round(1), *[ESS(m[:, j]).round(1) for j in range(4)])
+#> igual 1.3 4.6 14.9 6.8 11.7
+#> escala 7.8 98.2 108.3 245.7 110.2
+#> forma 29.7 998.7 1205.1 992.5 1053.9
+```
 :::
 
 :::paso n Paso 3. Respuesta
@@ -774,6 +995,14 @@ round(r, 2)
 #> Area           0.21      0.35       0.21        0.35
 #> Distancia     -1.81      3.70      -1.91        3.74
 #> Antiguedad    -6.39     -0.37      -6.53       -0.22
+```
+```python
+c = [0.025, 0.975]
+for j, nombre in enumerate(nombres, 1):          # con MCMC, exacto
+    print(nombre, np.quantile(cad['forma'][:, j], c).round(2), stats.t.ppf(c, n - 4, b[j], np.sqrt(s2*V0[j, j])).round(2))
+#> Area [0.22 0.36] [0.21 0.35]
+#> Distancia [-1.87  3.92] [-1.91  3.74]
+#> Antiguedad [-6.51 -0.15] [-6.53 -0.22]
 ```
 :::
 

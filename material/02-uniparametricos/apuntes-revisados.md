@@ -150,6 +150,15 @@ beta.n <- n - suma.y + beta
 1 - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)
 #> [1] 0.1142651
 ```
+```python
+from scipy import stats
+alpha = 3; beta = 7
+n = 15; suma_y = 9
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(stats.beta.sf(0.6, alpha_n, beta_n).round(7))   # sf es 1 - cdf
+#> 0.1142651
+```
 + Queda
 $$\boxed{\po{\Pr(\theta>0.6\mid\y)}=0.1142651}$$
 :::
@@ -195,6 +204,12 @@ alpha.n <- 12
 beta.n <- 13
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 #> [1] 0.2988506
+```
+```python
+from scipy import stats
+alpha_n = 12; beta_n = 13
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 0.2988506
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y=2\mid\y)}=0.2988506}$$
@@ -446,6 +461,19 @@ pnorm(0, mean = mu.n, sd = sqrt(tau2.n))
 #> [1] 3.030303
 #> [1] 0.9837284
 ```
+```python
+import numpy as np
+from scipy import stats
+y = [3.7, -6.7, 10.5, -6.1, -17.6, 2.3, -7.9, -8.9]
+sigma2 = 25; n = len(y)
+mu_0 = 0; tau2_0 = 100
+mu_n = (mu_0/tau2_0 + n*np.mean(y)/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(round(mu_n, 7), round(tau2_n, 7))
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n)).round(7))
+#> -3.7212121 3.030303
+#> 0.9837284
+```
 + Queda
 $$\boxed{\po{\Pr(\theta<0\mid\y)}=0.9837284}$$
 :::
@@ -476,6 +504,10 @@ $$\pr{\Pr(\tilde y<0\mid\y)}$$
 ```r
 pnorm(0, mean = mu.n, sd = sqrt(tau2.n + sigma2))
 #> [1] 0.7589294
+```
+```python
+print(stats.norm.cdf(0, mu_n, np.sqrt(tau2_n + sigma2)).round(7))
+#> 0.7589294
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<0\mid\y)}=0.7589294}$$
@@ -655,6 +687,21 @@ sigma2.n
 #> [1] 0.04405556
 #> [1] 0.3976826
 ```
+```python
+import numpy as np
+from scipy import stats
+y = np.array([499.75, 500.42, 500.20, 500.16, 500.26, 500.18, 500.06, 500.10, 500.28, 499.85,
+              500.27, 499.75, 499.81, 499.95])
+n = len(y)
+theta = 500; v0 = 4; sigma2_0 = 0.025
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+print(vn, sigma2_n.round(8))
+# la chi-cuadrado inversa escalada es una gamma inversa(vn/2, vn*sigma2_n/2)
+print(stats.invgamma.sf(0.05, vn/2, scale=vn*sigma2_n/2).round(7))
+#> 18 0.04405556
+#> 0.3976826
+```
 + Queda
 $$\boxed{\po{\Pr(\sigma^2>0.05\mid\y)}=0.3976826}$$
 :::
@@ -737,6 +784,14 @@ beta.n <- beta + n
 pgamma(1, shape = alpha.n, rate = beta.n)
 #> [1] 0.9624802
 ```
+```python
+from scipy import stats
+y = [1, 0, 2, 0, 0, 0, 1, 0, 0, 0]; n = len(y)
+alpha_n = 2 + sum(y)
+beta_n = 1 + n
+print(stats.gamma.cdf(1, alpha_n, scale=1/beta_n).round(7))   # scale = 1/tasa
+#> 0.9624802
+```
 + Queda
 $$\boxed{\po{\Pr(\theta<1\mid\y)}=0.9624802}$$
 :::
@@ -769,6 +824,10 @@ $$\pr{\Pr(\tilde y<3\mid\y)}$$
 ```r
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))
 #> [1] 0.9764601
+```
+```python
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 0.9764601
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<3\mid\y)}=0.9764601}$$
@@ -848,6 +907,14 @@ alpha.n <- alpha + n
 beta.n <- beta + sum(y)
 pgamma(10, shape = alpha.n, rate = beta.n)
 #> [1] 0.7832084
+```
+```python
+from scipy import stats
+y = [0.052, 0.105, 0.234, 0.031, 0.061, 0.243, 0.118, 0.173, 0.042, 0.007]
+alpha_n = 45 + len(y)
+beta_n = 5 + sum(y)
+print(stats.gamma.cdf(10, alpha_n, scale=1/beta_n).round(7))   # scale = 1/tasa
+#> 0.7832084
 ```
 + Queda
 $$\boxed{\po{\Pr(1/\theta>0.1\mid\y)=\Pr(\theta<10\mid\y)}=0.7832084}$$
@@ -1105,6 +1172,12 @@ beta.n <- 15 - 9 + 1/2
 dbbinom(2, size = 5, alpha = alpha.n, beta = beta.n)
 #> [1] 0.222168
 ```
+```python
+from scipy import stats
+alpha_n = 9 + 1/2; beta_n = 15 - 9 + 1/2
+print(stats.betabinom.pmf(2, 5, alpha_n, beta_n).round(7))
+#> 0.222168
+```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y=2\mid\y)}=0.222168}$$
 :::
@@ -1220,6 +1293,20 @@ beta.post$betapar
 #> priori.1   10   20
 #> priori.2   11    9
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+a = np.array([6, 7]); b = np.array([14, 3])   # las dos prioris
+w = np.array([1, 3])                          # sus pesos, sin normalizar
+s, f = 4, 6                                   # éxitos y fracasos
+L = w*np.exp(betaln(a + s, b + f) - betaln(a, b))
+probs = L/L.sum()
+print(probs.round(7))
+print(a + s, b + f)
+#> [0.4719616 0.5280384]
+#> [10 11] [20  9]
+```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.4720\;\mathcal{BE}(10,20) + 0.5280\;\mathcal{BE}(11,9)}}$$
 :::
@@ -1238,6 +1325,13 @@ beta.post$probs%*%p
 #> [1] 0.6359788 0.9055437
 #>           [,1]
 #> [1,] 0.7783194
+```
+```python
+p = stats.beta.cdf(0.7, a + s, b + f) - stats.beta.cdf(0.3, a + s, b + f)
+print(p.round(7))
+print((probs @ p).round(7))
+#> [0.6359788 0.9055437]
+#> 0.7783194
 ```
 + Queda
 $$\boxed{\po{\Pr(0.3<\theta<0.7\mid\y)}=0.7783194}$$
@@ -1518,6 +1612,11 @@ $$\boxed{\po{\theta\mid\y\sim\mathcal{BE}(36,\;59)}}$$
 1 - pbeta(0.35, shape1 = 36, shape2 = 59)
 #> [1] 0.7154324
 ```
+```python
+from scipy import stats
+print(stats.beta.sf(0.35, 36, 59).round(7))
+#> 0.7154324
+```
 + Queda: $\po{\Pr(\theta>0.35\mid\y)=0.7154}$
 :::
 
@@ -1534,6 +1633,10 @@ $$\pr{\tilde y\mid\y\sim\mathcal{BB}(6,\,36,\,59)}$$
 library(extraDistr)
 pbbinom(2, size = 6, alpha = 36, beta = 59)
 #> [1] 0.5868346
+```
+```python
+print(stats.betabinom.cdf(2, 6, 36, 59).round(7))
+#> 0.5868346
 ```
 + Queda: $\pr{\Pr(\tilde y<3\mid\y)=0.5868}$
 :::
@@ -1575,6 +1678,15 @@ priori <- c(0.5, 0.3, 0.2)
 post <- f(5, sigma)*priori / sum(f(5, sigma)*priori)
 post
 #> [1] 0.5651210 0.2908442 0.1440348
+```
+```python
+import numpy as np
+f = lambda y, sigma: np.sqrt(sigma/(2*np.pi)) * np.exp(-sigma/(2*(y - 3))) / (y - 3)**(3/2)
+sigma = np.array([2, 4, 6])
+priori = np.array([0.5, 0.3, 0.2])
+post = f(5, sigma)*priori
+print((post/post.sum()).round(7))
+#> [0.565121  0.2908442 0.1440348]
 ```
 + Queda: $\po{f(\sigma\mid y=5)=0.5651,\;0.2908,\;0.1440}$
 :::

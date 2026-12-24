@@ -60,6 +60,10 @@ $$\boxed{a^*=10\,000+5000\,(⟦qnorm(1/3)|3⟧)=⟦qnorm(1/3,10000,5000)|0⟧}$$
 ```r
 qnorm(1/3, 10000, 5000)
 ```
+```python
+from scipy import stats
+print(stats.norm.ppf(1/3, 10000, 5000).round(3))
+```
 
 ### El perro perdido
 
@@ -115,6 +119,14 @@ a <- sum(-c(1, 2, 3, 10)*c(0.5, 0.25, 0.125, 0.125))
 b <- sum(-c(1, 2, 3, 10)*c(0.8, 0.16, 0.032, 0.008))
 c(sin.saber = s, en.A = a, en.B = b, valor = 0.7*a + 0.3*b - s)
 ```
+```python
+import numpy as np
+L = -np.array([1, 2, 3, 10])
+s = L @ [0.35, 0.24, 0.175, 0.235]      # sin saber
+a = L @ [0.5, 0.25, 0.125, 0.125]       # está en A
+b = L @ [0.8, 0.16, 0.032, 0.008]       # está en B
+print(np.array([s, a, b, 0.7*a + 0.3*b - s]).round(4))
+```
 
 ### ¿En qué grupo de lectura poner a un niño?
 
@@ -159,6 +171,18 @@ r <- c(I(function(t) t - 90, 90, 110) + 2*I(function(t) t - 90, 110, Inf),
        I(function(t) 90 - t, -Inf, 90) + I(function(t) t - 110, 110, Inf),
        2*I(function(t) 110 - t, -Inf, 90) + I(function(t) 110 - t, 90, 110))
 r
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+f = stats.norm(110.38, np.sqrt(69.23)).pdf
+I = lambda g, a, b: quad(lambda t: g(t)*f(t), a, b)[0]
+inf = np.inf
+r = [I(lambda t: t - 90, 90, 110) + 2*I(lambda t: t - 90, 110, inf),
+     I(lambda t: 90 - t, -inf, 90) + I(lambda t: t - 110, 110, inf),
+     2*I(lambda t: 110 - t, -inf, 90) + I(lambda t: 110 - t, 90, 110)]
+print(np.round(r, 7))
 ```
 
 ### Tres acciones: aceptar, rechazar o esperar
@@ -242,6 +266,13 @@ L(0)                                   # finita
 sapply(c(1e-3, 1e-6), function(e)      # con a = 0.1 crece sin límite
   (n + 1)*integrate(function(t) (t - 0.1)^2*(1 - t)^(n - 1)/t, e, 1)$value)
 ```
+```python
+from scipy.integrate import quad
+n = 5
+L = lambda a, desde: (n + 1)*quad(lambda t: (t - a)**2*(1 - t)**(n - 1)/t, desde, 1, limit=500)[0]
+print(round(L(0, 0), 7))                                       # finita
+print(round(L(0.1, 1e-3), 7), round(L(0.1, 1e-6), 7))          # con a = 0.1 crece sin límite
+```
 
 ### Diferencia de dos proporciones
 
@@ -294,6 +325,16 @@ md <- uniroot(function(t) 115/129*pbeta(t, 10, 20) + 14/129*pbeta(t, 20, 10) - 0
 mo <- optimize(function(t) 115/129*dbeta(t, 10, 20) + 14/129*dbeta(t, 20, 10),
                c(0, 0.5), maximum = TRUE)$maximum
 c(m, md, mo)
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.optimize import brentq, minimize_scalar
+w = np.array([115/129, 14/129]); d = stats.beta([10, 20], [20, 10])
+media = w @ [1/3, 2/3]
+mediana = brentq(lambda t: w @ d.cdf(t) - 0.5, 0, 1)
+moda = minimize_scalar(lambda t: -w @ d.pdf(t), bounds=(0, 0.5), method='bounded', options={'xatol': 1e-9}).x
+print(np.array([media, mediana, moda]).round(7))
 ```
 
 ### La media posterior siempre tiene sesgo
@@ -354,6 +395,18 @@ ecm <- function(th) {
 }
 round(t(sapply(c(0, 0.25, 0.5), ecm)), 3)
 ```
+```python
+import numpy as np
+from scipy import stats
+rng = np.random.default_rng(500)
+s = 5
+for th in [0, 0.25, 0.5]:
+    y = rng.normal(th, s, 200000)
+    a, b = (0 - y)/s, (1 - y)/s
+    F = stats.norm
+    media = y + s*(F.pdf(a) - F.pdf(b))/(F.cdf(b) - F.cdf(a))
+    print(th, ((y.clip(0, 1) - th)**2).mean().round(3), ((media - th)**2).mean().round(3))   # mv, bayes
+```
 
 ## Hipótesis compuestas
 
@@ -397,6 +450,14 @@ p1 <- pnorm((93 - 93.3)/0.9)
 a1 <- pnorm((93 - 93.24)/sqrt(0.648))
 c(previo = p1/(1 - p1), posterior = a1/(1 - a1), B = (a1/(1 - a1))/(p1/(1 - p1)))
 ```
+```python
+import numpy as np
+from scipy import stats
+p1 = stats.norm.cdf((93 - 93.3)/0.9)
+a1 = stats.norm.cdf((93 - 93.24)/np.sqrt(0.648))
+previo, posterior = p1/(1 - p1), a1/(1 - a1)
+print(np.array([previo, posterior, posterior/previo]).round(7))
+```
 
 ### Una hormona para el trigo
 
@@ -431,6 +492,14 @@ t0 <- (100 - mean(y))/(sd(y)/sqrt(12))
 a0 <- pt(t0, 11)
 a0
 pnorm(t0)   # aproximación del solucionario
+```
+```python
+import numpy as np
+from scipy import stats
+y = np.array([140, 103, 73, 171, 137, 91, 81, 157, 146, 69, 121, 134])
+t0 = (100 - y.mean())/(y.std(ddof=1)/np.sqrt(12))
+print(stats.t.cdf(t0, 11).round(8))
+print(stats.norm.cdf(t0).round(8))   # aproximación del solucionario
 ```
 
 ### Proporción de artículos defectuosos
@@ -472,6 +541,10 @@ $$\boxed{\text{en los dos casos se acepta }H_0}$$
 p0 <- pbeta(0.1, 2, 12)
 a0 <- pbeta(0.1, 2, 18)
 c(p0, a0)
+```
+```python
+from scipy import stats
+print(stats.beta.cdf(0.1, 2, 12).round(7), stats.beta.cdf(0.1, 2, 18).round(7))
 ```
 
 ### Cuando la priori ya favorece mucho a una hipótesis
@@ -535,6 +608,11 @@ i2 <- qgamma(c(0.05, 0.95), 15.5, 6)
 i1
 i2
 ```
+```python
+from scipy import stats
+print(stats.beta.ppf([0.025, 0.975], 57, 245).round(7))
+print(stats.gamma.ppf([0.05, 0.95], 15.5, scale=1/6).round(6))
+```
 
 ### Las arvejas de Mendel
 
@@ -572,6 +650,12 @@ $$\boxed{\po{\alpha_0=\frac{B_{01}}{1+B_{01}}=⟦f0*7325/(1+f0*7325)|3⟧}}$$
 f0 <- dbinom(5474, 7324, 0.75)
 c(f0 = f0, B01 = f0*7325, z = (5474 - 5493)/sqrt(7324*0.75*0.25))
 ```
+```python
+import numpy as np
+from scipy import stats
+f0 = stats.binom.pmf(5474, 7324, 0.75)
+print(f0.round(8), (f0*7325).round(6), ((5474 - 5493)/np.sqrt(7324*0.75*0.25)).round(7))   # f0, B01, z
+```
 
 ### El mínimo apoyo que puede tener la hipótesis nula
 
@@ -607,6 +691,13 @@ $$\boxed{\alpha_0\ge⟦b/(1+b)|4⟧,\qquad\text{valor p}=⟦p|4⟧}$$
 b <- 2^20/3^15
 p <- 2*(1 - pbinom(14, 20, 0.5))
 c(b, b/(1 + b), p)
+```
+```python
+import numpy as np
+from scipy import stats
+b = 2**20/3**15
+p = 2*stats.binom.sf(14, 20, 0.5)
+print(np.array([b, b/(1 + b), p]).round(8))
 ```
 
 ### La cota en el caso normal
@@ -650,6 +741,11 @@ $$\boxed{n=z^2-1}$$
 ```r
 b <- sqrt(exp(1))*1.96*exp(-1.96^2/2)
 c(b, b/(1 + b))
+```
+```python
+import numpy as np
+b = np.sqrt(np.e)*1.96*np.exp(-1.96**2/2)
+print(np.array([b, b/(1 + b)]).round(7))
 ```
 
 ### Paradoja de Lindley con priori uniforme
@@ -722,6 +818,15 @@ bb <- dnorm(1.2, 0, sqrt(1/12))/dnorm(1.2, 0, sqrt(1 + 1/12))
 tw <- 0.0533/(0.0789/3)
 c(b = bb, a = B(1.2/sqrt(1.1/12), 12), analistas = B(tw, 9))
 ```
+```python
+import numpy as np
+from scipy import stats
+def B(t, n):
+    v = n - 1
+    return np.sqrt(1 + n)*((1 + t**2/v)/(1 + t**2/(v*(1 + n))))**(-(v + 1)/2)
+b = stats.norm.pdf(1.2, 0, np.sqrt(1/12))/stats.norm.pdf(1.2, 0, np.sqrt(1 + 1/12))
+print(b.round(9), B(1.2/np.sqrt(1.1/12), 12).round(9), B(0.0533/(0.0789/3), 9).round(7))
+```
 
 ### ¿El valor p y el factor de Bayes se contradicen?
 
@@ -742,6 +847,13 @@ $$\boxed{\text{está dentro: no hace falta volver a pensar}}$$
 p <- 2*pt(-2.4, 8)
 b <- 1/(sqrt(10)*((1 + 2.4^2/8)/(1 + 2.4^2/80))^(-4.5))
 c(p, b)
+```
+```python
+import numpy as np
+from scipy import stats
+p = 2*stats.t.cdf(-2.4, 8)
+b = 1/(np.sqrt(10)*((1 + 2.4**2/8)/(1 + 2.4**2/80))**-4.5)
+print(p.round(8), b.round(7))
 ```
 
 ### Parar cuando uno quiera
@@ -776,6 +888,12 @@ $$\boxed{\ve{L(\lambda)\propto\lambda^{3+1+2+5+7}e^{-5\lambda}=\lambda^{18}e^{-5
 ```r
 b <- dnorm(1.25, 0, 1/2)/dnorm(1.25, 0, sqrt(1 + 1/4))
 c(B01 = b, alfa0 = b/(1 + b))
+```
+```python
+import numpy as np
+from scipy import stats
+b = stats.norm.pdf(1.25, 0, 1/2)/stats.norm.pdf(1.25, 0, np.sqrt(1 + 1/4))
+print(b.round(7), (b/(1 + b)).round(7))
 ```
 
 ### El vidrio roto
@@ -892,6 +1010,16 @@ th <- c(0, 1, 2, 4, 6)
 round(rbind(theta = th, cobertura = cob(th)), 3)
 integrate(function(t) cob(t)*dnorm(t, 0, 2), -Inf, Inf)$value   # promedio
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+F = stats.norm.cdf
+h = stats.norm.ppf(0.75)*np.sqrt(0.8)
+cob = lambda t: F((t + h)/0.8 - t) - F((t - h)/0.8 - t)
+print(cob(np.array([0, 1, 2, 4, 6])).round(3))   # con theta = 0, 1, 2, 4 y 6
+print(round(quad(lambda t: cob(t)*stats.norm.pdf(t, 0, 2), -np.inf, np.inf)[0], 7))   # promedio
+```
 
 ### Reportar cero si no es significativo
 
@@ -950,6 +1078,14 @@ for (s in c(500, 600, 700)) {
   g <- rnorm(1000000, 3, 2)/rnorm(1000000, 4, 1)
   print(round(c(media = mean(g), DE = sd(g), mediana = median(g), RIC = IQR(g)), 2))
 }
+```
+```python
+import numpy as np
+for s in [500, 600, 700]:
+    rng = np.random.default_rng(s)
+    g = rng.normal(3, 2, 1000000)/rng.normal(4, 1, 1000000)
+    q1, q2, q3 = np.quantile(g, [0.25, 0.5, 0.75])
+    print(np.array([g.mean(), g.std(ddof=1), q2, q3 - q1]).round(2))   # media, DE, mediana, RIC
 ```
 
 ### ¿Cómo puede ser normal θ y también su transformación?

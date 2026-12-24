@@ -186,6 +186,19 @@ modelo
 #> (Intercept)         Area    Distancia   Antiguedad
 #>     75.7293       0.2847       0.9182      -3.3766
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('AlfaroSolano.txt', sep=r'\s+')
+y = d['Precio'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Area', 'Distancia', 'Antiguedad']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+#> [75.7293  0.2847  0.9182 -3.3766]
+```
 + Queda
 $$\begin{gathered}\hat y=75.7293+0.2847x_1\\+0.9182x_2-3.3766x_3\end{gathered}$$
 :::
@@ -213,6 +226,18 @@ hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
 #> [3,]     97.79612 0.2770048 -0.7966778   -4.430134
 #> [1] 13.35135 11.60519 13.51902
 ```
+```python
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(500)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 5000)
+print(beta[:3])                       # tres simulaciones
+print(sigma[:3])
+#> [[53.69736328  0.3368986   0.57730079 -1.19578629]
+#>  [79.88585014  0.26716755  1.60576938 -4.03399503]
+#>  [75.10983384  0.27192695  2.01719008 -3.96364123]]
+#> [13.76247261 16.29100345 11.39190251]
+```
 + Cada fila de `theta$beta` es un vector β completo, y va con su `theta$sigma`.
 :::
 
@@ -225,6 +250,10 @@ hist(theta$sigma^2, main = "Varianza", xlab = expression(sigma^2), freq = FALSE)
 apply(theta$beta, 2, median)
 #> X(Intercept)        XArea   XDistancia  XAntiguedad
 #>   75.9717525    0.2839617    0.9126838   -3.3746104
+```
+```python
+print(np.median(beta, axis=0).round(7))
+#> [75.9967209  0.2842545  0.903829  -3.3878979]
 ```
 + Queda
 $$\begin{gathered}\hat y=75.9718+0.2840x_1\\+0.9127x_2-3.3746x_3\end{gathered}$$
@@ -246,6 +275,12 @@ media.precio <- blinregexpected(X, theta)
 apply(media.precio, 2, median)
 #> [1] 140.1029 125.9378 138.4646 124.3300
 ```
+```python
+casos = np.array([[1, 200, 8, 0], [1, 150, 8, 0], [1, 200, 10, 1], [1, 150, 10, 1]])
+media = beta @ casos.T
+print(np.median(media, axis=0).round(4))
+#> [140.0717 125.9694 138.5849 124.4037]
+```
 + Queda (miles de dólares)
 $$\begin{gathered}A=140.10,\;\;B=125.94\\C=138.46,\;\;D=124.33\end{gathered}$$
 :::
@@ -265,6 +300,11 @@ apply(pred.precio, 2, median)
 #> [2,] 140.2020 117.0133 122.2157 114.7217
 #> [3,] 155.5457 126.0234 114.8433 144.0657
 #> [1] 139.9031 125.2517 137.8712 123.7724
+```
+```python
+pred = beta @ casos.T + sigma[:, None]*rng.standard_normal((5000, 4))   # se suma el error de cada departamento
+print(np.median(pred, axis=0).round(4))
+#> [139.8514 125.5633 138.6016 124.3138]
 ```
 + Queda (miles de dólares)
 $$\begin{gathered}A=139.90,\;\;B=125.25\\C=137.87,\;\;D=123.77\end{gathered}$$
@@ -287,6 +327,12 @@ points(obsv, AlfaroSolano$Precio, pch = 19, col = "blue")
 # cambia: se añade esta línea para ver quién sale del intervalo
 which(AlfaroSolano$Precio < cuantil.pred.precio.X[1,] | AlfaroSolano$Precio > cuantil.pred.precio.X[2,])
 #> integer(0)
+```
+```python
+pred_X = beta @ X.T + sigma[:, None]*rng.standard_normal((5000, len(y)))
+abajo, arriba = np.quantile(pred_X, [0.05, 0.95], axis=0)
+print(np.flatnonzero((y < abajo) | (y > arriba)) + 1)   # quién sale de su intervalo: nadie
+#> []
 ```
 + ![Intervalos predictivos del 5 al 95 % y precio observado de los 21 departamentos](diagramas/intervalos-ej21.svg)
 + Queda: ningún precio observado sale de su intervalo (R devuelve un vector vacío).
@@ -324,6 +370,21 @@ text(AlfaroSolano$Antiguedad, prob.outlier, labels = 1:21, pos = 1)
 #>     12     13     14     15     16     17     18     19     20     21
 #> 0.0000 0.0058 0.0373 0.0014 0.0972 0.1447 0.0002 0.0000 0.0093 0.0749
 #> [1] 0.04550026
+```
+```python
+from scipy import stats
+# lo que hace bayesresiduals: probabilidad de que el error pase de k desviaciones
+def outlier(k):
+    e = (y - X @ b)[:, None]/sigma
+    h = np.sqrt((X @ V * X).sum(axis=1))[:, None]
+    return (stats.norm.sf((k - e)/h) + stats.norm.cdf((-k - e)/h)).mean(axis=1)
+np.set_printoptions(suppress=True)   # sin notación científica
+print(outlier(2).round(4))
+print((2*stats.norm.cdf(-2)).round(8))
+#> [0.0152 0.141  0.0641 0.019  0.     0.     0.0002 0.0128 0.     0.
+#>  0.     0.     0.0056 0.0363 0.0013 0.0948 0.1429 0.0002 0.     0.0091
+#>  0.074 ]
+#> 0.04550026
 ```
 + Queda: las mayores son las observaciones 17 (0.145), 2 (0.144) y 16 (0.097), contra 0.0455 a priori. Son candidatas a mirar, no outliers seguros.
 :::

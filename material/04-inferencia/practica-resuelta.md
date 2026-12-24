@@ -108,6 +108,22 @@ sum(apply(rho,2,min)*fy)
 #> [2,]  5.806452 19.35484 29.34307
 #> [1] 10.74
 ```
+```python
+import numpy as np
+lik = np.array([[0.13, 0.20, 0.67], [0.52, 0.18, 0.30]])   # f(y|theta)
+prior = np.array([0.30, 0.70])
+L = np.array([[0, 25], [60, 0]])                           # filas: acciones
+fy = prior @ lik; print(fy)
+post = lik * prior[:, None] / fy; print(post)
+rho = L @ post; print(rho)
+print((rho.min(axis=0) * fy).sum().round(7))
+#> [0.403 0.186 0.411]
+#> [[0.09677419 0.32258065 0.48905109]
+#>  [0.90322581 0.67741935 0.51094891]]
+#> [[22.58064516 16.93548387 12.77372263]
+#>  [ 5.80645161 19.35483871 29.34306569]]
+#> 10.74
+```
 + Queda: **RB = 10.74 soles**, como en la hoja.
 :::
 
@@ -203,6 +219,19 @@ sum(apply(rho,1,min)*fy)
 #> [2,] 12.95 12.14
 #> [3,]  9.75 18.40
 #> [1] 11.706
+```
+```python
+import numpy as np
+post = np.array([[0.45, 0.20, 0.35], [0.38, 0.29, 0.33], [0.15, 0.30, 0.55]])  # f(theta|y) por filas
+fy = np.array([0.5, 0.4, 0.1])
+print(fy @ post)                                   # priori
+rho = post @ np.array([[15, 25, 0], [0, 10, 28]]).T; print(rho)
+print((rho.min(axis=1) * fy).sum().round(7))
+#> [0.392 0.246 0.362]
+#> [[11.75 11.8 ]
+#>  [12.95 12.14]
+#>  [ 9.75 18.4 ]]
+#> 11.706
 ```
 + Queda: **RB = 11.706 soles**. (La normal se decide por apenas 0.05 soles de diferencia.)
 :::
@@ -317,6 +346,22 @@ sum(apply(rho,2,min)*fy)
 #> [1,] 12.38095 5.587189 5.266393
 #> [2,]  4.00000 8.113879 8.188525
 #> [1] 5.064
+```
+```python
+import numpy as np
+lik = np.array([[0.11, 0.33, 0.56], [0.22, 0.25, 0.53], [0.44, 0.22, 0.34]])
+prior = np.array([0.5, 0.2, 0.3])
+fy = prior @ lik; print(fy)                        # marginal
+post = lik * prior[:, None] / fy; print(post)
+rho = np.array([[0, 5, 20], [12, 6, 0]]) @ post; print(rho)
+print((rho.min(axis=0) * fy).sum().round(7))
+#> [0.231 0.281 0.488]
+#> [[0.23809524 0.58718861 0.57377049]
+#>  [0.19047619 0.17793594 0.21721311]
+#>  [0.57142857 0.23487544 0.20901639]]
+#> [[12.38095238  5.58718861  5.26639344]
+#>  [ 4.          8.113879    8.18852459]]
+#> 5.064
 ```
 + Queda: **RB = 5.064 soles**, como en la hoja.
 :::
@@ -434,6 +479,15 @@ beta.n
 #> [1] 2
 #> [1] 0.009
 ```
+```python
+y = [0.005]                 # una sola lectura
+n = len(y)
+alpha = 1; beta = 0.004     # priori G(1, 0.004)
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print(alpha_n, beta_n)
+#> 2 0.009000000000000001
+```
 + Queda
 $$\boxed{\po{\theta\mid y\sim G(2,\;0.009)}}$$
 :::
@@ -457,6 +511,15 @@ p <- c(F200, F400 - F200, 1 - F400)                   # cambia: tres tramos en v
 p
 #> [1] 0.5371631 0.3371478 0.1256891
 ```
+```python
+import numpy as np
+from scipy import stats
+post = stats.gamma(alpha_n, scale=1/beta_n)   # scale = 1/tasa
+F200, F400 = post.cdf([200, 400])
+p = np.array([F200, F400 - F200, 1 - F400])   # tres tramos
+print(p)
+#> [0.53716311 0.33714776 0.12568912]
+```
 :::
 
 :::paso n Paso 6. Pérdidas esperadas y decisión
@@ -473,6 +536,11 @@ $$\rho(a_3,y)=2(0.5372)+2(0.3371)+0(0.1257)=1.7486$$
 L <- rbind(c(0,1,2), c(1,0,2), c(3,2,0))   # filas: verdadera etapa
 as.vector(p %*% L)
 #> [1] 0.7142151 0.7885414 1.7486218
+```
+```python
+L = np.array([[0, 1, 2], [1, 0, 2], [3, 2, 0]])   # filas: verdadera etapa
+print(p @ L)
+#> [0.71421513 0.78854136 1.74862175]
 ```
 + Queda: se clasifica como **crítica** (la menor pérdida, 0.7142), como en la hoja.
 :::
@@ -560,6 +628,12 @@ integrand <- function(theta) {5*theta*10*14^10/theta^11}   # cambia: pérdida po
 integrate(integrand, lower = 14, upper = Inf)              # cambia: θ empieza en 14
 #> 77.77778 with absolute error < 3.9e-05
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+print(round(quad(lambda theta: 5*theta * 10*14**10/theta**11, 14, np.inf)[0], 5))   # pérdida por posterior
+#> 77.77778
+```
 + Queda: $77.78<80$, así que la decisión de Bayes es **seguir en forma manual**.
 :::
 
@@ -599,6 +673,14 @@ $$RB=\frac12\cdot\frac{50(3)}{9}+\int_3^{\infty}\min\left\{\frac{50m}{9},\,80\ri
 integrand <- function(m) {pmin(50*m/9, 80)*5*3^5/(2*m^6)}      # cambia: pérdida elegida por marginal
 0.5*50*3/9 + integrate(integrand, lower = 3, upper = Inf)$value   # cambia: se suma el punto M = 3
 #> [1] 18.74602
+```
+```python
+f = lambda m: min(50*m/9, 80) * 5*3**5/(2*m**6)   # pérdida elegida por marginal
+corte = 14.4                                      # ahí 50m/9 llega a 80
+integral = quad(f, 3, corte)[0] + quad(f, corte, np.inf)[0]
+print(round(0.5*50*3/9 + integral, 5))            # se suma el punto M = 3
+# el valor exacto es 18.74607: R se desvía en la última cifra por el quiebre en 14.4
+#> 18.74608
 ```
 + Queda: $RB\approx$ **18.75 miles de dólares**. Es mucho menor que 77.8 porque la muestra observada fue de las extremas.
 :::
@@ -697,6 +779,16 @@ tau2.n
 #> [1] 44
 #> [1] 20
 ```
+```python
+import numpy as np
+y = [40]                    # una sola lectura
+sigma2 = 25; n = len(y)
+mu_0 = 60; tau2_0 = 100
+mu_n = (mu_0/tau2_0 + n*np.mean(y)/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(round(mu_n, 6), round(tau2_n, 6))
+#> 44.0 20.0
+```
 + Queda
 $$\boxed{\po{\theta\mid y\sim N(44,\;20)}}$$
 :::
@@ -715,6 +807,13 @@ p <- c(F40, F50 - F40, 1 - F50)                    # cambia: tres tramos
 p
 #> [1] 0.18554668 0.72459707 0.08985625
 ```
+```python
+from scipy import stats
+F40, F50 = stats.norm.cdf([40, 50], loc=mu_n, scale=np.sqrt(tau2_n))
+p = np.array([F40, F50 - F40, 1 - F50])   # tres tramos
+print(p)
+#> [0.18554668 0.72459707 0.08985625]
+```
 :::
 
 :::paso n Paso 6. Pérdidas esperadas y decisión
@@ -731,6 +830,11 @@ $$\rho(a_3,y)=3(0.1855)+1(0.7246)=1.2812$$
 L <- rbind(c(0,2,3), c(1,0,1), c(3,2,0))   # filas: verdadera etapa
 as.vector(p %*% L)
 #> [1] 0.9941658 0.5508059 1.2812371
+```
+```python
+L = np.array([[0, 2, 3], [1, 0, 1], [3, 2, 0]])   # filas: verdadera etapa
+print(p @ L)
+#> [0.99416581 0.55080586 1.28123712]
 ```
 + Queda: se clasifica como **moderada** (0.5508), como en la hoja.
 :::
@@ -896,6 +1000,30 @@ sum(apply(tabla[, 3:5], 1, min)*tabla[, "fy"])
 #> y3 0.06 375000.00 -1025000.00 -532500.00 -132500.00
 #> [1] -82550
 ```
+```python
+import numpy as np
+import pandas as pd
+from scipy.integrate import quad
+s = 300000                                              # el mismo número en la constante y en el exponente
+priori = lambda theta: 0.1/s*np.exp(-theta/s)           # parte continua de la priori
+f1 = lambda theta: 0.8*np.exp(-theta/100000)
+f2 = lambda theta: 0.2
+f3 = lambda theta: 0.8*(1 - np.exp(-theta/100000))
+def resumen(f):
+    fy = 0.9*f(0) + quad(lambda u: f(s*u)*priori(s*u)*s, 0, np.inf)[0]    # theta = s*u; se suma el punto en 0
+    E = quad(lambda u: s*u*f(s*u)*priori(s*u)*s, 0, np.inf)[0]/fy
+    return dict(fy=fy, E=E, a1=100000 - 3*E, a2=30000 - 1.5*E, a3=-20000 - 0.3*E)
+def tabla():
+    d = pd.DataFrame([resumen(f) for f in (f1, f2, f3)], index=['y1', 'y2', 'y3'])
+    print(d.round(2).to_string())
+    print(round((d[['a1', 'a2', 'a3']].min(axis=1)*d.fy).sum(), 2))
+tabla()
+#>       fy          E          a1         a2         a3
+#> y1  0.74    2027.03    93918.92   26959.46  -20608.11
+#> y2  0.20   30000.00    10000.00  -15000.00  -29000.00
+#> y3  0.06  375000.00 -1025000.00 -532500.00 -132500.00
+#> -82550.0
+```
 + Queda
 $$\boxed{RB=-82550\text{ dólares}}$$
 + Es una **ganancia** esperada de 82550 dólares.
@@ -916,6 +1044,15 @@ sum(apply(tabla[, 3:5], 1, min)*tabla[, "fy"])
 #> y2 0.20  3000.00  91000.00  25500.00 -20900.00
 #> y3 0.02 53076.92 -59230.77 -49615.38 -35923.08
 #> [1] -21330.3
+```
+```python
+s = 30000
+tabla()
+#>       fy         E        a1        a2        a3
+#> y1  0.78   1817.08  94548.76  27274.38 -20545.12
+#> y2  0.20   3000.00  91000.00  25500.00 -20900.00
+#> y3  0.02  53076.92 -59230.77 -49615.38 -35923.08
+#> -21330.3
 ```
 + Queda: la **misma regla** $(a_3,a_3,a_1)$, con $RB=-21330$ dólares.
 :::
@@ -1175,6 +1312,14 @@ beta.n
 #> [1] 16
 #> [1] 19
 ```
+```python
+y = 7; n = 15
+alpha = 9; beta = 11         # priori BE(9, 11)
+alpha_n = alpha + y
+beta_n = beta + n - y
+print(alpha_n, beta_n)
+#> 16 19
+```
 + Queda
 $$\boxed{\po{\theta\mid y\sim\mathcal{BE}(16,\;19)}}$$
 :::
@@ -1197,6 +1342,17 @@ theta.est.3
 #> [1] 0.4563173
 #> [1] 0.4545455
 ```
+```python
+import numpy as np
+from scipy import stats
+post = stats.beta(alpha_n, beta_n)
+print(post.mean().round(7))              # media
+print(post.median().round(7))            # mediana
+print(round((alpha_n - 1)/(alpha_n + beta_n - 2), 7))   # moda
+#> 0.4571429
+#> 0.4563173
+#> 0.4545455
+```
 + Queda: **0.4571**, **0.4563** y **0.4545**, como en la hoja.
 :::
 
@@ -1213,6 +1369,17 @@ library(TeachingDemos)
 hpd(qbeta, shape1 = alpha.n, shape2 = beta.n, conf = 0.98)   # cambia: qbeta
 #> [1] 0.2709096 0.6504720
 #> [1] 0.2693377 0.6488234
+```
+```python
+print(post.ppf([0.01, 0.99]))   # central
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98))
+#> [0.27090963 0.65047205]
+#> [0.26933766 0.64882345]
 ```
 + Queda: central **(0.2709, 0.6505)** y HPD **(0.2693, 0.6488)**, como en la hoja.
 :::
@@ -1236,6 +1403,15 @@ odds.priori
 #> [1] 0.6761971 0.3238029
 #> [1] 0.4788589
 ```
+```python
+priori = stats.beta(alpha, beta)
+pi_1 = priori.sf(0.5); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.676197052 0.323802948
+#> 0.4788588578
+```
 :::
 
 :::paso p Paso (d). Odds posterior
@@ -1251,6 +1427,14 @@ odds.posterior
 #> [1] 0.6962043 0.3037957
 #> [1] 0.4363599
 ```
+```python
+alpha_1 = post.sf(0.5); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.696204319 0.303795681
+#> 0.4363599
+```
 :::
 
 :::paso n Paso (d). Factor de Bayes y decisión
@@ -1261,6 +1445,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 0.9112496
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 0.91124961
 ```
 + Queda: odds a priori **0.4789**, odds posterior **0.4364**, $B=$ **0.9112**, como en la hoja.
 + **Decisión:** $H_0$, porque $\alpha_0=0.696>\alpha_1=0.304$. No se puede afirmar que sea mayor del 50 %; y como $B$ es apenas menor que 1, los datos aportan evidencia débil, a favor de $H_0$.
@@ -1420,6 +1609,14 @@ beta.n
 #> [1] 9
 #> [1] 2.04
 ```
+```python
+n = 5; suma = n*0.008
+alpha = 4; beta = 2         # priori G(4, 2)
+alpha_n = alpha + n
+beta_n = beta + suma
+print(alpha_n, round(beta_n, 7))
+#> 9 2.04
+```
 + Queda
 $$\boxed{\po{\theta\mid\y\sim G(9,\;2.04)}}$$
 :::
@@ -1442,6 +1639,17 @@ theta.est.3
 #> [1] 4.249486
 #> [1] 3.921569
 ```
+```python
+import numpy as np
+from scipy import stats
+post = stats.gamma(alpha_n, scale=1/beta_n)
+print(post.mean().round(7))              # media
+print(post.median().round(7))            # mediana
+print(round((alpha_n - 1)/beta_n, 7))   # moda
+#> 4.4117647
+#> 4.2494859
+#> 3.9215686
+```
 + Queda: **4.4118**, **4.2495** y **3.9216**, como en la hoja.
 :::
 
@@ -1458,6 +1666,17 @@ library(TeachingDemos)
 hpd(qgamma, shape = alpha.n, rate = beta.n, conf = 0.94)   # cambia: nivel
 #> [1] 2.086271 7.559983
 #> [1] 1.840867 7.176402
+```
+```python
+print(post.ppf([0.03, 0.97]))   # central
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.94))
+#> [2.08627083 7.55998273]
+#> [1.8408671  7.17640229]
 ```
 + Queda: central **(2.086, 7.560)** y HPD **(1.841, 7.176)**, como en la hoja.
 :::
@@ -1481,6 +1700,15 @@ odds.priori
 #> [1] 0.7349741 0.2650259
 #> [1] 0.3605922
 ```
+```python
+priori = stats.gamma(alpha, scale=1/beta)
+pi_1 = priori.sf(2.5); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.734974085 0.265025915
+#> 0.3605921907
+```
 :::
 
 :::paso p Paso (d). Odds posterior
@@ -1496,6 +1724,14 @@ odds.posterior
 #> [1] 0.07481764 0.92518236
 #> [1] 12.36583
 ```
+```python
+alpha_1 = post.sf(2.5); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.074817645 0.925182355
+#> 12.3658311
+```
 :::
 
 :::paso n Paso (d). Factor de Bayes y decisión
@@ -1506,6 +1742,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 34.29312
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 34.29311943
 ```
 + Queda: odds a priori **0.3606**, odds posterior **12.37**, $B=$ **34.29**, como en la hoja.
 + **Decisión:** $H_1$, porque $\alpha_1=0.925>\alpha_0=0.075$, con evidencia **muy fuerte** a su favor.
@@ -1649,6 +1890,16 @@ tau2.n
 #> [1] 110.3846
 #> [1] 69.23077
 ```
+```python
+import numpy as np
+y = [115]                   # una sola nota
+sigma2 = 100; n = len(y)
+mu_0 = 100; tau2_0 = 225    # priori N(100, 225)
+mu_n = (mu_0/tau2_0 + n*np.mean(y)/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(round(mu_n, 7), round(tau2_n, 7))
+#> 110.3846154 69.2307692
+```
 + Queda
 $$\boxed{\po{\theta\mid y\sim N(110.3846,\;69.2308)}}$$
 :::
@@ -1661,6 +1912,17 @@ $$\mu_1\pm1.96\,\tau_1=110.3846\pm1.96\sqrt{69.2308}$$
 library(TeachingDemos)
 hpd(qnorm, mean = mu.n, sd = sqrt(tau2.n), conf = 0.95)   # cambia: qnorm y nivel
 #> [1]  94.07673 126.69250
+```
+```python
+from scipy import stats
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+post = stats.norm(mu_n, np.sqrt(tau2_n))
+print(hpd(post, 0.95))
+#> [ 94.07672934 126.69250154]
 ```
 + Queda: **(94.08, 126.69)**, como en la hoja.
 :::
@@ -1685,6 +1947,15 @@ odds.priori
 #> [1] 0.5 0.5
 #> [1] 1
 ```
+```python
+priori = stats.norm(mu_0, np.sqrt(tau2_0))
+pi_1 = priori.sf(100); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.5 0.5
+#> 1.0
+```
 :::
 
 :::paso p Paso (c). Odds posterior
@@ -1701,6 +1972,14 @@ odds.posterior
 #> [1] 0.1060017 0.8939983
 #> [1] 8.43381
 ```
+```python
+alpha_1 = post.sf(100); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.106001715 0.893998285
+#> 8.4338096
+```
 :::
 
 :::paso n Paso (c). Factor de Bayes y decisión
@@ -1711,6 +1990,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 8.43381
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 8.43380959
 ```
 + Queda: $\Pr(H_0\mid y)=$ **0.106**, $\Pr(H_1\mid y)=$ **0.894**, odds a priori **1**, odds posterior **8.434**.
 + **Decisión:** $H_1$, está sobre el promedio. El factor de Bayes no lo piden, pero sale igual al odds posterior porque el odds a priori es 1: evidencia moderada.
@@ -1871,6 +2155,14 @@ beta.n
 #> [1] 11
 #> [1] 53.5
 ```
+```python
+n = 10; suma = n*5.25
+alpha = 1; beta = 1         # priori G(1, 1)
+alpha_n = alpha + n
+beta_n = beta + suma
+print(alpha_n, round(beta_n, 7))
+#> 11 53.5
+```
 + Queda
 $$\boxed{\po{\lambda\mid\y\sim G(11,\;53.5)}}$$
 :::
@@ -1893,6 +2185,17 @@ lambda.est.3
 #> [1] 0.1994116
 #> [1] 0.1869159
 ```
+```python
+import numpy as np
+from scipy import stats
+post = stats.gamma(alpha_n, scale=1/beta_n)
+print(post.mean().round(7))              # media
+print(post.median().round(7))            # mediana
+print(round((alpha_n - 1)/beta_n, 7))   # moda
+#> 0.2056075
+#> 0.1994116
+#> 0.1869159
+```
 + Queda: **0.2056**, **0.1994** y **0.1869**, como en la hoja.
 :::
 
@@ -1909,6 +2212,17 @@ library(TeachingDemos)
 hpd(qgamma, shape = alpha.n, rate = beta.n, conf = 0.92)   # cambia: nivel
 #> [1] 0.1109374 0.3258622
 #> [1] 0.1010202 0.3115055
+```
+```python
+print(post.ppf([0.04, 0.96]))   # central
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.92))
+#> [0.11093738 0.32586222]
+#> [0.10102021 0.31150555]
 ```
 + Queda: central **(0.1109, 0.3259)** y HPD **(0.1010, 0.3115)**, como en la hoja.
 :::
@@ -1934,6 +2248,15 @@ odds.priori
 #> [1] 0.1331221 0.8668779
 #> [1] 6.511901
 ```
+```python
+priori = stats.gamma(alpha, scale=1/beta)
+pi_1 = priori.sf(1/7); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.1331221 0.8668779
+#> 6.5119007146
+```
 :::
 
 :::paso p Paso (d). Odds posterior
@@ -1949,6 +2272,14 @@ odds.posterior
 #> [1] 0.1503125 0.8496875
 #> [1] 5.652806
 ```
+```python
+alpha_1 = post.sf(1/7); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.15031252 0.84968748
+#> 5.6528058
+```
 :::
 
 :::paso n Paso (d). Factor de Bayes y decisión
@@ -1959,6 +2290,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 0.8680731
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 0.86807309
 ```
 + Queda: odds a priori **6.512**, odds posterior **5.653**, $B=$ **0.8681**, como en la hoja.
 + **Decisión:** $H_1$, porque $\alpha_1=0.850>\alpha_0=0.150$: se acepta lo que afirma el gerente. Como $B$ es algo menor que 1, los datos debilitaron un poco esa creencia (evidencia débil a favor de $H_0$).
@@ -2078,6 +2414,16 @@ tau2.n
 #> [1] 1006.182
 #> [1] 9.090909
 ```
+```python
+import numpy as np
+y = [1017, 1019, 998, 1013, 1014, 982, 1030, 1001, 1003, 991]
+sigma2 = 100; n = len(y)    # varianza conocida
+mu_0 = 1000; tau2_0 = 100
+mu_n = (mu_0/tau2_0 + n*np.mean(y)/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(round(mu_n, 7), round(tau2_n, 7))
+#> 1006.1818182 9.0909091
+```
 + Queda
 $$\boxed{\po{\theta\mid\y\sim N(1006.18,\;9.09)}}$$
 :::
@@ -2090,6 +2436,16 @@ $$1006.1818\pm1.645\sqrt{9.0909}$$
 library(TeachingDemos)
 hpd(qnorm, mean = mu.n, sd = sqrt(tau2.n), conf = 0.90)   # cambia: qnorm y nivel
 #> [1] 1001.222 1011.141
+```
+```python
+from scipy import stats
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(stats.norm(mu_n, np.sqrt(tau2_n)), 0.90))
+#> [1001.22239802 1011.14123859]
 ```
 + Queda: **(1001.22, 1011.14)**, como en la hoja. El 1000 de diseño queda fuera: la máquina estaría llenando de más.
 :::
@@ -2258,6 +2614,16 @@ beta.n
 #> [1] 5.5
 #> [1] 22.2514
 ```
+```python
+import numpy as np
+y = np.array([1.31, 2.16, 1.83, 3.21, 2.91])
+n = len(y)
+alpha = 3; beta = 8         # priori GI(3, 8)
+alpha_n = alpha + n/2   # cada dato aporta 1/2
+beta_n = beta + (y**2).sum()/2
+print(alpha_n, round(beta_n, 7))
+#> 5.5 22.2514
+```
 + Queda
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(5.5,\;22.2514)}}$$
 :::
@@ -2281,6 +2647,17 @@ theta.est.3
 #> [1] 4.30353
 #> [1] 3.423292
 ```
+```python
+import numpy as np
+from scipy import stats
+post = stats.invgamma(alpha_n, scale=beta_n)
+print(post.mean().round(7))              # media
+print(post.median().round(7))            # mediana
+print(round(beta_n/(alpha_n + 1), 7))   # moda
+#> 4.9447556
+#> 4.3035304
+#> 3.4232923
+```
 + Queda: **4.9448**, **4.3035** y **3.4233**, como en la hoja (que corta la primera en 4.9447).
 :::
 
@@ -2297,6 +2674,17 @@ library(TeachingDemos)
 hpd(qinvgamma, alpha = alpha.n, beta = beta.n, conf = 0.90)   # cambia: qinvgamma y nivel
 #> [1] 2.261880 9.727785
 #> [1] 1.743203 8.170592
+```
+```python
+print(post.ppf([0.05, 0.95]))   # central
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.9))
+#> [2.26187999 9.72778543]
+#> [1.74320304 8.17059175]
 ```
 + Queda: central **(2.262, 9.728)** y HPD **(1.743, 8.171)**, como en la hoja.
 :::
@@ -2321,6 +2709,16 @@ odds.priori
 #> [1] 0.2381033 0.4385731
 #> [1] 1.841945
 ```
+```python
+priori = stats.invgamma(alpha, scale=beta)
+pi_0 = priori.cdf(2)            # H0
+pi_1 = priori.cdf(4) - pi_0   # H1 es un tramo
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.238103306 0.438573111
+#> 1.8419446534
+```
 :::
 
 :::paso p Paso (d). Odds posterior
@@ -2336,6 +2734,15 @@ odds.posterior
 #> [1] 0.02249637 0.41029708
 #> [1] 18.23837
 ```
+```python
+alpha_0 = post.cdf(2)            # H0
+alpha_1 = post.cdf(4) - alpha_0   # H1 es un tramo
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.022496368 0.410297077
+#> 18.2383697
+```
 :::
 
 :::paso n Paso (d). Factor de Bayes y decisión
@@ -2346,6 +2753,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 9.901693
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 9.90169257
 ```
 + Queda: odds posterior **18.24** y $B=$ **9.90**.
 + **Decisión:** entre las dos se elige $H_1$, con evidencia moderada (casi fuerte).
@@ -2490,6 +2902,16 @@ beta.n
 #> [1] 8
 #> [1] 21.94715
 ```
+```python
+import numpy as np
+y = np.array([1.31, 2.16, 1.82, 3.21, 2.81])
+n = len(y)
+alpha = 3; beta = 8         # priori GI(3, 8)
+alpha_n = alpha + n   # cada dato aporta 1
+beta_n = beta + (y**2).sum()/2
+print(alpha_n, round(beta_n, 7))
+#> 8 21.94715
+```
 + Queda
 $$\boxed{\po{\theta\mid\y\sim\mathcal{GI}(8,\;21.9472)}}$$
 :::
@@ -2512,6 +2934,17 @@ theta.est.3
 #> [1] 3.135307
 #> [1] 2.861708
 #> [1] 2.438572
+```
+```python
+import numpy as np
+from scipy import stats
+post = stats.invgamma(alpha_n, scale=beta_n)
+print(post.mean().round(7))              # media
+print(post.median().round(7))            # mediana
+print(round(beta_n/(alpha_n + 1), 7))   # moda
+#> 3.1353071
+#> 2.8617077
+#> 2.4385722
 ```
 + Queda: **3.1353**, **2.8617** y **2.4386**.
 :::
@@ -2537,6 +2970,15 @@ odds.priori
 #> [1] 0.4981751 0.5018249
 #> [1] 1.007326
 ```
+```python
+priori = stats.invgamma(alpha, scale=beta)
+pi_1 = priori.cdf(3); pi_0 = 1 - pi_1   # H1 es theta <= 3
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.498175075 0.501824925
+#> 1.0073264424
+```
 :::
 
 :::paso p Paso (c). Odds posterior
@@ -2552,6 +2994,14 @@ odds.posterior
 #> [1] 0.4482199 0.5517801
 #> [1] 1.231048
 ```
+```python
+alpha_1 = post.cdf(3); alpha_0 = 1 - alpha_1   # H1 es theta <= 3
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.448219859 0.551780141
+#> 1.231048
+```
 :::
 
 :::paso n Paso (c). Factor de Bayes y decisión
@@ -2562,6 +3012,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 1.222094
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 1.22209435
 ```
 + Queda: odds posterior **1.231** a favor de estar bajo control, y $B=$ **1.222**.
 + **Decisión:** $H_1$, porque $\alpha_1=0.552>\alpha_0=0.448$. Se puede afirmar que está bajo control como lo **más probable**, pero por muy poco: la evidencia es débil.
@@ -2733,6 +3188,17 @@ sigma2.n
 #> [1] 17
 #> [1] 0.7258526
 ```
+```python
+import numpy as np
+y = np.array([4.990, 5.018, 4.991, 4.995, 5.022, 4.997, 4.995, 5.009, 4.972, 4.991, 5.004, 5.022])
+n = len(y)
+theta = 4                   # media conocida
+v0 = 5; sigma2_0 = 0.065    # priori
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+print(vn, round(sigma2_n, 8))
+#> 17 0.72585259
+```
 + Queda
 $$\boxed{\po{\sigma^2\mid\y\sim\chi^2\text{-inv}(17,\;0.72585)}}$$
 + La misma función leída como Gamma inversa: exponente $-(8.5+1)$ y $12.3395/2=6.1697$ sobre $\sigma^2$
@@ -2760,6 +3226,18 @@ sigma2.est.3
 #> [1] 0.755255
 #> [1] 0.6494471
 ```
+```python
+import numpy as np
+from scipy import stats
+alpha_n = vn/2; beta_n = vn*sigma2_n/2   # paso a gamma inversa
+post = stats.invgamma(alpha_n, scale=beta_n)
+print(post.mean().round(7))              # media
+print(post.median().round(7))            # mediana
+print(round(beta_n/(alpha_n + 1), 7))   # moda
+#> 0.8226329
+#> 0.755255
+#> 0.6494471
+```
 + Queda: **0.8226**, **0.7553** y **0.6494** (en cm²).
 :::
 
@@ -2772,6 +3250,15 @@ $$\Pr(\sigma^2\in C\mid\y)=0.96$$
 library(TeachingDemos)
 hpd(qinvgamma, alpha = alpha.n, beta = beta.n, conf = 0.96)   # cambia: qinvgamma y nivel
 #> [1] 0.3351043 1.5166912
+```
+```python
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.96))
+#> [0.33510431 1.5166912 ]
 ```
 + Queda: **(0.335, 1.517)**.
 :::
@@ -2799,6 +3286,16 @@ odds.priori
 #> [1] 0.991834437 0.006357922
 #> [1] 0.006410266
 ```
+```python
+priori = stats.invgamma(v0/2, scale=v0*sigma2_0/2)
+pi_0 = priori.cdf(0.64)            # H0
+pi_1 = priori.cdf(1.21) - pi_0   # H1 es un tramo
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.991834437 0.006357922
+#> 0.0064102656
+```
 :::
 
 :::paso p Paso (d). Odds posterior
@@ -2814,6 +3311,15 @@ odds.posterior
 #> [1] 0.3126736 0.5824319
 #> [1] 1.862747
 ```
+```python
+alpha_0 = post.cdf(0.64)            # H0
+alpha_1 = post.cdf(1.21) - alpha_0   # H1 es un tramo
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.312673597 0.582431894
+#> 1.8627473
+```
 :::
 
 :::paso n Paso (d). Factor de Bayes y decisión
@@ -2824,6 +3330,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 290.5882
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 290.58815834
 ```
 + Queda: odds posterior **1.863** ($B=290.6$, porque a priori $H_1$ era muy improbable).
 + **Decisión:** $H_1$. Después de ver los datos, $0.8<\sigma<1.1$ es casi el doble de probable que $\sigma\le0.8$.
@@ -2847,6 +3358,20 @@ c(alpha.0, alpha.1)
 #> [1] 0.02183293 0.02004470 0.01723653
 #> [1] 0.008893772 0.040253455
 #> [1] 1.000000e+00 6.164236e-11
+```
+```python
+theta = 5
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+beta_n = vn*sigma2_n/2
+post = stats.invgamma(alpha_n, scale=beta_n)
+print(vn, round(sigma2_n, 8))
+print(np.array([post.mean(), post.median(), beta_n/(alpha_n + 1)]))
+print(hpd(post, 0.96))
+print(post.cdf(0.64), post.sf(0.64) - post.sf(1.21))   # con sf no se pierde lo muy chico
+#> 17 0.01926435
+#> [0.02183293 0.0200447  0.01723653]
+#> [0.00889377 0.04025346]
+#> 0.9999999999380502 6.164244681956007e-11
 ```
 + Queda: $\sigma^2\mid\y\sim\chi^2\text{-inv}(17,\;0.01926)$; estimadores 0.0218, 0.0200 y 0.0172; HPD (0.0089, 0.0403).
 + **La decisión cambia:** σ rondaría 0.14, muy por debajo de 0.8, y $H_0$ sería prácticamente segura.
@@ -2976,6 +3501,15 @@ beta.n
 #> [1] 10
 #> [1] 14
 ```
+```python
+y = [10, 3, 2, 5, 14]
+n = len(y)
+alpha = 5; beta = 3          # priori Pareto(5, 3)
+alpha_n = alpha + n
+beta_n = max(beta, *y)       # manda el mayor
+print(alpha_n, beta_n)
+#> 10 14
+```
 + Es otra vez una Pareto. Queda
 $$\boxed{\po{\theta\mid\y\sim\text{Pareto}(10,\;14)}}$$
 :::
@@ -3001,6 +3535,17 @@ theta.est.3
 #> [1] 15.00483
 #> [1] 14
 ```
+```python
+import numpy as np
+from scipy import stats
+post = stats.pareto(alpha_n, scale=beta_n)
+print(post.mean().round(7))              # media
+print(post.median().round(7))            # mediana
+print(round(beta_n, 7))   # moda
+#> 15.5555556
+#> 15.0048285
+#> 14
+```
 + Queda: **15.556**, **15.005** y **14**.
 :::
 
@@ -3025,6 +3570,15 @@ odds.priori
 #> [1] 0.99968 0.00032
 #> [1] 0.0003201024
 ```
+```python
+priori = stats.pareto(alpha, scale=beta)
+pi_1 = priori.sf(15); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.99968 0.00032
+#> 0.0003201024
+```
 :::
 
 :::paso p Paso (c). Odds posterior
@@ -3042,6 +3596,14 @@ odds.posterior
 #> [1] 0.4983882 0.5016118
 #> [1] 1.006468
 ```
+```python
+alpha_1 = post.sf(15); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.498388175 0.501611825
+#> 1.0064682
+```
 :::
 
 :::paso n Paso (c). Factor de Bayes y decisión
@@ -3052,6 +3614,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 3144.207
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 3144.20650712
 ```
 + Queda: odds posterior **1.0065** y $B=$ **3144.2** (evidencia extrema).
 + **Decisión:** $H_1$, pero casi empatadas (0.502 contra 0.498). El factor enorme dice que los datos cambiaron muchísimo la creencia (a priori $\theta>15$ era casi imposible), no que $H_1$ sea segura.
@@ -3185,6 +3752,17 @@ beta.n
 #> [1] 22
 #> [1] 10.593
 ```
+```python
+import numpy as np
+y = np.array([0.252, -0.414, 0.128, -0.951, 0.212, -1.542, -1.159,
+              -0.094, -0.756, 0.371, -0.503, 1.327, -0.232, 0.652])
+n = len(y)
+alpha = 8; beta = 2          # priori G(8, 2)
+alpha_n = alpha + n
+beta_n = beta + abs(y).sum()   # los valores absolutos
+print(alpha_n, round(beta_n, 7))
+#> 22 10.593
+```
 + Queda
 $$\boxed{\po{\lambda\mid\y\sim G(22,\;10.593)}}$$
 :::
@@ -3208,6 +3786,16 @@ odds.priori
 #> [1] 0.05113362 0.94886638
 #> [1] 18.55661
 ```
+```python
+from scipy import stats
+priori = stats.gamma(alpha, scale=1/beta)
+pi_1 = priori.sf(2); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.051133616 0.948866384
+#> 18.5566064417
+```
 :::
 
 :::paso p Paso (b). Odds posterior
@@ -3223,6 +3811,15 @@ odds.posterior
 #> [1] 0.458438 0.541562
 #> [1] 1.18132
 ```
+```python
+post = stats.gamma(alpha_n, scale=1/beta_n)
+alpha_1 = post.sf(2); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.458437993 0.541562007
+#> 1.1813201
+```
 :::
 
 :::paso n Paso (b). Factor de Bayes y decisión
@@ -3233,6 +3830,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 0.06366035
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 0.06366035
 ```
 + Queda: odds a priori **18.56**, odds posterior **1.181**, $B=$ **0.0637**.
 + **Decisión:** $H_1$, porque $\alpha_1=0.542>\alpha_0=0.458$, pero por poco.
@@ -3320,6 +3922,14 @@ beta.n
 #> [1] 4
 #> [1] 15
 ```
+```python
+y = 3; n = 10
+alpha = 1; beta = 8         # priori BE(1, 8)
+alpha_n = alpha + y
+beta_n = beta + n - y
+print(alpha_n, beta_n)
+#> 4 15
+```
 + Queda
 $$\boxed{\po{\theta\mid y\sim\mathcal{BE}(4,\;15)}}$$
 :::
@@ -3352,6 +3962,16 @@ integrand <- function(theta) {1/(theta*(1 - theta))*dbeta(theta, alpha.n, beta.n
 den <- integrate(integrand, lower = 0, upper = 1)$value                               # cambia: límites
 num/den
 #> [1] 0.1764706
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+post = stats.beta(alpha_n, beta_n)
+num = quad(lambda theta: 1/(1 - theta) * post.pdf(theta), 0, 1)[0]   # numerador
+den = quad(lambda theta: 1/(theta*(1 - theta)) * post.pdf(theta), 0, 1)[0]   # denominador
+print(round(num/den, 7))
+#> 0.1764706
 ```
 + Queda, como en la hoja
 $$\boxed{\hat\theta=\frac{3}{17}=0.1765}$$
@@ -3472,6 +4092,14 @@ beta.n
 #> [1] 15
 #> [1] 31
 ```
+```python
+n = 10; suma = n*2.9
+alpha = 5; beta = 2         # priori G(5, 2)
+alpha_n = alpha + n
+beta_n = beta + suma
+print(alpha_n, round(beta_n, 7))
+#> 15 31.0
+```
 + Queda
 $$\boxed{\po{\theta\mid\y\sim G(15,\;31)}}$$
 :::
@@ -3505,6 +4133,16 @@ den <- integrate(integrand, lower = 0, upper = Inf)$value                       
 num/den
 #> [1] 0.3870968
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+post = stats.gamma(alpha_n, scale=1/beta_n)
+num = quad(lambda theta: theta**-2 * post.pdf(theta), 0, np.inf)[0]   # numerador
+den = quad(lambda theta: theta**-3 * post.pdf(theta), 0, np.inf)[0]   # denominador
+print(round(num/den, 7))
+#> 0.3870968
+```
 + Queda, como en la hoja
 $$\boxed{\hat\theta=\frac{12}{31}=0.3871}$$
 :::
@@ -3530,6 +4168,15 @@ odds.priori
 #> [1] 0.0001721156 0.9998278844
 #> [1] 5809.048
 ```
+```python
+priori = stats.gamma(alpha, scale=1/beta)
+pi_1 = priori.sf(1/4); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.000172116 0.999827884
+#> 5809.0475840356
+```
 :::
 
 :::paso p Paso (b). Odds posterior
@@ -3545,6 +4192,14 @@ odds.posterior
 #> [1] 0.01340754 0.98659246
 #> [1] 73.58491
 ```
+```python
+alpha_1 = post.sf(1/4); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.013407538 0.986592462
+#> 73.5849112
+```
 :::
 
 :::paso n Paso (b). Factor de Bayes y decisión
@@ -3555,6 +4210,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 0.01266729
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 0.01266729
 ```
 + Queda: odds a priori **5809**, odds posterior **73.58**, $B=$ **0.0127**.
 + **Decisión:** $H_1$, porque $\alpha_1=0.987$: **sí** se puede afirmar que el tiempo medio es inferior a 4 mil horas.
@@ -3673,6 +4333,14 @@ beta.n
 #> [1] 18
 #> [1] 18
 ```
+```python
+y = 12; n = 20
+alpha = 6; beta = 10         # priori BE(6, 10)
+alpha_n = alpha + y
+beta_n = beta + n - y
+print(alpha_n, beta_n)
+#> 18 18
+```
 + Queda
 $$\boxed{\po{\theta\mid y\sim\mathcal{BE}(18,\;18)}}$$
 :::
@@ -3706,6 +4374,16 @@ den <- integrate(integrand, lower = 0, upper = 1)$value                   # camb
 num/den
 #> [1] 0.4
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+post = stats.beta(alpha_n, beta_n)
+num = quad(lambda theta: theta**-5 * post.pdf(theta), 0, 1)[0]   # numerador
+den = quad(lambda theta: theta**-6 * post.pdf(theta), 0, 1)[0]   # denominador
+print(round(num/den, 7))
+#> 0.4
+```
 + Queda
 $$\boxed{\hat\theta=\frac{12}{30}=0.40}$$
 :::
@@ -3729,6 +4407,15 @@ odds.priori
 #> [1] 0.996347479 0.003652521
 #> [1] 0.003665911
 ```
+```python
+priori = stats.beta(alpha, beta)
+pi_1 = priori.sf(0.7); pi_0 = 1 - pi_1   # sf es 1 - cdf
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.996347479 0.003652521
+#> 0.0036659108
+```
 :::
 
 :::paso p Paso (b). Odds posterior
@@ -3744,6 +4431,14 @@ odds.posterior
 #> [1] 0.993581459 0.006418541
 #> [1] 0.006460005
 ```
+```python
+alpha_1 = post.sf(0.7); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.993581459 0.006418541
+#> 0.00646
+```
 :::
 
 :::paso n Paso (b). Factor de Bayes y decisión
@@ -3754,6 +4449,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 1.762183
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 1.76218276
 ```
 + Queda: odds a priori **0.00367**, odds posterior **0.00646**, $B=$ **1.762**.
 + **Decisión:** $H_0$, porque $\alpha_0=0.994$. Los datos favorecen un poco al fabricante (evidencia débil), pero su afirmación sigue siendo muy improbable: **no se sostiene**.
@@ -3855,6 +4555,14 @@ beta.n
 #> [1] 1
 #> [1] 14
 ```
+```python
+y = 0; n = 5
+alpha = 1; beta = 9         # priori BE(1, 9)
+alpha_n = alpha + y
+beta_n = beta + n - y
+print(alpha_n, beta_n)
+#> 1 14
+```
 + Queda, con constante $\frac{\Gamma(15)}{\Gamma(1)\Gamma(14)}=14$
 $$\boxed{\po{\theta\mid y\sim\mathcal{BE}(1,\;14)}}$$
 $$\po{f(\theta\mid y)=14(1-\theta)^{13}}$$
@@ -3874,6 +4582,18 @@ library(TeachingDemos)
 hpd(qbeta, shape1 = alpha.n, shape2 = beta.n, conf = 0.95)   # cambia: qbeta y nivel
 #> [1] 0.1926362
 #> [1] 4.531582e-10 1.926362e-01
+```
+```python
+from scipy import stats
+print(round(1 - 0.05**(1/14), 7))
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(stats.beta(alpha_n, beta_n), 0.95))
+#> 0.1926362
+#> [2.46617764e-14 1.92636176e-01]
 ```
 + `hpd` busca el extremo izquierdo por aproximación: ese número tan chico es 0.
 + Queda, como en la hoja: **(0, 0.1926)**.
@@ -3945,6 +4665,14 @@ K <- integrate(integrand, lower = 0, upper = 5)$value         # cambia: límites
 K
 #> [1] 0.07553774
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+f = lambda theta: np.exp(theta - 5)/(1 + theta**2)   # el integrando
+K = quad(f, 0, 5)[0]
+print(round(K, 8))
+#> 0.07553774
+```
 + Queda
 $$\boxed{\po{f(\theta\mid y)=\frac{1}{0.07554}\cdot\frac{e^{\theta-5}}{1+\theta^2}},\quad0\le\theta\le5}$$
 :::
@@ -3968,6 +4696,12 @@ $$\int_c^5\po{\frac1K\cdot\frac{e^{\theta-5}}{1+\theta^2}}\,d\theta=0.92$$
 area <- function(c) {integrate(integrand, lower = c, upper = 5)$value/K}   # cambia: área desde c
 uniroot(function(c) area(c) - 0.92, c(0, 5), tol = 1e-10)$root             # nuevo: busca el c
 #> [1] 0.7246464
+```
+```python
+from scipy.optimize import brentq
+area = lambda c: quad(f, c, 5)[0]/K                  # área desde c
+print(round(brentq(lambda c: area(c) - 0.92, 0, 5), 7))   # busca el c
+#> 0.7246464
 ```
 + Queda: **(0.725, 5)**.
 :::
@@ -4178,6 +4912,26 @@ rb
 (a0^2 - sum(alpha^2))/(a0*(a0 + 1)*(a0 + n))
 #> [1] 0.05238095
 #> [1] 0.05238095
+```
+```python
+import numpy as np
+from itertools import product
+from math import factorial, gamma, prod
+alpha = np.array([1, 2, 3])
+n = 4
+a0 = alpha.sum()
+rb = 0
+for y1, y2 in product(range(n + 1), repeat=2):
+    if y1 + y2 > n: continue
+    y = [y1, y2, n - y1 - y2]                        # una de las 15 muestras posibles
+    fy = factorial(n)/prod(map(factorial, y)) * gamma(a0)/gamma(a0 + n) * prod(gamma(a + b)/gamma(a) for a, b in zip(alpha, y))
+    post = alpha + y
+    s = post.sum()
+    rb += fy*(post*(s - post)).sum()/(s**2*(s + 1))
+print(round(rb, 8))
+print(round((a0**2 - (alpha**2).sum())/(a0*(a0 + 1)*(a0 + n)), 8))
+#> 0.05238095
+#> 0.05238095
 ```
 + Los dos números coinciden.
 + Si «riesgo» se entendiera como en la pregunta 5 (solo la muestra observada), sería $\sum\hat\theta_i(1-\hat\theta_i)/(\alpha_0+n+1)$.

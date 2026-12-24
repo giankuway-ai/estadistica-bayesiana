@@ -424,6 +424,19 @@ qgamma(0.5, shape = alpha.n, rate = beta.n)
 #> [1] 0.5154692
 #> [1] 0.4545455
 ```
+```python
+from scipy import stats
+y = [0, 2, 0, 0, 0, 1, 0, 0, 0, 1]
+alpha_n = 2 + sum(y)
+beta_n = 1 + len(y)
+post = stats.gamma(alpha_n, scale=1/beta_n)   # scale = 1/tasa
+print(post.mean().round(7))
+print(post.median().round(7))
+print(round((alpha_n - 1)/beta_n, 7))
+#> 0.5454545
+#> 0.5154692
+#> 0.4545455
+```
 :::
 
 :::paso p Intervalos del 98 %
@@ -435,6 +448,17 @@ library(TeachingDemos)
 hpd(qgamma, shape = alpha.n, rate = beta.n, conf = 0.98)
 #> [1] 0.1622986 1.1916803
 #> [1] 0.1262341 1.1174434
+```
+```python
+print(post.ppf([0.01, 0.99]))   # central
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(post, 0.98))
+#> [0.16229859 1.19168033]
+#> [0.12623413 1.11744336]
 ```
 + Los gráficos de `shadeDist` del código del profesor usan estos mismos límites.
 + Queda: central **(0.162, 1.192)** y HPD **(0.126, 1.117)**.
@@ -484,6 +508,19 @@ qinvgamma(0.5, 8, 19.94715)
 hpd(qinvgamma, alpha = 8, beta = 19.94715, conf = 0.90)
 #> [1] 2.600926
 #> [1] 1.265984 4.410840
+```
+```python
+from scipy import stats
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+post = stats.invgamma(8, scale=19.94715)
+print(post.median().round(6))
+print(hpd(post, 0.90))
+#> 2.600926
+#> [1.2659842 4.4108397]
 ```
 + Queda: mediana **2.601**, moda **2.216**, HPD **(1.266, 4.411)**.
 :::
@@ -608,6 +645,16 @@ odds.priori
 #> [1] 0.7357589 0.2642411
 #> [1] 0.3591409
 ```
+```python
+from scipy import stats
+priori = stats.gamma(2, scale=1/1)
+pi_1 = priori.cdf(1); pi_0 = 1 - pi_1
+odds_priori = pi_1/pi_0
+print(round(pi_0, 9), round(pi_1, 9))
+print(round(odds_priori, 10))
+#> 0.735758882 0.264241118
+#> 0.3591409142
+```
 :::
 
 :::paso p Odds posterior
@@ -625,6 +672,15 @@ odds.posterior
 #> [1] 0.03751981 0.96248019
 #> [1] 25.65258
 ```
+```python
+post = stats.gamma(6, scale=1/11)
+alpha_1 = post.cdf(1); alpha_0 = 1 - alpha_1
+odds_posterior = alpha_1/alpha_0
+print(round(alpha_0, 9), round(alpha_1, 9))
+print(round(odds_posterior, 7))
+#> 0.037519814 0.962480186
+#> 25.6525841
+```
 :::
 
 :::paso n Factor de Bayes y decisión
@@ -635,6 +691,11 @@ $$B=\frac{\alpha_1/\alpha_0}{\pi_1/\pi_0}$$
 B <- odds.posterior/odds.priori
 B
 #> [1] 71.42763
+```
+```python
+B = odds_posterior/odds_priori
+print(round(B, 8))
+#> 71.42762928
 ```
 + Queda: odds a priori **0.359**, odds posterior **25.65**, $B=$ **71.43**.
 + **Decisión:** $H_1$, con probabilidad posterior 0.962 y evidencia **muy fuerte** a su favor: sí se puede afirmar que el número medio es menor que 1.
@@ -690,6 +751,20 @@ B
 #> [1] 1.957599
 #> [1] 9.751501
 ```
+```python
+from scipy import stats
+pi_1 = stats.beta.sf(0.45, 5, 10)      # H1 es theta > 0.45
+odds_priori = pi_1/(1 - pi_1)
+alpha_1 = stats.beta.sf(0.45, 17, 18)
+odds_posterior = alpha_1/(1 - alpha_1)
+B = odds_posterior/odds_priori
+print(round(odds_priori, 10))
+print(round(odds_posterior, 7))
+print(round(B, 8))
+#> 0.2007484882
+#> 1.9575991
+#> 9.75150097
+```
 + Queda: odds a priori 0.201, odds posterior 1.958, $B=9.75$: se elige $H_1$, con evidencia moderada.
 :::
 
@@ -742,6 +817,18 @@ a1/a0
 #> [1] 0.7403111
 #> [1] 20.11571
 ```
+```python
+from scipy import stats
+post = stats.invgamma(28, scale=1908.16)
+a0 = post.cdf(50)
+a1 = post.cdf(80) - a0
+print(a0.round(8))
+print(a1.round(7))
+print((a1/a0).round(5))
+#> 0.03680263
+#> 0.7403111
+#> 20.11571
+```
 + Queda: odds posterior **20.12**: el desempeño adecuado es unas 20 veces más probable que el insuficiente.
 + Las hipótesis no cubren $\theta\ge80$, que tiene probabilidad $1-0.0368-0.7403=0.223$.
 :::
@@ -786,6 +873,14 @@ p <- diff(c(0, pbeta(c(0.3, 0.5), 9, 8), 1)); p
 as.vector(p %*% rbind(c(0,2,3), c(1,0,1), c(3,4,0)))
 #> [1] 0.02567353 0.37613616 0.59819031
 #> [1] 2.1707071 2.4441083 0.4531568
+```
+```python
+import numpy as np
+from scipy import stats
+p = np.diff([0, *stats.beta.cdf([0.3, 0.5], 9, 8), 1]); print(p)
+print(p @ np.array([[0, 2, 3], [1, 0, 1], [3, 4, 0]]))
+#> [0.02567353 0.37613616 0.59819031]
+#> [2.17070709 2.44410829 0.45315675]
 ```
 + Queda: se clasifica como **riesgo alto** (menor pérdida, 0.453). ✅ Recalculado.
 :::

@@ -125,6 +125,15 @@ modelo <- "model{
 }"
 datos <- list(y = c(1, 0, 1, 0, 0), n = 5)
 ```
+```python
+import arviz as az
+import numpy as np
+import pymc as pm                                    # hace en Python lo que JAGS hace desde R
+with pm.Model() as modelo:
+    theta = pm.Weibull('theta', alpha=2, beta=np.sqrt(8))    # a priori: Rayleigh con sigma = 2
+    pm.Poisson('y', theta, observed=[1, 0, 1, 0, 0])         # fundamental de todos los datos a la vez
+    pm.Deterministic('h', np.sqrt(theta))                    # lo que se quiere estimar
+```
 :::
 
 :::paso r Paso 3. Simular
@@ -140,6 +149,10 @@ m <- jags.model(textConnection(modelo), data = datos, inits = lapply(1:4, inicio
 update(m, 1000, progress.bar = "none")
 sim <- coda.samples(m, c("theta", "h"), n.iter = 10000, progress.bar = "none")
 ```
+```python
+with modelo:
+    sim = pm.sample(4000, tune=1000, chains=4, random_seed=500, progressbar=False)   # tune: los pasos que se descartan
+```
 + La semilla de JAGS va en `.RNG.seed`: `set.seed` no la controla
 :::
 
@@ -152,6 +165,13 @@ round(effectiveSize(sim))                 # tamaño efectivo
 x <- as.matrix(sim)                       # las 4 cadenas juntas
 round(mean(x[, "h"]), 4)
 round(sd(x[, "h"])/sqrt(effectiveSize(sim)["h"]), 4)   # error de simulación
+```
+```python
+post = sim.posterior
+h = post['h'].values.ravel()                          # las 4 cadenas juntas
+ess = float(az.ess(post['h'].values))
+print(round(float(az.rhat(post['h'].values)), 3), round(ess))        # R-hat y tamaño efectivo
+print(h.mean().round(4), (h.std(ddof=1)/np.sqrt(ess)).round(4))      # media y error de simulación
 ```
 $$\boxed{\bar h=⟦mean(x[,"h"])|4⟧}$$
 :::
@@ -181,6 +201,20 @@ correr <- function(modelo, datos, ver, inicios = NULL, N = 10000){
                  Rhat = gelman.diag(sim, multivariate = FALSE)$psrf[, 1], ESS = effectiveSize(sim))
   list(sim = sim, x = x, tabla = tabla)
 }
+```
+```python
+import pandas as pd
+def correr(modelo, ver, N=4000):
+    with modelo:
+        sim = pm.sample(N, tune=1000, chains=4, random_seed=500, progressbar=False)
+    filas, x = {}, {}
+    for v in ver:
+        a = sim.posterior[v].values                   # cadenas x pasos (x componentes)
+        partes = {v: a} if a.ndim == 2 else {f'{v}[{j + 1}]': a[:, :, j] for j in range(a.shape[2])}
+        for nombre, c in partes.items():
+            x[nombre] = c.ravel()
+            filas[nombre] = [c.mean(), *np.quantile(c, [0.025, 0.5, 0.975]), float(az.rhat(c)), float(az.ess(c))]
+    return pd.DataFrame(filas, ['media', 'q025', 'q500', 'q975', 'Rhat', 'ESS']).T, x
 ```
 
 | Se le da | Qué es |
@@ -253,6 +287,21 @@ modelo <- "model{
 r <- correr(modelo, list(y = y, n = 64), c("mu", "sigma2", "nueva"))
 round(r$tabla, 2)
 ```
+```python
+# correr() está en «Una función para no repetir»
+y = np.array([28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+              36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+              28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+              29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25])
+with pm.Model() as modelo:
+    mu = pm.Normal('mu', 0, tau=1e-6)
+    tau = pm.Gamma('tau', 0.001, 0.001)
+    pm.Normal('y', mu, tau=tau, observed=y)           # PyMC acepta tau (precisión) o sigma (desviación)
+    pm.Deterministic('sigma2', 1/tau)
+    pm.Normal('nueva', mu, tau=tau)                   # predictiva
+tabla, _ = correr(modelo, ['mu', 'nueva', 'sigma2'])
+print(tabla.round(2).to_string())
+```
 :::
 
 :::paso r Paso 3. Comparar con los intervalos exactos
@@ -266,6 +315,13 @@ exacto <- rbind(mu = y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt(s2/n),
                 nueva = y.mean + c(-1, 1)*qt(0.975, df = n - 1)*sqrt((1 + 1/n)*s2),
                 sigma2 = (n - 1)*s2/qchisq(c(0.975, 0.025), n - 1))
 round(exacto, 2)
+```
+```python
+from scipy import stats
+n = len(y); s2 = y.var(ddof=1); c = [0.025, 0.975]
+print('mu    ', stats.t.ppf(c, n - 1, y.mean(), np.sqrt(s2/n)).round(2))
+print('nueva ', stats.t.ppf(c, n - 1, y.mean(), np.sqrt((1 + 1/n)*s2)).round(2))
+print('sigma2', stats.invgamma.ppf(c, (n - 1)/2, scale=(n - 1)*s2/2).round(2))
 ```
 $$\boxed{\begin{gathered}\mu:\;(⟦r$tabla["mu",2]|2⟧,\,⟦r$tabla["mu",4]|2⟧)\\\sigma^2:\;(⟦r$tabla["sigma2",2]|2⟧,\,⟦r$tabla["sigma2",4]|2⟧)\\\tilde y:\;(⟦r$tabla["nueva",2]|2⟧,\,⟦r$tabla["nueva",4]|2⟧)\end{gathered}}$$
 + Coinciden, salvo el error de simulación
@@ -340,6 +396,25 @@ t <- rbind(bien = rb$tabla["theta", ], mal = rm$tabla["theta", ],
            exacto = c(k*integrate(function(t) t*f(t), -Inf, Inf)$value, q(0.025), q(0.5), q(0.975), NA, NA))
 round(t, 3)
 ```
+```python
+# correr() está en «Una función para no repetir»
+from scipy.integrate import quad
+from scipy.optimize import brentq
+y = np.array([7.1, 6.2, 4.3, 3.5, 8.4, 2.0, 7.4, 6.6, 2.7, 6.9])
+def con_precision(tau):
+    with pm.Model() as m:
+        theta = pm.Cauchy('theta', 0, 1)
+        pm.Normal('y', theta, tau=tau, observed=y)
+        pm.Normal('nueva', theta, tau=tau)            # predictiva, para revisar después
+    return correr(m, ['theta', 'nueva'])[0]
+bien = con_precision(1/4)                             # precisión = 1/varianza
+mal = con_precision(4)                                # esto es varianza 0.25; con sigma= el error sería poner 4 en vez de 2
+f = lambda t: np.exp(-1.25*(t - 5.51)**2)/(1 + t**2)
+k = 1/quad(f, -np.inf, np.inf)[0]
+q = lambda p: brentq(lambda a: k*quad(f, -np.inf, a)[0] - p, 0, 10)
+print(pd.DataFrame({'bien': bien.loc['theta'], 'mal': mal.loc['theta']}).T.round(3).to_string())
+print('exacto', np.array([k*quad(lambda t: t*f(t), -np.inf, np.inf)[0], q(0.025), q(0.5), q(0.975)]).round(3))
+```
 $$\boxed{\hat\theta=⟦rb$tabla["theta",1]|3⟧\qquad(⟦rb$tabla["theta",2]|2⟧,\,⟦rb$tabla["theta",4]|2⟧)}$$
 :::
 
@@ -358,6 +433,12 @@ r <- rbind(bien = rb$tabla["nueva", c(2, 4)], mal = rm$tabla["nueva", c(2, 4)], 
 round(r, 1)
 fuera <- function(i) sum(y < r[i, 1] | y > r[i, 2])
 c(bien = fuera("bien"), mal = fuera("mal"))      # datos fuera del intervalo, de 10
+```
+```python
+for nombre, t in [('bien', bien), ('mal', mal)]:
+    li, ls = t.loc['nueva', ['q025', 'q975']]
+    print(nombre, round(li, 1), round(ls, 1), '| fuera:', ((y < li) | (y > ls)).sum())   # datos fuera del intervalo, de 10
+print('datos', y.min(), y.max())
 ```
 
 **Qué significa:** R-hat responde «¿la cadena llegó?», no «¿el modelo está bien escrito?». Con el modelo malo, ⟦fuera("mal")|0⟧ de los 10 datos reales caen fuera de lo que predice; con el bueno, ⟦fuera("bien")|0⟧. Es la idea de la revisión predictiva, el tema 5.7 del mapa.
@@ -432,6 +513,22 @@ r <- correr(modelo, list(y = y, s = s, n = length(y)), c("theta", "d12", "d23", 
 round(r$tabla[, 1:4], 3)
 round((aciertos + 2)/(intentos + 4), 3)       # medias exactas
 ```
+```python
+# correr() está en «Una función para no repetir»
+aciertos = np.array([34, 5, 1])
+intentos = np.array([40, 15, 6])
+s = np.repeat([0, 1, 2], intentos)                    # de quién es cada intento; Python cuenta desde 0
+y = np.concatenate([[1]*a + [0]*(n - a) for a, n in zip(aciertos, intentos)])
+with pm.Model() as modelo:
+    theta = pm.Beta('theta', 2, 2, shape=3)
+    pm.Bernoulli('y', theta[s], observed=y)
+    pm.Deterministic('d12', theta[0] - theta[1])
+    d23 = pm.Deterministic('d23', theta[1] - theta[2])
+    pm.Deterministic('mayor23', pm.math.ge(d23, 0)*1.0)   # 1 si el segundo grupo gana al tercero
+tabla, _ = correr(modelo, ['d12', 'd23', 'mayor23', 'theta'])
+print(tabla.iloc[:, :4].round(3).to_string())
+print(((aciertos + 2)/(intentos + 4)).round(3))       # medias exactas
+```
 :::
 
 :::paso n Paso 3. Respuesta
@@ -481,6 +578,16 @@ una <- function(a){
 }
 p <- rbind(una(2), una(1), una(0.5))
 round(p, 2)
+```
+```python
+# correr() está en «Una función para no repetir»
+for a in [2, 1, 0.5]:
+    with pm.Model() as modelo:
+        theta = pm.Beta('theta', a, a, shape=2)       # sin datos: solo la priori
+        dif = pm.Deterministic('dif', theta[0] - theta[1])
+        pm.Deterministic('grande', pm.math.ge(abs(dif), 0.5)*1.0)
+    t, _ = correr(modelo, ['dif', 'grande'])
+    print(a, t.loc['dif'].iloc[:4].round(2).to_dict(), 'Pr_grande', t.loc['grande', 'media'].round(2))
 ```
 :::
 
@@ -554,6 +661,17 @@ r <- correr(modelo, list(y = y, n = 10), c("theta", "media", "log.theta"),
             inicios = function(c) list(log.theta = c(-3, -1, 1, 3)[c]))
 round(r$tabla, 3)
 ```
+```python
+# correr() está en «Una función para no repetir»
+y = np.array([0.4, 0.01, 0.2, 0.1, 2.1, 0.1, 0.9, 2.4, 0.1, 0.2])
+with pm.Model() as modelo:
+    log_theta = pm.Normal('log_theta', 0, tau=1/100)
+    theta = pm.Deterministic('theta', pm.math.exp(log_theta))
+    pm.Exponential('y', theta, observed=y)
+    pm.Deterministic('media', 1/theta)
+tabla, _ = correr(modelo, ['log_theta', 'media', 'theta'])
+print(tabla.round(3).to_string())
+```
 :::
 
 :::paso r Paso 3. Comparar con el exacto
@@ -564,6 +682,12 @@ f <- function(l) exp(10*l - exp(l)*sum(y) - l^2/200)
 k <- 1/integrate(f, -10, 10)$value
 E <- function(g) k*integrate(function(l) g(l)*f(l), -10, 10)$value
 round(c(log.theta = E(function(l) l), media = E(function(l) exp(-l)), theta = E(exp)), 3)
+```
+```python
+f = lambda l: np.exp(10*l - np.exp(l)*y.sum() - l**2/200)
+k = 1/quad(f, -10, 10)[0]
+E = lambda g: round(k*quad(lambda l: g(l)*f(l), -10, 10)[0], 3)
+print('log_theta', E(lambda l: l), '| media', E(lambda l: np.exp(-l)), '| theta', E(np.exp))
 ```
 + Coinciden hasta la segunda cifra
 :::
@@ -622,6 +746,27 @@ round(rn$tabla, 2)
 round(rt$tabla, 2)
 round(c(Pr_mu2_mayor = mean(rn$x[, "dif"] < 0)), 3)
 ```
+```python
+# correr() está en «Una función para no repetir»
+y = np.array([[1.50, 0.54, 0.85, 2.04, -0.49, -0.65, 0.98, -0.63, -1.72, -0.06, 0.60, 1.25, -0.72, 0.66, -0.39],
+              [0.80, 0.03, -0.37, 0.67, 0.76, 2.47, 1.36, 2.29, 2.26, 2.71, -0.28, 1.70, 1.88, -0.35, 1.90]]).T
+def dos_muestras(student):
+    with pm.Model() as m:
+        mu = pm.Normal('mu', 0, tau=1e-6, shape=2)
+        tau = pm.Gamma('tau', 0.001, 0.001, shape=2)
+        if student:
+            nu = pm.Deterministic('nu', pm.Exponential('nu1', 1/30) + 1)
+            pm.StudentT('y', nu=nu, mu=mu, lam=tau, observed=y)
+        else:
+            pm.Normal('y', mu, tau=tau, observed=y)
+        pm.Deterministic('dif', mu[0] - mu[1])
+        pm.Deterministic('razon', pm.math.sqrt(tau[1]/tau[0]))   # sigma1/sigma2
+    return correr(m, ['dif', 'razon'] + ['nu']*student)
+tn, xn = dos_muestras(False)
+print(tn.round(2).to_string())
+print(dos_muestras(True)[0].round(2).to_string())
+print('Pr_mu2_mayor', (xn['dif'] < 0).mean().round(3))
+```
 :::
 
 :::paso n Paso 2. Respuesta
@@ -639,6 +784,10 @@ $$\boxed{\begin{gathered}\mu_1-\mu_2:\;(⟦rn$tabla["dif",2]|2⟧,\,⟦rn$tabla[
 ```r
 v <- apply(y, 2, var)
 round(sqrt(v[1]/v[2]*qf(c(0.025, 0.975), 14, 14)), 2)
+```
+```python
+v = y.var(axis=0, ddof=1)
+print(np.sqrt(v[0]/v[1]*stats.f.ppf([0.025, 0.975], 14, 14)).round(2))
 ```
 :::
 
@@ -696,6 +845,23 @@ round(centrado$tabla, 2)
 round(rbind(crudo = crudo$tabla[, "ESS"], centrado = centrado$tabla[, "ESS"]))
 round(c(crudo = max(crudo$tabla[, "Rhat"]), centrado = max(centrado$tabla[, "Rhat"])), 3)
 ```
+```python
+# correr() está en «Una función para no repetir»
+d = pd.read_csv('../05-regresion/AlfaroSolano.txt', sep=r'\s+')
+X = d[['Area', 'Distancia', 'Antiguedad']].to_numpy(dtype=float)
+def regresion(X):
+    with pm.Model() as m:
+        b0 = pm.Normal('b0', 0, tau=1e-6)
+        b = pm.Normal('b', 0, tau=1e-6, shape=3)
+        tau = pm.Gamma('tau', 0.001, 0.001)
+        pm.Normal('y', b0 + X @ b, tau=tau, observed=d['Precio'].to_numpy(dtype=float))
+        pm.Deterministic('sigma', 1/pm.math.sqrt(tau))
+    return correr(m, ['b', 'b0', 'sigma'])[0]
+crudo = regresion(X)                                  # aquí PyMC avisa de «divergencias»: otra señal de que conviene centrar
+centrado = regresion(X - X.mean(axis=0))
+print(centrado.round(2).to_string())
+print(pd.DataFrame({'ESS crudo': crudo.ESS, 'ESS centrado': centrado.ESS}).T.round().to_string())
+```
 :::
 
 :::paso r Paso 2. Comparar con el exacto
@@ -704,6 +870,13 @@ round(c(crudo = max(crudo$tabla[, "Rhat"]), centrado = max(centrado$tabla[, "Rha
 ```r
 modelo <- lm(Precio ~ Area + Distancia + Antiguedad, x = TRUE, y = TRUE, data = AlfaroSolano)
 round(confint(modelo)[2:4, ], 2)
+```
+```python
+X1 = np.column_stack([np.ones(len(d)), X]); yy = d['Precio'].to_numpy()
+V = np.linalg.inv(X1.T @ X1); b = V @ X1.T @ yy; gl = len(yy) - 4
+s2 = ((yy - X1 @ b)**2).sum()/gl
+for j, nombre in enumerate(['Area', 'Distancia', 'Antiguedad'], 1):
+    print(nombre, stats.t.ppf([0.025, 0.975], gl, b[j], np.sqrt(s2*V[j, j])).round(2))
 ```
 :::
 

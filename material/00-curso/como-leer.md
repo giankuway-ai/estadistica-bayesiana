@@ -79,6 +79,7 @@ En el mapa, los papers y «Cómo se construyó», los colores solo separan bloqu
 | «No está en las diapositivas: se deduce» | no lo puedes dar por sabido en el examen |
 | **(añadido)** | no viene en el enunciado original |
 | `# cambia:` | la línea que difiere del código del profesor |
-| `#>` | lo que responde R |
+| `#>` | lo que responde R o Python |
+| 🐍 | el mismo cálculo en Python. Es un añadido: el profesor enseña R. Si hay simulación, sale parecido, no igual |
 
 Notación: $\underline{y}$ es la muestra completa, $\tilde{y}$ una observación nueva y $\propto$ «proporcional a».

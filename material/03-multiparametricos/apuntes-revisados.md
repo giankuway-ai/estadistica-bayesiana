@@ -520,6 +520,23 @@ q2
 #> [1] 17.51252
 #> [1] 37.98748
 ```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+y = np.array([28, 29, 24, 37, 36, 26, 29, 26, 22, 20, 25, 23, 32, 27, 33, 24,
+              36, 28, 27, 32, 28, 24, 21, 32, 26, 27, 24, 29, 34, 25, 36, 30,
+              28, 39, 16, 30, 28, 32, 27, 28, 23, 27, 23, 25, 36, 31, 24, 16,
+              29, 21, 26, 27, 25, 40, 31, 28, 30, 26, 32, 19, 29, 22, 33, 25])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)   # ddof=1: divide entre n - 1
+c = [0.025, 0.975]
+print(stats.t.ppf(c, n - 1, y_mean, np.sqrt(s2/n)))             # Pregunta 1: la media
+print(chi2inv(n - 1, s2).ppf(c))                                # Pregunta 2: la varianza
+print(stats.t.ppf(c, n - 1, y_mean, np.sqrt((1 + 1/n)*s2)))     # Pregunta 3: una nueva observación
+#> [26.48019674 29.01980326]
+#> [18.74936861 37.90429758]
+#> [17.51251882 37.98748118]
+```
 
 | Intervalo del 95 % | Inferior | Superior |
 |---|---|---|
@@ -689,6 +706,29 @@ hist(mu, freq = FALSE)
 #> [1] 0.3905913
 #> [1] 1.272357
 ```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+n = 20; y_mean = 11.5; s2 = 0.3567**2
+mu_0 = 12; k0 = 2; v0 = 3; sigma2_0 = 4   # la priori
+mu_n = (k0*mu_0 + n*y_mean)/(k0 + n)
+kn = k0 + n; vn = v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 6), kn, vn, round(sigma2_n, 7))
+c = [0.025, 0.975]
+print(stats.t.ppf(c, vn, mu_n, np.sqrt(sigma2_n/kn)))   # Pregunta 1: la media
+print(chi2inv(vn, sigma2_n).ppf(c))                     # Pregunta 2: la varianza
+# Preguntas 3 y 4: simular la varianza y, con ella, la media
+rng = np.random.default_rng(200)
+sigma2 = chi2inv(vn, sigma2_n).rvs(1000, random_state=rng)
+mu = rng.normal(mu_n, np.sqrt(sigma2/kn))
+print(np.quantile(mu, c))                               # parecido al de la Pregunta 1
+#> 11.545455 22 23 0.6466091
+#> [11.19080601 11.90010308]
+#> [0.39059129 1.27235679]
+#> [11.20204496 11.86645587]
+```
 
 **¿Disminuyó el rendimiento?** Sí: todo el intervalo de $\mu$, de 11.19 a 11.90, está por debajo de 12.
 
@@ -837,10 +877,31 @@ mean(theta[, 1] - theta[, 2] > 0)
 #> [6,] 0.3998218 0.3812830 0.2188952
 #> [1] 0.986
 ```
+```python
+import numpy as np
+y = np.array([660, 581, 329])
+alpha = np.array([2, 2, 2])
+alpha_n = alpha + y   # Pregunta 1
+print(*alpha_n)
+rng = np.random.default_rng(300)
+theta = rng.dirichlet(alpha_n, 1000)   # Pregunta 2
+print(theta[:3])
+dif = theta[:, 0] - theta[:, 1]        # Python cuenta desde 0
+print((dif > 0).mean())
+#> 662 583 331
+#> [[0.41810786 0.37150023 0.21039191]
+#>  [0.41260341 0.38132291 0.20607368]
+#>  [0.41529847 0.37992458 0.20477695]]
+#> 0.987
+```
 
 ```r
 mean(theta[, 1] - theta[, 2])     # cambia: la diferencia pedida en la pregunta 2
 #> [1] 0.05004952
+```
+```python
+print(dif.mean().round(7))
+#> 0.0493362
 ```
 
 > [!note] `rdirichlet` está en `LaplacesDemon` y en `extraDistr`, y simulan distinto con la misma semilla. En el script del profesor `extraDistr` ya está cargado (Ejemplo 15) y es el que se usa: 0.986. Si solo se carga `LaplacesDemon` sale 0.989.
@@ -883,6 +944,11 @@ $$\Pr(\theta_3>0.30\mid\underline{y})=0.1100$$
 1 - pbeta(0.30, shape1 = 878, shape2 = 2151)
 #> [1] 0.1099588
 ```
+```python
+from scipy import stats
+print(stats.beta.sf(0.30, 878, 2151).round(7))
+#> 0.1099588
+```
 
 **c.** $\Pr(\text{logit}(\theta_5)>-1.25\mid\underline{y})\approx0.36$, por simulación.
 
@@ -897,6 +963,13 @@ set.seed(2763)
 theta <- rdirichlet(5000, alpha = c(525, 313, 878, 646, 667))
 mean(theta[,5] / (1 - theta[,5]) > 0.28)
 #> [1] 0.5708
+```
+```python
+import numpy as np
+rng = np.random.default_rng(2763)
+theta = rng.dirichlet([525, 313, 878, 646, 667], 5000)
+print((theta[:, 4]/(1 - theta[:, 4]) > 0.28).mean().round(4))
+#> 0.5742
 ```
 
 > [!note] Coincide con la hoja (0.5708, con puntaje completo). Si solo se carga `LaplacesDemon`, su `rdirichlet` da 0.5744 con la misma semilla. El valor exacto es 0.5735: las dos son buenas aproximaciones.
@@ -990,6 +1063,30 @@ qinvchisq(c(0.035, 0.965), nu = vn, tau = sigma2.n)
 #> [1] 0.01639726 0.05297662
 #> [1] 0.7551282
 #> [1] 0.6954813
+```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+y = np.array([12.45, 12.62, 12.38, 12.71, 12.56, 12.80, 12.67,
+              12.59, 12.74, 12.41, 12.69, 12.53, 12.77, 12.88])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)   # ddof=1: divide entre n - 1
+mu_0 = 12.6; k0 = 8; v0 = 6; sigma2_0 = 0.04   # la priori
+print(y_mean.round(7), s2.round(8))
+mu_n = (k0*mu_0 + n*y_mean)/(k0 + n)
+kn = k0 + n; vn = v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 6), kn, vn, round(sigma2_n, 8))
+print(stats.t.ppf([0.015, 0.985], vn, mu_n, np.sqrt(sigma2_n/kn)))
+print(chi2inv(vn, sigma2_n).ppf([0.035, 0.965]))
+print(chi2inv(vn, sigma2_n).sf(0.15**2).round(7))
+print(stats.t.sf(12.6, vn, mu_n, np.sqrt(sigma2_n/kn)).round(7))
+#> 12.6285714 0.02265934
+#> 12.618182 22 20 0.02693636
+#> [12.53643403 12.6999296 ]
+#> [0.01639726 0.05297662]
+#> 0.7551282
+#> 0.6954813
 ```
 
 > [!note] ✅ Examen calificado con puntaje completo en las partes a hasta e.

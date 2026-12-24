@@ -76,6 +76,13 @@ previa <- c(identicos = 1/300, mellizos = 1/125)
 vero <- c(1/2, 1/4)
 previa*vero/sum(previa*vero)
 ```
+```python
+import numpy as np
+previa = np.array([1/300, 1/125])   # idénticos, mellizos
+vero = np.array([1/2, 1/4])
+post = previa*vero
+print((post/post.sum()).round(7))
+```
 
 ### Gemelos cuando niño y niña no son igual de probables
 
@@ -164,6 +171,17 @@ set.seed(500)
 premio <- sample(1:3, 100000, replace = TRUE)
 mean(premio != 1)   # cambiar gana cuando el premio no estaba en la caja 1
 ```
+```python
+import numpy as np
+previa = np.array([1/3, 1/3, 1/3])
+vero = np.array([1/2, 1, 0])
+post = previa*vero
+print((post/post.sum()).round(7))
+
+rng = np.random.default_rng(500)
+premio = rng.integers(1, 4, 100000)
+print((premio != 1).mean())   # cambiar gana cuando el premio no estaba en la caja 1
+```
 
 ### Color de ojos: la posterior se vuelve priori
 
@@ -232,6 +250,12 @@ w <- 2*p*(3/4)^n/(2*p*(3/4)^n + 1)
 w
 (3 + w)*p/12
 ```
+```python
+p = 0.3; n = 2
+w = 2*p*(3/4)**n/(2*p*(3/4)**n + 1)
+print(round(w, 7))
+print(round((3 + w)*p/12, 8))
+```
 
 ### Cartas: qué cambia al saber algo más
 
@@ -263,6 +287,11 @@ $$\boxed{\Pr=\tfrac{39}{50}\cdot\tfrac13=\tfrac{13}{50}=\mathbf{0.26}}$$
 ```r
 2*choose(23, 10)/choose(26, 13)
 (1 - 2*choose(23, 10)/choose(26, 13))/3
+```
+```python
+from math import comb
+print(round(2*comb(23, 10)/comb(26, 13), 7))
+print(round((1 - 2*comb(23, 10)/comb(26, 13))/3, 7))
 ```
 
 ## Actualizar y marginalizar
@@ -350,6 +379,14 @@ for (i in 1:7) {
 cat("\n")
 p*1 + (1 - p)*1/2
 ```
+```python
+p = 1/3
+for i in range(7):
+    p = p/(p + (1 - p)/2)
+    print(round(p, 4), end=' ')
+print()
+print(round(p + (1 - p)/2, 7))
+```
 
 ### Conteo incompleto: Poisson con binomial
 
@@ -419,6 +456,18 @@ post <- dbinom(2, N, p)*dpois(N, lambda)
 post <- post/sum(post)
 m <- sum(N*post)
 c(m, sum((N - m)^2*post))
+```
+```python
+import numpy as np
+from scipy import stats
+lam = 3; p = 0.4            # lambda es palabra reservada en Python
+N = np.arange(101)
+conjunta = stats.binom.pmf(2, N, p)*stats.poisson.pmf(N, lam)
+print(conjunta.sum().round(7))                  # marginal, sumando
+print(stats.poisson.pmf(2, lam*p).round(7))     # marginal, con la fórmula
+post = conjunta/conjunta.sum()
+m = (N*post).sum()
+print(m.round(6), ((N - m)**2*post).sum().round(6))
 ```
 
 ### Suma de dos Poisson y reparto binomial
@@ -509,6 +558,15 @@ gana <- pnorm(7.5/13.86)
 por8 <- pnorm(0.5/13.86)
 c(gana, por8, por8/gana)
 ```
+```python
+import numpy as np
+from scipy import stats
+dif = np.array([-7, -5, -3, -3, 1, 6, 7, 13, 15, 16, 20, 21])
+print((dif > 0).mean().round(7), (dif >= 8).mean().round(7), (dif[dif > 0] >= 8).mean().round(7))
+gana = stats.norm.cdf(7.5/13.86)
+por8 = stats.norm.cdf(0.5/13.86)
+print(np.array([gana, por8, por8/gana]).round(7))
+```
 
 ### Un evento muy raro
 
@@ -547,6 +605,10 @@ El solucionario cuenta 201 valores (de −100 a 100) y obtiene casi lo mismo, 1/
 ```r
 empate <- 49/20597/199
 1 - (1 - empate)^435
+```
+```python
+empate = 49/20597/199
+print(round(1 - (1 - empate)**435, 9))
 ```
 
 ### ¿La probabilidad es subjetiva?
@@ -622,6 +684,25 @@ set.seed(500)
 round(dia(), 2)
 dias <- replicate(100, dia())
 round(apply(dias, 1, quantile, c(0.25, 0.5, 0.75)), 2)
+```
+```python
+import numpy as np
+def dia(rng):
+    llegada = rng.exponential(10, 200).cumsum()   # aquí se da la media, no la tasa
+    llegada = llegada[llegada < 420]
+    libre = np.zeros(3)
+    espera = np.zeros(len(llegada))
+    for i, ll in enumerate(llegada):
+        j = libre.argmin()
+        inicio = max(ll, libre[j])
+        espera[i] = inicio - ll
+        libre[j] = inicio + rng.uniform(5, 20)
+    con = espera[espera > 0]
+    return len(llegada), len(con), con.mean() if len(con) else 0, max(420, *libre)/60 + 9
+rng = np.random.default_rng(500)
+print(np.round(dia(rng), 2))      # pacientes, esperan, espera media, cierre
+dias = [dia(rng) for _ in range(100)]
+print(np.quantile(dias, [0.25, 0.5, 0.75], axis=0).round(2))
 ```
 
 La espera media se calcula solo entre quienes esperaron. El cierre está en horas con decimales: 16.25 son las 16:15.
@@ -738,6 +819,12 @@ f <- table(x)
 f
 cumsum(f)   # entre 36 es F(x)
 ```
+```python
+import pandas as pd
+x = [a + 2*b for a in range(1, 7) for b in range(1, 7)]
+f = pd.Series(x).value_counts().sort_index()
+print(pd.DataFrame({'f': f, 'acumulada': f.cumsum()}).T.to_string())   # entre 36 es F(x)
+```
 
 ### La Poisson como límite de la binomial
 
@@ -760,6 +847,13 @@ $$\boxed{\Pr(k)\to\frac{\lambda^ke^{-\lambda}}{k!}}$$
 ```r
 n <- 200
 round(rbind(binomial = dbinom(0:5, n, 3/n), poisson = dpois(0:5, 3)), 4)
+```
+```python
+import numpy as np
+from scipy import stats
+n = 200; k = np.arange(6)
+print('binomial', stats.binom.pmf(k, n, 3/n).round(4))
+print('poisson ', stats.poisson.pmf(k, 3).round(4))
 ```
 
 ### El cuadrado de una normal es ji-cuadrado
@@ -873,6 +967,16 @@ x <- 0:500
 f <- dnbinom(x, n, p)
 c(sum(x*f), n*(1 - p)/p)
 c(sum(x^2*f) - sum(x*f)^2, n*(1 - p)/p^2)
+```
+```python
+import numpy as np
+from scipy import stats
+n = 4; p = 0.3
+x = np.arange(501)
+f = stats.nbinom.pmf(x, n, p)
+m = (x*f).sum()
+print(m.round(6), round(n*(1 - p)/p, 6))
+print(((x**2*f).sum() - m**2).round(5), round(n*(1 - p)/p**2, 5))
 ```
 
 ### Media y varianza de la ji-cuadrado

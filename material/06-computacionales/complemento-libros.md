@@ -77,6 +77,23 @@ rbind(q, qp)
 #> q  43.41797 47.05025
 #> qp 33.51380 60.97756
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+y = np.array([43, 44, 45, 46.5, 47.5])
+f = lambda t: (1/(1 + (y - np.atleast_1d(t)[:, None])**2)).prod(axis=1)
+k = 1/quad(lambda t: f(t)[0], 35, 55, epsabs=1e-13)[0]             # fuera de ahí es casi 0
+print(round(k, 4), round(quad(lambda t: t*k*f(t)[0], 35, 55)[0], 5))
+rng = np.random.default_rng(500)
+malla = np.arange(0, 100.0005, 0.001)
+p = f(malla)
+theta = rng.choice(malla, 1000, p=p/p.sum())
+print(np.quantile(theta, [0.025, 0.975]).round(5))
+print(np.quantile(theta + rng.standard_cauchy(1000), [0.025, 0.975]).round(5))   # un dato nuevo
+#> 95.5945 45.07781
+#> [43.23195 47.0141 ]
+#> [30.59731 60.18853]
+```
 
 ### 3. Aproximación normal en la moda
 
@@ -135,6 +152,24 @@ c(exacta = me, aproximada = ma)
 #>     exacta aproximada
 #>  0.4533509  0.4310400
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+y = np.array([-2, -1, 0, 1.5, 2.5])
+l1 = lambda t: (2*(y - t)/(1 + (y - t)**2)).sum()
+l2 = lambda t: 2*(((y - t)**2 - 1)/(1 + (y - t)**2)**2).sum()
+t = 0
+for i in range(20): t = t - l1(t)/l2(t)
+v = -1/l2(t)
+print(t.round(7), v.round(7))                       # moda, varianza
+f = lambda u: (1/(1 + (y - u)**2)).prod()
+g = lambda u: stats.norm.pdf(u, t, np.sqrt(v))
+media = lambda h: quad(lambda u: u*h(u), 0, 1)[0]/quad(h, 0, 1)[0]
+print(round(media(f), 7), round(media(g), 7))       # exacta, aproximada
+#> -0.1376493 0.7273309
+#> 0.4533509 0.43104
+```
 
 ### 4. Dos datos de una Cauchy con escala desconocida
 
@@ -185,6 +220,19 @@ p
 #>   8 0.01 0.01 0.02 0.02 0.01
 #> [1] 0.3132176
 ```
+```python
+import numpy as np
+from scipy.integrate import dblquad
+f = lambda s, mu: s**2/((s**2 + (2 - mu)**2)*(s**2 + (6 - mu)**2))
+print(np.array([[f(s, mu) for s in range(1, 6)] for mu in [0, 2, 4, 6, 8]]).round(2))   # filas: mu; columnas: sigma
+print(round(dblquad(f, 3, 5, 1, 5)[0]/dblquad(f, -1, 9, 1, 5)[0], 7))
+#> [[0.01 0.01 0.02 0.02 0.01]
+#>  [0.06 0.05 0.04 0.03 0.02]
+#>  [0.04 0.06 0.05 0.04 0.03]
+#>  [0.06 0.05 0.04 0.03 0.02]
+#>  [0.01 0.01 0.02 0.02 0.01]]
+#> 0.3132176
+```
 
 ### 5. Densidad logística: un solo máximo
 
@@ -224,6 +272,14 @@ $$\boxed{\theta\leftarrow\theta+\frac3n\sum(1-2p_i)}$$
 integrate(function(u) 2*plogis(u)*(1 - plogis(u))*dlogis(u), -Inf, Inf)$value
 #> [1] 0.3333333
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+F = stats.logistic
+print(round(quad(lambda u: 2*F.cdf(u)*F.sf(u)*F.pdf(u), -np.inf, np.inf)[0], 7))
+#> 0.3333333
+```
 
 ## Monte Carlo
 
@@ -259,6 +315,15 @@ c(mean(h), sd(h))
 #>  [1] 2.0616 1.7105 1.6275 1.5751 1.6729 1.7762 1.5703 1.2975 1.9870
 #> [10] 1.5800
 #> [1] 1.6858544 0.2190364
+```
+```python
+import numpy as np
+rng = np.random.default_rng(500)
+h = np.exp(rng.uniform(size=(10, 10))).mean(axis=1)
+print(h.round(4))
+print(h.mean().round(6), h.std(ddof=1).round(7))
+#> [1.7786 1.7369 1.5117 2.0972 1.4912 1.7249 1.5938 1.7368 1.5047 1.6414]
+#> 1.681703 0.1813331
 ```
 
 ### 7. ¿Cuántas simulaciones hacen falta?
@@ -301,6 +366,16 @@ set.seed(500)
 sd(replicate(4000, quantile(rnorm(713), 0.975)))   # comprobación: cerca de 0.1
 #> [1] 2.671311
 #> [1] 0.09785181
+```
+```python
+import numpy as np
+from scipy import stats
+z = stats.norm.ppf(0.975)
+print((np.sqrt(0.025*0.975)/stats.norm.pdf(z)).round(6))
+rng = np.random.default_rng(500)
+print(np.quantile(rng.standard_normal((4000, 713)), 0.975, axis=1).std(ddof=1).round(7))   # comprobación: cerca de 0.1
+#> 2.671311
+#> 0.0985163
 ```
 
 ### 8. Dos tratamientos: simular o integrar
@@ -345,6 +420,22 @@ round(r, 3)
 #> uniforme -0.258 0.410    0.689     0.686
 #> jeffreys -0.265 0.426    0.697     0.696
 #> fuerte   -0.166 0.206    0.586     0.584
+```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+rng = np.random.default_rng(500)
+def caso(a, b):
+    d = rng.beta(a + 6, b + 4, 100000) - rng.beta(a + 10, b + 10, 100000)
+    integral = quad(lambda p: stats.beta.pdf(p, a + 6, b + 4)*stats.beta.cdf(p, a + 10, b + 10), 0, 1)[0]
+    return np.array([*np.quantile(d, [0.025, 0.975]), (d > 0).mean(), integral]).round(3)
+print('uniforme', caso(1, 1))       # intervalo, simulado, integrado
+print('jeffreys', caso(0.5, 0.5))
+print('fuerte  ', caso(20, 20))
+#> uniforme [-0.259  0.41   0.685  0.686]
+#> jeffreys [-0.262  0.428  0.698  0.696]
+#> fuerte   [-0.166  0.206  0.585  0.584]
 ```
 
 ## Muestreo de rechazo
@@ -447,6 +538,28 @@ mm <- replicate(200, malo(10000)[2])
 #> malo.100     0.02     0.81   96.37
 #> malo.10000  -0.04     1.45 3746.01
 ```
+```python
+import numpy as np
+from scipy import stats
+def imp(x, w):
+    w = w/w.sum()
+    m = (w*x).sum()
+    return np.array([m, (w*(x - m)**2).sum(), 1/(w**2).sum()]).round(2)   # media, varianza, S efectivo
+def bueno(S):
+    x = np.sqrt(4/3)*rng.standard_t(3, S)
+    return imp(x, stats.norm.pdf(x)/stats.t.pdf(x, 3, 0, np.sqrt(4/3)))
+def malo(S):
+    x = rng.normal(0, np.sqrt(3/4), S)
+    return imp(x, stats.t.pdf(x, 3)/stats.norm.pdf(x, 0, np.sqrt(3/4)))
+rng = np.random.default_rng(500)
+np.set_printoptions(suppress=True)   # sin notación científica
+for f in (bueno, malo):
+    for S in (100, 10000): print(f.__name__, S, f(S))
+#> bueno 100 [-0.06  0.94 86.96]
+#> bueno 10000 [  -0.01    0.98 8723.18]
+#> malo 100 [-0.16  1.27 80.85]
+#> malo 10000 [   0.01    1.29 5579.52]
+```
 
 ### 11. La cola de una Cauchy
 
@@ -498,6 +611,17 @@ c(simple = mean(rcauchy(10000) > 2), importancia = mean(4/(4 + u^2)/(2*pi)))
 #>      simple importancia
 #>   0.1477000   0.1476338
 ```
+```python
+import numpy as np
+eta = np.arctan(1/2)/np.pi
+v = (np.arctan(1/2) + 2/5)/(4*np.pi**2) - eta**2
+print(eta.round(7), v.round(10))
+rng = np.random.default_rng(500)
+u = rng.uniform(size=10000)
+print((rng.standard_cauchy(10000) > 2).mean(), (4/(4 + u**2)/(2*np.pi)).mean().round(7))   # simple, importancia
+#> 0.1475836 9.55253e-05
+#> 0.1507 0.1475512
+```
 
 ### 12. Remuestreo por importancia
 
@@ -538,6 +662,27 @@ rbind(simulado = h, exacto = e)
 #> simulado 0.07105906 0.7051741
 #> exacto   0.06790179 0.7121913
 ```
+```python
+import numpy as np
+from scipy import stats
+rng = np.random.default_rng(500)
+u = rng.uniform(size=100000)
+p = u*(1 - u)**2
+th = np.sort(rng.choice(u, 10000, p=p/p.sum()))
+print(th.mean().round(7), th.var(ddof=1).round(8))
+largo = th[9000:] - th[:1000]            # todos los intervalos que juntan 90 % de los valores
+i = largo.argmin()
+print('simulado', th[i].round(4), th[i + 9000].round(4))
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print('exacto  ', hpd(stats.beta(2, 3), 0.90).round(7))
+#> 0.3960164 0.03912849
+#> simulado 0.071 0.7068
+#> exacto   [0.0679018 0.7121913]
+```
 
 ### 13. Una cadena de Markov con dos estados
 
@@ -570,6 +715,13 @@ P
 #>           [,1]      [,2]
 #> [1,] 0.4000006 0.5999994
 #> [2,] 0.3999996 0.6000004
+```
+```python
+import numpy as np
+A = np.array([[1/4, 3/4], [1/2, 1/2]])
+print(np.linalg.matrix_power(A, 10).round(7))
+#> [[0.4000006 0.5999994]
+#>  [0.3999996 0.6000004]]
 ```
 
 ### 14. Por qué Metropolis-Hastings llega a la posterior
@@ -670,6 +822,33 @@ R
 #> DL50 -0.28 -0.11  0.10
 #> [1] 1.000027 1.000029
 ```
+```python
+import numpy as np
+x = np.array([-0.86, -0.30, -0.05, 0.73])
+y = np.array([0, 1, 3, 5]); n = 5
+def lp(eta):   # log de la verosimilitud binomial con enlace logit
+    return -(y*np.logaddexp(0, -eta) + (n - y)*np.logaddexp(0, eta)).sum()
+def metropolis(p, N, rng):
+    sal = np.empty((N, 2)); l = lp(p[0] + p[1]*x)
+    pasos = rng.normal(0, [1.5, 7], (N, 2)); lu = np.log(rng.uniform(size=N))
+    for i in range(N):
+        q = p + pasos[i]; lq = lp(q[0] + q[1]*x)
+        if lu[i] < lq - l: p, l = q, lq
+        sal[i] = p
+    return sal[N//2:]
+rng = np.random.default_rng(500)
+cadenas = np.array([metropolis(np.array(p0), 40000, rng) for p0 in [(0, 1), (3, 30), (-2, 5), (5, 10)]])
+W = cadenas.var(axis=1, ddof=1).mean(axis=0); k = cadenas.shape[1]
+Rhat = np.sqrt((W*(1 - 1/k) + cadenas.mean(axis=1).var(axis=0, ddof=1))/W)
+a, b = cadenas.reshape(-1, 2).T
+for nombre, v in [('alfa', a), ('beta', b), ('DL50', (-a/b)[b > 0])]:
+    print(nombre, np.quantile(v, [0.025, 0.5, 0.975]).round(2))
+print(Rhat.round(5))
+#> alfa [-0.58  1.23  3.86]
+#> beta [ 3.46 10.66 25.6 ]
+#> DL50 [-0.28 -0.11  0.1 ]
+#> [1.00047 1.00045]
+```
 
 ### 16. Escarabajos: regresión logística
 
@@ -724,6 +903,32 @@ round(rbind(dosis = x, observado = y/n, ajustado = ajuste), 2)
 #> dosis     1.69 1.72 1.76 1.78 1.81 1.84 1.86 1.88
 #> observado 0.10 0.22 0.29 0.50 0.83 0.90 0.98 1.00
 #> ajustado  0.06 0.16 0.36 0.61 0.80 0.90 0.95 0.98
+```
+```python
+import numpy as np
+from scipy.special import expit
+x = np.array([1.6907, 1.7242, 1.7552, 1.7842, 1.8113, 1.8369, 1.8610, 1.8839])
+n = np.array([59, 60, 62, 56, 63, 59, 62, 60])
+y = np.array([6, 13, 18, 28, 52, 53, 61, 60])
+xc = x - x.mean()
+def lp(eta):   # log de la verosimilitud binomial con enlace logit
+    return -(y*np.logaddexp(0, -eta) + (n - y)*np.logaddexp(0, eta)).sum()
+rng = np.random.default_rng(500)
+p = np.array([0, 20]); l = lp(p[0] + p[1]*xc)
+s = np.empty((40000, 2))
+for i in range(40000):
+    q = p + rng.normal(0, [0.2, 4]); lq = lp(q[0] + q[1]*xc)
+    if np.log(rng.uniform()) < lq - l: p, l = q, lq
+    s[i] = p
+s = s[5000:]
+print(np.quantile(s, [0.025, 0.5, 0.975], axis=0).T.round(2))
+ajuste = expit(s[:, :1] + s[:, 1:]*xc).mean(axis=0)
+print(np.array([x, y/n, ajuste]).round(2))   # dosis, observado, ajustado
+#> [[ 0.48  0.75  1.02]
+#>  [29.06 34.54 40.73]]
+#> [[1.69 1.72 1.76 1.78 1.81 1.84 1.86 1.88]
+#>  [0.1  0.22 0.29 0.5  0.83 0.9  0.98 1.  ]
+#>  [0.06 0.16 0.36 0.61 0.8  0.9  0.96 0.98]]
 ```
 
 ### 17. Ligamiento genético, de tres formas
@@ -803,6 +1008,31 @@ c(aumentados = mean(g), metropolis = mean(m), exacta = ex)
 #> aumentados metropolis     exacta
 #>  0.4389160  0.4399532  0.4389902
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+em = 0.5
+for i in range(50):
+    z1 = 461*em/(1 + em); z4 = 515*(1 - em)/(2 - em)
+    em = (z1 + 130)/(z1 + 130 + 161 + z4)
+print(round(em, 7))
+rng = np.random.default_rng(500)
+g = np.empty(20000); e = 0.5                       # datos aumentados
+for i in range(20000):
+    z1 = rng.binomial(461, e/(1 + e)); z4 = rng.binomial(515, (1 - e)/(2 - e))
+    e = g[i] = rng.beta(z1 + 131, z4 + 162)
+lp = lambda e: 461*np.log(1 + e) + 130*np.log(e) + 161*np.log(1 - e) + 515*np.log(2 - e)
+m = np.empty(50000); e = 0.5                       # Metropolis
+for i in range(50000):
+    q = rng.uniform()
+    if np.log(rng.uniform()) < lp(q) - lp(e): e = q
+    m[i] = e
+d = lambda e: np.exp(lp(e) - lp(0.44))
+exacta = quad(lambda e: e*d(e), 0.2, 0.7)[0]/quad(d, 0.2, 0.7)[0]
+print(g.mean().round(7), m.mean().round(7), round(exacta, 7))   # aumentados, metropolis, exacta
+#> 0.4387437
+#> 0.4389857 0.439181 0.4389902
+```
 
 ### 18. Media y varianza independientes a priori
 
@@ -861,6 +1091,24 @@ c(media = mean(M), varianza = var(M), sigma2 = mean(V[-(1:500)]))
 #>      media   varianza     sigma2
 #> 88.9922648  0.3314693 32.8979510
 ```
+```python
+import numpy as np
+em = 85
+for i in range(50):
+    prec = 104/(3320 + 100*(89 - em)**2)   # E(1/sigma2) dado mu
+    em = (85/175 + 8900*prec)/(1/175 + 100*prec)
+print(round(em, 5))
+rng = np.random.default_rng(500)
+M = np.empty(20000); V = np.empty(20000); mu = 85
+for i in range(20000):
+    s2 = (3320 + 100*(89 - mu)**2)/rng.chisquare(104)
+    v = 1/(1/175 + 100/s2)
+    mu = rng.normal(v*(85/175 + 8900/s2), np.sqrt(v))
+    M[i], V[i] = mu, s2
+print(M[500:].mean().round(5), M[500:].var(ddof=1).round(5), V[500:].mean().round(4))   # media, varianza, sigma2
+#> 88.99272
+#> 88.99177 0.33113 32.8435
+```
 
 ### 19. Gibbs con el número de ensayos desconocido
 
@@ -907,6 +1155,24 @@ round(rbind(gibbs = sapply(c(8, 12, 16, 20, 24), function(k) mean(N == k)),
 #>         [,1]  [,2]  [,3]  [,4]  [,5]
 #> gibbs  0.012 0.066 0.099 0.057 0.014
 #> exacta 0.012 0.066 0.099 0.056 0.014
+```
+```python
+import numpy as np
+from scipy import stats
+rng = np.random.default_rng(500)
+n = 16; th = 0.5
+N = np.empty(50000)
+for i in range(50000):
+    y = rng.binomial(n, th)
+    th = rng.beta(y + 2, n - y + 4)
+    n = N[i] = y + rng.poisson(16*(1 - th))
+print(N.mean(), N.var(ddof=1).round(5))
+k = np.array([8, 12, 16, 20, 24])
+print('gibbs ', (N[:, None] == k).mean(axis=0).round(3))
+print('exacta', stats.poisson.pmf(k, 16).round(3))
+#> 15.99334 16.00854
+#> gibbs  [0.012 0.068 0.101 0.055 0.014]
+#> exacta [0.012 0.066 0.099 0.056 0.014]
 ```
 
 ### 20. Seis máquinas: separar, juntar o un punto medio
@@ -980,6 +1246,37 @@ round(r, 1)
 #> nueva6.agrupado   55.4 92.9 130.3
 #> nueva6.jerarquico 55.6 87.6 120.1
 #> media7.jerarquico 51.3 93.0 133.5
+```
+```python
+import numpy as np
+import pandas as pd
+y = np.array([[83, 92, 92, 46, 67], [117, 109, 114, 104, 87], [101, 93, 92, 86, 67],
+              [105, 119, 116, 102, 116], [79, 97, 103, 79, 92], [57, 92, 104, 77, 100]])
+yb = y.mean(axis=1); N = 50000
+rng = np.random.default_rng(500)
+s2 = ((y.T - yb)**2).sum()/rng.chisquare(24, N)            # separado
+sep = rng.normal(yb[5], np.sqrt(s2/5)); sep_y = rng.normal(sep, np.sqrt(s2))
+s2 = ((y - y.mean())**2).sum()/rng.chisquare(29, N)        # agrupado
+agr = rng.normal(y.mean(), np.sqrt(s2/30)); agr_y = rng.normal(agr, np.sqrt(s2))
+H = np.empty((N, 3)); th = yb; mu = th.mean()              # jerárquico
+for i in range(N):
+    s2 = ((y.T - th)**2).sum()/rng.chisquare(30)
+    t2 = ((th - mu)**2).sum()/rng.chisquare(5)
+    v = 1/(1/t2 + 5/s2)
+    th = rng.normal(v*(mu/t2 + 5*yb/s2), np.sqrt(v))
+    mu = rng.normal(th.mean(), np.sqrt(t2/6))
+    H[i] = th[5], rng.normal(th[5], np.sqrt(s2)), rng.normal(mu, np.sqrt(t2))
+H = H[1000:]
+r = {'media 6 separado': sep, 'media 6 agrupado': agr, 'media 6 jerárquico': H[:, 0], 'nueva 6 separado': sep_y,
+     'nueva 6 agrupado': agr_y, 'nueva 6 jerárquico': H[:, 1], 'media 7 jerárquico': H[:, 2]}
+for nombre, v in r.items(): print(f'{nombre:19}', np.quantile(v, [0.025, 0.5, 0.975]).round(1))
+#> media 6 separado    [72.9 86.  99.4]
+#> media 6 agrupado    [86.2 92.9 99.7]
+#> media 6 jerárquico  [75.4 87.6 99.5]
+#> nueva 6 separado    [ 53.5  86.  118.8]
+#> nueva 6 agrupado    [ 55.3  93.  130.1]
+#> nueva 6 jerárquico  [ 55.5  87.5 119.9]
+#> media 7 jerárquico  [ 51.8  93.  135.1]
 ```
 
 ## Fuentes

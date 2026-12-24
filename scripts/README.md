@@ -9,6 +9,7 @@ Se ejecutan desde la raíz del repositorio, en este orden. Para estudiar no hace
 | | `convertir_teoria.py` | saca el texto de las diapositivas |
 | 2. Armar | `armar_super.py` | une teoría, apuntes y práctica |
 | | `armar_libros.py` | ejecuta en R los ejercicios de libros y los temas extra |
+| | `correr_python.py` | ejecuta el Python de las soluciones, escribe sus salidas y avisa si un número no coincide con el de R |
 | 3. Generar | `ver_apuntes.py` | crea las páginas HTML |
 | | `compartir.py` | un archivo por capítulo, sin internet, en `compartir/` |
 | | `hacer_inicio.py` | crea `inicio.html`, el índice en la PC |

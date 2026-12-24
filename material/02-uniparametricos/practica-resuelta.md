@@ -114,6 +114,17 @@ beta.n <- n - suma.y + beta
 pbeta(0.9, shape1 = alpha.n, shape2 = beta.n) - pbeta(0.6, shape1 = alpha.n, shape2 = beta.n)  # cambia: un intervalo
 #> [1] 0.4437373
 ```
+```python
+from scipy import stats
+y = [1,1,1,0,1,1,1,0,1,1,0,1,1,0,1,1,0,1,0,0]
+n = len(y); suma_y = sum(y)
+alpha = 1
+beta = 3
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(round(stats.beta.cdf(0.9, alpha_n, beta_n) - stats.beta.cdf(0.6, alpha_n, beta_n), 7))
+#> 0.4437373
+```
 + Queda
 $$\boxed{\po{\Pr(0.6<\theta<0.9\mid\y)=\int_{0.6}^{0.9}f(\theta\mid\y)\,d\theta}=0.4437373}$$
 :::
@@ -145,6 +156,11 @@ $$\pr{\Pr(\tilde y>5\mid\y)=\sum_{\tilde y=6}^{10}f(\tilde y\mid\y)}$$
 library(extraDistr)
 sum(dbbinom(6:10, size = 10, alpha = alpha.n, beta = beta.n))  # cambia: se suman varios valores
 #> [1] 0.5808491
+```
+```python
+import numpy as np
+print(stats.betabinom.pmf(np.arange(6, 11), 10, alpha_n, beta_n).sum().round(7))
+#> 0.5808491
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>5\mid\y)=\sum_{\tilde y=6}^{10}f(\tilde y\mid\y)}=0.5808491}$$
@@ -260,6 +276,16 @@ beta.n <- n - suma.y + beta
 1 - pbeta(0.05, shape1 = alpha.n, shape2 = beta.n)  # cambia: lo que se pide
 #> [1] 0.8941257
 ```
+```python
+from scipy import stats
+n = 16; suma_y = 4
+alpha = 2
+beta = alpha*(1 - 0.04)/0.04   # sale de la media 0.04
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(round(1 - stats.beta.cdf(0.05, alpha_n, beta_n), 7))
+#> 0.8941257
+```
 + Queda
 $$\boxed{\po{\Pr(\theta>0.05\mid\y)=\int_{0.05}^{1}f(\theta\mid\y)\,d\theta}=0.8941257}$$
 :::
@@ -291,6 +317,11 @@ $$\pr{\Pr(\tilde y>1\mid\y)=\sum_{\tilde y=2}^{6}f(\tilde y\mid\y)}$$
 library(extraDistr)
 sum(dbbinom(2:6, size = 6, alpha = alpha.n, beta = beta.n))  # cambia: se suman varios valores
 #> [1] 0.1038483
+```
+```python
+import numpy as np
+print(stats.betabinom.pmf(np.arange(2, 7), 6, alpha_n, beta_n).sum().round(7))
+#> 0.1038483
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>1\mid\y)=\sum_{\tilde y=2}^{6}f(\tilde y\mid\y)}=0.1038483}$$
@@ -404,6 +435,16 @@ beta.n <- n - suma.y + beta
 1 - pbeta(0.45, shape1 = alpha.n, shape2 = beta.n)  # cambia: lo que se pide
 #> [1] 0.1995043
 ```
+```python
+from scipy import stats
+n = 980; suma_y = 437
+alpha = 2
+beta = alpha*(1 - 0.08)/0.08   # sale de la media 0.08
+alpha_n = suma_y + alpha
+beta_n = n - suma_y + beta
+print(round(1 - stats.beta.cdf(0.45, alpha_n, beta_n), 7))
+#> 0.1995043
+```
 + Queda
 $$\boxed{\po{\Pr(\theta>0.45\mid\y)=\int_{0.45}^{1}f(\theta\mid\y)\,d\theta}=0.1995043}$$
 :::
@@ -435,6 +476,11 @@ $$\pr{\Pr(\tilde y>4\mid\y)=\sum_{\tilde y=5}^{8}f(\tilde y\mid\y)}$$
 library(extraDistr)
 sum(dbbinom(5:8, size = 8, alpha = alpha.n, beta = beta.n))  # cambia: se suman varios valores
 #> [1] 0.2366276
+```
+```python
+import numpy as np
+print(stats.betabinom.pmf(np.arange(5, 9), 8, alpha_n, beta_n).sum().round(7))
+#> 0.2366276
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>4\mid\y)=\sum_{\tilde y=5}^{8}f(\tilde y\mid\y)}=0.2366276}$$
@@ -551,6 +597,17 @@ tau2.n <- 1/(1/tau2.0 + n/sigma2)
 pnorm(1008, mean = mu.n, sd = sqrt(tau2.n))  # cambia: lo que se pide
 #> [1] 0.7267532
 ```
+```python
+import numpy as np
+from scipy import stats
+y = [1017,1019,998,1013,1014,982,1030,1001,1003,991]
+sigma2 = 10**2; n = len(y)   # varianza conocida
+mu_0 = 1000; tau2_0 = 10**2
+mu_n = (mu_0/tau2_0 + n*np.mean(y)/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+print(stats.norm.cdf(1008, loc=mu_n, scale=np.sqrt(tau2_n)).round(7))   # scale es la desviación
+#> 0.7267532
+```
 + Queda
 $$\boxed{\po{\Pr(\theta<1008\mid\y)}=0.7267532}$$
 :::
@@ -582,6 +639,11 @@ $$\pr{\Pr(\tilde y>1005\mid\y)}$$
 m <- 5
 1 - pnorm(1005, mean = mu.n, sd = sqrt(tau2.n + sigma2/m))  # cambia: promedio de m, sigma2/m
 #> [1] 0.5867197
+```
+```python
+m = 5
+print((1 - stats.norm.cdf(1005, loc=mu_n, scale=np.sqrt(tau2_n + sigma2/m))).round(7))   # promedio de m
+#> 0.5867197
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>1005\mid\y)}=0.5867197}$$
@@ -703,6 +765,19 @@ tau2.n <- 1/(1/tau2.0 + n/sigma2)
 pnorm(-0.01, mean = mu.n, sd = sqrt(tau2.n)) + 1 - pnorm(0.01, mean = mu.n, sd = sqrt(tau2.n))  # cambia: fuera de 0 ± 0.01
 #> [1] 0.2881518
 ```
+```python
+import numpy as np
+from scipy import stats
+y = [0.024,-0.032,-0.038,-0.022,-0.047,0.025,0.038,-0.031,0.026,0.015,-0.018,-0.014]
+sigma2 = 0.025**2; n = len(y)   # varianza conocida
+mu_0 = 0   # simétrica respecto de cero
+tau2_0 = (0.02023/stats.norm.ppf(0.75))**2   # del primer cuartil, sin redondear
+mu_n = (mu_0/tau2_0 + n*np.mean(y)/sigma2)/(1/tau2_0 + n/sigma2)
+tau2_n = 1/(1/tau2_0 + n/sigma2)
+de = np.sqrt(tau2_n)
+print((stats.norm.cdf(-0.01, mu_n, de) + 1 - stats.norm.cdf(0.01, mu_n, de)).round(7))
+#> 0.2881518
+```
 + Queda
 $$\boxed{\po{\Pr(\theta<-0.01\mid\y)+\Pr(\theta>0.01\mid\y)}=0.2881518}$$
 :::
@@ -733,6 +808,11 @@ $$\pr{\Pr(-0.01<\tilde y<0.01\mid\y)}$$
 ```r
 pnorm(0.01, mean = mu.n, sd = sqrt(tau2.n + sigma2)) - pnorm(-0.01, mean = mu.n, sd = sqrt(tau2.n + sigma2))  # cambia: lo que se pide
 #> [1] 0.2927467
+```
+```python
+de = np.sqrt(tau2_n + sigma2)
+print((stats.norm.cdf(0.01, mu_n, de) - stats.norm.cdf(-0.01, mu_n, de)).round(7))
+#> 0.2927467
 ```
 + Queda
 $$\boxed{\pr{\Pr(-0.01<\tilde y<0.01\mid\y)}=0.2927467}$$
@@ -848,6 +928,18 @@ library(extraDistr)
 pinvchisq(1.2^2, nu = vn, tau = sigma2.n)  # cambia: se pide «menor», sin 1 -; desviación al cuadrado
 #> [1] 0.8609911
 ```
+```python
+import numpy as np
+from scipy import stats
+y = np.array([2.212,1.839,3.152,2.608,2.456,2.747,2.913,1.265,2.346,2.333,1.909,2.333])
+n = len(y)
+theta = 2; v0 = 2; sigma2_0 = 4   # media conocida y priori
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+# la chi-cuadrado inversa escalada es una gamma inversa(vn/2, vn*sigma2_n/2)
+print(stats.invgamma.cdf(1.2**2, vn/2, scale=vn*sigma2_n/2).round(7))
+#> 0.8609911
+```
 + Queda
 $$\boxed{\po{\Pr(\sigma<1.2\mid\y)=\Pr(\sigma^2<1.44\mid\y)}=0.8609911}$$
 :::
@@ -877,6 +969,10 @@ $$\pr{\Pr(\tilde y>2.5\mid\y)}$$
 library(LaplacesDemon)
 1 - pst(2.5, mu = theta, sigma = sqrt(sigma2.n), nu = vn)  # cambia: predictiva t; sigma es la desviación
 #> [1] 0.3007357
+```
+```python
+print((1 - stats.t.cdf(2.5, df=vn, loc=theta, scale=np.sqrt(sigma2_n))).round(7))   # predictiva t
+#> 0.3007357
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>2.5\mid\y)}=0.3007357}$$
@@ -990,6 +1086,18 @@ library(extraDistr)
 pinvchisq(0.1^2, nu = vn, tau = sigma2.n)  # cambia: se pide «menor», sin 1 -; desviación al cuadrado
 #> [1] 0.5069865
 ```
+```python
+import numpy as np
+from scipy import stats
+y = np.array([4.990,5.018,4.991,4.995,5.022,4.997,4.995,5.009,4.972,4.991,5.004,5.022])
+n = len(y)
+theta = 5; v0 = 2; sigma2_0 = 0.065   # media conocida y priori
+vn = v0 + n
+sigma2_n = (v0*sigma2_0 + ((y - theta)**2).sum())/vn
+# la chi-cuadrado inversa escalada es una gamma inversa(vn/2, vn*sigma2_n/2)
+print(stats.invgamma.cdf(0.1**2, vn/2, scale=vn*sigma2_n/2).round(7))
+#> 0.5069865
+```
 + Queda
 $$\boxed{\po{\Pr(\sigma<0.1\mid\y)=\Pr(\sigma^2<0.01\mid\y)}=0.5069865}$$
 :::
@@ -1019,6 +1127,10 @@ $$\pr{\Pr(\tilde y>5.05\mid\y)}$$
 library(LaplacesDemon)
 1 - pst(5.05, mu = theta, sigma = sqrt(sigma2.n), nu = vn)  # cambia: predictiva t; sigma es la desviación
 #> [1] 0.3076454
+```
+```python
+print((1 - stats.t.cdf(5.05, df=vn, loc=theta, scale=np.sqrt(sigma2_n))).round(7))   # predictiva t
+#> 0.3076454
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>5.05\mid\y)}=0.3076454}$$
@@ -1133,6 +1245,15 @@ beta.n <- beta + n
 1 - pgamma(2, shape = alpha.n, rate = beta.n)  # cambia: «mayor que»
 #> [1] 0.3959266
 ```
+```python
+from scipy import stats
+y = [3,0,1,2,1,3,2,1]; n = len(y); suma_y = sum(y)
+alpha = 12; beta = 5
+alpha_n = alpha + suma_y
+beta_n = beta + n
+print((1 - stats.gamma.cdf(2, alpha_n, scale=1/beta_n)).round(7))   # scale = 1/tasa
+#> 0.3959266
+```
 + Queda
 $$\boxed{\po{\Pr(\theta>2\mid\y)}=0.3959266}$$
 :::
@@ -1165,6 +1286,10 @@ $$\pr{\Pr(\tilde y<2\mid\y)=\Pr(\tilde y\le1\mid\y)}$$
 ```r
 pnbinom(1, size = alpha.n, prob = beta.n/(1 + beta.n))  # cambia: menos de 2 es hasta 1
 #> [1] 0.4368371
+```
+```python
+print(stats.nbinom.cdf(1, alpha_n, beta_n/(1 + beta_n)).round(7))   # menos de 2 es hasta 1
+#> 0.4368371
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<2\mid\y)=\Pr(\tilde y\le1\mid\y)}=0.4368371}$$
@@ -1199,6 +1324,11 @@ $$\pr{\Pr(\tilde y/10>1.2\mid\y)=\Pr(\tilde y>12\mid\y)}$$
 m <- 10  # cambia: promedio > 1.2 es suma > 12, y beta.n se divide entre m
 1 - pnbinom(12, size = alpha.n, prob = (beta.n/m)/(1 + beta.n/m))  # cambia: lo que se pide
 #> [1] 0.8837152
+```
+```python
+m = 10   # promedio > 1.2 es suma > 12
+print((1 - stats.nbinom.cdf(12, alpha_n, (beta_n/m)/(1 + beta_n/m))).round(7))
+#> 0.8837152
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y/10>1.2\mid\y)=\Pr(\tilde y>12\mid\y)}=0.8837152}$$
@@ -1310,6 +1440,16 @@ beta.n <- beta + n
 1 - pgamma(14, shape = alpha.n, rate = beta.n)  # cambia: lo que se pide
 #> [1] 0.7923503
 ```
+```python
+from scipy import stats
+n = 8; suma_y = 167
+alpha = 12
+beta = alpha/3   # sale de la media 3
+alpha_n = alpha + suma_y
+beta_n = beta + n
+print((1 - stats.gamma.cdf(14, alpha_n, scale=1/beta_n)).round(7))   # scale = 1/tasa
+#> 0.7923503
+```
 + Queda
 $$\boxed{\po{\Pr(\lambda>14\mid\y)}=0.7923503}$$
 :::
@@ -1342,6 +1482,10 @@ $$\pr{\Pr(\tilde y<16\mid\y)=\Pr(\tilde y\le15\mid\y)}$$
 ```r
 pnbinom(15, size = alpha.n, prob = beta.n/(1 + beta.n))  # cambia: lo que se pide
 #> [1] 0.5763454
+```
+```python
+print(stats.nbinom.cdf(15, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 0.5763454
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<16\mid\y)=\Pr(\tilde y\le15\mid\y)}=0.5763454}$$
@@ -1477,6 +1621,17 @@ beta.n <- beta + n
 pnbinom(2, size = alpha.n, prob = beta.n/(1 + beta.n))  # cambia: lo que se pide
 #> [1] 0.7326198
 ```
+```python
+import numpy as np
+from scipy import stats
+y = [2,1,0,3,2,1,2,1,0,3]; n = len(y); suma_y = sum(y)
+alpha = 10
+beta = np.sqrt(alpha/0.625)   # sale de la varianza
+alpha_n = alpha + suma_y
+beta_n = beta + n
+print(stats.nbinom.cdf(2, alpha_n, beta_n/(1 + beta_n)).round(7))
+#> 0.7326198
+```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<3\mid\y)=\Pr(\tilde y\le2\mid\y)}=0.7326198}$$
 :::
@@ -1510,6 +1665,11 @@ $$\pr{\Pr(\tilde y>15\mid\y)}$$
 m <- 10  # cambia: total de m puntos, beta.n se divide entre m
 1 - pnbinom(15, size = alpha.n, prob = (beta.n/m)/(1 + beta.n/m))  # cambia: lo que se pide
 #> [1] 0.6426958
+```
+```python
+m = 10   # total de m puntos
+print((1 - stats.nbinom.cdf(15, alpha_n, (beta_n/m)/(1 + beta_n/m))).round(7))
+#> 0.6426958
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>15\mid\y)}=0.6426958}$$
@@ -1625,6 +1785,15 @@ beta.n <- beta + sum(y)
 pgamma(0.4, shape = alpha.n, rate = beta.n) - pgamma(0.2, shape = alpha.n, rate = beta.n)  # cambia: un intervalo
 #> [1] 0.7904942
 ```
+```python
+from scipy import stats
+y = [5.3,4.8,5.5,4.7,5.2,5.0,4.6,5.1,4.9,5.4]; n = len(y)
+alpha = 8; beta = 4
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print((stats.gamma.cdf(0.4, alpha_n, scale=1/beta_n) - stats.gamma.cdf(0.2, alpha_n, scale=1/beta_n)).round(7))   # scale = 1/tasa
+#> 0.7904942
+```
 + Queda
 $$\boxed{\po{\Pr(0.2<\lambda<0.4\mid\y)}=0.7904942}$$
 :::
@@ -1654,6 +1823,10 @@ $$\pr{\Pr(\tilde y>6\mid\y)}=\int_{6+54.5}^\infty\frac{18\cdot54.5^{18}}{\tilde 
 library(extraDistr)  # extraDistr:: porque LaplacesDemon tiene otro ppareto
 extraDistr::ppareto(6 + beta.n, a = alpha.n, b = beta.n, lower.tail = FALSE)  # cambia: q = y + beta.n
 #> [1] 0.152595
+```
+```python
+print(stats.lomax.sf(6, alpha_n, scale=beta_n).round(7))   # Pareto corrida al cero: aquí q es el valor de y
+#> 0.152595
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>6\mid\y)=\left(\frac{\beta_n}{6+\beta_n}\right)^{\alpha_n}}=0.152595}$$
@@ -1688,6 +1861,15 @@ w <- alpha.n * c(15, 35) / (m * beta.n)
 diff(pf(w, df1 = 2*m, df2 = 2*alpha.n))  # lo mismo con la F
 #> [1] 0.4367966
 #> [1] 0.4367966
+```
+```python
+import numpy as np
+m = 5; a, b = 15, 35
+print(np.diff(stats.betaprime.cdf([a, b], m, alpha_n, scale=beta_n)).round(7))
+w = alpha_n * np.array([a, b]) / (m * beta_n)
+print(np.diff(stats.f.cdf(w, 2*m, 2*alpha_n)).round(7))   # lo mismo con la F
+#> [0.4367966]
+#> [0.4367966]
 ```
 + Queda
 $$\boxed{\pr{\Pr(15<\tilde y<35\mid\y)}=0.4367966}$$
@@ -1805,6 +1987,15 @@ beta.n <- beta + sum(y)
 1 - pgamma(0.5, shape = alpha.n, rate = beta.n)  # cambia: lo que se pide
 #> [1] 0.2023829
 ```
+```python
+from scipy import stats
+y = [4.5,4.2,3.8,4.3,3.9]; n = len(y)
+alpha = 4; beta = 2
+alpha_n = alpha + n
+beta_n = beta + sum(y)
+print((1 - stats.gamma.cdf(0.5, alpha_n, scale=1/beta_n)).round(7))   # scale = 1/tasa
+#> 0.2023829
+```
 + Queda
 $$\boxed{\po{\Pr(\lambda>0.5\mid\y)}=0.2023829}$$
 :::
@@ -1834,6 +2025,10 @@ $$\pr{\Pr(\tilde y>4\mid\y)}=\int_{4+22.7}^\infty\frac{9\cdot22.7^{9}}{\tilde w^
 library(extraDistr)  # extraDistr:: porque LaplacesDemon tiene otro ppareto
 extraDistr::ppareto(4 + beta.n, a = alpha.n, b = beta.n, lower.tail = FALSE)  # cambia: q = y + beta.n
 #> [1] 0.2320766
+```
+```python
+print(stats.lomax.sf(4, alpha_n, scale=beta_n).round(7))   # Pareto corrida al cero: aquí q es el valor de y
+#> 0.2320766
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>4\mid\y)=\left(\frac{\beta_n}{4+\beta_n}\right)^{\alpha_n}}=0.2320766}$$
@@ -1868,6 +2063,15 @@ w <- alpha.n * c(30, 45) / (m * beta.n)
 diff(pf(w, df1 = 2*m, df2 = 2*alpha.n))  # lo mismo con la F
 #> [1] 0.1559056
 #> [1] 0.1559056
+```
+```python
+import numpy as np
+m = 8; a, b = 30, 45
+print(np.diff(stats.betaprime.cdf([a, b], m, alpha_n, scale=beta_n)).round(7))
+w = alpha_n * np.array([a, b]) / (m * beta_n)
+print(np.diff(stats.f.cdf(w, 2*m, 2*alpha_n)).round(7))   # lo mismo con la F
+#> [0.1559056]
+#> [0.1559056]
 ```
 + Queda
 $$\boxed{\pr{\Pr(30<\tilde y<45\mid\y)}=0.1559056}$$
@@ -2529,6 +2733,15 @@ beta.n <- beta + n
 1 - pgamma(1, shape = alpha.n, rate = beta.n)  # cambia: lo que se pide
 #> [1] 0.7836913
 ```
+```python
+from scipy import stats
+alpha = 0.5; beta = 0   # Jeffreys de Poisson
+n = 7; suma_y = 9
+alpha_n = alpha + suma_y
+beta_n = beta + n
+print((1 - stats.gamma.cdf(1, alpha_n, scale=1/beta_n)).round(7))
+#> 0.7836913
+```
 + Queda
 $$\boxed{\po{\Pr(\theta>1\mid\y)}=0.7836913}$$
 :::
@@ -3145,6 +3358,15 @@ tau2.n <- sigma2/n
 1 / (sqrt(2*pi*tau2.n) * pnorm(0, mean = mu.n, sd = sqrt(tau2.n), lower.tail = FALSE))  # cambia: constante por truncar en 0
 #> [1] 2.098529
 ```
+```python
+import numpy as np
+from scipy import stats
+ybar = 0.33; n = 25; sigma2 = 1
+mu_n = ybar   # priori plana
+tau2_n = sigma2/n
+print((1 / (np.sqrt(2*np.pi*tau2_n) * stats.norm.sf(0, mu_n, np.sqrt(tau2_n)))).round(6))   # constante por truncar en 0
+#> 2.098529
+```
 + Queda una normal truncada
 $$\boxed{\po{f(\theta\mid\y)=2.098529\,e^{-\frac{25}{2}(\theta-0.33)^2},\quad\theta\ge0}}$$
 y vale 0 si $\theta\lt0$.
@@ -3275,6 +3497,21 @@ poisson.gamma.mix(w, cbind(alfa, beta), list(y = s, t = t))$probs  # comprobaci�
 #> [2,]   17   23
 #> [1] 0.3785727 0.6214273
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import gammaln
+alfa = np.array([8, 9]); beta = np.array([2, 3])   # parámetros de cada componente
+w = np.array([2, 1])   # pesos a priori, sin normalizar
+s = 8; t = 20
+L = w*np.exp(alfa*np.log(beta) - gammaln(alfa) + gammaln(alfa + s) - (alfa + s)*np.log(beta + t))
+probs = L/L.sum()
+al = alfa + s; be = beta + t
+print(probs.round(8))
+print(al, be)
+#> [0.37857272 0.62142728]
+#> [16 17] [22 23]
+```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.3786\;\mathcal G(16,22) + 0.6214\;\mathcal G(17,23)}}$$
 :::
@@ -3290,6 +3527,11 @@ p <- pgamma(0.6, shape = al, rate = be)
 gamma.post$probs %*% p
 #>           [,1]
 #> [1,] 0.2373705
+```
+```python
+p = stats.gamma.cdf(0.6, al, scale=1/be)
+print((probs @ p).round(7))
+#> 0.2373705
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<0.6\mid\y)}=0.2373705}$$
@@ -3319,6 +3561,11 @@ p <- pnbinom(1, size = al, prob = be/(1 + be))
 gamma.post$probs %*% p
 #>           [,1]
 #> [1,] 0.8301389
+```
+```python
+p = stats.nbinom.cdf(1, al, be/(1 + be))
+print((probs @ p).round(7))
+#> 0.8301389
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y<2\mid\y)}=0.8301389}$$
@@ -3453,6 +3700,21 @@ gamma.post$gammapar
 #> [1,]   67   11
 #> [2,]   56   10
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import gammaln
+alfa = np.array([27, 16]); beta = np.array([3, 2])   # parámetros de cada componente
+w = np.array([2, 8])   # pesos a priori, sin normalizar
+s = 40; t = 8
+L = w*np.exp(alfa*np.log(beta) - gammaln(alfa) + gammaln(alfa + s) - (alfa + s)*np.log(beta + t))
+probs = L/L.sum()
+al = alfa + s; be = beta + t
+print(probs.round(8))
+print(al, be)
+#> [0.06380634 0.93619366]
+#> [67 56] [11 10]
+```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.0638\;\mathcal G(67,11) + 0.9362\;\mathcal G(56,10)}}$$
 :::
@@ -3468,6 +3730,11 @@ p <- pgamma(6, shape = al, rate = be) - pgamma(3, shape = al, rate = be)  # camb
 gamma.post$probs %*% p
 #>           [,1]
 #> [1,] 0.6987234
+```
+```python
+p = stats.gamma.cdf(6, al, scale=1/be) - stats.gamma.cdf(3, al, scale=1/be)
+print((probs @ p).round(7))
+#> 0.6987234
 ```
 + Queda
 $$\boxed{\po{\Pr(3<\theta<6\mid\y)}=0.6987234}$$
@@ -3497,6 +3764,11 @@ p <- pnbinom(23, size = al, prob = (be/5)/(1 + be/5), lower.tail = FALSE)  # cam
 gamma.post$probs %*% p
 #>          [,1]
 #> [1,] 0.754865
+```
+```python
+p = stats.nbinom.sf(23, al, (be/5)/(1 + be/5))   # total de 5 días
+print((probs @ p).round(7))
+#> 0.754865
 ```
 + Queda
 $$\boxed{\pr{\Pr(\tilde y>23\mid\y)}=0.754865}$$
@@ -3635,6 +3907,21 @@ gamma.post$gammapar
 #> [2,]    9   10
 #> [3,]    8    9
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import gammaln
+alfa = np.array([4, 6, 5]); beta = np.array([2, 2, 1])   # parámetros de cada componente
+w = np.array([2, 5, 3])   # pesos a priori, sin normalizar
+s = 3; t = 8
+L = w*np.exp(alfa*np.log(beta) - gammaln(alfa) + gammaln(alfa + s) - (alfa + s)*np.log(beta + t))
+probs = L/L.sum()
+al = alfa + s; be = beta + t
+print(probs.round(8))
+print(al, be)
+#> [0.75866049 0.21242494 0.02891457]
+#> [7 9 8] [10 10  9]
+```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.7587\;\mathcal G(7,10) + 0.2124\;\mathcal G(9,10) + 0.0289\;\mathcal G(8,9)}}$$
 :::
@@ -3650,6 +3937,11 @@ p <- pgamma(1, shape = al, rate = be)
 gamma.post$probs %*% p
 #>           [,1]
 #> [1,] 0.8212023
+```
+```python
+p = stats.gamma.cdf(1, al, scale=1/be)
+print((probs @ p).round(7))
+#> 0.8212023
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta<1\mid\y)}=0.8212023}$$
@@ -3792,6 +4084,21 @@ gamma.post$gammapar
 #> [2,]  130   27
 #> [3,]  127   26
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import gammaln
+alfa = np.array([4, 12, 9]); beta = np.array([2, 2, 1])   # parámetros de cada componente
+w = np.array([2, 6, 9])   # pesos a priori, sin normalizar
+s = 118; t = 25
+L = w*np.exp(alfa*np.log(beta) - gammaln(alfa) + gammaln(alfa + s) - (alfa + s)*np.log(beta + t))
+probs = L/L.sum()
+al = alfa + s; be = beta + t
+print(probs.round(8))
+print(al, be)
+#> [0.02744651 0.6894524  0.28310109]
+#> [122 130 127] [27 27 26]
+```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.0274\;\mathcal G(122,27) + 0.6895\;\mathcal G(130,27) + 0.2831\;\mathcal G(127,26)}}$$
 :::
@@ -3807,6 +4114,11 @@ p <- pgamma(5, shape = al, rate = be, lower.tail = FALSE)
 gamma.post$probs %*% p
 #>           [,1]
 #> [1,] 0.3341768
+```
+```python
+p = stats.gamma.sf(5, al, scale=1/be)
+print((probs @ p).round(7))
+#> 0.3341768
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>5\mid\y)}=0.3341768}$$
@@ -3939,6 +4251,22 @@ normal.normal.mix(probs = w, normalpar = cbind(mu, tau2), data = c(mean(y), sigm
 #> [2,] 1.058947 0.004736842
 #> [1] 0.2185249 0.7814751
 ```
+```python
+import numpy as np
+from scipy import stats
+y = [1.25,1.01,0.98,1.30,1.15,0.85,1.43,1.05,1.30,0.80]
+sigma2 = 0.3**2; n = len(y)   # varianza conocida
+mu = np.array([1.5, 1.0]); tau2 = np.array([0.2**2, 0.1**2])   # cada componente
+w = np.array([0.6, 0.4])   # pesos a priori
+L = w*stats.norm.pdf(np.mean(y), mu, np.sqrt(tau2 + sigma2/n))
+probs = L/L.sum()
+tau2_n = 1/(1/tau2 + n/sigma2)
+mu_n = tau2_n*(mu/tau2 + n*np.mean(y)/sigma2)
+print(probs.round(7))
+print(mu_n.round(6), tau2_n.round(9))
+#> [0.2185249 0.7814751]
+#> [1.183265 1.058947] [0.00734694 0.00473684]
+```
 + Queda
 $$\boxed{\po{f(\theta\mid\y)=0.2185\;\mathcal N(1.1833,0.007347) + 0.7815\;\mathcal N(1.0589,0.004737)}}$$
 :::
@@ -3954,6 +4282,11 @@ p <- pnorm(1.1, mean = mu.n, sd = sqrt(tau2.n), lower.tail = FALSE)
 normal.post$probs %*% p
 #>           [,1]
 #> [1,] 0.3975618
+```
+```python
+p = stats.norm.sf(1.1, mu_n, np.sqrt(tau2_n))
+print((probs @ p).round(7))
+#> 0.3975618
 ```
 + Queda
 $$\boxed{\po{\Pr(\theta>1.1\mid\y)}=0.3975618}$$

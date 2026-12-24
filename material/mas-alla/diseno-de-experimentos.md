@@ -45,6 +45,29 @@ round(gana[n %in% c(500, 3000, 10000, 20000)], 3)
 #> 0.052 0.102 0.013 -0.170
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python</summary>
+
+```python
+import numpy as np
+from scipy import stats
+m0, t0 = 0.33, 0.82                # priori de la mejora, en puntos: pruebas pasadas
+cambiar = 0.5                      # lanzar B cuesta lo que valen 0.5 puntos
+persona = 0.01/1000                # cada persona medida cuesta esto, en puntos
+n = np.arange(500, 60001, 500)     # personas por grupo
+v = 100**2*2*0.10*0.90/n           # varianza de la diferencia observada
+s = t0**2/np.sqrt(t0**2 + v)       # cuánto se puede mover la media posterior
+z = (m0 - cambiar)/s
+con_datos = (m0 - cambiar)*stats.norm.cdf(z) + s*stats.norm.pdf(z)   # E[max(media posterior - costo, 0)]
+gana = con_datos - max(m0 - cambiar, 0) - persona*2*n
+print(n[gana.argmax()])
+print(gana[np.isin(n, [500, 3000, 10000, 20000])].round(3))
+#> 3000
+#> [ 0.052  0.102  0.013 -0.17 ]
+```
+
+</details>
+
 **Conviene pedir 3000 por grupo**, y esperas ganar 0,10 puntos. Con 500 aprendes poco. Con 20 000 **pierdes**: el dato extra ya no cambia tu decisión, pero lo pagas igual.
 
 Más datos no siempre es mejor. El tamaño depende de cuánto cuesta medir y cuánto cuesta equivocarse.
@@ -86,6 +109,35 @@ round(quantile(con[, "variedadC"], q), 2); mejor(con)
 #> 0 0 1 0
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+import pandas as pd
+# los mismos rendimientos que simuló R: una fila por bloque, una columna por variedad (A, B, C, D)
+y = np.array([[4.281, 4.864, 5.108, 5.258], [5.515, 5.413, 6.471, 5.858], [6.302, 6.293, 7.529, 6.436],
+              [6.583, 6.325, 8.094, 6.984], [7.394, 8.030, 8.587, 7.808]]).ravel()
+variedad = np.tile(range(4), 5); bloque = np.repeat(range(5), 4)
+rng = np.random.default_rng(1)
+# simula la posterior de los coeficientes, con priori 1/sigma^2
+def posterior(X, y, S=20000):
+    V = np.linalg.inv(X.T @ X); b = V @ X.T @ y
+    sigma = np.sqrt(((y - X @ b)**2).sum()/rng.chisquare(len(y) - len(b), S))[:, None]
+    return b + sigma*rng.multivariate_normal(np.zeros(len(b)), V, S)
+def mejor(B):   # probabilidad de ser la mejor variedad: A, B, C, D
+    M = np.column_stack([np.zeros(len(B)), B[:, 1:4]])
+    return (np.bincount(M.argmax(axis=1), minlength=4)/len(M)).round(2)
+uno = np.ones((20, 1)); XV = variedad[:, None] == [1, 2, 3]; XB = bloque[:, None] == [1, 2, 3, 4]
+sin = posterior(np.hstack([uno, XV]), y); con = posterior(np.hstack([uno, XV, XB]), y)
+q = [0.025, 0.5, 0.975]
+print(np.quantile(sin[:, 2], q).round(2), mejor(sin))    # sin bloques: ventaja de C sobre A, y P(ser la mejor)
+print(np.quantile(con[:, 2], q).round(2), mejor(con))    # con bloques
+#> [-0.46  1.15  2.77] [0.04 0.07 0.73 0.15]
+#> [0.73 1.14 1.55] [0. 0. 1. 0.]
+```
+
+</details>
+
 | | Sin usar los bloques | Con bloques |
 |---|---|---|
 | Ventaja de C sobre A (95 %) | entre −0,44 y 2,69 | **entre 0,73 y 1,56** |
@@ -123,6 +175,33 @@ round(colMeans(gana < 0), 2)   # probabilidad de perder plata
 #> abono riego ambos
 #>  0.28  0.95  0.02
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python</summary>
+
+```python
+# los mismos datos que simuló R: 6 parcelas por combinación
+y = np.array([4.749, 5.073, 4.666, 5.638, 5.132, 4.672, 5.595, 5.695, 5.630, 5.278, 6.005, 5.556,
+              5.052, 4.414, 5.750, 5.282, 5.294, 5.678, 6.928, 6.838, 6.968, 6.913, 6.630, 5.804])
+abono = np.tile(np.repeat([0, 1], 6), 2); riego = np.repeat([0, 1], 12)
+_, A, R, AR = posterior(np.column_stack([np.ones(24), abono, riego, abono*riego]), y).T
+efectos = pd.DataFrame({'abono_sin_riego': A, 'abono_con_riego': A + AR, 'interaccion': AR})
+print(efectos.quantile(q).round(2).to_string())
+print((AR > 0).mean().round(5))
+# ganancia por hectárea: la tonelada se vende a 300; abonar cuesta 150 y regar, 200
+gana = pd.DataFrame({'abono': 300*A - 150, 'riego': 300*R - 200, 'ambos': 300*(A + R + AR) - 350})
+print(gana.mean().round().to_dict())
+print((gana < 0).mean().round(2).to_dict())   # probabilidad de perder plata
+#>        abono_sin_riego  abono_con_riego  interaccion
+#> 0.025             0.16             0.96         0.12
+#> 0.500             0.64             1.44         0.80
+#> 0.975             1.12             1.91         1.48
+#> 0.98915
+#> {'abono': 42.0, 'riego': -124.0, 'ambos': 157.0}
+#> {'abono': 0.27, 'riego': 0.96, 'ambos': 0.02}
+```
+
+</details>
 
 - **El abono rinde más si hay riego:** 1,43 toneladas contra 0,64. La probabilidad de que se potencien es 0,99.
 - **La decisión es hacer las dos cosas:** se esperan 157 por hectárea, con 2 % de probabilidad de perder.
@@ -166,6 +245,40 @@ repite(pareja)
 repite(informa)
 #> error 0.33 | de_posterior 0.48
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+from scipy.special import expit
+dosis = np.arange(0, 10.5, 0.5)
+d50, pend = [v.ravel() for v in np.meshgrid(np.arange(0, 10.25, 0.25), [0.5, 1, 1.5, 2, 3])]   # priori uniforme
+P = expit(pend[:, None]*(dosis - d50[:, None]))
+def H(p):
+    p = np.clip(p, 1e-12, 1 - 1e-12)
+    return -p*np.log(p) - (1 - p)*np.log(1 - p)
+HP = H(P)
+def ensayo(elegir, real=6.5, N=20):
+    w = np.full(len(d50), 1/len(d50)); usadas = []
+    for i in range(N):
+        j = elegir(w, i); usadas.append(dosis[j])
+        y = rng.uniform() < expit(1.5*(dosis[j] - real))
+        w = w*(P[:, j] if y else 1 - P[:, j]); w = w/w.sum()
+    m = w @ d50
+    return m, np.sqrt(w @ (d50 - m)**2), usadas
+informa = lambda w, i: (H(w @ P) - w @ HP).argmax()      # la dosis con más información esperada (Lindley)
+orden = np.linspace(0, len(dosis) - 1, 20).round().astype(int)
+pareja = lambda w, i: orden[i]                           # reparte las 20 dosis de forma pareja
+print(*ensayo(informa)[2][:10])                          # las primeras 10 dosis que elige
+for nombre, e in [('pareja', pareja), ('informa', informa)]:
+    r = np.array([ensayo(e)[:2] for _ in range(500)])
+    print(nombre, '| error', abs(r[:, 0] - 6.5).mean().round(2), '| de_posterior', r[:, 1].mean().round(2))
+#> 5.0 7.5 6.0 7.0 6.0 7.0 6.0 5.0 7.0 5.0
+#> pareja | error 0.53 | de_posterior 0.64
+#> informa | error 0.31 | de_posterior 0.48
+```
+
+</details>
 
 El diseño adaptado deja de gastar insectos en dosis muy bajas o muy altas, donde ya se sabe qué pasará. Con los mismos 20 insectos, el error promedio baja de 0,50 a **0,33**.
 

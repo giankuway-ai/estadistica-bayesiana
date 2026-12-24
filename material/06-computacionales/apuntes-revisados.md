@@ -84,6 +84,15 @@ k <- 1/suma
 k
 #> [1] 0.0669796
 ```
+```python
+import numpy as np
+from scipy.special import factorial
+N = np.arange(5, 51)   # el último valor hace de "infinito"
+nucleo = factorial(N)/factorial(N - 5)*0.375**N
+k = 1/nucleo.sum()
+print(k.round(7))
+#> 0.0669796
+```
 + Queda
 $$k=1/14.92992=0.066980$$
 :::
@@ -110,6 +119,20 @@ n[abs(f.post - max(f.post)) < 1e-10]
 #> [1] 8
 #> [1] 0.1341 0.1760 0.1760 0.1485
 #> [1] 7 8
+```
+```python
+f_post = k*nucleo   # todas las probabilidades juntas
+E = (N*f_post).sum()
+print(E.round(6))
+print(((N**2*f_post).sum() - E**2).round(5))
+print(N[(f_post.cumsum() >= 0.5).argmax()])   # mediana
+print(f_post[(N >= 6) & (N <= 9)].round(4))
+print(N[np.isclose(f_post, f_post.max())])    # dos modas
+#> 8.6
+#> 5.76
+#> 8
+#> [0.1341 0.176  0.176  0.1485]
+#> [7 8]
 ```
 + La moda también se ve a mano, comparando dos valores seguidos
 $$\frac{f(n+1\mid y)}{f(n\mid y)}=\frac{0.375\,(n+1)}{n-4}$$
@@ -279,6 +302,16 @@ k
 posterior <- function(theta) k*f(theta)
 #> [1] 7527.968
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+y = [1.61, 3.72, 2.00, 1.53, 0.43]
+f = lambda t: t**5*np.exp(-t*sum(y))/(1 + t**2)   # el núcleo de la posterior
+k = 1/quad(f, 0, np.inf)[0]
+print(round(k, 3))
+posterior = lambda t: k*f(t)
+#> 7527.968
+```
 + Queda
 $$k=7527.968$$
 :::
@@ -307,6 +340,21 @@ optimize(posterior, interval = c(0, 4), maximum = TRUE, tol = 1e-10)$maximum
 #> [1] 0.5590199
 #> [1] 0.4957422
 ```
+```python
+E = quad(lambda t: t*posterior(t), 0, np.inf)[0]
+print(round(E, 7))                                               # media
+print(round(quad(lambda t: t**2*posterior(t), 0, np.inf)[0] - E**2, 8))   # varianza
+from scipy.optimize import brentq
+cuantil = lambda q: brentq(lambda t: quad(posterior, 0, t)[0] - q, 0.01, 3)
+print(round(cuantil(0.5), 7))   # mediana
+from scipy.optimize import minimize_scalar
+r = minimize_scalar(lambda t: -posterior(t), bounds=(0, 4), method='bounded', options={'xatol': 1e-10})
+print(round(r.x, 7))            # moda
+#> 0.5905763
+#> 0.05650573
+#> 0.5590199
+#> 0.4957422
+```
 + Queda
 $$\boxed{\begin{gathered}E=0.5906,\qquad Var=0.0565\\\text{mediana}=0.5590,\qquad\text{moda}=0.4957\end{gathered}}$$
 :::
@@ -327,6 +375,12 @@ uniroot(cuantiles, interval = c(0, 0.5), q = 0.04, tol = 1e-10)$root
 uniroot(cuantiles, interval = c(0.5, 3), q = 0.96, tol = 1e-10)$root
 #> [1] 0.2469224
 #> [1] 1.064617
+```
+```python
+print(round(cuantil(0.04), 7))
+print(round(cuantil(0.96), 6))
+#> 0.2469224
+#> 1.064617
 ```
 + Queda
 $$\boxed{(0.2469,\;1.0646)}$$
@@ -353,6 +407,10 @@ k <- 1/integrate(f, lower = 0, upper = Inf)$value
 posterior <- function(theta) k*f(theta)
 1/integrate(function(theta) posterior(theta)/theta, lower = 0, upper = Inf)$value
 #> [1] 0.4949404
+```
+```python
+print(round(1/quad(lambda t: posterior(t)/t, 0, np.inf)[0], 7))
+#> 0.4949404
 ```
 + Queda
 $$\hat\theta=0.4949$$
@@ -491,6 +549,16 @@ ee.h
 #> [1] -0.930016
 #> [1] 0.00857684
 ```
+```python
+import numpy as np
+rng = np.random.default_rng(500)
+theta = rng.beta(9, 13, 1000)
+h = np.log(theta)
+print(h.mean().round(7))
+print((h.std(ddof=1)/np.sqrt(1000)).round(9))   # error estándar
+#> -0.9223179
+#> 0.008628011
+```
 + Queda
 $$\boxed{\bar h=-0.9300,\qquad EE_h=0.0086}$$
 :::
@@ -571,6 +639,15 @@ k
 posterior <- function(theta) k*f(theta)
 #> [1] 114.5456
 ```
+```python
+import numpy as np
+from scipy.integrate import quad
+f = lambda t: t**3*np.exp(-5*t - t**2/8)   # el núcleo de la posterior
+k = 1/quad(f, 0, np.inf)[0]
+print(round(k, 7))
+posterior = lambda t: k*f(t)
+#> 114.5456234
+```
 + Queda
 $$k=114.5456$$
 :::
@@ -585,6 +662,13 @@ posterior <- function(x){
 theta <- seq(0.001, 15, 0.001)
 max(posterior(theta)/dgamma(theta, shape = 2, scale = 0.5))
 #> [1] 1.633987
+```
+```python
+from scipy import stats
+envolvente = stats.gamma(2, scale=0.5)
+theta = np.arange(0.001, 15, 0.001)
+print((posterior(theta)/envolvente.pdf(theta)).max().round(6))
+#> 1.633987
 ```
 + Con $m=1$ no cubre; con $m=2$ sí
 ```r
@@ -608,6 +692,20 @@ sqrt(var(sqrt(muestra.si))/length(muestra.si))
 #> [1] 2490
 #> [1] 0.8461398
 #> [1] 0.004112814
+```
+```python
+m = 2
+rng = np.random.default_rng(4572)
+theta = rng.gamma(2, 0.5, 5000)      # de la envolvente
+R = posterior(theta)/(m*envolvente.pdf(theta))
+muestra = theta[rng.uniform(size=5000) < R]   # se aceptan todos a la vez, sin for
+print(len(muestra))
+h = np.sqrt(muestra)
+print(h.mean().round(7))
+print((h.std(ddof=1)/np.sqrt(len(h))).round(9))
+#> 2503
+#> 0.849509
+#> 0.004239202
 ```
 + Queda
 $$\boxed{\begin{gathered}2490\ \text{aceptados}\\\bar h=0.8461,\qquad EE_h=0.0041\end{gathered}}$$

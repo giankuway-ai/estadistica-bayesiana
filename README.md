@@ -52,6 +52,7 @@ Aparte están los [papers](#papers).
 - **Descargar** guarda un HTML con la teoría, los apuntes, la práctica resuelta y «Resolverla yo». Funciona sin internet, en el celular o la PC.
 - **Ejercicios de libros**: de Gelman y Lee, resueltos y citados con página.
 - **Script**: el código en R del profesor.
+- **Python**: debajo de cada solución en R hay un 🐍 **Ver en Python** con el mismo cálculo. Es un añadido; el curso usa R.
 - **Del curso**: [sílabo](material/00-curso/silabo.pdf) · [trabajo encargado](material/00-curso/trabajo-encargado.pdf) · [distribuciones](material/00-curso/distribuciones-gelman.pdf)
 
 <table>
@@ -113,13 +114,13 @@ Todo lo que va más allá del curso. No es material del profesor: úsalo como co
 
 ### Ejercicios de libros
 
-Son 182, de [Gelman y otros (2014)](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) y de [Lee (2012)](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), resueltos con las etapas del curso y comprobados en R:
+Son 182, de [Gelman y otros (2014)](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf) y de [Lee (2012)](https://www.york.ac.uk/depts/maths/histstat/pml1/bayes/book.htm), resueltos con las etapas del curso y comprobados en R y Python:
 
 [1. Introducción](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-01-introduccion.html) (27) · [2. Uniparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-02-uniparametricos.html) (44) · [3. Multiparamétricos](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-03-multiparametricos.html) (30) · [4. Inferencia](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-04-inferencia.html) (35) · [5. Regresión](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-05-regresion.html) (21) · [6. Computacionales](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-libros-06-computacionales.html) (25)
 
 ### Temas extra
 
-Un tema nuevo completo, con código en R y ejercicios resueltos:
+Un tema nuevo completo, con código en R y Python y ejercicios resueltos:
 
 - **[MCMC: Metropolis y Gibbs](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-mcmc.html).** Qué hacer cuando el muestreo de rechazo ya no alcanza y cómo saber si la simulación es confiable.
 - **[JAGS](https://github.com/giankuway-ai/estadistica-bayesiana/releases/download/material/bayesiana-tema-jags.html).** Un programa que se usa desde R: escribes la fundamental y la priori, y él simula la posterior.

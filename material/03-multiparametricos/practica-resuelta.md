@@ -29,6 +29,11 @@
 gamma(3.2)
 #> [1] 2.423965
 ```
+```python
+from scipy.special import gamma, digamma, polygamma
+print(gamma(3.2).round(6))
+#> 2.423965
+```
 :::
 
 :::paso n Paso (b). Primera derivada
@@ -41,6 +46,10 @@ $$\boxed{\Gamma'(\alpha)=\Gamma(\alpha)\,\text{digamma}(\alpha)}$$
 gamma(3.2)*digamma(3.2)
 #> [1] 2.421151
 ```
+```python
+print((gamma(3.2)*digamma(3.2)).round(6))
+#> 2.421151
+```
 :::
 
 :::paso n Paso (c). Segunda derivada
@@ -52,6 +61,10 @@ $$\boxed{\Gamma''(\alpha)=\Gamma(\alpha)\left[\text{trigamma}(\alpha)+\text{diga
 ```r
 gamma(3.2)*(trigamma(3.2) + digamma(3.2)^2)
 #> [1] 3.30629
+```
+```python
+print((gamma(3.2)*(polygamma(1, 3.2) + digamma(3.2)**2)).round(6))   # polygamma(1, ·) es la trigamma
+#> 3.30629
 ```
 :::
 
@@ -552,6 +565,16 @@ qinvchisq(c(0.01, 1 - 0.01), nu = n - 1, tau = s2)
 #> [1] 64.37284 90.82716
 #> [1]  74.7388 911.9480
 ```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+n = 9; y_mean = 77.6; s2 = 13.7**2   # datos resumidos
+print(stats.t.ppf([0.01, 0.99], n - 1, y_mean, np.sqrt(s2/n)))
+print(chi2inv(n - 1, s2).ppf([0.01, 0.99]))
+#> [64.37283519 90.82716481]
+#> [ 74.73879712 911.94800848]
+```
 :::
 
 :::paso a Paso 6. Dist. a priori (b)
@@ -602,6 +625,18 @@ qinvchisq(c(0.03, 1 - 0.03), nu = vn, tau = sigma2.n)
 #> [1]  76.8000  13.0000  11.0000 139.6582
 #> [1] 69.92961 83.67039
 #> [1]  71.98341 384.33279
+```
+```python
+mu_0 = 75; k0 = 4; v0 = 2; sigma2_0 = 8   # la priori
+mu_n = (k0*mu_0 + n*y_mean)/(k0 + n)
+kn = k0 + n; vn = v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 6), kn, vn, round(sigma2_n, 7))
+print(stats.t.ppf([0.03, 0.97], vn, mu_n, np.sqrt(sigma2_n/kn)))
+print(chi2inv(vn, sigma2_n).ppf([0.03, 0.97]))
+#> 76.8 13 11 139.6581818
+#> [69.92960731 83.67039269]
+#> [ 71.98341362 384.33278893]
 ```
 :::
 
@@ -786,6 +821,20 @@ cv.A <- sqrt((n-1)/(n-3) * s2/n) / y.mean
 #> [1] 406.1826 530.0396
 #> [1]  3783.907 33824.192
 ```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+y = np.array([550,599,385,396,475,395,389,419,605])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)   # ddof=1: divide entre n - 1
+print(y_mean.round(4), s2.round(4))
+print(stats.t.ppf([0.04, 0.96], n - 1, y_mean, np.sqrt(s2/n)))
+print(chi2inv(n - 1, s2).ppf([0.02, 0.98]))
+cv_A = np.sqrt((n - 1)/(n - 3) * s2/n) / y_mean
+#> 468.1111 8593.3611
+#> [406.18257225 530.03964998]
+#> [ 3783.90663234 33824.19169304]
+```
 :::
 
 :::paso a Paso 5. Dist. a priori (B)
@@ -838,6 +887,20 @@ qinvchisq(c(0.02, 1 - 0.02), nu = vn, tau = sigma2.n)
 #> [1] 382.9188 400.1479
 #> [1] 151.8558 874.2179
 ```
+```python
+y = np.array([370,425,369,375,389,385,395,425,400])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)   # ddof=1: divide entre n - 1
+mu_0 = 390; k0 = 6; v0 = 3; sigma2_0 = 7   # la priori
+mu_n = (k0*mu_0 + n*y_mean)/(k0 + n)
+kn = k0 + n; vn = v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 6), kn, vn, round(sigma2_n, 7))
+print(stats.t.ppf([0.04, 0.96], vn, mu_n, np.sqrt(sigma2_n/kn)))
+print(chi2inv(vn, sigma2_n).ppf([0.02, 0.98]))
+#> 391.533333 15 12 304.3944444
+#> [382.91879947 400.1478672 ]
+#> [151.85582066 874.21789303]
+```
 :::
 
 :::paso p Paso 8 (c). ¿Cuál es más homogénea?
@@ -860,6 +923,11 @@ $$CV_B=\frac{\sqrt{\frac{12}{10}\cdot\frac{304.3944}{15}}}{391.5333}=\frac{4.935
 cv.B <- sqrt(vn/(vn-2) * sigma2.n/kn) / mu.n
 100*c(cv.A, cv.B)
 #> [1] 7.622206 1.260360
+```
+```python
+cv_B = np.sqrt(vn/(vn - 2) * sigma2_n/kn) / mu_n
+print(100*np.array([cv_A, cv_B]))
+#> [7.62220623 1.26036   ]
 ```
 + Queda: **B** es mucho más homogénea ($1.26\,\%$ frente a $7.62\,\%$)
 :::
@@ -1010,6 +1078,23 @@ qinvchisq(c(0.03, 1 - 0.03), nu = vn, tau = sigma2.n)
 #> [1] 7.925790 8.880877
 #> [1] 0.6652814 2.3253161
 ```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+y = np.array([7.96,6.73,8.52,8.68,7.25,9.59,9.58,8.36,8.72,8.57,8.21,9.12,7.81,10.58])
+n = len(y); y_mean = y.mean(); s2 = y.var(ddof=1)   # ddof=1: divide entre n - 1
+mu_0 = 8.2; k0 = 10; v0 = 5; sigma2_0 = 1.6   # la priori
+mu_n = (k0*mu_0 + n*y_mean)/(k0 + n)
+kn = k0 + n; vn = v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 6), kn, vn, round(sigma2_n, 7))
+print(stats.t.ppf([0.02, 0.98], vn, mu_n, np.sqrt(sigma2_n/kn)))
+print(chi2inv(vn, sigma2_n).ppf([0.03, 0.97]))
+#> 8.403333 24 19 1.1259965
+#> [7.92579013 8.88087653]
+#> [0.6652814  2.32531615]
+```
 :::
 
 ### 7. Pregunta 7: contaminación de un río
@@ -1153,6 +1238,22 @@ qinvchisq(c(0.015, 1 - 0.015), nu = vn, tau = sigma2.n)
 #> [1] 8.194813 8.742687
 #> [1] 0.5174809 1.5601063
 ```
+```python
+import numpy as np
+from scipy import stats
+def chi2inv(v, s2): return stats.invgamma(v/2, scale=v*s2/2)   # chi-cuadrado inversa escalada
+y_mean = 8.5; s2 = 0.75**2; n = 30   # datos resumidos
+mu_0 = 8; k0 = 2; v0 = 2; sigma2_0 = 5   # la priori
+mu_n = (k0*mu_0 + n*y_mean)/(k0 + n)
+kn = k0 + n; vn = v0 + n
+sigma2_n = (v0*sigma2_0 + (n - 1)*s2 + k0*n/(k0 + n)*(y_mean - mu_0)**2)/vn
+print(round(mu_n, 6), kn, vn, round(sigma2_n, 7))
+print(stats.t.ppf([0.05, 0.95], vn, mu_n, np.sqrt(sigma2_n/kn)))
+print(chi2inv(vn, sigma2_n).ppf([0.015, 0.985]))
+#> 8.46875 32 32 0.8369141
+#> [8.19481323 8.74268677]
+#> [0.51748091 1.5601063 ]
+```
 :::
 
 Todo el intervalo de $\mu$ está por encima de 8, así que **hay evidencia de un aumento**.
@@ -1253,6 +1354,13 @@ theta <- rdirichlet(5000, alpha = c(1, 1, 1) + c(5, 2, 1))     # cambia: paráme
 mean(theta[, 1] > theta[, 2] + theta[, 3])                     # cambia: el evento pedido
 #> [1] 0.6326
 ```
+```python
+import numpy as np
+rng = np.random.default_rng(4813)
+theta = rng.dirichlet([1 + 5, 1 + 2, 1 + 1], 5000)   # priori más conteos
+print((theta[:, 0] > theta[:, 1] + theta[:, 2]).mean().round(4))   # Python cuenta desde 0
+#> 0.6258
+```
 + 📝 Si solo se carga `LaplacesDemon`, con la misma semilla sale 0.616 (y 0.6574 en b): también son correctas, pero no son las de la hoja
 :::
 
@@ -1263,6 +1371,11 @@ set.seed(7902)
 theta <- rdirichlet(5000, alpha = c(8, 4, 4) + c(5, 2, 1))     # cambia: priori y semilla
 mean(theta[, 1] > theta[, 2] + theta[, 3])
 #> [1] 0.6464
+```
+```python
+theta = rng.dirichlet([8 + 5, 4 + 2, 4 + 1], 5000)
+print((theta[:, 0] > theta[:, 1] + theta[:, 2]).mean().round(4))
+#> 0.6668
 ```
 :::
 
@@ -1279,6 +1392,13 @@ $$\po{f(\theta_1\mid\y)\propto\theta_1^{\alpha_1^*-1}(1-\theta_1)^{\alpha_2^*+\a
 1 - pbeta(0.5, 13, 11)
 #> [1] 0.6230469
 #> [1] 0.6611803
+```
+```python
+from scipy import stats
+print(stats.beta.sf(0.5, 6, 5).round(7))     # el valor exacto
+print(stats.beta.sf(0.5, 13, 11).round(7))
+#> 0.6230469
+#> 0.6611803
 ```
 :::
 
@@ -1509,6 +1629,11 @@ $$\po{\theta_3\mid\y\sim\mathcal{BE}(845,\;2766)}$$
 1 - pbeta(0.23, shape1 = 845, shape2 = 2766)
 #> [1] 0.7136314
 ```
+```python
+from scipy import stats
+print(stats.beta.sf(0.23, 845, 2766).round(7))
+#> 0.7136314
+```
 :::
 
 :::paso p Paso 6 (c). Simulación
@@ -1520,6 +1645,13 @@ set.seed(5834)                                                      # cambia: se
 theta <- rdirichlet(3000, alpha = c(1139, 259, 845, 831, 537))      # cambia: cinco parámetros
 mean(theta[, 1]/theta[, 2] - theta[, 3]/theta[, 4] <= 3.5)          # cambia: el evento pedido
 #> [1] 0.6446667
+```
+```python
+import numpy as np
+rng = np.random.default_rng(5834)
+theta = rng.dirichlet([1139, 259, 845, 831, 537], 3000)
+print((theta[:, 0]/theta[:, 1] - theta[:, 2]/theta[:, 3] <= 3.5).mean().round(7))
+#> 0.658
 ```
 + 📝 Si solo se carga `LaplacesDemon`, con la misma semilla sale 0.6333
 :::

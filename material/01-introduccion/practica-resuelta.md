@@ -296,21 +296,18 @@ for (s in c(0.25, 0.5, 1, 2, 4, 10)) {
 #> 4 0.5078
 #> 10 0.5012
 ```
-
-En Python:
-
 ```python
 import numpy as np
-from scipy.stats import norm
+from scipy import stats
 for s in [0.25, 0.5, 1, 2, 4, 10]:
-    f = norm.pdf(1, [1, 2], s) * 0.5
-    print(s, f[0] / f.sum())
-#> 0.25 0.9996646498695335
-#> 0.5 0.8807970779778824
-#> 1 0.6224593312018546
-#> 2 0.5312093733737563
-#> 4 0.5078118642792043
-#> 10 0.5012499973958399
+    w = stats.norm.pdf(1, loc=[1, 2], scale=s) * 0.5   # fundamental x priori
+    print(s, round(w[0] / w.sum(), 4))
+#> 0.25 0.9997
+#> 0.5 0.8808
+#> 1 0.6225
+#> 2 0.5312
+#> 4 0.5078
+#> 10 0.5012
 ```
 
 ### 4. Pregunta 4: exponencial con θ discreto
@@ -449,6 +446,19 @@ sum(post[theta > 1])
 sum(post * pexp(3, rate = theta))
 #> [1] 0.9670783
 ```
+```python
+import numpy as np
+from scipy import stats
+theta = np.array([1, 2, 3])
+w = stats.expon.pdf(2, scale=1/theta) * [0.2, 0.3, 0.5]   # fundamental x priori
+post = w / w.sum()
+print(post.round(4))
+print(post[theta > 1].sum().round(7))
+print((post * stats.expon.cdf(3, scale=1/theta)).sum().round(7))
+#> [0.6479 0.2631 0.089 ]
+#> 0.3520685
+#> 0.9670783
+```
 
 ### 5. Pregunta 5: logística con θ discreto
 
@@ -534,6 +544,23 @@ e <- exp(-(1 - theta) / 2)
 mal <- e / (2 * (1 + e)) * priori
 sum(mal[theta >= 3]) / sum(mal)
 #> [1] 0.6424037
+```
+```python
+import numpy as np
+from scipy import stats
+theta = np.array([2, 3, 4])
+priori = np.array([0.4, 0.5, 0.1])
+w = stats.logistic.pdf(1, loc=theta, scale=2) * priori   # fundamental x priori
+post = w / w.sum()
+print(post.round(4))
+print(post[theta >= 3].sum().round(7))
+# sin el cuadrado del denominador sale el valor de la hoja
+e = np.exp(-(1 - theta) / 2)
+mal = e / (2 * (1 + e)) * priori
+print((mal[theta >= 3].sum() / mal.sum()).round(7))
+#> [0.4536 0.4744 0.072 ]
+#> 0.5463733
+#> 0.6424037
 ```
 
 :::paso r Paso 5 (c). Predictiva: una observación nueva
@@ -643,6 +670,16 @@ round(post, 4)
 sum(post[mu >= 2])
 #> [1] 0.6960909
 ```
+```python
+import numpy as np
+mu = np.array([1, 2, 3])
+w = np.exp(-abs(3 - mu) / 2) / 4 * [0.5, 0.2, 0.3]   # fundamental x priori
+post = w / w.sum()
+print(post.round(4))
+print(post[mu >= 2].sum().round(7))
+#> [0.3039 0.2004 0.4957]
+#> 0.6960909
+```
 
 ### 7. Pregunta 7: Weibull con α discreto
 
@@ -740,6 +777,17 @@ round(post, 4)
 #> [1] 0.2740 0.5015 0.2246
 sum(post[alfa >= 3 & alfa <= 6])
 #> [1] 0.7754091
+```
+```python
+import numpy as np
+from scipy import stats
+alfa = np.array([3, 5, 7])
+w = stats.weibull_min.pdf(1, alfa, scale=2) * [0.1, 0.4, 0.5]   # fundamental x priori
+post = w / w.sum()
+print(post.round(4))
+print(post[(alfa >= 3) & (alfa <= 6)].sum().round(7))
+#> [0.274  0.5015 0.2246]
+#> 0.7754091
 ```
 
 ### 8. Pregunta 8: exponencial con priori gamma inversa

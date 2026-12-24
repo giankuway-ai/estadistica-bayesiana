@@ -136,6 +136,21 @@ pbeta(0.7/1.7, a, b)                              # P(VE > 30 %)
 #> 1
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python</summary>
+
+```python
+from scipy import stats
+post = stats.beta(0.700102 + 8, 1 + 162)
+ve = lambda t: (1 - 2*t)/(1 - t)
+print(ve(post.ppf([0.975, 0.5, 0.025])).round(3))   # intervalo de 95 % y mediana
+print(post.cdf(0.7/1.7).round(6))                   # P(VE > 30 %)
+#> [0.904 0.949 0.976]
+#> 1.0
+```
+
+</details>
+
 La eficacia queda entre 90 % y 98 %. El análisis oficial ajusta además por el tiempo de seguimiento, por eso su límite inferior cambia un poco (90,3 %).
 
 ## Límites de esta página

@@ -70,6 +70,16 @@ sum(w*(4:6)/18)   # media posterior
 #> [1] 0.1015625 0.3125000 0.5859375
 #> [1] 0.3046875
 ```
+```python
+import numpy as np
+from scipy.special import beta, comb
+w = comb(10, [0, 1, 2])*beta([4, 5, 6], [14, 13, 12])
+w = w/w.sum()
+print(w.round(7))
+print((w*np.array([4, 5, 6])/18).sum().round(7))   # media posterior
+#> [0.1015625 0.3125    0.5859375]
+#> 0.3046875
+```
 
 ### 3. Ley de sucesión de Laplace
 
@@ -145,6 +155,16 @@ El solucionario da (0.21, 0.58) con tablas de la F: es un intervalo parecido, co
 h <- hpd(qbeta, shape1 = 10, shape2 = 16, conf = 0.95)
 h
 #> [1] 0.2056346 0.5683924
+```
+```python
+from scipy import stats
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+print(hpd(stats.beta(10, 16), 0.95).round(7))
+#> [0.2056346 0.5683924]
 ```
 
 ### 5. Priori equivalente a 12 ensayos
@@ -223,6 +243,21 @@ p
 #> [1] 0.2752758
 #> [1] 0.2484316
 ```
+```python
+from scipy import stats
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+post = stats.beta(4, 10)
+print(hpd(post, 0.5).round(7))
+print(post.median().round(7))
+print(post.cdf(86/433).round(7))
+#> [0.1760361 0.3352764]
+#> 0.2752758
+#> 0.2484316
+```
 
 ### 7. ¿Cuánto cambia la posterior según la priori no informativa?
 
@@ -259,6 +294,19 @@ rbind(h1, h2, h3)
 #> h1 0.4874300 0.7643371
 #> h2 0.4853335 0.7587464
 #> h3 0.4834131 0.7534354
+```
+```python
+from scipy import stats
+from scipy.optimize import minimize_scalar
+def hpd(d, conf):   # el intervalo más corto que junta esa probabilidad
+    largo = lambda p: d.ppf(p + conf) - d.ppf(p)
+    p = minimize_scalar(largo, bounds=(0, 1 - conf), method='bounded', options={'xatol': 1e-12}).x
+    return d.ppf([p, p + conf])
+for a, b in [(20, 12), (20.5, 12.5), (21, 13)]:
+    print(hpd(stats.beta(a, b), 0.90).round(7))
+#> [0.48743   0.7643371]
+#> [0.4853335 0.7587464]
+#> [0.4834131 0.7534354]
 ```
 
 ### 8. Priori beta con media 0.6 y desviación 0.3
@@ -316,6 +364,19 @@ round(cbind(a, b, media = an/(an + bn),
 #> [3,]  0.5   0.500 0.6499 0.0151
 #> [4,]  6.0   4.000 0.6495 0.0150
 #> [5,] 60.0 140.000 0.5917 0.0142
+```
+```python
+import pandas as pd
+from scipy import stats
+d = pd.DataFrame({'a': [1, 1, 0.5, 6, 60], 'b': [0.667, 1, 0.5, 4, 140]})
+post = stats.beta(d.a + 650, d.b + 350)
+print(d.assign(media=post.mean(), DE=post.std()).round(4).to_string(index=False))
+#>    a       b  media     DE
+#>  1.0   0.667 0.6499 0.0151
+#>  1.0   1.000 0.6497 0.0151
+#>  0.5   0.500 0.6499 0.0151
+#>  6.0   4.000 0.6495 0.0150
+#> 60.0 140.000 0.5917 0.0142
 ```
 
 ### 9. Predictiva a priori y varianza posterior
@@ -562,6 +623,18 @@ round(r, 1)
 #> [1,] 150.7 39 138.5 163 109.7 191.8
 #> [2,] 150.1  4 146.2 154 110.7 189.5
 ```
+```python
+import numpy as np
+import pandas as pd
+n = np.array([10, 100])
+m = (180 + 600*n)/(1 + 4*n)
+v = 1600/(1 + 4*n)
+e, e2 = 1.96*np.sqrt(v), 1.96*np.sqrt(v + 400)
+print(pd.DataFrame(dict(m=m, v=v, li=m - e, ls=m + e, li_nueva=m - e2, ls_nueva=m + e2)).round(1).to_string(index=False))
+#>     m    v    li    ls  li_nueva  ls_nueva
+#> 150.7 39.0 138.5 163.0     109.7     191.8
+#> 150.1  4.0 146.2 154.0     110.7     189.5
+```
 
 ### 15. Doce observaciones con priori de referencia
 
@@ -596,6 +669,14 @@ y <- c(15.644, 16.437, 17.287, 14.448, 15.308, 15.169,
 i <- mean(y) + c(-1, 1)*qnorm(0.95)*sqrt(1/12)
 i
 #> [1] 15.88042 16.83008
+```
+```python
+import numpy as np
+from scipy import stats
+y = [15.644, 16.437, 17.287, 14.448, 15.308, 15.169,
+     18.123, 17.635, 17.259, 16.311, 15.390, 17.252]
+print(stats.norm.ppf([0.05, 0.95], np.mean(y), np.sqrt(1/12)).round(5))
+#> [15.88042 16.83008]
 ```
 
 ### 16. ¿Cuántos datos para reducir la varianza a la k-ésima parte?
@@ -656,6 +737,16 @@ b
 dnorm(c(0, b), 0.33, 0.2)
 #> [1] 0.6638651
 #> [1] 0.5113246 0.4951846
+```
+```python
+import numpy as np
+from scipy import stats
+q = stats.norm.cdf(-1.65) + 0.95*stats.norm.cdf(1.65)
+b = 0.33 + 0.2*stats.norm.ppf(q)
+print(b.round(7))
+print(stats.norm.pdf([0, b], 0.33, 0.2).round(7))
+#> 0.6638651
+#> [0.5113246 0.4951846]
 ```
 
 ### 18. Juntar dos opiniones independientes
@@ -756,6 +847,18 @@ integrate(f, 1, Inf)$value/integrate(f, -Inf, Inf)$value   # otra vía
 #> [1] 0.633823
 #> [1] 0.633823
 ```
+```python
+import numpy as np
+from scipy import stats
+from scipy.integrate import quad
+w = np.array([2/3, 1/3])*stats.norm.pdf(2, [0, 1], np.sqrt(2))
+w = w/w.sum()
+print((w*stats.norm.sf(1, [1, 1.5], np.sqrt(1/2))).sum().round(7))
+f = lambda t: stats.norm.pdf(2, t)*(2/3*stats.norm.pdf(t, 0) + 1/3*stats.norm.pdf(t, 1))
+print(round(quad(f, 1, np.inf)[0]/quad(f, -np.inf, np.inf)[0], 7))   # otra vía
+#> 0.633823
+#> 0.633823
+```
 
 ## Normal con media conocida
 
@@ -798,6 +901,13 @@ i
 5652.96/qchisq(c(0.95, 0.05), 38)   # con 38 grados
 #> [1] 108.3102 234.8068
 #> [1] 105.8933 227.1734
+```
+```python
+from scipy import stats
+print((5652.96/stats.chi2.ppf([0.95, 0.05], 37)).round(5))
+print((5652.96/stats.chi2.ppf([0.95, 0.05], 38)).round(5))   # con 38 grados
+#> [108.31019 234.80679]
+#> [105.89331 227.17335]
 ```
 
 ## Poisson y exponencial con priori gamma
@@ -850,6 +960,15 @@ rbind(i1, i2)
 #>         [,1]      [,2]
 #> i1 0.6070878 0.8032465
 #> i2 0.6069624 0.7866760
+```
+```python
+from scipy import stats
+print(stats.gamma.ppf([0.025, 0.975], 196.5, scale=1/280).round(7))
+b = 0.66/0.115**2
+a = 0.66*b
+print(stats.gamma.ppf([0.025, 0.975], a + 196, scale=1/(b + 280)).round(7))
+#> [0.6070878 0.8032465]
+#> [0.6069624 0.786676 ]
 ```
 
 ### 23. Accidentes aéreos: ¿tasa por año o por kilómetro?
@@ -921,6 +1040,23 @@ rbind(A, B, C, D)
 #> B   22   46
 #> C  638  747
 #> D  904 1034
+```
+```python
+import numpy as np
+from scipy import stats
+acc = np.array([24, 25, 31, 31, 22, 21, 26, 20, 16, 22])
+mue = np.array([734, 516, 754, 877, 814, 362, 764, 809, 223, 1066])
+tasa = np.array([0.19, 0.12, 0.15, 0.16, 0.14, 0.06, 0.13, 0.13, 0.03, 0.15])
+x = mue/tasa/1000            # millas, en unidades de 10^11
+pred = lambda a, b, xn: stats.nbinom.ppf([0.025, 0.975], a, b/(b + xn))
+print('A', pred(acc.sum(), 10, 1))
+print('B', pred(acc.sum(), x.sum(), 8))
+print('C', pred(mue.sum(), 10, 1))
+print('D', pred(mue.sum(), x.sum(), 8))
+#> A [14. 34.]
+#> B [22. 46.]
+#> C [638. 747.]
+#> D [ 904. 1034.]
 ```
 
 ### 24. Media y varianza de la binomial negativa, sin integrar
@@ -1114,6 +1250,17 @@ m
 #> [1] 147 159 167 175 186
 #> [1]  76 120 167 207 261
 ```
+```python
+import numpy as np
+from scipy import stats
+q = [0.05, 0.25, 0.50, 0.75, 0.95]
+print(stats.norm.ppf(q, 1000/6, np.sqrt(1000*5/36)).round())
+k = np.arange(1001)
+Fy = 0.25*stats.binom.cdf(k, 1000, 1/12) + 0.5*stats.binom.cdf(k, 1000, 1/6) + 0.25*stats.binom.cdf(k, 1000, 1/4)
+print(np.searchsorted(Fy, q))   # el primer valor cuya acumulada llega a q
+#> [147. 159. 167. 175. 186.]
+#> [ 76 120 167 207 261]
+```
 
 ## Prioris, suficiencia y otros modelos
 
@@ -1182,6 +1329,13 @@ f <- v^(-3)/sum(v^(-3))
 k <- v[min(which(cumsum(f) >= 0.5))]
 k
 #> [1] 141
+```
+```python
+import numpy as np
+v = np.arange(100.0, 1000001)
+f = v**-3/(v**-3).sum()
+print(v[(f.cumsum() >= 0.5).argmax()])
+#> 141.0
 ```
 
 ### 32. Jeffreys para la forma de una Pareto

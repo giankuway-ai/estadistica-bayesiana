@@ -62,6 +62,14 @@ iv <- (n - 1)*var(y)/qchisq(c(0.95, 0.05), n - 1)
 im
 iv
 ```
+```python
+import numpy as np
+from scipy import stats
+y = np.array([4.17, 5.58, 5.18, 6.11, 4.50, 4.61, 5.17, 4.53, 5.33, 5.14])
+n = len(y); s2 = y.var(ddof=1)
+print(stats.t.ppf([0.05, 0.95], n - 1, y.mean(), np.sqrt(s2/n)).round(6))
+print(((n - 1)*s2/stats.chi2.ppf([0.95, 0.05], n - 1)).round(7))
+```
 
 ### Prueba con priori normal chi-cuadrado inversa
 
@@ -100,6 +108,15 @@ Sn <- 350 + 99*30 + 100/101*(89 - 85)^2
 i0 <- 85 + qt(c(0.25, 0.75), 4)*sqrt(350/4/1)
 i1 <- mn + qt(c(0.25, 0.75), 104)*sqrt(Sn/104/101)
 rbind(i0, i1)
+```
+```python
+import numpy as np
+from scipy import stats
+mn = (1*85 + 100*89)/101
+Sn = 350 + 99*30 + 100/101*(89 - 85)**2
+c = [0.25, 0.75]
+print(stats.t.ppf(c, 4, 85, np.sqrt(350/4/1)).round(5))
+print(stats.t.ppf(c, 104, mn, np.sqrt(Sn/104/101)).round(5))
 ```
 
 ### Una fórmula más estable para la suma de cuadrados
@@ -194,6 +211,27 @@ z <- function() {
 e <- mean((z() - z())^2)
 e
 ```
+```python
+import numpy as np
+from scipy import stats
+import pandas as pd
+y = [10, 10, 12, 11, 9]
+rng = np.random.default_rng(500)
+mu, ls = [v.ravel() for v in np.meshgrid(np.linspace(3, 18, 300), np.linspace(-2, 4, 300))]
+F = stats.norm(mu, np.exp(ls))
+a = sum(F.logpdf(yi) for yi in y)
+b = sum(np.log(F.cdf(yi + 0.5) - F.cdf(yi - 0.5)) for yi in y)
+def simula(l):
+    p = np.exp(l - l.max())
+    i = rng.choice(len(p), 20000, p=p/p.sum())
+    return mu[i], np.exp(ls[i])
+A, B = simula(a), simula(b)
+res = lambda x: [x.mean(), *np.quantile(x, [0.025, 0.5, 0.975])]
+print(pd.DataFrame([res(A[0]), res(B[0]), res(A[1]), res(B[1])], ['mu exacto', 'mu redondeo', 'sigma exacto', 'sigma redondeo'], ['media', 'q025', 'q500', 'q975']).round(2).to_string())
+post = stats.norm(*B)
+z = lambda: post.ppf(rng.uniform(post.cdf(9.5), post.cdf(10.5)))
+print(((z() - z())**2).mean().round(4))
+```
 
 ### Normal multivariada: completar cuadrados con matrices
 
@@ -287,6 +325,15 @@ q <- quantile(d, c(0.025, 0.975))
 q
 mean(d > 0)
 ```
+```python
+import numpy as np
+rng = np.random.default_rng(500)
+mu_c = 1.013 + 0.24/np.sqrt(32)*rng.standard_t(31, 100000)
+mu_t = 1.173 + 0.20/np.sqrt(36)*rng.standard_t(35, 100000)
+d = mu_t - mu_c
+print(np.quantile(d, [0.025, 0.975]).round(5))
+print((d > 0).mean())
+```
 
 ### Dos analistas, mismos días
 
@@ -325,6 +372,14 @@ B <- c(12.18, 12.37, 12.38, 12.36, 12.47, 12.48, 12.57, 12.28, 12.42)
 w <- B - A
 i <- mean(w) + qt(c(0.05, 0.95), 8)*sd(w)/3
 i
+```
+```python
+import numpy as np
+from scipy import stats
+A = np.array([12.04, 12.37, 12.35, 12.43, 12.34, 12.36, 12.48, 12.33, 12.33])
+B = np.array([12.18, 12.37, 12.38, 12.36, 12.47, 12.48, 12.57, 12.28, 12.42])
+w = B - A
+print(stats.t.ppf([0.05, 0.95], 8, w.mean(), w.std(ddof=1)/3).round(8))
 ```
 
 ### Pares con varianzas distintas
@@ -390,6 +445,17 @@ ia <- d + qnorm(c(0.05, 0.95))*0.1*sqrt(1/9 + 1/12)
 s2 <- (8*var(A) + 11*var(B))/19
 ib <- d + qt(c(0.05, 0.95), 19)*sqrt(s2*(1/9 + 1/12))
 rbind(ia, ib)
+```
+```python
+import numpy as np
+from scipy import stats
+A = np.array([12.38, 12.53, 12.25, 12.37, 12.48, 12.58, 12.43, 12.43, 12.30])
+B = np.array([12.25, 12.45, 12.31, 12.31, 12.30, 12.20, 12.25, 12.25, 12.26, 12.42, 12.17, 12.09])
+d = A.mean() - B.mean()
+c = [0.05, 0.95]
+print(stats.norm.ppf(c, d, 0.1*np.sqrt(1/9 + 1/12)).round(8))
+s2 = (8*A.var(ddof=1) + 11*B.var(ddof=1))/19
+print(stats.t.ppf(c, 19, d, np.sqrt(s2*(1/9 + 1/12))).round(8))
 ```
 
 ### Una muestra con el doble de varianza
@@ -458,6 +524,17 @@ q <- quantile(d, c(0.05, 0.95))
 q
 (q[2] - 0.9)/sqrt(var(A)/10 + var(C)/9)   # percentil estandarizado
 ```
+```python
+import numpy as np
+A = np.array([22.0, 23.9, 20.9, 23.8, 25.0, 24.0, 21.7, 23.8, 22.8, 23.1])
+C = np.array([23.2, 22.0, 22.2, 21.2, 21.6, 21.9, 22.0, 22.9, 22.8])
+sA, sC = A.std(ddof=1), C.std(ddof=1)
+rng = np.random.default_rng(500)
+d = A.mean() - C.mean() + sA/np.sqrt(10)*rng.standard_t(9, 200000) - sC/3*rng.standard_t(8, 200000)
+q = np.quantile(d, [0.05, 0.95])
+print(q.round(6))
+print(((q[1] - 0.9)/np.sqrt(sA**2/10 + sC**2/9)).round(6))   # percentil estandarizado
+```
 
 ### Cociente de dos varianzas: aparece la F
 
@@ -517,6 +594,13 @@ k <- 7.533/1.112
 i1 <- k*qf(c(0.025, 0.975), 24, 14)
 i2 <- sqrt(9*qf(c(0.005, 0.995), 9, 9))
 rbind(i1, i2)
+```
+```python
+import numpy as np
+from scipy import stats
+k = 7.533/1.112
+print((k*stats.f.ppf([0.025, 0.975], 24, 14)).round(6))
+print(np.sqrt(9*stats.f.ppf([0.005, 0.995], 9, 9)).round(6))
 ```
 
 ### De la F a la beta
@@ -581,6 +665,13 @@ set.seed(500)
 d <- rbeta(100000, 289, 333) - rbeta(100000, 295, 308)
 mean(d > 0)
 quantile(d, c(0.025, 0.5, 0.975))
+```
+```python
+import numpy as np
+rng = np.random.default_rng(500)
+d = rng.beta(289, 333, 100000) - rng.beta(295, 308, 100000)
+print((d > 0).mean())
+print(np.quantile(d, [0.025, 0.5, 0.975]).round(7))
 ```
 
 ### La trinomial es familia exponencial, y su Jeffreys
@@ -669,6 +760,17 @@ cv <- function(n) {      # comprobación numérica con r = 1
 }
 c(cv(n - 1), cv(n))
 ```
+```python
+from math import ceil, sqrt
+from scipy.integrate import quad
+g = (-1 + sqrt(1 + 4*20002))/2
+n = ceil(g + 1)
+print(n)
+def cv(n):      # comprobación numérica con r = 1
+    m = lambda k: quad(lambda t: t**(n - 1 - k)*(1 - t), 0, 1, epsabs=0, epsrel=1e-10)[0]
+    return sqrt(m(2)*m(0)/m(1)**2 - 1)
+print(round(cv(n - 1), 9), round(cv(n), 9))
+```
 
 ## Comparar proporciones
 
@@ -720,6 +822,17 @@ or <- function(a) {
 r <- rbind(uniforme = or(1), jeffreys = or(0.5), haldane = or(0.001))
 round(r, 3)
 ```
+```python
+import numpy as np
+rng = np.random.default_rng(500)
+def razon(a):
+    p0 = rng.beta(39 + a, 635 + a, 200000)
+    p1 = rng.beta(22 + a, 658 + a, 200000)
+    o = p1/(1 - p1)/(p0/(1 - p0))
+    return np.array([*np.quantile(o, [0.025, 0.5, 0.975]), (o < 1).mean()]).round(3)
+for nombre, a in [('uniforme', 1), ('jeffreys', 0.5), ('haldane', 0.001)]:
+    print(nombre, razon(a))
+```
 
 ### Radiación en cáncer de pulmón
 
@@ -760,6 +873,15 @@ p
 set.seed(500)
 mean(rbeta(200000, 56, 252) - rbeta(200000, 34, 212) > 0.01)   # sin aproximar
 ```
+```python
+import numpy as np
+from scipy import stats
+m = 56/308 - 34/246
+v = 56*252/(308**2*309) + 34*212/(246**2*247)
+print(stats.norm.cdf((m - 0.01)/np.sqrt(v)).round(7))
+rng = np.random.default_rng(500)
+print((rng.beta(56, 252, 200000) - rng.beta(34, 212, 200000) > 0.01).mean())   # sin aproximar
+```
 
 ### Penicilina con información previa
 
@@ -795,6 +917,15 @@ p
 set.seed(500)
 mean(rbeta(200000, 11, 15) > rbeta(200000, 52, 64))   # sin aproximar
 ```
+```python
+import numpy as np
+from scipy import stats
+m = np.log(10.5*63.5/(14.5*51.5))
+v = 1/11 + 1/15 + 1/52 + 1/64
+print(stats.norm.cdf(m/np.sqrt(v)).round(7))
+rng = np.random.default_rng(500)
+print((rng.beta(11, 15, 200000) > rng.beta(52, 64, 200000)).mean())   # sin aproximar
+```
 
 ### Género gramatical y símbolos
 
@@ -829,6 +960,15 @@ v <- 1/45 + 1/28 + 1/30 + 1/29
 pnorm(m/sqrt(v))
 set.seed(500)
 mean(rbeta(200000, 45.5, 28.5) > rbeta(200000, 30.5, 29.5))   # Jeffreys, sin aproximar
+```
+```python
+import numpy as np
+from scipy import stats
+m = np.log(45*29/(28*30))
+v = 1/45 + 1/28 + 1/30 + 1/29
+print(stats.norm.cdf(m/np.sqrt(v)).round(7))
+rng = np.random.default_rng(500)
+print((rng.beta(45.5, 28.5, 200000) > rng.beta(30.5, 29.5, 200000)).mean())   # Jeffreys, sin aproximar
 ```
 
 ## Conteos
@@ -891,6 +1031,16 @@ q <- quantile(d, c(0.025, 0.975))
 q
 mean(d > 0)
 ```
+```python
+import numpy as np
+y = np.array([16/74, 9/99, 10/58, 13/70, 19/122, 20/77, 18/104, 17/129, 35/308, 55/119])
+z = np.array([12/125, 1/19, 2/16, 4/48, 9/217, 7/74, 9/38, 8/162])
+rng = np.random.default_rng(500)
+d = (y.mean() + y.std(ddof=1)/np.sqrt(10)*rng.standard_t(9, 100000)
+     - z.mean() - z.std(ddof=1)/np.sqrt(8)*rng.standard_t(7, 100000))
+print(np.quantile(d, [0.025, 0.975]).round(6))
+print((d > 0).mean())
+```
 
 ### Diferencia de dos Poisson
 
@@ -915,6 +1065,13 @@ $$\boxed{x-y\approx\mathcal N(-2.5,\;19.5)}$$
 d <- 0
 for (x in 0:80) d <- d + dpois(x, 8.5)*(1 - ppois(x, 11))   # Pr(x - y < 0)
 c(exacta = d, normal = pnorm((-0.5 + 2.5)/sqrt(19.5)))
+```
+```python
+import numpy as np
+from scipy import stats
+x = np.arange(81)
+print((stats.poisson.pmf(x, 8.5)*stats.poisson.sf(x, 11)).sum().round(7))   # Pr(x - y < 0), exacta
+print(stats.norm.cdf((-0.5 + 2.5)/np.sqrt(19.5)).round(7))                  # aproximación normal
 ```
 
 ### Contar animales sin saber cuántos hay ni cuántos se ven
@@ -968,6 +1125,18 @@ p <- sum(f[N > 100])
 p
 N[sapply(c(0.025, 0.5, 0.975), function(q) which(cumsum(f) >= q)[1])]
 ```
+```python
+import numpy as np
+from scipy.special import betaln, gammaln
+y = [53, 57, 66, 67, 72]
+N = np.arange(72, 200001)
+lcomb = lambda n, k: gammaln(n + 1) - gammaln(k + 1) - gammaln(n - k + 1)
+l = -np.log(N) + betaln(sum(y) + 1, 5*N - sum(y) + 1) + sum(lcomb(N, yi) for yi in y)
+f = np.exp(l - l.max())
+f = f/f.sum()
+print(f[N > 100].sum().round(7))
+print(N[np.searchsorted(f.cumsum(), [0.025, 0.5, 0.975])])
+```
 
 ### Accidentes aéreos con tendencia
 
@@ -1018,4 +1187,22 @@ qp <- quantile(rpois(50000, m), c(0.025, 0.975))
 qb
 quantile(m, c(0.025, 0.5, 0.975))
 qp
+```
+```python
+import numpy as np
+y = [24, 25, 31, 31, 22, 21, 26, 20, 16, 22]
+t = np.arange(1976, 1986) - 1980.5
+a, b = [v.ravel() for v in np.meshgrid(np.linspace(15, 34, 300), np.linspace(-3.2, 2.2, 300))]
+l = np.zeros(len(a))
+for yi, ti in zip(y, t):
+    m = a + b*ti
+    l += np.where(m > 0, yi*np.log(np.maximum(m, 1e-9)) - m, -np.inf)
+p = np.exp(l - l.max())
+rng = np.random.default_rng(500)
+i = rng.choice(len(p), 50000, p=p/p.sum())
+m = np.maximum(a[i] + 5.5*b[i], 0)
+c = [0.025, 0.5, 0.975]
+print(np.quantile(b[i], [0.025, 0.975]).round(4))
+print(np.quantile(m, c).round(3))
+print(np.quantile(rng.poisson(m), [0.025, 0.975]))
 ```

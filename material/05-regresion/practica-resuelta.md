@@ -62,6 +62,19 @@ modelo
 #> (Intercept)       Tiempo       Genero
 #>     -1610.3        120.9       -163.0
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('PasoBebe.txt', sep=r'\s+')
+y = d['Peso'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Tiempo', 'Genero']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+#> [-1610.2825   120.8943  -163.0393]
+```
 + Queda
 $$\boxed{\hat y=-1610.3+120.9\,x_1-163.0\,x_2}$$
 + Cada semana más suma cerca de 121 g; a igual tiempo, las niñas pesan unos 163 g menos.
@@ -198,6 +211,29 @@ head(theta$sigma, 3)   # cambia: solo 3 valores
 #> [3,]    -1215.901 112.0710 -149.75054
 #> [1] 183.2494 223.4410 154.6454
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('PasoBebe.txt', sep=r'\s+')
+y = d['Peso'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Tiempo', 'Genero']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(5971)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 5000)
+print(beta[:3].round(3))              # tres simulaciones
+print(sigma[:3].round(4))
+#> [-1610.2825   120.8943  -163.0393]
+#> [[ -175.784    83.611   -51.178]
+#>  [-1647.514   124.72   -234.861]
+#>  [ -872.409   101.815  -124.048]]
+#> [239.8921 227.6827 189.4322]
+```
 :::
 
 :::paso n Paso (b). Modelo estimado
@@ -206,6 +242,10 @@ head(theta$sigma, 3)   # cambia: solo 3 valores
 apply(theta$beta, 2, median)
 #> X(Intercept)      XTiempo      XGenero
 #>   -1603.1038     120.6177    -165.4259
+```
+```python
+print(np.median(beta, axis=0).round(4))
+#> [-1571.992    119.9     -162.9569]
 ```
 + Queda
 $$\boxed{\begin{gathered}\hat y=-1603.1038+120.6177\,x_1\\-165.4259\,x_2\end{gathered}}$$
@@ -361,6 +401,27 @@ apply(media.peso, 2, median)   # cambia: el nombre
 #> (Intercept)       Tiempo       Genero
 #>     -1610.3        120.9       -163.0
 #> [1] 2743.448 3063.292
+```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('PasoBebe.txt', sep=r'\s+')
+y = d['Peso'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Tiempo', 'Genero']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(5971)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 5000)
+casos = np.array([[1, 36, 0], [1, 40, 1]])   # niño de 36 semanas, niña de 40
+media = beta @ casos.T
+print(np.median(media, axis=0).round(3))
+#> [-1610.2825   120.8943  -163.0393]
+#> [2742.543 3062.909]
 ```
 + Queda
 $$\boxed{\begin{gathered}\text{niño 36 sem.: }2743.448\text{ g}\\\text{niña 40 sem.: }3063.292\text{ g}\end{gathered}}$$
@@ -529,6 +590,27 @@ apply(pred.peso, 2, median)   # cambia: el nombre
 #> (Intercept)       Tiempo       Genero
 #>     -1610.3        120.9       -163.0
 #> [1] 2615.231 2942.815
+```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('PasoBebe.txt', sep=r'\s+')
+y = d['Peso'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Tiempo', 'Genero']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(5971)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 5000)
+casos = np.array([[1, 35, 0], [1, 39, 1]])   # los dos bebés
+pred = beta @ casos.T + sigma[:, None]*rng.standard_normal((5000, 2))   # se suma el error de cada bebé
+print(np.median(pred, axis=0).round(3))
+#> [-1610.2825   120.8943  -163.0393]
+#> [2624.458 2936.296]
 ```
 + Queda
 $$\boxed{\begin{gathered}\tilde y_{\text{niño, 35}}=2615.231\text{ g}\\\tilde y_{\text{niña, 39}}=2942.815\text{ g}\end{gathered}}$$
@@ -709,6 +791,40 @@ PasoBebe[i, ]
 #>   Tiempo Peso Genero
 #> 4     35 2925      0
 ```
+```python
+from scipy import stats
+import numpy as np
+import pandas as pd
+d = pd.read_csv('PasoBebe.txt', sep=r'\s+')
+y = d['Peso'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Tiempo', 'Genero']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(5971)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 5000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 5000)
+# lo que hace bayesresiduals: probabilidad de que el error pase de k desviaciones
+def outlier(k):
+    e = (y - X @ b)[:, None]/sigma
+    h = np.sqrt((X @ V * X).sum(axis=1))[:, None]
+    return (stats.norm.sf((k - e)/h) + stats.norm.cdf((-k - e)/h)).mean(axis=1)
+np.set_printoptions(suppress=True)   # sin notación científica
+prob = outlier(1.5)
+print(prob.round(4))
+print((2*stats.norm.cdf(-1.5)).round(7))   # antes de ver los datos
+i = prob.argmax()
+print(i + 1, d.iloc[i].to_dict())          # Python cuenta desde 0
+#> [-1610.2825   120.8943  -163.0393]
+#> [0.4371 0.0907 0.0005 0.6384 0.0189 0.     0.0024 0.3837 0.3098 0.1018
+#>  0.1447 0.     0.4171 0.0699 0.0105 0.0001 0.0214 0.0047 0.0002 0.056
+#>  0.1046 0.0511 0.0001 0.0574]
+#> 0.1336144
+#> 4 {'Tiempo': 35, 'Peso': 2925, 'Genero': 0}
+```
 + ![Probabilidad posterior de ser outlier según las semanas de gestación](diagramas/outliers-bebe.svg)
 + Queda: la observación 4, con $p_4\approx0.638$ frente a 0.134 a priori
 $$\boxed{x_1=35\text{ semanas},\qquad x_2=0\text{ (niño)}}$$
@@ -840,6 +956,29 @@ head(theta$sigma, 3)   # cambia: solo 3 valores
 #> [3,]   -0.2716724 -0.1212225  1.861752e-04  0.002274405
 #> [1] 0.008194105 0.010485147 0.010060711
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('ConsumoCerveza.txt', sep=r'\s+')
+y = d['Consumo'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Precio', 'Ingreso', 'Temperatura']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(*b.round(9))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(9302)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 8000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 8000)
+print(beta[:3])                       # tres simulaciones
+print(sigma[:3])
+#> 0.635798322 -0.341866418 1.8693e-05 0.002143812
+#> [[ 1.16935049 -0.50957839 -0.00005945  0.00158563]
+#>  [ 0.37697124 -0.19087051  0.00002847  0.0025131 ]
+#>  [ 0.29798588 -0.27990113  0.00009245  0.00199666]]
+#> [0.00766689 0.00848677 0.00793004]
+```
 :::
 
 :::paso n Paso (a). Modelo estimado
@@ -852,6 +991,15 @@ round(colMeans(theta$beta > 0), 4)   # cambia: probabilidad de que cada coeficie
 #>  0.64093702915 -0.34261405512  0.00001812497  0.00214532039
 #> X(Intercept)      XPrecio     XIngreso XTemperatura
 #>       0.8816       0.0145       0.5629       0.9961
+```
+```python
+nombres = ['intercepto', 'Precio', 'Ingreso', 'Temperatura']
+for nom, med, pos in zip(nombres, np.median(beta, axis=0), (beta > 0).mean(axis=0)):
+    print(f'{nom:12} {med:12.8f}   Pr(positivo) = {pos:.4f}')
+#> intercepto     0.63090948   Pr(positivo) = 0.8782
+#> Precio        -0.34112666   Pr(positivo) = 0.0141
+#> Ingreso        0.00001952   Pr(positivo) = 0.5651
+#> Temperatura    0.00214174   Pr(positivo) = 0.9948
 ```
 + Queda
 $$\boxed{\begin{gathered}\hat y=0.6409370-0.3426141\,x_1\\+0.00001812497\,x_2+0.002145320\,x_3\end{gathered}}$$
@@ -1018,6 +1166,27 @@ apply(pred.consumo, 2, median)   # cambia: el nombre
 #>   6.358e-01   -3.419e-01    1.869e-05    2.144e-03
 #> [1] 0.3685159
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('ConsumoCerveza.txt', sep=r'\s+')
+y = d['Consumo'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Precio', 'Ingreso', 'Temperatura']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(*b.round(9))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(9302)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 8000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 8000)
+caso = np.array([1, 1.35, 3500, 60])   # precio, ingreso, temperatura
+pred = beta @ caso + sigma*rng.standard_normal(8000)
+print(np.median(pred).round(7))
+#> 0.635798322 -0.341866418 1.8693e-05 0.002143812
+#> 0.3684062
+```
 + Queda
 $$\boxed{\tilde y=0.3685159\text{ litros por semana}}$$
 :::
@@ -1147,6 +1316,29 @@ head(theta$sigma, 3)   # cambia: solo 3 valores
 #> [3,]    -34.56327 0.2078064 0.4391435   0.13087222 0.2898100
 #> [1] 4.566734 4.838027 5.318818
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('ResistenciaCable.txt', sep=r'\s+')
+y = d['Resistencia'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Fuerza', 'Potencia', 'Temperatura', 'Tiempo']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(7543)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 8000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 8000)
+print(beta[:3])                       # tres simulaciones
+print(sigma[:3])
+#> [-37.4767   0.2117   0.4983   0.1297   0.2583]
+#> [[-29.41457819   0.02451082   0.60342821   0.04128624   0.6433857 ]
+#>  [-53.93218692  -0.31962584   0.64231746   0.28580964   0.03239748]
+#>  [-24.77493165   0.23850929   0.42715874   0.13824377  -0.15673553]]
+#> [5.58827358 7.55087408 8.18055128]
+```
 :::
 
 :::paso n Paso (a). Modelo estimado
@@ -1156,6 +1348,10 @@ coef.bayes <- apply(theta$beta, 2, median)   # cambia: se guarda
 print(coef.bayes, digits = 9)   # cambia: más decimales
 #>  X(Intercept)       XFuerza     XPotencia  XTemperatura       XTiempo
 #> -37.492937015   0.210712255   0.497367898   0.129362324   0.255904279
+```
+```python
+print(np.median(beta, axis=0).round(9))
+#> [-37.52538904   0.21251618   0.49809741   0.12901795   0.26072899]
 ```
 + Queda
 $$\boxed{\begin{gathered}\hat y=-37.4929370\\+0.2107123\,x_1+0.4973679\,x_2\\+0.1293623\,x_3+0.2559043\,x_4\end{gathered}}$$
@@ -1322,6 +1518,27 @@ apply(pred.resistencia, 2, median)   # cambia: el nombre
 #>    -37.4767       0.2117       0.4983       0.1297       0.2583
 #> [1] 34.67779
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('ResistenciaCable.txt', sep=r'\s+')
+y = d['Resistencia'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d[['Fuerza', 'Potencia', 'Temperatura', 'Tiempo']]])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(b.round(4))
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(7543)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 8000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 8000)
+caso = np.array([1, 32, 70, 200, 18])   # el cable
+pred = beta @ caso + sigma*rng.standard_normal(8000)
+print(np.median(pred).round(5))
+#> [-37.4767   0.2117   0.4983   0.1297   0.2583]
+#> 34.75359
+```
 + Queda
 $$\boxed{\tilde y=34.67779\text{ gm}}$$
 :::
@@ -1444,6 +1661,37 @@ theta <- blinreg(modelo$y, modelo$x, 6000)   # cambia: el número de simulacione
 #>       black       lstat
 #>    0.009312   -0.524758
 ```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('Boston.txt', sep=r'\s+')   # en R: write.table(MASS::Boston, 'Boston.txt', row.names = FALSE)
+y = d['medv'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d.drop(columns='medv')])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+nombres = ['intercepto', *d.columns.drop('medv')]
+print(pd.Series(b, nombres).round(6).to_string())
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(6341)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 6000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 6000)
+#> intercepto    36.459488
+#> crim          -0.108011
+#> zn             0.046420
+#> indus          0.020559
+#> chas           2.686734
+#> nox          -17.766611
+#> rm             3.809865
+#> age            0.000692
+#> dis           -1.475567
+#> rad            0.306049
+#> tax           -0.012335
+#> ptratio       -0.952747
+#> black          0.009312
+#> lstat         -0.524758
+```
 :::
 
 :::paso n Paso (a). Modelo estimado
@@ -1457,6 +1705,23 @@ round(coef.bayes, 6)   # cambia: seis decimales
 #>     3.801248     0.000562    -1.477094     0.307892    -0.012374    -0.948506
 #>       Xblack       Xlstat
 #>     0.009337    -0.524724
+```
+```python
+print(pd.Series(np.median(beta, axis=0), nombres).round(6).to_string())
+#> intercepto    36.439702
+#> crim          -0.108013
+#> zn             0.046037
+#> indus          0.019420
+#> chas           2.706191
+#> nox          -17.698288
+#> rm             3.815236
+#> age            0.000726
+#> dis           -1.479084
+#> rad            0.304576
+#> tax           -0.012299
+#> ptratio       -0.954513
+#> black          0.009283
+#> lstat         -0.524254
 ```
 + Queda
 $$\boxed{\begin{aligned}\widehat{medv}=\;&36.374447\\&-0.107725\,crim\\&+0.046481\,zn\\&+0.019492\,indus\\&+2.682172\,chas\\&-17.704898\,nox\\&+3.801248\,rm\\&+0.000562\,age\\&-1.477094\,dis\\&+0.307892\,rad\\&-0.012374\,tax\\&-0.948506\,ptratio\\&+0.009337\,black\\&-0.524724\,lstat\end{aligned}}$$
@@ -1576,6 +1841,25 @@ sum(abs(coef.bayes[-1]))   # cambia: la norma; [-1] quita el intercepto
 median(rowSums(abs(theta$beta[, -1])))   # cambia: la norma en cada simulación
 #> [1] 27.64251
 #> [1] 27.69426
+```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('Boston.txt', sep=r'\s+')   # en R: write.table(MASS::Boston, 'Boston.txt', row.names = FALSE)
+y = d['medv'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d.drop(columns='medv')])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(6341)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 6000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 6000)
+print(abs(np.median(beta, axis=0)[1:]).sum().round(5))     # [1:] quita el intercepto
+print(np.median(abs(beta[:, 1:]).sum(axis=1)).round(5))   # la norma en cada simulación
+#> 27.67792
+#> 27.72316
 ```
 + Queda
 $$\boxed{\widehat{\mathcal L_1}=27.64251}$$
@@ -1736,6 +2020,34 @@ sum(prob.outlier > 0.5)   # cambia: cuántas pasan de 0.5
 #> [1] 0.04550026
 #> [1] 24
 ```
+```python
+from scipy import stats
+import numpy as np
+import pandas as pd
+d = pd.read_csv('Boston.txt', sep=r'\s+')   # en R: write.table(MASS::Boston, 'Boston.txt', row.names = FALSE)
+y = d['medv'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d.drop(columns='medv')])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+# lo que hace blinreg: primero sigma, después los coeficientes
+rng = np.random.default_rng(6341)
+sigma = np.sqrt(gl*s2/rng.chisquare(gl, 6000))
+beta = b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, 6000)
+# lo que hace bayesresiduals: probabilidad de que el error pase de k desviaciones
+def outlier(k):
+    e = (y - X @ b)[:, None]/sigma
+    h = np.sqrt((X @ V * X).sum(axis=1))[:, None]
+    return (stats.norm.sf((k - e)/h) + stats.norm.cdf((-k - e)/h)).mean(axis=1)
+prob = outlier(2)
+print(prob.mean().round(8))
+print((2*stats.norm.cdf(-2)).round(8))   # antes de ver los datos
+print((prob > 0.5).sum())
+#> 0.04839541
+#> 0.04550026
+#> 24
+```
 + Queda
 $$\boxed{\bar p=0.04846}$$
 + Es apenas mayor que la probabilidad a priori, 0.0455, pero el promedio esconde los casos extremos: 24 tramos censales tienen $p_i>0.5$.
@@ -1831,6 +2143,21 @@ modelo$df.residual   # cambia: n - k - 1
 sum(modelo$residuals^2)/modelo$df.residual   # cambia: s2
 #> [1] 492
 #> [1] 22.51785
+```
+```python
+import numpy as np
+import pandas as pd
+d = pd.read_csv('Boston.txt', sep=r'\s+')   # en R: write.table(MASS::Boston, 'Boston.txt', row.names = FALSE)
+y = d['medv'].to_numpy()
+X = np.column_stack([np.ones(len(d)), d.drop(columns='medv')])
+V = np.linalg.inv(X.T @ X)
+b = V @ X.T @ y                      # mínimos cuadrados, lo que da lm
+gl = len(y) - X.shape[1]
+s2 = ((y - X @ b)**2).sum()/gl
+print(gl)
+print(s2.round(5))
+#> 492
+#> 22.51785
 ```
 + Queda
 $$\boxed{\po{\sigma^2\mid\y\sim\chi^2\text{-inv}(492,\;22.5179)}}$$

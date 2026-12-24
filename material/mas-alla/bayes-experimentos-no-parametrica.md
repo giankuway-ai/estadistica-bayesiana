@@ -55,6 +55,23 @@ round(quantile(tB - tA, c(0.025, 0.975)), 3)   # cuánto mejor
 #> -0.005 0.055
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+import numpy as np
+rng = np.random.default_rng(1)
+yA, nA, yB, nB = 120, 1000, 145, 1000
+tA = rng.beta(1 + yA, 1 + nA - yA, 100000)
+tB = rng.beta(1 + yB, 1 + nB - yB, 100000)
+print((tB > tA).mean().round(2))                            # P(B mejor que A)
+print(np.quantile(tB - tA, [0.025, 0.975]).round(3))        # cuánto mejor
+#> 0.95
+#> [-0.005  0.055]
+```
+
+</details>
+
 B es mejor con probabilidad 0,95, pero la diferencia podría ser casi nula. **Mira siempre las dos cosas.**
 
 ### ¿Puedo mirar antes de terminar?
@@ -76,6 +93,26 @@ round(mean(replicate(20000, mira(1))), 2)    # se mira una vez, al final
 round(mean(replicate(20000, mira(20))), 2)   # se mira 20 veces
 #> 0.22
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+from scipy import stats
+def mira(veces, n=10000, p=0.10, S=20000):                  # las 20000 pruebas a la vez
+    k = np.linspace(n/veces, n, veces).round().astype(int); m = np.diff(k, prepend=0)
+    yA = rng.binomial(m, p, (S, veces)).cumsum(axis=1); yB = rng.binomial(m, p, (S, veces)).cumsum(axis=1)
+    a, b = (1 + yA)/(2 + k), (1 + yB)/(2 + k)
+    # posterior beta aproximada con una normal
+    pr = stats.norm.cdf((b - a)/np.sqrt(a*(1 - a)/(k + 3) + b*(1 - b)/(k + 3)))
+    return (pr > 0.95).any(axis=1).mean().round(2)
+print(mira(1))      # se mira una vez, al final
+print(mira(20))     # se mira 20 veces
+#> 0.05
+#> 0.21
+```
+
+</details>
 
 Mirar 20 veces sube el falso ganador de 5 % a 22 %. La posterior sigue bien calculada; lo que falla es usar esa regla para parar como si controlara el error. De eso discuten Deng y De Heide.
 
@@ -124,6 +161,23 @@ theta <- replicate(20000, drop(pesos(8) %*% gana %*% pesos(8)))
 round(c(mean(gana), quantile(theta, c(0.025, 0.975))), 3)
 #> 0.906 0.725 0.989
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+x = np.array([12, 15, 11, 18, 14, 10, 13, 16])
+y = np.array([17, 21, 14.5, 19, 23, 15.5, 20, 18.5])
+print(stats.mannwhitneyu(x, y, method='exact').pvalue.round(9))   # Mann-Whitney
+gana = x[:, None] < y                                       # bootstrap bayesiano de Rubin
+wx, wy = rng.dirichlet(np.ones(8), (2, 20000))
+theta = np.einsum('si,ij,sj->s', wx, gana, wy)
+print(gana.mean().round(3), np.quantile(theta, [0.025, 0.975]).round(3))
+#> 0.004662005
+#> 0.906 [0.732 0.989]
+```
+
+</details>
 
 - **Mann-Whitney** dice que hay diferencia (p = 0,005).
 - **La versión bayesiana** dice cuánta: $P(X < Y)$ es cerca de 0,91, y está entre 0,73 y 0,99 con 95 % de probabilidad.

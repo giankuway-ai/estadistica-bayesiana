@@ -41,6 +41,27 @@ round(qbeta(c(0.025, 0.975), 1 + yA, 1 + yB), 3)
 #> 0.52 0.54
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python</summary>
+
+```python
+import numpy as np
+from scipy import stats
+from scipy.special import betaln
+yA, yB = 5300, 4700; n = yA + yB
+# H0: theta = 0.5;  H1: theta ~ Beta(1, 1)
+lfb = betaln(1 + yA, 1 + yB) - n*np.log(0.5)
+print(np.exp(lfb).round(1))                                          # factor de Bayes a favor de H1
+priori = 0.01                                                        # 1 de cada 100 repartos sale mal
+print((1/(1 + (1 - priori)/priori*np.exp(-lfb))).round(7))           # P(reparto roto | datos)
+print(stats.beta.ppf([0.025, 0.975], 1 + yA, 1 + yB).round(3))
+#> 830313.5
+#> 0.9998808
+#> [0.52 0.54]
+```
+
+</details>
+
 **Casi seguro está roto:** la probabilidad pasó de 1 % a 99,99 %. No sirve corregir los números. Algo decidió quién quedó en cada grupo (un error de registro, un filtro, una página que carga lento), y ese algo también puede cambiar la conversión.
 
 ## 2. Pocos datos y un resultado dudoso
@@ -75,6 +96,38 @@ v1 <- 1 / (1 / t0^2 + 1 / s^2)
 resumen(v1 * (m0 / t0^2 + d / s^2), v1)
 #> efecto 0.60 | intervalo -0.96 a 2.16 | P_B_mejor 0.77 | pierdo_si_B 0.11 | pierdo_si_A 0.71
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+# las mismas 30 pruebas pasadas que simuló R: diferencia B - A en puntos y su error estándar
+pasadas = np.array([-0.105, 0.337, 1.318, 0.793, 0.993, 1.162, 0.469, 0.430, -1.943, 1.152, 0.872, -0.054, -1.505, 0.054, 0.463,
+                    2.366, 0.098, 0.922, 0.169, -1.298, -0.022, -0.772, 0.879, 1.132, 1.636, 0.266, -0.219, 1.011, 0.121, -0.855])
+ee = np.array([0.380, 0.412, 0.472, 0.572, 0.361, 0.570, 0.583, 0.498, 0.489, 0.319, 0.362, 0.353, 0.506, 0.415, 0.531,
+               0.449, 0.515, 0.598, 0.414, 0.533, 0.580, 0.364, 0.496, 0.338, 0.380, 0.416, 0.304, 0.415, 0.561, 0.402])
+m0 = pasadas.mean(); t0 = np.sqrt(pasadas.var(ddof=1) - (ee**2).mean())
+print(m0.round(2), t0.round(2))
+# prueba nueva: 20 de 200 con A y 30 de 200 con B
+pA, pB = 20/200, 30/200
+d = 100*(pB - pA); s = 100*np.sqrt(pA*(1 - pA)/200 + pB*(1 - pB)/200)
+print(round(d, 2), s.round(2))
+def resumen(m, v):
+    F = stats.norm(m, np.sqrt(v))
+    x = F.rvs(100000, random_state=np.random.default_rng(1))
+    li, ls = F.ppf([0.025, 0.975])
+    print(f'efecto {m:.2f} | intervalo {li:.2f} a {ls:.2f} | P_B_mejor {F.sf(0):.2f} | '
+          f'pierdo_si_B {(-x).clip(0).mean():.2f} | pierdo_si_A {x.clip(0).mean():.2f}')
+resumen(d, s**2)                              # priori plana: como si no supieras nada
+v1 = 1/(1/t0**2 + 1/s**2)
+resumen(v1*(m0/t0**2 + d/s**2), v1)           # priori N(m0, t0^2), aprendida de las pruebas pasadas
+#> 0.33 0.82
+#> 5.0 3.3
+#> efecto 5.00 | intervalo -1.46 a 11.46 | P_B_mejor 0.94 | pierdo_si_B 0.09 | pierdo_si_A 5.08
+#> efecto 0.60 | intervalo -0.96 a 2.16 | P_B_mejor 0.77 | pierdo_si_B 0.10 | pierdo_si_A 0.70
+```
+
+</details>
 
 | | Priori plana | Priori de tus pruebas |
 |---|---|---|
@@ -124,6 +177,33 @@ round(quantile(efecto(y, x, antes, !antes, 4000), q), 1)
 round(quantile(efecto(y, x, dia <= 40, dia > 40 & antes, 4000), q), 1)
 #> -2.9 -0.5 1.9
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+rng = np.random.default_rng(1)
+dia = np.arange(1, 81); antes = dia <= 60
+# x: ciudad sin el cambio; y: ciudad con el cambio desde el día 61 (efecto real: 10)
+x = 100 + 0.3*dia + 8*np.sin(2*np.pi*dia/7) + rng.normal(0, 3, 80)
+y = 20 + 0.8*x + rng.normal(0, 4, 80) + np.where(antes, 0, 10)
+# simula la posterior de (beta, sigma) y luego la predictiva sin el cambio
+def efecto(y, x, fit, pred, S=4000):
+    X = np.column_stack([np.ones(80), x]); V = np.linalg.inv(X[fit].T @ X[fit]); b = V @ X[fit].T @ y[fit]
+    sc = ((y[fit] - X[fit] @ b)**2).sum()
+    sig = np.sqrt(sc/rng.chisquare(fit.sum() - 2, S))[:, None]
+    B = b + sig*rng.multivariate_normal([0, 0], V, S)
+    sin = B @ X[pred].T + sig*rng.standard_normal((S, pred.sum()))
+    return np.quantile((y[pred] - sin).mean(axis=1), [0.025, 0.5, 0.975]).round(1)
+print((y[~antes].mean() - y[antes].mean()).round(2))      # comparar antes y después, sin más
+print(efecto(y, x, antes, ~antes))                        # qué habría pasado sin el cambio
+print(efecto(y, x, dia <= 40, (dia > 40) & antes))        # prueba falsa: fingir que el cambio fue el día 41
+#> 18.95
+#> [ 7.9 10.4 12.7]
+#> [-3.3 -1.   1.4]
+```
+
+</details>
 
 - **Comparar antes y después da 17,9**, casi el doble del efecto real. Las ventas ya venían creciendo solas.
 - **Con la otra ciudad sale 9,6.** Con 95 % de probabilidad, el efecto está entre 7,6 y 11,6. El efecto real, 10, queda dentro.
@@ -177,6 +257,38 @@ round(rbind(recta = colMeans(recta), ultimo = colMeans(ultimo)), 2)
 sum(ultimo[, "logdens"]) - sum(recta[, "logdens"])
 #> 50.61674
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+# regresión con priori normal-gamma inversa: la t de la predictiva
+def predictiva(X, y, x1, m0, V0, a0=2, b0=9):
+    P0 = np.linalg.inv(V0); Pn = P0 + X.T @ X; Vn = np.linalg.inv(Pn); mn = Vn @ (P0 @ m0 + X.T @ y)
+    an = a0 + len(y)/2
+    bn = b0 + (y @ y + m0 @ P0 @ m0 - mn @ Pn @ mn)/2
+    return stats.t(2*an, x1 @ mn, np.sqrt(bn/an*(1 + x1 @ Vn @ x1)))
+def puntaje(p, real):   # error, ¿dentro del intervalo de 80 %?, log de la densidad
+    return abs(real - p.mean()), 0.10 < p.cdf(real) < 0.90, p.logpdf(real)
+rng = np.random.default_rng(1)
+ventas = 100 + rng.normal(0.5, 3, 120).cumsum()
+recta, ultimo = [], []
+for m in range(36, 120):
+    v = ventas[:m]; t = np.arange(1, m + 1)
+    p1 = predictiva(np.column_stack([np.ones(m), t]), v, np.array([1, m + 1]), np.array([100, 0]), np.diag([100, 1]))
+    p2 = predictiva(np.ones((m - 1, 1)), np.diff(v), np.ones(1), np.zeros(1), np.eye(1))
+    recta.append(puntaje(p1, ventas[m]))
+    ultimo.append(puntaje(p2, ventas[m] - v[-1]))
+recta, ultimo = np.array(recta), np.array(ultimo)
+print('recta ', recta.mean(axis=0).round(2))        # error, dentro, logdens
+print('ultimo', ultimo.mean(axis=0).round(2))
+print((ultimo[:, 2] - recta[:, 2]).sum().round(1))
+#> recta  [ 2.93  0.77 -2.7 ]
+#> ultimo [ 1.94  0.83 -2.32]
+#> 31.8
+```
+
+</details>
 
 - **Error:** la recta falla por 3,8 en promedio, y el segundo modelo, por 2,1.
 - **Calibración:** el intervalo predictivo de 80 % debería acertar 8 de cada 10 veces. La recta acierta 73 %, y el segundo, 81 %.

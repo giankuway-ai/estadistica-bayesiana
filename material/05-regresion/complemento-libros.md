@@ -260,6 +260,34 @@ q
 #>      2.5%       50%     97.5%
 #>  1.210412  6.684648 36.323677
 ```
+```python
+import numpy as np
+def blinreg(y, X, m, rng):   # la misma simulación que LearnBayes
+    V = np.linalg.inv(X.T @ X); b = V @ X.T @ y
+    gl = len(y) - X.shape[1]
+    sigma = np.sqrt(((y - X @ b)**2).sum()/rng.chisquare(gl, m))
+    return b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, m), sigma
+y = np.array([5.0, 13.0, 7.2, 6.8, 12.8, 5.8, 9.5, 6.0, 3.8, 14.3, 1.8, 6.9, 4.7, 9.5,
+              0.9, 12.9, 2.6, 3.5, 26.6, 1.5, 13.0, 8.8, 19.5, 2.5, 9.0, 13.1, 3.6, 6.9,
+              14.3, 6.9, 7.6, 9.8, 2.6, 43.5, 4.9, 3.5, 4.8, 5.6, 3.5, 3.9, 6.7])
+condado = np.repeat([0, 1, 2], [14, 14, 13])        # Blue Earth, Clay, Goodhue
+piso1 = np.zeros(41); piso1[np.array([6, 10, 15, 18, 24, 28, 30, 32]) - 1] = 1
+X = np.column_stack([np.eye(3)[condado], piso1])
+rng = np.random.default_rng(500)
+beta, sigma = blinreg(np.log(y), X, 50000, rng)
+c = [0.025, 0.5, 0.975]
+print(np.quantile(np.exp(beta), c, axis=0).T.round(2))
+print(np.quantile(sigma, c).round(5))
+sotano = rng.binomial(1, rng.beta(13, 3, 50000))
+media = beta[:, 0] + (1 - sotano)*beta[:, 3]
+print(np.quantile(np.exp(rng.normal(media, sigma)), c).round(4))
+#> [[ 4.59  7.07 10.95]
+#>  [ 4.1   6.53 10.4 ]
+#>  [ 4.3   6.81 10.77]
+#>  [ 0.38  0.72  1.37]]
+#> [0.64472 0.79682 1.02441]
+#> [ 1.1946  6.6343 35.4983]
+```
 
 ### 10. Edad y peso de recién nacidas
 
@@ -313,6 +341,32 @@ quantile(blinregpred(x0, theta), c(0.05, 0.95))
 #> 38.67760 39.79317
 #>       5%      95%
 #> 37.32349 41.17076
+```
+```python
+import numpy as np
+from scipy import stats
+def blinreg(y, X, m, rng):   # la misma simulación que LearnBayes
+    V = np.linalg.inv(X.T @ X); b = V @ X.T @ y
+    gl = len(y) - X.shape[1]
+    sigma = np.sqrt(((y - X @ b)**2).sum()/rng.chisquare(gl, m))
+    return b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, m), sigma
+edad = np.array([40, 36, 40, 38, 42, 39, 40, 37, 36, 38, 39, 40])
+peso = np.array([3317, 2729, 2935, 2754, 3210, 2817, 3126, 2539, 2412, 2991, 2875, 3231])
+X = np.column_stack([np.ones(12), peso]); x0 = np.array([1, 3000])
+V = np.linalg.inv(X.T @ X); b = V @ X.T @ edad
+s2 = ((edad - X @ b)**2).sum()/10
+h = x0 @ V @ x0
+t = stats.t.ppf(0.95, 10)
+for nombre, v in [('media', h), ('una', 1 + h)]:
+    print(nombre, (x0 @ b + np.array([0, -t, t])*np.sqrt(s2*v)).round(5))   # ajuste, límites
+rng = np.random.default_rng(500)
+beta, sigma = blinreg(edad, X, 50000, rng)
+print(np.quantile(beta @ x0, [0.05, 0.95]).round(5))
+print(np.quantile(rng.normal(beta @ x0, sigma), [0.05, 0.95]).round(5))
+#> media [39.23447 38.67196 39.79698]
+#> una [39.23447 37.30055 41.16839]
+#> [38.67638 39.79472]
+#> [37.30577 41.17106]
 ```
 
 ### 11. Metabolismo de perros: error en las dos variables
@@ -384,6 +438,27 @@ rbind(q1, q2)
 #> q1 0.5443515 0.6136226 0.6874533
 #> q2 0.5424038 0.6136226 0.6852412
 ```
+```python
+import numpy as np
+x = np.log([31.2, 24.0, 19.8, 18.2, 9.6, 6.5, 3.2])
+y = np.log([1113, 982, 908, 842, 626, 430, 281])
+S = 6*np.cov(x, y)
+b = np.tan(np.linspace(0.40, 0.70, 400))                 # malla uniforme en el ángulo
+B3, tau, ls = np.meshgrid(b, np.linspace(0.1, 6, 80), np.linspace(np.log(0.005), np.log(0.5), 80), indexing='ij')
+def resumen(r):
+    s2 = np.exp(2*ls)
+    A = tau**2 + s2
+    B = B3*tau**2
+    D = B3**2*tau**2 + r*s2
+    d = A*D - B**2
+    l = -3*np.log(d) - (D*S[0, 0] - 2*B*S[0, 1] + A*S[1, 1])/(2*d)
+    w = np.exp(l - l.max()).sum(axis=(1, 2))
+    return b[np.searchsorted(w.cumsum()/w.sum(), [0.025, 0.5, 0.975])]
+print(resumen(1).round(7))
+print(resumen(2).round(7))
+#> [0.5443515 0.6136226 0.6874533]
+#> [0.5424038 0.6136226 0.6852412]
+```
 
 ### 12. Dos variables casi iguales
 
@@ -422,6 +497,23 @@ round(t, 2)
 #> X(Intercept) -10.52 0.27 11.13
 #> Xlm1          -0.81 0.18  1.18
 #> Xls1          -0.88 0.66  2.20
+```
+```python
+import numpy as np
+def blinreg(y, X, m, rng):   # la misma simulación que LearnBayes
+    V = np.linalg.inv(X.T @ X); b = V @ X.T @ y
+    gl = len(y) - X.shape[1]
+    sigma = np.sqrt(((y - X @ b)**2).sum()/rng.chisquare(gl, m))
+    return b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, m), sigma
+lm1 = np.log([31.2, 24.0, 19.8, 18.2, 9.6, 6.5, 3.2])
+ls1 = np.log([10750, 8805, 7500, 7662, 5286, 3724, 2423])
+ly = np.log([1113, 982, 908, 842, 626, 430, 281])
+rng = np.random.default_rng(500)
+beta, sigma = blinreg(ly, np.column_stack([np.ones(7), lm1, ls1]), 50000, rng)
+print(np.quantile(beta, [0.025, 0.5, 0.975], axis=0).T.round(2))
+#> [[-10.67   0.28  11.05]
+#>  [ -0.82   0.19   1.17]
+#>  [ -0.86   0.66   2.22]]
 ```
 
 ### 13. Regresión a la media: madres e hijas
@@ -560,6 +652,19 @@ tab
 #> muestra    3   92.96  30.988  0.5143 0.6763
 #> Residuals 24 1446.00  60.250
 ```
+```python
+import numpy as np
+from scipy import stats
+y = np.array([[72, 69, 63, 59, 59, 53, 51], [74, 72, 70, 69, 66, 58, 52],
+              [78, 74, 70, 58, 58, 56, 56], [69, 67, 66, 64, 64, 58, 54]])   # una fila por muestra
+entre = 7*((y.mean(axis=1) - y.mean())**2).sum()
+dentro = ((y - y.mean(axis=1, keepdims=True))**2).sum()
+F = (entre/3)/(dentro/24)
+print('muestra ', 3, entre.round(2), (entre/3).round(4), F.round(4), stats.f.sf(F, 3, 24).round(4))   # gl, SC, CM, F, p
+print('residuos', 24, dentro.round(2), (dentro/24).round(4))
+#> muestra  3 92.96 30.9881 0.5143 0.6763
+#> residuos 24 1446.0 60.25
+```
 
 ### 17. Abono en seis bloques
 
@@ -623,6 +728,32 @@ round(t, 1)
 #> XtratH -173.6 -121.9 -70.0
 #> XtratR -132.1  -80.7 -28.3
 ```
+```python
+import numpy as np
+from scipy import stats
+def blinreg(y, X, m, rng):   # la misma simulación que LearnBayes
+    V = np.linalg.inv(X.T @ X); b = V @ X.T @ y
+    gl = len(y) - X.shape[1]
+    sigma = np.sqrt(((y - X @ b)**2).sum()/rng.chisquare(gl, m))
+    return b + sigma[:, None]*rng.multivariate_normal(np.zeros(len(b)), V, m), sigma
+y = np.array([[813, 795, 705, 774, 687, 581], [647, 759, 598, 559, 580, 480], [713, 814, 652, 617, 539, 537]])
+m = y.mean(); trat = 6*((y.mean(axis=1) - m)**2).sum(); bloque = 3*((y.mean(axis=0) - m)**2).sum()
+resto = ((y - m)**2).sum() - trat - bloque
+for nombre, gl, sc in [('trat', 2, trat), ('bloque', 5, bloque)]:
+    F = (sc/gl)/(resto/10)
+    print(nombre, gl, sc.round(), (sc/gl).round(1), F.round(4), stats.f.sf(F, gl, 10).round(9))   # gl, SC, CM, F, p
+print('residuos', 10, resto.round(), (resto/10).round(1))
+t = np.repeat([0, 1, 2], 6); b = np.tile(range(6), 3)       # tratamiento O, H, R y bloque
+X = np.column_stack([np.ones(18), t == 1, t == 2, *[b == j for j in range(1, 6)]]).astype(float)
+rng = np.random.default_rng(500)
+beta, sigma = blinreg(y.ravel(), X, 50000, rng)
+print(np.quantile(beta[:, 1:3], [0.025, 0.5, 0.975], axis=0).T.round(1))   # H y R frente a O
+#> trat 2 46173.0 23086.5 13.8777 0.001303476
+#> bloque 5 121789.0 24357.9 14.642 0.000251048
+#> residuos 10 16636.0 1663.6
+#> [[-174.8 -122.1  -69.7]
+#>  [-133.5  -80.7  -27.9]]
+```
 
 ## Correlación
 
@@ -661,6 +792,14 @@ i <- z + c(-1, 1)*1.96/sqrt(sum(n))
 tanh(i)
 #> [1] 0.5066500 0.7179248
 ```
+```python
+import numpy as np
+r = np.array([0.631, 0.712, 0.445, 0.696, 0.535])
+n = np.array([12, 45, 23, 19, 30])
+z = (n*np.arctanh(r)).sum()/n.sum()
+print(np.tanh(z + np.array([-1, 1])*1.96/np.sqrt(n.sum())).round(7))
+#> [0.50665   0.7179248]
+```
 
 ### 19. ¿Es igual la correlación en tres grupos?
 
@@ -687,6 +826,12 @@ d <- atanh(0.601) - atanh(0.489)
 i <- d + c(-1, 1)*1.96*sqrt(1/49 + 1/45)
 c(d, i)
 #> [1]  0.1599659 -0.2447178  0.5646496
+```
+```python
+import numpy as np
+d = np.arctanh(0.601) - np.arctanh(0.489)
+print((d + np.array([0, -1, 1])*1.96*np.sqrt(1/49 + 1/45)).round(7))   # diferencia y sus límites
+#> [ 0.1599659 -0.2447178  0.5646496]
 ```
 
 ## Fuentes

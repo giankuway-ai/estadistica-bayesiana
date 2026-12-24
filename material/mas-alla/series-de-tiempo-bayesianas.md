@@ -56,6 +56,52 @@ round(cor(r[-1], r[-120]), 2)
 #> [1] 0.76
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python</summary>
+
+```python
+import numpy as np
+from scipy import stats
+# regresión con priori normal-gamma inversa: posterior y t de la predictiva
+def predictiva(X, y, x1, m0, V0, a0=2, b0=0.01):
+    P0 = np.linalg.inv(V0); Pn = P0 + X.T @ X; Vn = np.linalg.inv(Pn); mn = Vn @ (P0 @ m0 + X.T @ y)
+    an = a0 + len(y)/2
+    bn = b0 + (y @ y + m0 @ P0 @ m0 - mn @ Pn @ mn)/2
+    pred = stats.t(2*an, x1 @ mn, np.sqrt(bn/an*(1 + (x1 @ Vn*x1).sum(axis=1))))
+    return pred, stats.t(2*an, mn, np.sqrt(bn/an*np.diag(Vn)))      # la predictiva y los coeficientes
+# AirPassengers: miles de pasajeros por mes, de 1949 a 1960 (una fila por año)
+y = np.log([112, 118, 132, 129, 121, 135, 148, 148, 136, 119, 104, 118,
+            115, 126, 141, 135, 125, 149, 170, 170, 158, 133, 114, 140,
+            145, 150, 178, 163, 172, 178, 199, 199, 184, 162, 146, 166,
+            171, 180, 193, 181, 183, 218, 230, 242, 209, 191, 172, 194,
+            196, 196, 236, 235, 229, 243, 264, 272, 237, 211, 180, 201,
+            204, 188, 235, 227, 234, 264, 302, 293, 259, 229, 203, 229,
+            242, 233, 267, 269, 270, 315, 364, 347, 312, 274, 237, 278,
+            284, 277, 317, 313, 318, 374, 413, 405, 355, 306, 271, 306,
+            315, 301, 356, 348, 355, 422, 465, 467, 404, 347, 305, 336,
+            340, 318, 362, 348, 363, 435, 491, 505, 404, 359, 310, 337,
+            360, 342, 406, 396, 420, 472, 548, 559, 463, 407, 362, 405,
+            417, 391, 419, 461, 472, 535, 622, 606, 508, 461, 390, 432])
+n = len(y)
+X = np.column_stack([np.arange(n)/12, np.eye(12)[np.arange(n) % 12]])   # años y mes
+m0 = np.array([0.1] + [5]*12); V0 = np.diag([1] + [100]*12)
+fit, fut = slice(0, 120), slice(120, 144)          # aprende con 10 años, predice 2
+p, coef = predictiva(X[fit], y[fit], X[fut], m0, V0)
+print((100*(np.exp([coef.ppf(c)[0] for c in (0.025, 0.5, 0.975)]) - 1)).round(1))   # crecimiento anual, en %
+print((100*abs(np.exp(p.mean() - y[fut]) - 1).mean()).round(1))             # error medio del pronóstico, en %
+print(((p.cdf(y[fut]) > 0.1) & (p.cdf(y[fut]) < 0.9)).mean().round(2))      # aciertos del intervalo de 80 %
+print((y[fut] < p.mean()).sum())                                            # meses por debajo del pronóstico
+r = y[fit] - X[fit] @ coef.mean()
+print(np.corrcoef(r[1:], r[:-1])[0, 1].round(2))                            # ¿se parecen los errores de un mes al anterior?
+#> [13.2 13.6 14. ]
+#> 9.9
+#> 0.29
+#> 24
+#> 0.76
+```
+
+</details>
+
 **El pronóstico falla, y el modelo no lo avisa:**
 
 - El intervalo de 80 % acierta solo 29 % de las veces, y los 24 meses quedaron por debajo de lo previsto.
@@ -114,6 +160,48 @@ round(quantile(nivel + mov + rnorm(S, 0, s), c(0.025, 0.5, 0.975)))
 #>   509   799  1088
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+def kalman(y, q, m=1000, C=1, a=2, b=20000):
+    nivel, K, lp = [], [], 0
+    for dato in y:
+        R = C + q                                  # priori de hoy: posterior de ayer + movimiento
+        Q = R + 1; e = dato - m                    # predictiva de hoy: una t
+        lp += stats.t.logpdf(dato, 2*a, m, np.sqrt(b/a*Q))
+        k = R/Q                                    # cuánto le creo al dato nuevo
+        m += k*e; C = k; a += 1/2; b += e**2/Q/2
+        nivel.append(m); K.append(k)
+    return dict(nivel=nivel, K=K, lp=lp, m=m, C=C, a=a, b=b)
+# Nile: caudal anual del Nilo, de 1871 a 1970
+rio = np.array([1120, 1160, 963, 1210, 1160, 1160, 813, 1230, 1370, 1140, 995, 935, 1110, 994, 1020, 960, 1180, 799, 958, 1140,
+                1100, 1210, 1150, 1250, 1260, 1220, 1030, 1100, 774, 840, 874, 694, 940, 833, 701, 916, 692, 1020, 1050, 969,
+                831, 726, 456, 824, 702, 1120, 1100, 832, 764, 821, 768, 845, 864, 862, 698, 845, 744, 796, 1040, 759,
+                781, 865, 845, 944, 984, 897, 822, 1010, 771, 676, 649, 846, 812, 742, 801, 1040, 860, 874, 848, 890,
+                744, 749, 838, 1050, 918, 986, 797, 923, 975, 815, 1020, 906, 901, 1170, 912, 746, 919, 718, 714, 740])
+q = np.array([0, 0.01, 0.03, 0.1, 0.3, 1])
+ks = [kalman(rio, v) for v in q]
+lp = np.array([k['lp'] for k in ks])
+post = np.exp(lp - lp.max()); post /= post.sum()
+print(dict(zip(q.tolist(), post.round(3).tolist())))      # posterior de q: ¿cuánto se mueve el nivel?
+print(round(ks[3]['nivel'][27], 2), round(ks[3]['nivel'][34], 2), round(ks[3]['K'][99], 2))   # con q = 0.1: 1898, 1905 y peso del dato nuevo
+# nivel en 1970 y caudal de 1971, promediando sobre q
+rng = np.random.default_rng(1); S = 100000
+i = rng.choice(6, S, p=post); g = lambda v: np.array([k[v] for k in ks])[i]
+s = np.sqrt(g('b')/rng.gamma(g('a')))
+nivel = rng.normal(g('m'), s*np.sqrt(g('C')))
+c = [0.025, 0.5, 0.975]
+print(np.quantile(nivel, c).round())
+print(np.quantile(nivel + rng.normal(0, s*np.sqrt(q[i])) + rng.normal(0, s), c).round())
+#> {0.0: 0.0, 0.01: 0.03, 0.03: 0.233, 0.1: 0.475, 0.3: 0.248, 1.0: 0.014}
+#> 1133.1 832.37 0.27
+#> [654. 801. 926.]
+#> [ 509.  799. 1089.]
+```
+
+</details>
+
 - **El nivel sí se mueve:** la probabilidad de $q = 0$ es casi cero.
 - **Cada dato nuevo pesa 27 %** (con $q = 0.1$). El otro 73 % es lo que ya sabías.
 - **La duda sobre el próximo año es mayor que la del nivel,** porque suma el movimiento y la variación de cada medida.
@@ -159,6 +247,42 @@ round(marg - (log(mean(exp(lp - max(lp)))) + max(lp)), 1)
 #> [1] 4.8
 ```
 
+<details>
+<summary>🐍 Lo mismo en Python (simulación: sale parecido, no igual)</summary>
+
+```python
+from scipy.special import gammaln, logsumexp
+# posterior normal-gamma inversa con una media por tramo, y su verosimilitud marginal
+def tramos(*gs, m0=1000, a0=2, b0=20000):
+    n = np.array([len(g) for g in gs]); m = np.array([g.mean() for g in gs]); N = n.sum()
+    b = b0 + sum(((g - g.mean())**2).sum() for g in gs)/2 + (n*(m - m0)**2/(1 + n)).sum()/2
+    a = a0 + N/2
+    lm = a0*np.log(b0) - a*np.log(b) + gammaln(a) - gammaln(a0) - N/2*np.log(2*np.pi) - np.log(1 + n).sum()/2
+    return (m0 + n*m)/(1 + n), 1/(1 + n), a, b, lm
+con = [tramos(rio[:k], rio[k:]) for k in range(1, 100)]
+lm = np.array([f[4] for f in con])
+marg = logsumexp(lm) - np.log(99)                          # promedia sobre la fecha
+print((marg - tramos(rio)[4]).round(1))                    # log del factor de Bayes: cambio contra sin cambio
+pk = np.exp(lm - logsumexp(lm))
+for j in pk.argsort()[::-1][:5]: print(1871 + j, pk[j].round(3))   # último año antes del cambio
+def cambio(j):                                             # simula el tamaño del cambio
+    m, v, a, b, _ = con[j]
+    x = rng.normal(m, np.sqrt(b/rng.gamma(a)*v))
+    return x[1] - x[0]
+print(np.quantile([cambio(j) for j in rng.choice(99, 20000, p=pk)], c).round())
+print((marg - (logsumexp(lp) - np.log(6))).round(1))       # contra el nivel que camina del caso 2
+#> 22.6
+#> 1898 0.764
+#> 1897 0.121
+#> 1896 0.057
+#> 1899 0.045
+#> 1900 0.008
+#> [-297. -241. -185.]
+#> 4.8
+```
+
+</details>
+
 - **Hubo un cambio:** un factor de Bayes de 22,6 en logaritmo lleva el 50 % de la priori a casi 100 %.
 - **Fue entre 1898 y 1899** con 76 % de probabilidad, y casi seguro entre 1896 y 1901.
 - **El caudal bajó 241** (en cientos de millones de m³), entre 186 y 297.
@@ -200,6 +324,32 @@ p <- predictiva(XB[2:n, ], y[2:n], XB[2:n, ], mB, VB)
 round(p$coef[14] + c(-1, 0, 1) * qt(0.975, p$gl) * p$ee[14], 2)
 #> [1] 0.66 0.76 0.87
 ```
+
+<details>
+<summary>🐍 Lo mismo en Python</summary>
+
+```python
+def puntaje(p, real):   # error en %, ¿dentro del intervalo de 80 %?, log de la densidad
+    return np.array([100*abs(np.exp(p.mean() - real) - 1), (0.1 < p.cdf(real)) & (p.cdf(real) < 0.9), p.logpdf(real)]).ravel()
+XB = np.column_stack([X, np.append(np.nan, y[:-1])])       # agrega el mes anterior
+mB = np.array([0.05] + [2.5]*12 + [0.5]); VB = np.diag([1] + [10000]*12 + [100])
+A, B = [], []
+for m in range(60, 144):
+    A.append(puntaje(predictiva(X[1:m], y[1:m], X[[m]], m0, V0)[0], y[m]))
+    B.append(puntaje(predictiva(XB[1:m], y[1:m], XB[[m]], mB, VB)[0], y[m]))
+A, B = np.array(A), np.array(B)
+print('sin_anterior', A.mean(axis=0).round(2))             # error, dentro, logdens
+print('con_anterior', B.mean(axis=0).round(2))
+print((B[:, 2] - A[:, 2]).sum().round(1))                  # ventaja del segundo, en logaritmo
+_, coef = predictiva(XB[1:], y[1:], XB[1:], mB, VB)
+print(np.array([coef.ppf(c)[13] for c in (0.025, 0.5, 0.975)]).round(2))   # coeficiente del mes anterior
+#> sin_anterior [5.84 0.71 1.11]
+#> con_anterior [3.13 0.85 1.75]
+#> 53.7
+#> [0.66 0.76 0.87]
+```
+
+</details>
 
 - **El mes anterior mejora mucho el pronóstico:** el error baja de 5,8 % a 3,1 %, y gana por 53,7 en logaritmo. Es un factor de Bayes, calculado desde el mes 61.
 - **También mejora la calibración:** el intervalo de 80 % acierta 71 % de las veces en el primero y 85 % en el segundo, ahora un poco más ancho de lo necesario.
